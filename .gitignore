@@ -1,0 +1,5 @@
+# Built standalone previews (node build-preview.js)
+edventure_Website_Preview_*.html
+*.zip
+node_modules/
+.DS_Store
