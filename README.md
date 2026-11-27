@@ -1,6 +1,6 @@
-# edventure website v1.1
+# edventure website v1.2
 
-Study abroad planning for students in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
+Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
 ## Open and edit
 
@@ -10,30 +10,48 @@ Open `index.html` in a desktop browser, or serve the folder as a static site (fo
 - `node build-preview.js <output.html>` builds a single self-contained preview file with every image embedded. The output is ignored by git.
 - `python3 tools/grade.py` regrades the content images from the originals in `assets/` (needs numpy and Pillow).
 
-## What changed from v0.9.23
+## Make the booking form live
 
-**Hero (design kept, motion rebuilt).** Same scroll-driven destinations, with the title set between the backdrop and the students. `parallax.js` was rewritten: a time-based spring eases the scenes toward the scroll position, only transforms and opacity change each frame, and only on the two visible scenes. Accessibility state changes only when the active scene changes (the old version toggled `inert` and attributes every frame, which caused the stutter). Scenes settle with an eased scroll, which stops the moment you touch the wheel, trackpad or keyboard. Subtle pointer depth on desktop and a one-time entrance animation.
+The consultation form works without a server. Until it is connected, it prepares a summary the visitor can save and says plainly that nothing was sent. To receive requests, set one value in `CONTACT` near the booking section of `app.js`:
 
-**Scroll indicator.** A route rail on the right with a node per destination, a progress line and a 01 / 05 counter. Nodes are buttons that travel to that scene. A "Scroll to travel" cue sits bottom left and becomes "Continue to your plan" on the last scene.
+- `endpoint`: a form service URL that accepts a JSON POST (the request includes every field plus a ready-to-read `message`).
+- `whatsapp`: your number in international format, digits only. The form opens WhatsApp with the request written out.
+- `email`: the address that should receive requests. The form opens the visitor's mail app.
 
-**Navigation.** Floating glass bar that reads light-on-dark over the hero and switches to a solid panel after it. Sliding hover/active indicator, scroll-spy, page progress line, hides on scroll down and returns on scroll up. Destinations opens a mega menu with images. Mobile gets an animated menu sheet with destination cards.
+## Page structure
 
-**Theme toggle.** A real switch (`role="switch"`) with a lime sun thumb that slides to a moon on a starry track. The theme change reveals as a circle from the switch where the browser supports View Transitions. Theme is applied before first paint to avoid flashing.
+The homepage follows the order families usually need when deciding: why trust us, what applies to me, how it works, where to go, what it costs, what parents need, remaining questions, then booking.
 
-**New sections.** Start here (five common questions, each with an animated diagram, advice and the matching tool), Destination explorer (hover-preview list), Application journey (restyled as a route), Planning tools (live first-year estimate in LKR plus six tool cards), Campus life (a day on campus timeline plus filterable gallery and lightbox), How we advise (route list that draws as you scroll), FAQ (animated accordion) and a closing call to action.
+1. **Hero:** the scroll-driven destinations (design unchanged).
+2. **Why edventure:** the value proposition, four promises and the main call to action.
+3. **Your starting point:** tabs for school leavers, graduates and working professionals, each with the decisions that matter, routes to explore and the right tools.
+4. **How it works:** four steps, each stating what the family leaves with.
+5. **Compare destinations:** any two side by side (course length, intakes, currency, cities, the question to ask, official links).
+6. **Costs:** the live first-year estimate in rupees plus six planning tools.
+7. **Student stories:** hidden until real, consented stories are added to `stories` in `app.js`.
+8. **For parents and guardians:** the four questions parents ask first.
+9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
-**Reduced motion.** With `prefers-reduced-motion`, the hero is no longer pinned (the rail switches scenes instantly), and reveals, parallax, previews and decorative loops are off.
+On phones, a call-to-action bar appears after the hero and hides near the booking form.
 
-## v1.1 changes
+## v1.2 changes
 
-- Hero switching: landscapes now load a 1600 px version first (the 2752 px file only on large, high-density screens), all hero images are decoded once the page is idle, and the next and previous scenes are painted ahead of time. Only position and fade change per frame, with no blur or shadow filters over the moving layers.
-- The navigation progress line is removed. The hero indicator is a quiet column of small dots, with the name shown on hover.
-- Sections use one heading layout, smaller headings and tighter spacing. How we advise is now four interactive cards beside an image.
-- Content images are graded in the two brand photography styles: Lime Fusion (`assets/lf-*.webp`, daylight campus) for the gallery, destination cards and daytime moments, and Crimson × Midnight (`assets/cm-*.webp`, evening and focused study) for the journey and evening moments. The originals are kept beside them.
+**Hero transitions.** Measured at laptop-like settings (2× pixel density, 4× slower CPU), the old version dropped or half-drew 133 frames in a pass through all five scenes. The causes were per-frame scripting on the main thread, five full-screen layers per scene, 2,752 px images on high-density screens and decorative loops elsewhere on the page that repainted the whole document every frame. Now:
+
+- In browsers with scroll-driven animations, the compositor moves the scenes directly from the scroll position, so motion stays in step even when the main thread is busy. Other browsers use the spring engine, and reduced motion uses the static mode.
+- Each scene has three layers (landscape with its grade, title, students), with one shared shade above all scenes.
+- Only the active scene and its neighbours are painted and animated.
+- Hero images are at most 2,048 px wide.
+- No infinite or repainting animations remain on the page.
+
+The same test now drops or half-draws 72 frames (most are the test machine's software rendering), with main-thread paint down from 372 ms to 4 ms and no checkerboarding.
+
+**Sections after the hero** were rebuilt around the order above, using conversion practice from education marketing research: one repeated call to action, content for parents, process clarity, objection-handling FAQ and a short form that explains what happens next.
 
 ## Content notes
 
-- Copy makes no claims about admissions, scholarships, partners, outcomes or fees. Visa and work-rights content points to official government pages.
+- Copy makes no claims about admissions, scholarships, partners, outcomes or fees. Visa and work-rights content points to official government pages. Course lengths and intakes are presented as typical patterns, with a note to confirm them with each provider.
+- No testimonials or statistics are invented. The stories section stays hidden until real ones are added.
 - No official logo master was supplied, so the name is set as text in Sora.
 - The footer legal line reads "Edventure (PVT) Ltd · Sri Lanka". The company name keeps its capitals, and the brand name elsewhere stays lowercase.
 - The quick estimate uses only the figures and exchange rate the visitor enters. Nothing is stored or sent.

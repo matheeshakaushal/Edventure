@@ -1,4 +1,4 @@
-/* edventure website · v1.0
+/* edventure website · v1.2
    Destination data, planning tools, navigation and section interactions. */
 
 const D = {
@@ -101,14 +101,6 @@ function photo(x, i, index = 0) {
   const id = `${x}-${i}`;
   return `<figure style="--i:${index}"><button class="gallery-photo" type="button" data-photo="${id}" aria-label="Open image: ${esc(photoAlt[id])}"><img data-country="${x}" src="${photoSource(x,i)}" width="828" height="462" loading="lazy" decoding="async" alt=""><span class="gallery-cap" aria-hidden="true"><b>${D[x].name}</b><span>${photoAlt[id]}</span></span><span class="gallery-zoom" aria-hidden="true">+</span></button></figure>`;
 }
-function gallery(k) {
-  for (const filter of $('galleryfilters').children) filter.setAttribute('aria-pressed', String(filter.dataset.gallery === k));
-  const items = k === 'all' ? [1,2,3].flatMap(i => keys.map(x => [x, i])) : [1,2,3].map(i => [k, i]);
-  $('gallery').innerHTML = items.map(([x,i], n) => photo(x, i, n)).join('');
-  $('gallery').classList.toggle('gallery-all', k === 'all');
-  $('gallery-status').textContent = `${items.length} campus images · ${k === 'all' ? 'All destinations' : D[k].name}`;
-}
-
 /* ---------- Destination pages ---------- */
 function renderCountry(k) {
   const d = D[k];
@@ -123,7 +115,7 @@ function renderCountry(k) {
       <div class="actions"><button class="button button-lime" type="button" data-tool="path">Find my study path</button><button class="button button-quiet" type="button" data-tool="budget">Plan my budget</button></div>
     </div>
   </section>
-  <div class="subnav"><a class="pill" href="#explore">← All destinations</a>${keys.filter(x => x !== k).map(x => `<a class="pill" href="#country/${x}">${D[x].name}</a>`).join('')}<a class="pill" href="#europe">Europe</a></div>
+  <div class="subnav"><a class="pill" href="#compare">← Compare destinations</a>${keys.filter(x => x !== k).map(x => `<a class="pill" href="#country/${x}">${D[x].name}</a>`).join('')}<a class="pill" href="#europe">Europe</a></div>
   <section class="section">
     <div class="section-head split"><div><p class="eyebrow">Course and campus fit</p><h2>${d.desc}</h2></div><p class="lede">Shortlist two courses and compare the details you’d notice in an ordinary week.</p></div>
     <div class="facts"><div><strong>Student cities to explore</strong><span>${d.cities}</span></div><div><strong>Local currency</strong><span>${d.currency}. Convert at a rate you’ve checked with your bank.</span></div><div><strong>Ask the provider</strong><span>${d.life}</span></div></div>
@@ -136,7 +128,7 @@ function renderCountry(k) {
     <div class="section-head split"><div><p class="eyebrow">Planning tools</p><h2>Plan your study journey.</h2></div><p class="lede">Estimate costs, work back from your preferred intake and organise the questions you’ll ask your provider.</p></div>
     <div class="bento-tools country-tools">${toolInfo.map(toolCard).join('')}</div>
   </section>
-  <section class="section"><div class="country-cta"><div><h2>Ready for the next step?</h2><p>Prepare your questions and study preferences before your first conversation.</p></div><button class="button button-lime" type="button" data-tool="consult">Prepare a consultation</button></div></section>`;
+  <section class="section"><div class="country-cta"><div><h2>Thinking about ${d.name}?</h2><p>Talk it through with us and leave with a shortlist, a budget in rupees and a timeline.</p></div><a class="button button-lime" href="#book" data-dest="${k}">Book a consultation</a></div></section>`;
 }
 
 function route() {
@@ -401,178 +393,24 @@ $('photo-full').addEventListener('pointerup', e => {
   if (Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.3) showPhoto(photoIndex + (dx < 0 ? 1 : -1));
 });
 
-/* ---------- Start here: question explorer ---------- */
-const asks = [
-  {q:'Which country fits my course?', title:'Choose the course first. The country follows.',
-   body:'Two programmes with the same title can teach very different things. Compare the compulsory modules, how you’ll be assessed and what graduates go on to do. Then look at the city around the course: rent, the commute and the place you’d spend the next few years.',
-   advice:'Shortlist two courses in different places and give them the same five questions. The differences show up quickly.',
-   tool:'path', cta:'Find my study path', viz:'route'},
-  {q:'What will my first year cost in rupees?', title:'Count every line, not just tuition.',
-   body:'A first-year budget has three parts: tuition after any scholarship, living costs such as rent, food and transport, and one-off costs like flights, visa fees and insurance. Work in the destination currency first, then convert at a rate you’ve checked.',
-   advice:'Exchange rates move. Leave some room in your plan, and check what financial evidence your visa route asks for on the official website.',
-   tool:'budget', cta:'Open the fund estimator', viz:'cost'},
-  {q:'When should I start preparing?', title:'Work back from the month you want to start.',
-   body:'English tests, transcripts, references and visa documents all take time to arrange. Starting about a year ahead gives each step room to breathe. Your provider’s published deadlines set the real dates.',
-   advice:'Enter your intended intake in the planner. You’ll get a month-by-month outline that you can adjust as dates are confirmed.',
-   tool:'timeline', cta:'Build my timeline', viz:'time'},
-  {q:'Which documents will I need?', title:'Gather the common ones early.',
-   body:'Most applications ask for a passport, academic certificates and transcripts, a personal statement and, where required, English test results. Visa applications usually add financial evidence. The exact list depends on your provider, course and visa route.',
-   advice:'Always work from the official checklist for your destination. Our checklist helps you track progress. It doesn’t replace theirs.',
-   tool:'checklist', cta:'Open the document checklist', viz:'docs'},
-  {q:'Am I ready to apply?', title:'See where you stand in two minutes.',
-   body:'Readiness isn’t one big yes or no. It’s five smaller areas: academic documents, English preparation, finances, programme research and the application itself. Knowing which one is behind tells you what to work on this week.',
-   advice:'Mark each area honestly. A clear “not started” is more useful than a hopeful “in progress”.',
-   tool:'readiness', cta:'Check my readiness', viz:'ready'}
-];
-function vizMarkup(kind) {
-  if (kind === 'route') {
-    const pins = [[80,120,'Course','What you’ll learn'],[260,60,'City','Where you’ll live'],[440,110,'Cost','What it adds up to']];
-    const d = 'M80 120 C 150 120, 170 60, 260 60 S 380 110, 440 110';
-    return `<svg viewBox="0 0 520 180" role="img" aria-label="Route from course, to city, to cost"><path class="route" d="${d}"/><path class="route-live" d="${d}"/>${pins.map(([x,y,a,b],i) => `<g class="pop" style="--d:${300 + i*380}"><circle class="${i === 0 ? 'pin-on' : 'pin'}" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y - 20}" text-anchor="middle">${a}</text><text class="muted-t" x="${x}" y="${y + 30}" text-anchor="middle">${b}</text></g>`).join('')}</svg>`;
-  }
-  if (kind === 'cost') {
-    return `<div class="viz-bars" role="img" aria-label="A first-year budget split into tuition, living costs and one-off costs"><div class="viz-bar"><span class="seg-0" style="width:52%;--d:200"></span><span class="seg-1" style="width:34%;--d:550"></span><span class="seg-2" style="width:14%;--d:850"></span></div><ul class="viz-legend"><li><i class="seg-0"></i>Tuition after scholarship</li><li><i class="seg-1"></i>Living costs</li><li><i class="seg-2"></i>One-off costs</li></ul><p class="note" style="margin:0">Proportions are illustrative. Your own figures will differ.</p></div>`;
-  }
-  if (kind === 'time') {
-    const marks = [[12,'Research'],[9,'Tests'],[6,'Apply'],[3,'Visa'],[1,'Pack'],[0,'Start']];
-    const x = n => 40 + (12 - n) * (440 / 12);
-    return `<svg viewBox="0 0 520 180" role="img" aria-label="Twelve-month timeline from research to start"><path class="route" d="M40 90 H480"/><path class="route-live" d="M40 90 H480"/>${Array.from({length:13}, (_,i) => `<line x1="${40 + i*440/12}" x2="${40 + i*440/12}" y1="84" y2="96" stroke="currentColor" stroke-opacity=".25"/>`).join('')}${marks.map(([n,l],i) => `<g class="pop" style="--d:${250 + i*200}"><circle class="${n === 0 ? 'pin-on' : 'pin'}" cx="${x(n)}" cy="90" r="${n === 0 ? 10 : 7}"/><text x="${x(n)}" y="${i % 2 ? 128 : 62}" text-anchor="middle">${l}</text><text class="muted-t" x="${x(n)}" y="${i % 2 ? 146 : 44}" text-anchor="middle">${n ? n + ' mo before' : 'Intake'}</text></g>`).join('')}</svg>`;
-  }
-  if (kind === 'docs') {
-    return `<div class="viz-docs" role="img" aria-label="Four common application documents">${['Passport','Transcripts','English test','Personal statement'].map(t => `<div class="doc"><b>${t}</b><i></i><i></i><i></i><span class="tick" aria-hidden="true">✓</span></div>`).join('')}</div>`;
-  }
-  const cols = [['Academic',62],['English',38],['Finance',50],['Research',78],['Application',28]];
-  return `<div class="viz-ready" role="img" aria-label="Five readiness areas shown as bars">${cols.map(([l,h],i) => `<div class="ready-col"><span style="--h:${h * 1.3}px;--d:${150 + i*130}"></span>${l}</div>`).join('')}</div>`;
-}
-$('ask-tabs').innerHTML = asks.map((a,i) => `<button class="ask-tab" type="button" role="tab" id="ask-tab-${i}" aria-controls="ask-panel-${i}" aria-selected="false" tabindex="-1"><span class="node" aria-hidden="true"></span><span>${a.q}</span><span class="arrow" aria-hidden="true">→</span></button>`).join('');
-$('ask-panels').innerHTML = asks.map((a,i) => `<div class="ask-panel" role="tabpanel" id="ask-panel-${i}" aria-labelledby="ask-tab-${i}" hidden><div class="viz">${vizMarkup(a.viz)}</div><h3>${a.title}</h3><p>${a.body}</p><div class="advice"><span class="badge" aria-hidden="true">${toolIcon('consult',16)}</span><div><b>Our advice</b><p>${a.advice}</p></div></div><button class="button" type="button" data-tool="${a.tool}">${a.cta}</button></div>`).join('');
-let askIndex = -1;
-function setAsk(index, focus = false) {
-  if (index === askIndex) return;
-  askIndex = index;
-  [...$('ask-tabs').children].forEach((tab, i) => {
-    tab.setAttribute('aria-selected', String(i === index));
-    tab.tabIndex = i === index ? 0 : -1;
-  });
-  [...$('ask-panels').children].forEach((panel, i) => {
-    panel.hidden = i !== index;
-    panel.classList.toggle('is-active', i === index);
-  });
-  if (focus) $('ask-tabs').children[index].focus();
-}
-$('ask-tabs').addEventListener('click', e => {
-  const tab = e.target.closest('.ask-tab');
-  if (tab) setAsk([...tab.parentElement.children].indexOf(tab));
-});
-$('ask-tabs').addEventListener('keydown', e => {
-  const move = {ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1}[e.key];
-  if (move) { e.preventDefault(); setAsk((askIndex + move + asks.length) % asks.length, true); }
-  if (e.key === 'Home') { e.preventDefault(); setAsk(0, true); }
-  if (e.key === 'End') { e.preventDefault(); setAsk(asks.length - 1, true); }
-});
-setAsk(0);
-
-/* ---------- Destination explorer ---------- */
-const destRows = [
-  ...keys.map(k => ({href:`#country/${k}`, name:D[k].name, q:D[k].desc, cur:D[k].currency, cities:D[k].cities.split(' · ').slice(0,2).join(' · '), img:photoSource(k, 1)})),
-  {href:'#europe', name:'Europe', q:'Which language will you study in?', cur:'EUR and more', cities:'Many cities', img:'assets/scene-europe-1600w.webp'}
-];
-const arrowSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
-$('dest-list').innerHTML = destRows.map((r,i) => `<a class="dest-row" href="${r.href}" data-img="${r.img}" data-reveal style="--d:${i}"><img class="dest-thumb" src="${r.img}" alt="" loading="lazy" width="64" height="64"><span class="dest-num">${String(i + 1).padStart(2,'0')}</span><span class="dest-name">${r.name}</span><p class="dest-q">${r.q}</p><span class="dest-meta"><span class="chip">${r.cur}</span><span class="chip chip-quiet">${r.cities}</span></span><span class="dest-go">${arrowSvg}</span></a>`).join('');
-$('mega-grid').innerHTML = destRows.map(r => `<a class="mega-card" href="${r.href}"><span class="thumb"><img src="${r.img}" alt="" loading="lazy" width="828" height="462"></span><b>${r.name}</b><small>${r.q}</small></a>`).join('');
-$('sheet-dests').innerHTML = destRows.map(r => `<a class="sheet-dest" href="${r.href}"><img src="${r.img}" alt="" loading="lazy" width="828" height="462">${r.name}</a>`).join('');
-
-(function destinationPreview() {
-  const preview = $('dest-preview');
-  const img = preview.querySelector('img');
-  let x = 0, y = 0, tx = 0, ty = 0, frame = 0, shown = false, lastX = 0;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  function loop() {
-    frame = 0;
-    x += (tx - x) * .18; y += (ty - y) * .18;
-    const rot = Math.max(-8, Math.min(8, (tx - lastX) * .4));
-    lastX += (tx - lastX) * .2;
-    preview.style.setProperty('--px', `${x}px`);
-    preview.style.setProperty('--py', `${y}px`);
-    preview.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
-    if (shown && (Math.abs(tx - x) > .5 || Math.abs(ty - y) > .5 || Math.abs(tx - lastX) > .5)) frame = requestAnimationFrame(loop);
-  }
-  $('dest-list').addEventListener('pointermove', e => {
-    if (!fine.matches || motionIsReduced()) return;
-    const row = e.target.closest('.dest-row');
-    if (!row) return;
-    tx = e.clientX + 24; ty = e.clientY - 110;
-    if (!shown) { x = tx; y = ty; lastX = tx; }
-    if (img.getAttribute('src') !== row.dataset.img) img.src = row.dataset.img;
-    shown = true;
-    preview.classList.add('show');
-    if (!frame) frame = requestAnimationFrame(loop);
-  });
-  $('dest-list').addEventListener('pointerleave', () => { shown = false; preview.classList.remove('show'); });
-  addEventListener('scroll', () => { if (shown) { shown = false; preview.classList.remove('show'); } }, {passive:true});
-})();
-
-/* ---------- A day on campus ---------- */
-const dayStops = [
-  {time:'08:30', title:'Getting to campus', img:'assets/lf-ca-2.webp', pos:'50% 40%',
-   body:'Ten minutes on foot or fifty minutes on two buses changes your whole week. Cheaper rent further out can cost you in travel and time.',
-   ask:'How do most students get to this campus, and what does a monthly travel pass cost?'},
-  {time:'11:00', title:'Reading between lectures', img:'assets/cm-library.webp', pos:'50% 35%',
-   body:'Independent study is a big part of most courses abroad. You’ll spend real hours in libraries and study spaces, so it helps to know what’s available.',
-   ask:'How many contact hours does the course have each week, and where do students usually study?'},
-  {time:'13:00', title:'Lunch on the lawn', img:'assets/lf-au-3.webp', pos:'50% 30%',
-   body:'Friendships often start in ordinary moments: a shared table, a queue, a society stall. A campus where people linger makes that easier.',
-   ask:'What student societies and international student groups are active on this campus?'},
-  {time:'15:30', title:'Group project', img:'assets/lf-nz-1.webp', pos:'50% 50%',
-   body:'Many courses assess you through group work, presentations and practical projects as well as exams. That can feel new if you’re used to written exams.',
-   ask:'How is the course assessed, and how much of the grade comes from group work?'},
-  {time:'18:30', title:'Evenings and weekends', img:'assets/cm-uk-2.webp', pos:'50% 35%',
-   body:'Part-time work, clubs, cooking for yourself and calling home all need a place in your week. Work conditions depend on your visa, so check them on the official site.',
-   ask:'What support does the university offer for wellbeing, careers and part-time job searching?'}
-];
-$('day-media').innerHTML = dayStops.map(s => `<img src="${s.img}" alt="" loading="lazy" style="object-position:${s.pos}">`).join('');
-$('day-panels').innerHTML = dayStops.map(s => `<div class="day-panel" hidden><p class="day-time">${s.time}</p><h3>${s.title}</h3><p>${s.body}</p><div class="ask-them"><b>Ask the university</b><p>${s.ask}</p></div></div>`).join('');
-$('day-stops').innerHTML = dayStops.map((s,i) => `<button class="day-stop" type="button" aria-pressed="false" aria-label="${s.time}, ${s.title}"><i aria-hidden="true"></i><span>${s.time}</span></button>`).join('');
-let dayIndex = -1;
-function setDay(index) {
-  if (index === dayIndex) return;
-  dayIndex = index;
-  [...$('day-media').children].forEach((img,i) => img.classList.toggle('current', i === index));
-  $('day-media').dataset.time = dayStops[index].time;
-  [...$('day-panels').children].forEach((p,i) => { p.hidden = i !== index; p.classList.toggle('is-active', i === index); });
-  [...$('day-stops').children].forEach((b,i) => { b.setAttribute('aria-pressed', String(i === index)); b.classList.toggle('passed', i < index); });
-  $('day-stops').style.setProperty('--day-p', index / (dayStops.length - 1));
-}
-$('day-stops').addEventListener('click', e => {
-  const b = e.target.closest('.day-stop');
-  if (b) setDay([...b.parentElement.children].indexOf(b));
-});
-$('day-stops').addEventListener('keydown', e => {
-  const move = {ArrowRight:1, ArrowLeft:-1}[e.key];
-  if (!move) return;
-  e.preventDefault();
-  const next = Math.max(0, Math.min(dayStops.length - 1, dayIndex + move));
-  setDay(next);
-  $('day-stops').children[next].focus();
-});
-setDay(0);
-
 /* ---------- FAQ ---------- */
 const faqs = [
+  ['When should we start planning?',
+   '<p>Nine to twelve months before your intended start is a comfortable lead time. It leaves room to compare courses, sit an English test if you need one, meet application deadlines and prepare for the visa.</p><p>Some courses and scholarships close earlier, so check the dates for the ones you like as soon as you have a shortlist.</p>'],
+  ['What happens in the first consultation?',
+   '<p>We talk about what you want to study, your results so far, your budget and when you hope to start. Family members who are part of the decision are welcome to join.</p><p>You leave with a written summary of the options worth exploring and the next steps, so nothing depends on memory.</p>'],
   ['Do I need an English language test?',
    '<p>It depends on the university, the course and sometimes the visa route. Some providers accept certain previous study in English. Others ask for a specific test and minimum score.</p><p>Check which tests and scores your shortlisted courses accept before you book, so you only need to sit one test.</p>'],
   ['Is a foundation or pathway programme a step back?',
    '<p>Not necessarily. If your current qualifications don’t meet direct entry, a foundation or pathway programme can be the right bridge.</p><p>Ask how students move on to the degree, which grades they need to progress and whether progression is guaranteed or competitive.</p>'],
-  ['How many universities should I apply to?',
-   '<p>There’s no magic number. A balanced shortlist usually includes courses where you comfortably meet the entry criteria and one or two that would stretch you.</p><p>Each application takes time to do well, so a focused list of courses you’ve researched properly beats a long list of names.</p>'],
   ['Can I work while I study?',
    '<p>Work conditions depend on the destination, your visa and your course, and they can change. Read the current conditions on the official immigration website for your destination.</p><p>When you plan your budget, don’t count on income you haven’t secured yet.</p>'],
   ['Are scholarships available?',
    '<p>Some universities, governments and organisations offer scholarships, but availability, value and eligibility vary widely and change each year.</p><p>Check each provider’s own scholarships page and note the deadline, which can be earlier than the application deadline. Plan your budget without an award until you have it confirmed in writing.</p>'],
   ['How can I check that a university can enrol international students?',
    '<p>Each destination keeps an official record. In the UK, search the <a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-students" target="_blank" rel="noopener noreferrer">register of licensed student sponsors</a>. In Australia, look the provider up on <a href="https://cricos.education.gov.au/" target="_blank" rel="noopener noreferrer">CRICOS</a>. In Canada, check the <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html" target="_blank" rel="noopener noreferrer">list of designated learning institutions</a>.</p><p>For New Zealand, read <a href="https://www.immigration.govt.nz/visas/fee-paying-student-visa/" target="_blank" rel="noopener noreferrer">Immigration New Zealand’s student visa guidance</a> and ask the provider to confirm it can enrol international students.</p>'],
-  ['Should my family be part of the planning?',
-   '<p>Usually, yes. If family members are helping to pay, or simply care about where you’ll be, they’ll have questions too.</p><p>Save your budget and consultation summaries from the tools on this page and go through them together. Decisions feel lighter when everyone has seen the same numbers.</p>']
+  ['How many universities should I apply to?',
+   '<p>There’s no magic number. A balanced shortlist usually includes courses where you comfortably meet the entry criteria and one or two that would stretch you.</p><p>Each application takes time to do well, so a focused list of courses you’ve researched properly beats a long list of names.</p>']
 ];
 $('faq-list').innerHTML = faqs.map(([q,a],i) => `<details class="faq-item" data-reveal style="--d:${i}"><summary>${q}<i aria-hidden="true"></i></summary><div class="faq-body"><div>${a}</div></div></details>`).join('');
 $('faq-list').addEventListener('click', e => {
@@ -592,6 +430,296 @@ $('faq-list').addEventListener('click', e => {
   );
   anim.onfinish = () => { if (!opening) item.open = false; delete item.dataset.animating; };
 });
+
+/* ---------- Destination menus ---------- */
+const destRows = [
+  ...keys.map(k => ({key:k, href:`#country/${k}`, name:D[k].name, q:D[k].desc, img:photoSource(k, 1)})),
+  {key:'europe', href:'#europe', name:'Europe', q:'Which language will you study in?', img:'assets/scene-europe-1600w.webp'}
+];
+$('mega-grid').innerHTML = destRows.map(r => `<a class="mega-card" href="${r.href}"><span class="thumb"><img src="${r.img}" alt="" loading="lazy" width="828" height="462"></span><b>${r.name}</b><small>${r.q}</small></a>`).join('');
+$('sheet-dests').innerHTML = destRows.map(r => `<a class="sheet-dest" href="${r.href}"><img src="${r.img}" alt="" loading="lazy" width="828" height="462">${r.name}</a>`).join('');
+
+/* ---------- Starting point (tabs) ---------- */
+const paths = [
+  {tab:'After O/Ls or A/Ls', title:'Choosing your first degree',
+   lead:'You’re choosing a first degree, often together with your family. The big questions are what to study, where you’ll be happy and what the whole degree will cost.',
+   decisions:[
+     ['Direct entry or a foundation year?','Your results and the course’s entry criteria decide. A foundation or pathway programme can be the right bridge.'],
+     ['Three years or four?','Course length changes the total budget, not just the first year. Compare the full degree.'],
+     ['Which city feels right?','Rent, travel and daily costs vary more between cities than most people expect.']],
+   routes:['Foundation or pathway','Bachelor’s degree','Diploma to degree'], tools:['path','budget'], photo:'au-3'},
+  {tab:'After a degree or HND', title:'Taking the next step up',
+   lead:'You know your field. Now it’s about the right specialisation, a realistic timeline and a course that leads where you want to go.',
+   decisions:[
+     ['Taught master’s or research degree?','A taught course follows modules and assessments. Research means a supervisor and your own project.'],
+     ['One year or two?','Compare course length, placements and what each option adds to the total cost.'],
+     ['How will your HND or diploma count?','Ask each university how it assesses prior study, whether for entry, top-up or advanced standing.']],
+   routes:['Taught master’s','Research degree','Top-up degree','Postgraduate diploma'], tools:['path','timeline'], photo:'nz-2'},
+  {tab:'Already working', title:'Studying for your next role',
+   lead:'You’re weighing a career move against time away from work and income. The right course should earn its place in your plan.',
+   decisions:[
+     ['Which course leads to the work you want?','Look at the modules, projects and where graduates of the course go on to work.'],
+     ['Full-time or part-time?','Study and work conditions differ by destination and visa. Check the official guidance before you plan around them.'],
+     ['When can you step away?','Plan around intake dates, your notice period and the savings you’ll need while you study.']],
+   routes:['Master’s degree','Postgraduate certificate','Specialist short course'], tools:['readiness','budget'], photo:'ca-3'}
+];
+const toolName = Object.fromEntries(toolInfo.map(t => [t[0], t[1]]));
+(function startingPoint() {
+  const tabs = $('path-tabs'), panel = $('path-panel'), ink = tabs.querySelector('.seg-ink');
+  tabs.insertAdjacentHTML('beforeend', paths.map((p, i) => `<button class="seg-tab" type="button" role="tab" id="path-tab-${i}" aria-controls="path-panel" aria-selected="false" tabindex="-1">${p.tab}</button>`).join(''));
+  const buttons = [...tabs.querySelectorAll('.seg-tab')];
+  let index = -1;
+  function placeInk() {
+    const b = buttons[index];
+    if (!b) return;
+    ink.style.setProperty('--x', `${b.offsetLeft}px`);
+    ink.style.setProperty('--w', `${b.offsetWidth}px`);
+  }
+  function show(i, focus) {
+    if (i === index) return;
+    index = i;
+    const p = paths[i];
+    buttons.forEach((b, n) => { b.setAttribute('aria-selected', String(n === i)); b.tabIndex = n === i ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', `path-tab-${i}`);
+    const [country, number] = p.photo.split('-');
+    panel.innerHTML = `<div class="path-main">
+        <h3>${p.title}</h3>
+        <p class="path-lead">${p.lead}</p>
+        <ol class="path-decisions" role="list">${p.decisions.map(([q, a], n) => `<li style="--i:${n}"><span class="pd-node" aria-hidden="true"></span><strong>${q}</strong><span>${a}</span></li>`).join('')}</ol>
+        <div class="path-foot">
+          <div><p class="path-label">Routes to explore</p><ul class="chips" role="list">${p.routes.map(r => `<li class="chip">${r}</li>`).join('')}</ul></div>
+          <div><p class="path-label">Try first</p><div class="path-tools">${p.tools.map(t => `<button class="path-tool" type="button" data-tool="${t}"><span class="symbol">${toolIcon(t, 18)}</span>${toolName[t]}</button>`).join('')}</div></div>
+          <a class="button" href="#book">Talk it through with us</a>
+        </div>
+      </div>
+      <div class="path-side"><img src="${photoSource(country, number)}" width="828" height="462" alt="${esc(photoAlt[p.photo])}" loading="lazy" decoding="async"></div>`;
+    if (!motionIsReduced()) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
+    placeInk();
+    if (focus) buttons[i].focus();
+  }
+  tabs.addEventListener('click', e => { const b = e.target.closest('.seg-tab'); if (b) show(buttons.indexOf(b)); });
+  tabs.addEventListener('keydown', e => {
+    const moves = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1};
+    let next;
+    if (e.key in moves) next = (index + moves[e.key] + buttons.length) % buttons.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = buttons.length - 1;
+    else return;
+    e.preventDefault();
+    show(next, true);
+  });
+  addEventListener('resize', placeInk, {passive:true});
+  if ('ResizeObserver' in window) new ResizeObserver(placeInk).observe(tabs);
+  show(0);
+})();
+
+/* ---------- How it works ---------- */
+const howSteps = [
+  ['Talk it through','A conversation about your goals, results, budget and timing. Bring the family members who are part of the decision.','A clear brief of what you’re looking for','consult','Prepare your questions'],
+  ['Shortlist with confidence','Compare courses, entry criteria, cities and full costs side by side, with the official sources linked.','A shortlist you understand, and a budget in rupees','compare','Compare destinations'],
+  ['Apply on time','Work back from each deadline and prepare statements, references and documents in the order each provider asks for them.','A timeline and a document checklist','timeline','Plan your intake'],
+  ['Visa and departure','Check the visa steps against the official checklist for your destination, then plan accommodation, travel and your first weeks.','A pre-departure plan','checklist','Open the checklist']
+];
+$('how-steps').innerHTML = howSteps.map(([title, body, get, tool, label], i) => `<li class="how-step" style="--i:${i}">
+  <span class="how-node" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+  <h3><span class="sr-only">Step ${i + 1}: </span>${title}</h3>
+  <p>${body}</p>
+  <p class="how-get"><span>You leave with</span>${get}</p>
+  <button class="text-link" type="button" data-tool="${tool}">${label} <span aria-hidden="true">→</span></button>
+</li>`).join('');
+
+/* ---------- Compare destinations ---------- */
+const destFacts = {
+  uk: {ug:'Usually 3 years, 4 in Scotland', pg:'Usually 1 year', intakes:'September, with some courses in January'},
+  au: {ug:'Usually 3 years, longer with honours or some professional degrees', pg:'Usually 1.5 to 2 years', intakes:'February and July'},
+  nz: {ug:'Usually 3 years, 4 for some professional degrees', pg:'Usually 1 to 2 years', intakes:'February and July'},
+  ca: {ug:'Usually 4 years', pg:'Usually 1 to 2 years', intakes:'September and January, with some in May'},
+  europe: {ug:'Often 3 years, depending on the country', pg:'Usually 1 to 2 years', intakes:'Mostly September or October, some in February'}
+};
+const europeInfo = {name:'Europe', currency:'EUR in many countries, local currencies in others', cities:'Many student cities across the region', life:'Which language is the course taught and assessed in, and what does it cost in total?', official:'https://education.ec.europa.eu/study-in-europe', officialLabel:'European Commission study guides'};
+(function compareDestinations() {
+  const pick = $('cmp-pick'), out = $('cmp');
+  const all = [...keys, 'europe'];
+  let chosen = ['uk', 'au'];
+  pick.innerHTML = all.map(k => `<button class="pill cmp-chip" type="button" data-cmp="${k}" aria-pressed="false"><span class="cmp-dot" aria-hidden="true"></span>${k === 'europe' ? 'Europe' : D[k].name}</button>`).join('') + '<span class="cmp-hint" aria-hidden="true">Choose two</span>';
+  function info(k) { return k === 'europe' ? europeInfo : D[k]; }
+  function card(k, slot) {
+    const d = info(k), f = destFacts[k];
+    const img = k === 'europe' ? 'assets/scene-europe-1600w.webp' : photoSource(k, 2);
+    const alt = k === 'europe' ? 'A European university district beside a canal' : photoAlt[`${k}-2`];
+    const href = k === 'europe' ? '#europe' : `#country/${k}`;
+    return `<article class="cmp-card" data-slot="${slot}" aria-label="${d.name}">
+      <div class="cmp-media"><img src="${img}" width="828" height="462" alt="${esc(alt)}" loading="lazy" decoding="async"><h3>${d.name}</h3></div>
+      <dl class="cmp-facts">
+        <div><dt>Bachelor’s degree</dt><dd>${f.ug}</dd></div>
+        <div><dt>Master’s degree</dt><dd>${f.pg}</dd></div>
+        <div><dt>Main intakes</dt><dd>${f.intakes}</dd></div>
+        <div><dt>Currency</dt><dd>${d.currency}</dd></div>
+        <div><dt>Student cities</dt><dd>${d.cities}</dd></div>
+        <div class="cmp-ask"><dt>Ask before you apply</dt><dd>${d.life}</dd></div>
+      </dl>
+      <div class="cmp-actions">
+        <a class="button button-sm" href="${href}">Explore ${k === 'uk' ? 'the UK' : d.name}</a>
+        <a class="text-link" href="${d.official}" target="_blank" rel="noopener noreferrer">${k === 'europe' ? 'Official study guides' : 'Official visa guidance'} <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>`;
+  }
+  function render(changedSlot) {
+    for (const b of pick.querySelectorAll('[data-cmp]')) {
+      const slot = chosen.indexOf(b.dataset.cmp);
+      b.setAttribute('aria-pressed', String(slot >= 0));
+      b.dataset.slot = slot >= 0 ? slot : '';
+    }
+    out.innerHTML = chosen.map((k, i) => card(k, i)).join('<span class="cmp-vs" aria-hidden="true">vs</span>');
+    if (changedSlot !== undefined && !motionIsReduced()) out.querySelectorAll('.cmp-card')[changedSlot]?.classList.add('swap');
+    $('cmp-status').textContent = `Comparing ${info(chosen[0]).name} and ${info(chosen[1]).name}.`;
+  }
+  pick.addEventListener('click', e => {
+    const b = e.target.closest('[data-cmp]');
+    if (!b) return;
+    const k = b.dataset.cmp;
+    const at = chosen.indexOf(k);
+    if (at >= 0) return; // already compared: keep two cards on screen
+    // Replace the card that has been on screen longest.
+    chosen = [chosen[1], k];
+    render(1);
+  });
+  render();
+})();
+
+/* ---------- For parents ---------- */
+const concerns = [
+  ['What will it cost, all in?', 'A first-year budget in rupees that counts tuition, rent, food, travel, insurance and one-off costs, at an exchange rate you choose. Then plan the later years of the course the same way.', ['budget', 'Estimate the full cost']],
+  ['Is the university genuine?', 'Each destination keeps an official record of providers that can enrol international students. We show you where to look, so you can check for yourself.', ['#faq', 'See how to check']],
+  ['Where will they live, and who helps on arrival?', 'Ask each provider about accommodation, arrival support and student services. We help you put the answers side by side.', ['checklist', 'Open the document checklist']],
+  ['How do we stay involved?', 'Join the consultation, and keep the written summary, so the whole family works from the same plan and the same numbers.', ['#book', 'Book a family consultation']]
+];
+(function parentConcerns() {
+  const box = $('concerns');
+  box.innerHTML = concerns.map(([q, a, [action, label]], i) => `<div class="concern" style="--i:${i}">
+    <h3><button type="button" class="concern-q" aria-expanded="${i === 0}" aria-controls="concern-${i}" id="concern-q-${i}">${q}<i aria-hidden="true"></i></button></h3>
+    <div class="concern-a" id="concern-${i}" role="region" aria-labelledby="concern-q-${i}"${i === 0 ? '' : ' hidden'}><div><p>${a}</p>${action.startsWith('#') ? `<a class="text-link" href="${action}"${action === '#book' ? ' data-parent' : ''}>${label} <span aria-hidden="true">→</span></a>` : `<button class="text-link" type="button" data-tool="${action}">${label} <span aria-hidden="true">→</span></button>`}</div></div>
+  </div>`).join('');
+  box.addEventListener('click', e => {
+    const q = e.target.closest('.concern-q');
+    if (!q) return;
+    const open = q.getAttribute('aria-expanded') !== 'true';
+    for (const other of box.querySelectorAll('.concern-q')) {
+      const on = other === q && open;
+      other.setAttribute('aria-expanded', String(on));
+      const panel = $(other.getAttribute('aria-controls'));
+      if (on) { panel.hidden = false; if (!motionIsReduced()) panel.animate({opacity:[0,1], transform:['translateY(-6px)','none']}, {duration:320, easing:'cubic-bezier(.16,1,.3,1)'}); }
+      else panel.hidden = true;
+    }
+  });
+})();
+
+/* ---------- Student stories ----------
+   Add real, consented stories here and the section appears on its own:
+   {quote:'…', name:'First name', detail:'Course, university and intake'} */
+const stories = [];
+if (stories.length) {
+  $('story-list').innerHTML = stories.map(s => `<figure class="story"><blockquote><p>${esc(s.quote)}</p></blockquote><figcaption><strong>${esc(s.name)}</strong><span>${esc(s.detail)}</span></figcaption></figure>`).join('');
+  $('stories').hidden = false;
+}
+
+/* ---------- Book a consultation ----------
+   Set one of these to receive requests. Until then, the form prepares a
+   summary the visitor can save, and says plainly that nothing was sent.
+   endpoint: a form service URL that accepts a JSON POST
+   whatsapp: the number in international format, digits only (for example 94XXXXXXXXX)
+   email:    the address that should receive requests */
+const CONTACT = {endpoint: '', whatsapp: '', email: ''};
+(function booking() {
+  const formEl = $('book-form'), done = $('book-done'), error = $('book-error');
+  const destinations = [...keys.map(k => [k, D[k].name]), ['europe', 'Europe'], ['unsure', 'Not sure yet']];
+  $('book-destination').innerHTML = destinations.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+  $('book-level').innerHTML = options([...levels, 'Not sure yet'], 'Bachelor’s degree');
+  $('book-start').innerHTML = options(['Within 6 months', '6–12 months', 'More than 12 months', 'Not sure yet'], '6–12 months');
+  function summary(v) {
+    const dest = destinations.find(([k]) => k === v.destination)?.[1] || 'Not sure yet';
+    return `Consultation request\nName: ${v.name}\nPhone: ${v.phone}\nDestination: ${dest}\nStudy level: ${v.level}\nHoping to start: ${v.start}${v.parent ? '\nRequested by a parent or guardian' : ''}`;
+  }
+  function finish(html) {
+    formEl.hidden = true;
+    done.innerHTML = html;
+    done.hidden = false;
+    done.focus();
+  }
+  formEl.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(formEl));
+    v.name = (v.name || '').trim();
+    v.phone = (v.phone || '').trim();
+    const digits = v.phone.replace(/\D/g, '');
+    const problems = [];
+    if (!v.name) problems.push(['name', 'Add your name.']);
+    if (digits.length < 9 || digits.length > 15 || /[^\d\s+()-]/.test(v.phone)) problems.push(['phone', 'Add a phone number we can call or message, with at least 9 digits.']);
+    for (const field of formEl.querySelectorAll('input')) field.removeAttribute('aria-invalid');
+    if (problems.length) {
+      error.textContent = problems.map(p => p[1]).join(' ');
+      error.hidden = false;
+      for (const [name] of problems) formEl.elements[name].setAttribute('aria-invalid', 'true');
+      formEl.elements[problems[0][0]].focus();
+      return;
+    }
+    error.hidden = true;
+    const text = summary(v);
+    const first = esc(v.name.split(/\s+/)[0]);
+    if (CONTACT.endpoint) {
+      const button = formEl.querySelector('[type=submit]');
+      button.setAttribute('aria-disabled', 'true');
+      button.textContent = 'Sending…';
+      try {
+        const res = await fetch(CONTACT.endpoint, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify({...v, message: text})});
+        if (!res.ok) throw new Error(res.status);
+        finish(`<span class="done-mark" aria-hidden="true"></span><h3>Thank you, ${first}.</h3><p>Your request has been sent. We’ll contact you on ${esc(v.phone)} to arrange a time.</p>`);
+      } catch {
+        error.textContent = 'Your request didn’t send. Check your connection and try again.';
+        error.hidden = false;
+      } finally {
+        button.removeAttribute('aria-disabled');
+        button.textContent = 'Request my consultation';
+      }
+      return;
+    }
+    if (CONTACT.whatsapp) {
+      open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      finish(`<span class="done-mark" aria-hidden="true"></span><h3>Nearly done, ${first}.</h3><p>Your message is ready in WhatsApp. Press send there to finish your request.</p>`);
+      return;
+    }
+    if (CONTACT.email) {
+      location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Consultation request')}&body=${encodeURIComponent(text)}`;
+      finish(`<span class="done-mark" aria-hidden="true"></span><h3>Nearly done, ${first}.</h3><p>Your email is ready. Send it from your mail app to finish your request.</p>`);
+      return;
+    }
+    exportText = text;
+    currentTool = 'consultation-request';
+    finish(`<span class="done-mark" aria-hidden="true"></span><h3>Your request is ready, ${first}.</h3><p>Online booking isn’t connected on this site yet, so nothing has been sent. Save your summary and share it when you contact edventure.</p><button class="button button-quiet" type="button" id="exportresult">Save my summary</button>`);
+  });
+  formEl.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); } });
+  // Links that lead to the form can preselect it.
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href="#book"]');
+    if (!link) return;
+    if (link.hasAttribute('data-parent')) $('book-parent').checked = true;
+    if (link.dataset.dest) $('book-destination').value = link.dataset.dest;
+  });
+})();
+
+/* ---------- Mobile call-to-action bar ---------- */
+(function stickyCta() {
+  const bar = $('sticky-cta');
+  if (!('IntersectionObserver' in window)) return;
+  const seen = new Map();
+  const update = () => bar.classList.toggle('show', !$('homepage').classList.contains('hide') && ![...seen.values()].some(Boolean));
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) seen.set(entry.target, entry.isIntersecting);
+    update();
+  });
+  ['destinations', 'book'].forEach(id => io.observe($(id)));
+  document.addEventListener('page-change', update);
+})();
 
 /* ---------- Quick estimator ---------- */
 (function quickEstimator() {
@@ -654,96 +782,6 @@ document.addEventListener('pointermove', e => {
   card.style.setProperty('--my', `${e.clientY - r.top}px`);
 }, {passive:true});
 
-/* ---------- Application journey ---------- */
-const journeyStages = [
-  ['Consultation','Bring your big questions','What would you love to study? What can you spend? When could you leave? Put your goals and the questions you’ve been saving into a short summary to bring to your first conversation.','consult','Prepare my consultation'],
-  ['Programme and university selection','Picture your week on campus','Look at the modules you’ll actually take, what rent might cost and how you’d get to class. Shortlist courses you’d be excited to attend, then check the university’s published entry criteria.','path','Find my study path'],
-  ['Application submission','Give every deadline a place','Work back from your intended intake. Leave time to request transcripts and references, check each university’s submission instructions and save a copy of what you send.','timeline','Build my timeline'],
-  ['Visa preparation','Get your documents in order','Use the destination’s official immigration guidance to see what applies to you. Keep track of the documents you have, the ones you still need and the questions you need to clarify.','checklist','Open my document checklist'],
-  ['Pre-departure','Plan your first 48 hours','Decide where you’ll stay, how you’ll get there from the airport and what you’ll need to pay for when you arrive. Keep your arrival instructions and important documents easy to reach.','budget','Review my budget'],
-  ['Start your edventure','Make campus feel like yours','Find your classrooms, go to orientation and learn where to ask for help. Pick one club, study group or campus event to try in your first week. One familiar face can make the next day easier.','readiness','Explore campus life','#campus']
-];
-let journeyStage = -1;
-let journeyFrame = 0;
-const journeyStory = $('journey-story');
-const journeyTrack = $('journey-track');
-const journeyScrubber = $('journey-scrubber');
-const journeyScenes = journeyStory.querySelectorAll('.journey-scenes img');
-const journeyDetail = $('journey-detail');
-const lastJourneyStage = journeyStages.length - 1;
-journeyTrack.style.setProperty('--journey-intervals', lastJourneyStage);
-journeyScrubber.max = lastJourneyStage;
-journeyScrubber.insertAdjacentHTML('beforebegin', `<div class="journey-nodes" aria-hidden="true">${journeyStages.map((_,i) => `<i style="left:${i / lastJourneyStage * 100}%"></i>`).join('')}</div>`);
-const journeyNodes = journeyStory.querySelectorAll('.journey-nodes i');
-journeyDetail.innerHTML = journeyStages.map(([stage, title, description, tool, label, link]) => {
-  const action = link ? `<a class="button button-lime" href="${link}">${label}</a>` : `<button class="button button-lime" type="button" data-tool="${tool}">${label}</button>`;
-  return `<div class="journey-panel" aria-hidden="true" inert><p class="journey-kicker">${stage}</p><h3>${title}</h3><p class="journey-description">${description}</p>${action}</div>`;
-}).join('');
-function setJourney(index) {
-  if (index === journeyStage || !journeyStages[index]) return;
-  journeyStage = index;
-  $('journey-position').textContent = `Step ${index + 1} of ${journeyStages.length}`;
-  journeyScenes.forEach((img, i) => img.classList.toggle('current', i === index));
-  for (const [i, panel] of [...journeyDetail.children].entries()) {
-    panel.inert = i !== index;
-    panel.setAttribute('aria-hidden', String(panel.inert));
-  }
-  for (const button of $('journey-steps').children) button.setAttribute('aria-pressed', String(+button.dataset.stage === index));
-  $('journey-prev').setAttribute('aria-disabled', String(index === 0));
-  $('journey-next').setAttribute('aria-disabled', String(index === lastJourneyStage));
-}
-function paintJourney(position) {
-  const bounded = Math.max(0, Math.min(lastJourneyStage, position));
-  journeyScrubber.value = bounded;
-  journeyScrubber.style.setProperty('--journey-progress', `${100 * bounded / lastJourneyStage}%`);
-  journeyNodes.forEach((n, i) => n.classList.toggle('passed', i <= bounded + .001));
-  setJourney(Math.round(bounded));
-}
-function journeyScrollPosition() {
-  const inset = Number.parseFloat(getComputedStyle(journeyStory).top) || 0;
-  return {start: scrollY + journeyTrack.getBoundingClientRect().top - inset, travel: journeyTrack.offsetHeight - journeyStory.offsetHeight};
-}
-function moveJourney(position) {
-  if (position < 0 || position > lastJourneyStage) return;
-  if (journeyTrack.classList.contains('journey-scroll-linked')) {
-    const {start, travel} = journeyScrollPosition();
-    window.scrollTo({top: start + travel * position / lastJourneyStage, behavior: 'instant'});
-  }
-  paintJourney(position);
-}
-function queueJourneyScroll() {
-  if (journeyFrame || !journeyTrack.classList.contains('journey-scroll-linked')) return;
-  journeyFrame = requestAnimationFrame(() => {
-    journeyFrame = 0;
-    const bounds = journeyTrack.getBoundingClientRect();
-    if (!bounds.height || bounds.top >= innerHeight || bounds.bottom <= 0) return;
-    const {start, travel} = journeyScrollPosition();
-    if (travel > 0) paintJourney((scrollY - start) / travel * lastJourneyStage);
-  });
-}
-function syncJourneyScroll() {
-  if (!journeyStory.offsetHeight) return;
-  const page = getComputedStyle(document.documentElement);
-  const inset = Number.parseFloat(page.getPropertyValue('--nav-gap')) + Number.parseFloat(page.getPropertyValue('--nav-shell-height')) + 16;
-  const fits = journeyStory.offsetHeight + inset + 8 <= innerHeight;
-  journeyTrack.classList.toggle('journey-scroll-linked', fits && !motionIsReduced() && CSS.supports('position','sticky'));
-  queueJourneyScroll();
-}
-journeyScrubber.addEventListener('input', () => moveJourney(journeyScrubber.valueAsNumber));
-journeyScrubber.addEventListener('keydown', event => {
-  let position;
-  if (event.key === 'Home') position = 0;
-  else if (event.key === 'End') position = lastJourneyStage;
-  else if (['ArrowRight','ArrowDown','PageDown'].includes(event.key)) position = journeyStage + 1;
-  else if (['ArrowLeft','ArrowUp','PageUp'].includes(event.key)) position = journeyStage - 1;
-  else return;
-  event.preventDefault();
-  moveJourney(position);
-});
-$('journey-steps').innerHTML = journeyStages.map(([label], index) => `<button type="button" class="journey-chapter" data-stage="${index}" aria-label="${label}" aria-controls="journey-detail"><span class="journey-chapter-number" aria-hidden="true">${String(index + 1).padStart(2,'0')}</span><span class="journey-chapter-label">${label}</span></button>`).join('');
-$('journey-prev').onclick = () => moveJourney(journeyStage - 1);
-$('journey-next').onclick = () => moveJourney(journeyStage + 1);
-
 /* ---------- Navigation ---------- */
 const header = $('site-header');
 const navLinks = $('nav-links');
@@ -768,12 +806,12 @@ navLinks.addEventListener('pointerleave', () => placeIndicator(spyTarget));
 navLinks.addEventListener('focusin', e => { if (e.target.matches('.nav-link')) placeIndicator(e.target); });
 navLinks.addEventListener('focusout', () => placeIndicator(spyTarget));
 
-const spyMap = {explore:'dest-trigger', start:'start', journey:'journey', tools:'tools', campus:'campus', faq:'faq'};
+const spyMap = {how:'how', compare:'compare', costs:'costs', parents:'parents', faq:'faq'};
 const spy = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
     const key = spyMap[entry.target.id];
-    const link = key === 'dest-trigger' ? destTrigger : navLinks.querySelector(`[data-spy="${key}"]`);
+    const link = navLinks.querySelector(`[data-spy="${key}"]`);
     setSpy(link || null);
   }
 }, {rootMargin:'-45% 0px -50% 0px'}) : null;
@@ -783,11 +821,11 @@ function setSpy(link) {
   if (link && link.tagName === 'A') link.setAttribute('aria-current', 'true');
   if (!navLinks.matches(':hover')) placeIndicator(link);
 }
-['destinations','start','explore','journey','tools','campus','approach','faq','contact'].forEach(id => { if ($(id)) spy?.observe($(id)); });
+['how','compare','costs','parents','faq'].forEach(id => { if ($(id)) spy?.observe($(id)); });
 const spyNone = new IntersectionObserver(entries => {
   for (const entry of entries) if (entry.isIntersecting) setSpy(null);
 }, {rootMargin:'-45% 0px -50% 0px'});
-['destinations','approach','contact'].forEach(id => spyNone.observe($(id)));
+['destinations','why','paths','stories','book'].forEach(id => spyNone.observe($(id)));
 
 let megaTimer = 0;
 function setMega(open) {
@@ -884,18 +922,15 @@ setTheme((storage.get('evtheme') || (systemTheme.matches ? 'dark' : 'light')) ==
 systemTheme.addEventListener('change', e => { if (!storage.get('evtheme')) setTheme(e.matches); });
 
 /* ---------- Global clicks ---------- */
-$('galleryfilters').innerHTML = ['all', ...keys].map(key => `<button type="button" class="pill" data-gallery="${key}" aria-pressed="false">${key === 'all' ? 'All destinations' : D[key].name}</button>`).join('');
 document.addEventListener('click', event => {
-  const control = event.target.closest('[data-tool],[data-gallery],[data-photo],[data-close],[data-stage],#exportresult,#exportcheck');
+  const control = event.target.closest('[data-tool],[data-photo],[data-close],#exportresult,#exportcheck');
   if (!control) return;
   if (control.dataset.tool) {
     const destination = control.closest('[data-destination]')?.dataset.destination;
     if (destination && Object.hasOwn(D, destination)) active = destination;
     openTool(control.dataset.tool);
   }
-  if (control.dataset.gallery) gallery(control.dataset.gallery);
   if (control.dataset.photo) openPhoto(control);
-  if (control.dataset.stage !== undefined) moveJourney(+control.dataset.stage);
   if (control.hasAttribute('data-close')) $('modal').close();
   if (control.id === 'exportresult') downloadText(`edventure-${currentTool}.txt`, exportText);
   if (control.id === 'exportcheck') downloadText('edventure-checklist.txt', [...document.querySelectorAll('[data-check]')].map(x => `${x.checked ? '[x]' : '[ ]'} ${x.parentElement.textContent.trim()}`).join('\n'));
@@ -905,12 +940,12 @@ $('closemodal').onclick = () => $('modal').close();
 $('modal').addEventListener('click', dismissOnBackdrop);
 document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
-  const target = $('homepage').classList.contains('hide') ? $('main-content') : $('start');
+  const target = $('homepage').classList.contains('hide') ? $('main-content') : $('why');
   focusHeading(target.querySelector('h2') || target);
   target.scrollIntoView({behavior:'instant'});
 });
 
-/* ---------- Scroll reveal & route lines ---------- */
+/* ---------- Scroll reveal ---------- */
 const reveal = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -922,9 +957,10 @@ const reveal = 'IntersectionObserver' in window ? new IntersectionObserver(entri
 }, {threshold:.12, rootMargin:'0px 0px -6% 0px'}) : null;
 function markReveals() {
   const groups = [
-    ['.section-head', null], ['.ask', 'scale'], ['.bento-feature', 'scale'], ['.day', null],
-    ['.gallery-head', null], ['.approach-art', 'scale'],
-    ['.faq-intro', null], ['.cta', 'scale'], ['.journey-track', 'scale'], ['.facts > div', null], ['.visa-guide', null], ['.country-cta', 'scale']
+    ['.section-head', null], ['.why-copy', null], ['.promise', null], ['.seg', null], ['.path-panel', 'scale'],
+    ['.how', null], ['.how-foot', null], ['.cmp-pick', null], ['.cmp', 'scale'], ['.bento-feature', 'scale'], ['.tools-side', null],
+    ['.parents-art', 'scale'], ['.parents-copy', null], ['.faq-intro', null], ['.book', 'scale'],
+    ['.facts > div', null], ['.visa-guide', null], ['.country-cta', 'scale']
   ];
   for (const [sel, kind] of groups) document.querySelectorAll(sel).forEach((el, i) => {
     if (!el.hasAttribute('data-reveal') && !el.classList.contains('is-in')) { el.setAttribute('data-reveal', kind || ''); el.style.setProperty('--d', el.style.getPropertyValue('--d') || i % 4); }
@@ -932,9 +968,6 @@ function markReveals() {
   document.querySelectorAll('.bento-tools .tool').forEach((el,i) => { if (!el.hasAttribute('data-reveal') && !el.classList.contains('is-in')) { el.setAttribute('data-reveal',''); el.style.setProperty('--d', i); } });
   document.querySelectorAll('.page:not(.hide) [data-reveal]:not(.is-in)').forEach(el => reveal ? reveal.observe(el) : el.classList.add('is-in'));
 }
-const routeList = $('route-list');
-function paintRoute() {}
-document.querySelectorAll('.step').forEach((el,i) => { el.setAttribute('data-reveal',''); el.style.setProperty('--d', i); });
 
 /* ---------- Start ---------- */
 function renderLocation() {
@@ -945,14 +978,6 @@ function renderLocation() {
 addEventListener('hashchange', renderLocation);
 reducedMotion.addEventListener('change', syncMotionPreference);
 syncMotionPreference();
-gallery('all');
-paintJourney(0);
-paintRoute();
-addEventListener('scroll', queueJourneyScroll, {passive:true});
-addEventListener('resize', syncJourneyScroll, {passive:true});
-reducedMotion.addEventListener('change', syncJourneyScroll);
-if ('ResizeObserver' in window) new ResizeObserver(syncJourneyScroll).observe(journeyStory);
-syncJourneyScroll();
 document.addEventListener('DOMContentLoaded', () => {
   if (location.hash.startsWith('#destination-') && document.readyState !== 'complete') addEventListener('load', renderLocation, {once:true});
   else renderLocation();

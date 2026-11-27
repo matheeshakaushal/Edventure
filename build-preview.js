@@ -11,10 +11,10 @@ const source = read('app.js');
 if (!source.includes(lookup)) throw new Error('Image source expression changed');
 const campus = Object.fromEntries(fs.readdirSync(assets).filter(n => /^lf-(uk|au|nz|ca)-[1-3]\.webp$/.test(n)).map(n => [n, 'assets/' + n]));
 const app = 'const embeddedPhotos = ' + JSON.stringify(campus) + ';\n' + source.replace(lookup, 'return embeddedPhotos[`lf-${country}-${number}.webp`];');
-// The offline file is downloaded in full, so embed one high-detail portrait per scene.
+// The offline file is downloaded in full, so embed one sharp portrait per scene.
 const html = read('index.html')
-  .replace(/src="assets\/(students-[a-z]+)\.webp" srcset="[^"]+" sizes="[^"]+" width="1296" height="864"/g, 'src="assets/$1-2592w.webp" width="2592" height="1728"')
+  .replace(/src="assets\/(students-[a-z]+)\.webp" srcset="[^"]+" sizes="[^"]+" width="1296" height="864"/g, 'src="assets/$1-2048w.webp" width="2048" height="1365"')
   .replace('<link rel="stylesheet" href="styles.css">', () => '<style>\n' + read('styles.css') + '</style>')
   .replace('<script src="app.js"></script>', () => '<script>\n' + app + '</script>')
   .replace('<script src="parallax.js"></script>', () => '<script>\n' + read('parallax.js') + '</script>');
-fs.writeFileSync(process.argv[2] || path.join(__dirname, 'edventure_Website_Preview_v1.1.html'), embed(html));
+fs.writeFileSync(process.argv[2] || path.join(__dirname, 'edventure_Website_Preview_v1.2.html'), embed(html));

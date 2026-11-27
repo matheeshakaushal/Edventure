@@ -1,9 +1,18 @@
 /* edventure hero · scroll-driven destination scenes
-   One sticky stage. Page scrolling sets a target position; a time-based
-   spring eases the painted position toward it every animation frame.
-   Only transforms and opacity change per frame, and only on the two
-   scenes that are visible. Accessibility state changes only when the
-   active scene changes. */
+
+   Three ways to run, picked per browser and preference:
+   - css:    browsers with scroll-driven animations. The scroll position drives
+             every scene on the compositor thread, so the motion stays in step
+             with the page even when the main thread is busy.
+   - js:     other browsers. A time-based spring eases the scenes toward the
+             scroll position, writing only transform and opacity.
+   - static: reduced motion. The hero is not pinned and the rail switches
+             scenes in place.
+
+   Per scene there are three moving layers: the landscape (with its grade
+   painted into the same layer), the title and the students. One shared shade
+   sits above all scenes. Only the active scene and its neighbours are painted,
+   and accessibility state changes only when the active scene changes. */
 (() => {
   const track = document.querySelector('.destination-scroll');
   if (!track || !CSS.supports('position', 'sticky')) return;
@@ -19,6 +28,10 @@
   const indexFor = new Map(scenes.map((s, i) => [s.dataset.destination, i]));
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const smoother = t => t * t * t * (t * (t * 6 - 15) + 10);
+  /* Within each interval the scenes hold briefly, then dissolve. */
+  const A = .1, B = .9;
+  const blendAt = f => f <= A ? 0 : f >= B ? 1 : smoother((f - A) / (B - A));
+  const timelineSupport = CSS.supports('animation-timeline', '--a') && CSS.supports('view-timeline-name', '--a') && CSS.supports('animation-range', 'contain 0% contain 100%');
 
   const layers = scenes.map(scene => ({
     scene,
@@ -30,18 +43,21 @@
     cache: {}
   }));
 
-  let pinned = false;
+  let mode = 'static';
   let current = -1;
   let target = 0;
   let painted = 0;
   let frame = 0;
   let lastTime = 0;
   let pointer = {x: 0, y: 0, tx: 0, ty: 0};
-  let autoScroll = null;
   let idleTimer = 0;
   let direction = 1;
   let previousScroll = scrollY;
   let introDone = false;
+  let keyframeKey = '';
+  let timeline = null;
+  const sheet = document.createElement('style');
+  document.head.append(sheet);
 
   track.style.setProperty('--scene-intervals', last);
   document.body.classList.add('destination-enhanced');
@@ -59,11 +75,8 @@
     if (node) go(+node.dataset.scene, {animate: true});
   });
   cue.addEventListener('click', () => {
-    if (current < last && pinned) go(current + 1, {animate: true});
-    else {
-      const next = document.getElementById('start');
-      next.scrollIntoView({behavior: motionIsReduced() ? 'instant' : 'smooth'});
-    }
+    if (current < last && mode !== 'static') go(current + 1, {animate: true});
+    else document.getElementById('why').scrollIntoView({behavior: motionIsReduced() ? 'instant' : 'smooth'});
   });
 
   studyPath.addEventListener('click', () => {
@@ -72,6 +85,56 @@
     active = scenes[current].dataset.destination;
     openTool('path');
   });
+
+  /* ---- Motion values ---- */
+  function travel() {
+    const mobile = innerWidth < 680;
+    return {land: mobile ? 80 : 120, people: mobile ? 36 : 72, title: innerHeight < 480 ? 20 : 48};
+  }
+
+  /* ---- Keyframes for the compositor mode, generated for the scene count ---- */
+  function buildKeyframes() {
+    const t = travel();
+    const key = JSON.stringify(t);
+    if (key === keyframeKey) return;
+    keyframeKey = key;
+    const pct = pos => `${(clamp(pos, 0, last) / last * 100).toFixed(3)}%`;
+    const block = (name, stops) => {
+      const seen = new Map();
+      for (const [pos, value] of stops) if (pos >= 0 && pos <= last) seen.set(pct(pos), value);
+      return `@keyframes ${name}{${[...seen].map(([at, v]) => `${at}{${v}}`).join('')}}`;
+    };
+    const steps = 12;
+    let css = '';
+    layers.forEach((l, i) => {
+      const id = l.scene.id;
+      // Scene opacity: fades in over the previous scene, then hides once the next one fully covers it.
+      const so = [[0, i === 0 ? 1 : 0]];
+      if (i > 0) for (let s = 0; s <= steps; s++) { const f = A + (B - A) * s / steps; so.push([i - 1 + f, blendAt(f)]); }
+      if (i < last) { so.push([i + B, 1], [i + B + .002, 0], [last, 0]); } else so.push([last, 1]);
+      // Title: the outgoing title leaves in the first half of the blend, the new one arrives in the second.
+      const mo = [[0, i === 0 ? 1 : 0]];
+      if (i > 0) for (let s = 0; s <= steps; s++) { const f = A + (B - A) * s / steps; mo.push([i - 1 + f, clamp((blendAt(f) - .5) * 2, 0, 1)]); }
+      if (i < last) { for (let s = 0; s <= steps; s++) { const f = A + (B - A) * s / steps; mo.push([i + f, 1 - clamp(blendAt(f) * 2, 0, 1)]); } mo.push([last, 0]); }
+      else mo.push([last, 1]);
+      // Depth: each layer slides with the scroll, by a different amount.
+      const slides = [[0, clamp(-i, -.75, .75)], [i - .75, -.75], [i + .75, .75], [last, clamp(last - i, -.75, .75)]];
+      const move = (by, sign = 1) => slides.map(([p, s]) => [p, `transform:translate3d(0,${(s * by * sign).toFixed(1)}px,0)`]);
+      css += block(`hs${i}`, so.map(([p, v]) => [p, `opacity:${v.toFixed(3)}`]));
+      css += block(`hmo${i}`, mo.map(([p, v]) => [p, `opacity:${v.toFixed(3)}`]));
+      css += block(`hl${i}`, move(t.land));
+      css += block(`hp${i}`, move(t.people, -1));
+      css += block(`ht${i}`, move(t.title));
+      // Scenes that are not painted carry no animation at all, so they cost nothing per frame.
+      const on = `.hero-css #${id}[data-paint=true]`;
+      css += `.hero-css #${id}{z-index:${i}}${on}{animation-name:hs${i}}`;
+      css += `${on} .scene-landscape{animation-name:hl${i}}`;
+      css += `${on} .scene-students{animation-name:hp${i}}`;
+      css += `${on} .scene-masthead{animation-name:hmo${i},ht${i}}`;
+    });
+    css += '@keyframes hrail{from{transform:scaleY(0)}to{transform:scaleY(1)}}.hero-css .rail-line i{animation-name:hrail}';
+    sheet.textContent = css;
+  }
 
   /* ---- Helpers ---- */
   function load(index) {
@@ -82,18 +145,28 @@
   function write(l, key, el, prop, value) {
     if (l.cache[key] === value) return;
     l.cache[key] = value;
-    if (prop === 'opacity') el.style.opacity = value;
-    else el.style.transform = value;
+    el.style[prop] = value;
   }
+  /* Scroll range of the pinned stage. In compositor mode this is read from the
+     timeline itself, so script and compositor always agree. */
   function geometry() {
-    const bounds = track.getBoundingClientRect();
-    const runway = track.offsetHeight - stage.offsetHeight;
-    return {bounds, runway, start: scrollY + bounds.top};
+    const top = scrollY + track.getBoundingClientRect().top;
+    let viewport = stage.offsetHeight;
+    if (mode === 'css') {
+      viewport = innerHeight;
+      timeline ||= scenes[0].getAnimations()[0]?.timeline || null;
+      const tl = timeline;
+      if (tl && tl.startOffset && tl.endOffset) {
+        const span = tl.endOffset.value - tl.startOffset.value - track.offsetHeight;
+        if (span > 0) viewport = span;
+      }
+    }
+    return {start: top, runway: track.offsetHeight - viewport};
   }
   function scrollPosition() {
-    if (!pinned) return current < 0 ? 0 : current;
-    const {bounds, runway} = geometry();
-    return runway > 0 ? clamp(-bounds.top / runway * last, 0, last) : 0;
+    if (mode === 'static') return current < 0 ? 0 : current;
+    const {start, runway} = geometry();
+    return runway > 0 ? clamp((scrollY - start) / runway * last, 0, last) : 0;
   }
 
   /* ---- Active scene: accessibility and copy, changed only on switch ---- */
@@ -123,8 +196,9 @@
     if (moveFocus) focusHeading(scene.querySelector('h2'));
   }
 
-  /* Keep the active scene and its neighbours rasterised ahead of time, so a
-     transition never has to decode or paint a large image mid-scroll. */
+  /* Paint only the active scene and its neighbours, so a transition never
+     has to decode or rasterise a large image mid-scroll, and scenes further
+     away hold no graphics memory. */
   let nearCenter = -1;
   function setNear(center, force) {
     if (center === nearCenter && !force) return;
@@ -134,48 +208,74 @@
       if (l.cache.near === near) return;
       l.cache.near = near;
       l.scene.dataset.near = String(near);
+      l.scene.dataset.paint = String(near);
       if (near) load(i);
     });
   }
 
-  /* ---- Paint one frame ---- */
-  function paint(position) {
+  let passed = -1;
+  function markPassed(position) {
+    const p = Math.floor(position + .001);
+    if (p === passed) return;
+    passed = p;
+    railNodes.forEach((n, i) => n.classList.toggle('passed', i < position - .001));
+  }
+
+  /* ---- State from a scroll position (all modes) ---- */
+  function state(position) {
     const lower = Math.floor(position);
     const upper = Math.min(lower + 1, last);
-    const fraction = position - lower;
-    const blend = lower === upper ? 0 : smoother(clamp((fraction - .04) / .92, 0, 1));
+    const blend = lower === upper ? 0 : blendAt(position - lower);
     select(blend < .5 ? lower : upper);
+    setNear(blend < .5 ? lower : upper);
+    markPassed(position);
+    return {lower, upper, blend};
+  }
 
-    const mobile = innerWidth < 680;
-    const landTravel = mobile ? 130 : 200;
-    const personTravel = mobile ? 42 : 90;
-    const titleTravel = innerHeight < 480 ? 24 : 60;
-    const px = pointer.x, py = pointer.y;
-
+  /* ---- Script mode: paint one frame ---- */
+  function paint(position) {
+    const {lower, upper, blend} = state(position);
+    const fraction = position - lower;
+    const t = travel();
     layers.forEach((l, i) => {
       const visible = i === lower || (i === upper && blend > 0);
-      if (visible && !l.cache.near) setNear(i, true);
-      const show = visible || l.cache.near;
-      if (l.cache.paint !== show) {
-        l.cache.paint = show;
-        l.scene.dataset.paint = String(show);
-      }
       const z = i === upper && upper !== lower ? '2' : i === lower ? '1' : '0';
-      if (l.cache.z !== z) { l.cache.z = z; l.scene.style.zIndex = z; }
+      write(l, 'z', l.scene, 'zIndex', z);
       if (!visible) { write(l, 'o', l.scene, 'opacity', '0'); return; }
       const alpha = i === lower ? 1 : blend;
       const copy = i === lower ? 1 - clamp(blend * 2, 0, 1) : clamp((blend - .5) * 2, 0, 1);
-      const slide = i === upper && upper !== lower ? Math.max(-.75, fraction - 1) : Math.min(.75, lower === upper ? 0 : fraction);
+      const slide = mode === 'static' ? 0 : clamp(i === upper && upper !== lower ? fraction - 1 : lower === upper ? 0 : fraction, -.75, .75);
       write(l, 'o', l.scene, 'opacity', alpha.toFixed(3));
       write(l, 'mo', l.mast, 'opacity', copy.toFixed(3));
-      write(l, 'land', l.land, 'transform', `translate3d(${(px * -12).toFixed(1)}px,${(slide * landTravel + py * -8).toFixed(1)}px,0) scale(1.06)`);
-      write(l, 'people', l.people, 'transform', `translate3d(${(px * 14).toFixed(1)}px,${(-slide * personTravel + py * 5).toFixed(1)}px,0)`);
-      write(l, 'mast', l.mast, 'transform', `translate3d(${(px * -5).toFixed(1)}px,${(slide * titleTravel).toFixed(1)}px,0)`);
+      write(l, 'land', l.land, 'transform', `translate3d(0,${(slide * t.land).toFixed(1)}px,0)`);
+      write(l, 'people', l.people, 'transform', `translate3d(0,${(-slide * t.people).toFixed(1)}px,0)`);
+      write(l, 'mast', l.mast, 'transform', `translate3d(0,${(slide * t.title).toFixed(1)}px,0)`);
     });
+    railFill.style.transform = `scaleY(${(position / last).toFixed(4)})`;
+  }
 
-    const progress = position / last;
-    railFill.style.transform = `scaleY(${progress.toFixed(4)})`;
-    railNodes.forEach((n, i) => n.classList.toggle('passed', i < position - .001));
+  /* Pointer depth uses the separate translate property, so it combines with
+     the scroll motion in every mode without touching it. */
+  function paintPointer() {
+    const px = pointer.x, py = pointer.y;
+    const a = `${(px * -12).toFixed(1)}px ${(py * -8).toFixed(1)}px`;
+    const b = `${(px * 14).toFixed(1)}px ${(py * 5).toFixed(1)}px`;
+    const c = `${(px * -5).toFixed(1)}px 0px`;
+    layers.forEach(l => {
+      if (!l.cache.near) return;
+      write(l, 'pl', l.land, 'translate', a);
+      write(l, 'pp', l.people, 'translate', b);
+      write(l, 'pm', l.mast, 'translate', c);
+    });
+  }
+
+  function clearInline() {
+    for (const l of layers) {
+      for (const el of [l.scene, l.land, l.people, l.mast]) el.style.removeProperty('opacity'), el.style.removeProperty('transform');
+      l.scene.style.removeProperty('z-index');
+      l.cache = {near: l.cache.near};
+    }
+    railFill.style.removeProperty('transform');
   }
 
   /* ---- Animation loop ---- */
@@ -183,18 +283,25 @@
     frame = 0;
     const dt = clamp(now - (lastTime || now - 16), 4, 50);
     lastTime = now;
-    if (autoScroll) stepAutoScroll(now);
     target = scrollPosition();
-    const k = 1 - Math.exp(-dt / 45);
-    painted += (target - painted) * k;
-    if (Math.abs(target - painted) < .0004) painted = target;
+    let moving = false;
+    if (mode === 'js') {
+      const k = 1 - Math.exp(-dt / 45);
+      painted += (target - painted) * k;
+      if (Math.abs(target - painted) < .0004) painted = target;
+      paint(painted);
+      moving = Math.abs(target - painted) > 0;
+    } else if (mode === 'css') {
+      painted = target;
+      state(painted);
+    } else paint(current < 0 ? 0 : current);
     const kp = 1 - Math.exp(-dt / 180);
     pointer.x += (pointer.tx - pointer.x) * kp;
     pointer.y += (pointer.ty - pointer.y) * kp;
-    paint(pinned ? painted : current < 0 ? 0 : current);
-    const moving = autoScroll || Math.abs(target - painted) > 0 || Math.abs(pointer.tx - pointer.x) > .002 || Math.abs(pointer.ty - pointer.y) > .002;
+    if (mode !== 'static') paintPointer();
+    moving ||= Math.abs(pointer.tx - pointer.x) > .002 || Math.abs(pointer.ty - pointer.y) > .002;
     if (moving) queue();
-    else { lastTime = 0; setNear(Math.round(painted)); }
+    else lastTime = 0;
   }
   function queue() {
     if (!frame) frame = requestAnimationFrame(tick);
@@ -204,49 +311,33 @@
     return r.bottom > 0 && r.top < innerHeight;
   }
 
-  /* ---- Programmatic scrolling with easing (rail clicks and settling) ---- */
-  function scrollToY(y, duration) {
-    const from = scrollY;
-    if (Math.abs(y - from) < 2) return;
-    autoScroll = {from, to: y, start: performance.now(), duration};
-    queue();
-  }
-  function stepAutoScroll(now) {
-    const a = autoScroll;
-    const t = clamp((now - a.start) / a.duration, 0, 1);
-    const e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    window.scrollTo({top: a.from + (a.to - a.from) * e, behavior: 'instant'});
-    if (t >= 1) autoScroll = null;
-  }
-  function cancelAuto() {
-    autoScroll = null;
-    clearTimeout(idleTimer);
-  }
-
+  /* ---- Travel to a scene with the browser's own smooth scrolling ---- */
   function go(index, {animate = false, focus = false} = {}) {
     if (index === undefined || !track.getClientRects().length) return;
-    cancelAuto();
+    clearTimeout(idleTimer);
     load(index);
     const {runway, start} = geometry();
-    if (pinned) {
+    if (mode !== 'static') {
       const y = Math.max(0, start + runway * index / last);
-      if (animate && !motionIsReduced()) scrollToY(y, clamp(420 + Math.abs(index - painted) * 220, 500, 1300));
+      if (animate && !motionIsReduced()) window.scrollTo({top: y, behavior: 'smooth'});
       else {
         window.scrollTo({top: y, behavior: 'instant'});
         painted = target = index;
+        if (mode === 'js') paint(index); else state(index);
       }
     } else {
       select(index);
+      setNear(index);
+      paint(index);
       if (focus) window.scrollTo({top: Math.max(0, start), behavior: 'instant'});
     }
-    paint(pinned ? painted : index);
     queue();
     if (focus) focusHeading(scenes[index].querySelector('h2'));
   }
 
   /* Settle into a complete scene when scrolling stops between two scenes. */
   function settle() {
-    if (!pinned || autoScroll) return;
+    if (mode === 'static') return;
     const {runway, start} = geometry();
     if (runway <= 0) return;
     const position = clamp((scrollY - start) / runway * last, -1, last + 1);
@@ -255,74 +346,83 @@
     if (fraction < .03 || fraction > .97) return;
     const stop = direction > 0 ? (fraction > .15 ? Math.ceil(position) : Math.floor(position))
                                : (fraction < .85 ? Math.floor(position) : Math.ceil(position));
-    scrollToY(start + runway * stop / last, clamp(Math.abs(stop - position) * 900, 320, 700));
+    window.scrollTo({top: start + runway * stop / last, behavior: 'smooth'});
   }
+  const hasScrollEnd = 'onscrollend' in window;
 
   function onScroll() {
     const y = scrollY;
     const change = y - previousScroll;
     previousScroll = y;
     if (visible()) queue();
-    if (autoScroll || !pinned || !change) return;
+    if (mode === 'static' || !change) return;
     direction = Math.sign(change);
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(settle, 150);
+    if (!hasScrollEnd) { clearTimeout(idleTimer); idleTimer = setTimeout(settle, 180); }
   }
 
-  function preference() {
-    const was = pinned;
-    pinned = !motionIsReduced();
-    document.body.classList.toggle('destination-pinned', pinned);
-    if (was !== pinned) {
-      cancelAuto();
-      const index = Math.max(0, current);
-      painted = target = index;
-      if (track.getBoundingClientRect().top < 100) go(index);
-    }
-    if (!pinned) {
+  function setMode(initial) {
+    const next = motionIsReduced() ? 'static' : timelineSupport ? 'css' : 'js';
+    if (next === mode && initial !== true) return;
+    mode = next;
+    timeline = null;
+    document.body.classList.toggle('destination-pinned', mode !== 'static');
+    document.body.classList.toggle('hero-css', mode === 'css');
+    clearTimeout(idleTimer);
+    clearInline();
+    if (mode === 'css') buildKeyframes();
+    if (mode === 'static') {
       pointer = {x: 0, y: 0, tx: 0, ty: 0};
+      for (const l of layers) for (const el of [l.land, l.people, l.mast]) el.style.removeProperty('translate');
       document.body.classList.remove('hero-intro');
     }
+    if (initial === true) return;
+    /* A preference change while the hero is on screen keeps the same scene in view. */
+    const index = Math.max(0, current);
+    const r = track.getBoundingClientRect();
+    painted = target = index;
+    if (r.top < 100 && r.bottom > 0) go(index);
+    else if (mode === 'css') state(index);
+    else paint(index);
     queue();
   }
 
   /* ---- Pointer depth (fine pointers only) ---- */
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   stage.addEventListener('pointermove', e => {
-    if (!fine.matches || !pinned) return;
+    if (!fine.matches || mode === 'static') return;
     pointer.tx = clamp(e.clientX / innerWidth * 2 - 1, -1, 1);
     pointer.ty = clamp(e.clientY / innerHeight * 2 - 1, -1, 1);
     queue();
   }, {passive: true});
   stage.addEventListener('pointerleave', () => { pointer.tx = 0; pointer.ty = 0; queue(); });
 
-  for (const type of ['wheel', 'touchstart', 'keydown']) {
-    addEventListener(type, e => {
-      if (type === 'keydown' && !['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)) return;
-      if (autoScroll) cancelAuto();
-    }, {passive: true});
-  }
   addEventListener('scroll', onScroll, {passive: true});
-  addEventListener('resize', () => { for (const l of layers) l.cache = {}; queue(); }, {passive: true});
-  document.addEventListener('destination-motion-change', preference);
+  if (hasScrollEnd) addEventListener('scrollend', () => { if (visible()) settle(); });
+  addEventListener('resize', () => {
+    for (const l of layers) l.cache = {near: l.cache.near};
+    if (mode === 'css') buildKeyframes();
+    queue();
+  }, {passive: true});
+  document.addEventListener('destination-motion-change', setMode);
   document.addEventListener('destination-jump', e => go(indexFor.get(e.detail), {focus: true}));
-  document.addEventListener('page-change', () => { for (const l of layers) l.cache = {}; queue(); });
+  document.addEventListener('page-change', () => { for (const l of layers) l.cache = {near: l.cache.near}; queue(); });
 
+  /* Decode every hero image once the page is idle, smallest first. */
   const decodeAll = () => layers.forEach((l, i) => { load(i); l.images.forEach(img => img.decode?.().catch(() => {})); });
-  if (document.readyState === 'complete') setTimeout(decodeAll, 600);
-  else addEventListener('load', () => setTimeout(decodeAll, 600), {once: true});
+  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 600));
+  if (document.readyState === 'complete') idle(decodeAll);
+  else addEventListener('load', () => idle(decodeAll), {once: true});
 
   /* ---- Start ---- */
   if (location.hash.startsWith('#destination-')) {
     const i = indexFor.get(location.hash.slice('#destination-'.length));
     if (i !== undefined) load(i);
   }
-  preference();
+  setMode(true);
   painted = target = scrollPosition();
-  select(Math.round(painted));
   setNear(Math.round(painted), true);
-  paint(pinned ? painted : current);
-  if (pinned && scrollY < 40 && !introDone) {
+  if (mode === 'css') state(painted); else paint(mode === 'static' ? Math.max(0, current) : painted);
+  if (mode !== 'static' && scrollY < 40 && !introDone) {
     introDone = true;
     document.body.classList.add('hero-intro');
     setTimeout(() => document.body.classList.remove('hero-intro'), 2200);

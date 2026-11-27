@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edventure-version" content="1.1.0">
+<meta name="edventure-version" content="1.2.0">
 <meta name="theme-color" content="#151D23">
-<meta name="description" content="Plan your study abroad journey from Sri Lanka. Explore the United Kingdom, Australia, New Zealand, Canada and Europe, estimate your first-year costs in rupees and build an application plan.">
+<meta name="description" content="Honest study abroad advice for students and families in Sri Lanka. Compare the UK, Australia, New Zealand, Canada and Europe, see the full first-year cost in rupees and book a consultation.">
 <title>edventure | Plan your study abroad journey from Sri Lanka</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23252B31'/%3E%3Ccircle cx='10' cy='21' r='3' fill='%23B8D856'/%3E%3Ccircle cx='22' cy='11' r='3' fill='%23E7474B'/%3E%3Cpath d='M10 21c4-1 4-9 12-10' stroke='%23FAFAF6' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,15 +36,15 @@
           <div class="mega-grid" id="mega-grid"></div>
           <div class="mega-foot">
             <p>Not sure where to start? Pick a course first, then compare the cities around it.</p>
-            <button class="text-link" type="button" data-tool="compare">Compare all destinations <span aria-hidden="true">→</span></button>
+            <a class="text-link" href="#compare">Compare destinations side by side <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
-      <a class="nav-link" href="#start" data-spy="start">Start here</a>
-      <a class="nav-link" href="#journey" data-spy="journey">Your journey</a>
-      <a class="nav-link" href="#tools" data-spy="tools">Planning tools</a>
-      <a class="nav-link" href="#campus" data-spy="campus">Campus life</a>
-      <a class="nav-link" href="#faq" data-spy="faq">Questions</a>
+      <a class="nav-link" href="#how" data-spy="how">How it works</a>
+      <a class="nav-link" href="#compare" data-spy="compare">Compare</a>
+      <a class="nav-link" href="#costs" data-spy="costs">Costs</a>
+      <a class="nav-link" href="#parents" data-spy="parents">Parents</a>
+      <a class="nav-link" href="#faq" data-spy="faq">FAQ</a>
     </nav>
 
     <div class="nav-actions">
@@ -57,7 +57,7 @@
           </span>
         </span>
       </button>
-      <button class="button button-sm nav-cta" type="button" data-tool="consult">Plan a consultation</button>
+      <a class="button button-sm nav-cta" href="#book">Book a consultation</a>
       <button class="menu-toggle" id="menu" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -69,12 +69,12 @@
       <p class="sheet-label">Destinations</p>
       <div class="sheet-dests" id="sheet-dests"></div>
       <p class="sheet-label">Plan</p>
-      <a class="sheet-link" href="#start">Start here</a>
-      <a class="sheet-link" href="#journey">Your journey</a>
-      <a class="sheet-link" href="#tools">Planning tools</a>
-      <a class="sheet-link" href="#campus">Campus life</a>
-      <a class="sheet-link" href="#faq">Questions</a>
-      <button class="button" type="button" data-tool="consult">Plan a consultation</button>
+      <a class="sheet-link" href="#how">How it works</a>
+      <a class="sheet-link" href="#compare">Compare destinations</a>
+      <a class="sheet-link" href="#costs">Costs and tools</a>
+      <a class="sheet-link" href="#parents">For parents</a>
+      <a class="sheet-link" href="#faq">FAQ</a>
+      <a class="button" href="#book">Book a consultation</a>
     </nav>
   </div>
 </header>
@@ -89,56 +89,52 @@
     <div class="destination-stage">
       <div class="destination-viewport">
         <article class="destination-scene" id="scene-panel-uk" data-destination="uk" aria-labelledby="scene-uk">
-          <div class="scene-landscape"><img src="assets/scene-uk-1600w.webp" srcset="assets/scene-uk-1600w.webp 1600w, assets/scene-uk.webp 2752w" sizes="100vw" width="2752" height="1536" alt="Westminster and the Houses of Parliament overlooking the Thames at sunset" fetchpriority="high" decoding="async"></div>
-          <div class="scene-grade" aria-hidden="true"></div>
+          <div class="scene-landscape"><img src="assets/scene-uk-1600w.webp" srcset="assets/scene-uk-1600w.webp 1600w, assets/scene-uk-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="Westminster and the Houses of Parliament overlooking the Thames at sunset" fetchpriority="high" decoding="async"></div>
           <div class="scene-masthead">
             <h2 class="scene-title" id="scene-uk">United Kingdom</h2>
             <p class="scene-city">London · United Kingdom</p>
             <p class="scene-summary">Compare course modules, rent and travel before deciding between a city campus and a smaller university town.</p>
           </div>
-          <div class="scene-students"><img src="assets/students-uk.webp" srcset="assets/students-uk.webp 1296w, assets/students-uk-2592w.webp 2592w" sizes="(max-width: 680px) 100vw, min(108.1svh, 1012px, 100vw)" width="1296" height="864" alt="Two students in winter coats talking, each holding a notebook" decoding="async"></div>
+          <div class="scene-students"><img src="assets/students-uk.webp" srcset="assets/students-uk.webp 1296w, assets/students-uk-2048w.webp 2048w" sizes="(max-width: 680px) 100vw, min(108.1svh, 1012px, 100vw)" width="1296" height="864" alt="Two students in winter coats talking, each holding a notebook" decoding="async"></div>
           <div class="scene-shade" aria-hidden="true"></div>
           <div class="scene-copy">
             <div class="actions"><a class="button scene-primary" href="#country/uk">Explore destination</a><button class="button scene-secondary" type="button" data-tool="path">Find my study path</button></div>
           </div>
         </article>
         <article class="destination-scene" id="scene-panel-au" data-destination="au" aria-labelledby="scene-au">
-          <div class="scene-landscape"><img src="assets/scene-au-1600w.webp" srcset="assets/scene-au-1600w.webp 1600w, assets/scene-au.webp 2752w" sizes="100vw" width="2752" height="1536" alt="The Sydney Opera House and Harbour Bridge across Sydney Harbour" loading="lazy" decoding="async"></div>
-          <div class="scene-grade" aria-hidden="true"></div>
+          <div class="scene-landscape"><img src="assets/scene-au-1600w.webp" srcset="assets/scene-au-1600w.webp 1600w, assets/scene-au-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="The Sydney Opera House and Harbour Bridge across Sydney Harbour" loading="lazy" decoding="async"></div>
           <div class="scene-masthead">
             <h2 class="scene-title" id="scene-au">Australia</h2>
             <p class="scene-city">Sydney · Australia</p>
             <p class="scene-summary">Find out where classes and placements take place, then work out what a week of study and travel could cost.</p>
           </div>
-          <div class="scene-students"><img src="assets/students-au.webp" srcset="assets/students-au.webp 1296w, assets/students-au-2592w.webp 2592w" sizes="(max-width: 680px) 100vw, min(108.1svh, 1012px, 100vw)" width="1296" height="864" alt="Two students chatting, with books and bags" loading="lazy" decoding="async"></div>
+          <div class="scene-students"><img src="assets/students-au.webp" srcset="assets/students-au.webp 1296w, assets/students-au-2048w.webp 2048w" sizes="(max-width: 680px) 100vw, min(108.1svh, 1012px, 100vw)" width="1296" height="864" alt="Two students chatting, with books and bags" loading="lazy" decoding="async"></div>
           <div class="scene-shade" aria-hidden="true"></div>
           <div class="scene-copy">
             <div class="actions"><a class="button scene-primary" href="#country/au">Explore destination</a><button class="button scene-secondary" type="button" data-tool="path">Find my study path</button></div>
           </div>
         </article>
         <article class="destination-scene" id="scene-panel-nz" data-destination="nz" aria-labelledby="scene-nz">
-          <div class="scene-landscape"><img src="assets/scene-nz-1600w.webp" srcset="assets/scene-nz-1600w.webp 1600w, assets/scene-nz.webp 2752w" sizes="100vw" width="2752" height="1536" alt="Auckland’s Sky Tower and skyline across Waitematā Harbour" loading="lazy" decoding="async"></div>
-          <div class="scene-grade" aria-hidden="true"></div>
+          <div class="scene-landscape"><img src="assets/scene-nz-1600w.webp" srcset="assets/scene-nz-1600w.webp 1600w, assets/scene-nz-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="Auckland’s Sky Tower and skyline across Waitematā Harbour" loading="lazy" decoding="async"></div>
           <div class="scene-masthead">
             <h2 class="scene-title" id="scene-nz">New Zealand</h2>
             <p class="scene-city">Auckland · New Zealand</p>
             <p class="scene-summary">Look at practical projects, campus support and how you’d get to class before you choose a provider.</p>
           </div>
-          <div class="scene-students"><img src="assets/students-nz.webp" srcset="assets/students-nz.webp 1296w, assets/students-nz-2592w.webp 2592w" sizes="(max-width: 680px) 100vw, min(108.1svh, 1012px, 100vw)" width="1296" height="864" alt="A Sri Lankan woman and a Māori male student chatting, notebooks in hand" loading="lazy" decoding="async"></div>
+          <div class="scene-students"><img src="assets/students-nz.webp" srcset="assets/students-nz.webp 1296w, assets/students-nz-2048w.webp 2048w" sizes="(max-width: 680px) 100vw, min(108.1svh, 1012px, 100vw)" width="1296" height="864" alt="A Sri Lankan woman and a Māori male student chatting, notebooks in hand" loading="lazy" decoding="async"></div>
           <div class="scene-shade" aria-hidden="true"></div>
           <div class="scene-copy">
             <div class="actions"><a class="button scene-primary" href="#country/nz">Explore destination</a><button class="button scene-secondary" type="button" data-tool="path">Find my study path</button></div>
           </div>
         </article>
         <article class="destination-scene" id="scene-panel-ca" data-destination="ca" aria-labelledby="scene-ca">
-          <div class="scene-landscape"><img src="assets/scene-ca-1600w.webp" srcset="assets/scene-ca-1600w.webp 1600w, assets/scene-ca.webp 2752w" sizes="100vw" width="2752" height="1536" alt="Toronto’s CN Tower and the Lake Ontario waterfront in autumn" loading="lazy" decoding="async"></div>
-          <div class="scene-grade" aria-hidden="true"></div>
+          <div class="scene-landscape"><img src="assets/scene-ca-1600w.webp" srcset="assets/scene-ca-1600w.webp 1600w, assets/scene-ca-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="Toronto’s CN Tower and the Lake Ontario waterfront in autumn" loading="lazy" decoding="async"></div>
           <div class="scene-masthead">
             <h2 class="scene-title" id="scene-ca">Canada</h2>
             <p class="scene-city">Toronto · Canada</p>
             <p class="scene-summary">Compare housing and tuition, and ask how students qualify for any co-op or placement options.</p>
           </div>
-          <div class="scene-students"><img src="assets/students-ca.webp" srcset="assets/students-ca.webp 1296w, assets/students-ca-2592w.webp 2592w" sizes="(max-width: 680px) 100vw, min(108.1svh, 1012px, 100vw)" width="1296" height="864" alt="Two students chatting, with books and bags" loading="lazy" decoding="async"></div>
+          <div class="scene-students"><img src="assets/students-ca.webp" srcset="assets/students-ca.webp 1296w, assets/students-ca-2048w.webp 2048w" sizes="(max-width: 680px) 100vw, min(108.1svh, 1012px, 100vw)" width="1296" height="864" alt="Two students chatting, with books and bags" loading="lazy" decoding="async"></div>
           <div class="scene-shade" aria-hidden="true"></div>
           <div class="scene-copy">
             <div class="actions"><a class="button scene-primary" href="#country/ca">Explore destination</a><button class="button scene-secondary" type="button" data-tool="path">Find my study path</button></div>
@@ -146,16 +142,15 @@
         </article>
         <article class="destination-scene" id="scene-panel-europe" data-destination="europe" aria-labelledby="scene-europe">
           <picture class="scene-landscape">
-            <source id="europe-night" media="not all" srcset="assets/scene-europe-night-1600w.webp 1600w, assets/scene-europe-night.webp 2752w" sizes="100vw">
-            <img src="assets/scene-europe-1600w.webp" srcset="assets/scene-europe-1600w.webp 1600w, assets/scene-europe.webp 2752w" sizes="100vw" width="2752" height="1536" alt="A European university district beside a canal" loading="lazy" decoding="async">
+            <source id="europe-night" media="not all" srcset="assets/scene-europe-night-1600w.webp 1600w, assets/scene-europe-night-2048w.webp 2048w" sizes="100vw">
+            <img src="assets/scene-europe-1600w.webp" srcset="assets/scene-europe-1600w.webp 1600w, assets/scene-europe-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="A European university district beside a canal" loading="lazy" decoding="async">
           </picture>
-          <div class="scene-grade" aria-hidden="true"></div>
           <div class="scene-masthead">
             <h2 class="scene-title" id="scene-europe">Europe</h2>
             <p class="scene-city">Across Europe</p>
             <p class="scene-summary">Start with what you want to study, then compare teaching languages, course fees and life in different student cities.</p>
           </div>
-          <div class="scene-students"><img src="assets/students-europe.webp" srcset="assets/students-europe.webp 1296w, assets/students-europe-2592w.webp 2592w" sizes="(max-width: 680px) 100vw, min(108.1svh, 1012px, 100vw)" width="1296" height="864" alt="Two university students talking, with books and backpacks" loading="lazy" decoding="async"></div>
+          <div class="scene-students"><img src="assets/students-europe.webp" srcset="assets/students-europe.webp 1296w, assets/students-europe-2048w.webp 2048w" sizes="(max-width: 680px) 100vw, min(108.1svh, 1012px, 100vw)" width="1296" height="864" alt="Two university students talking, with books and backpacks" loading="lazy" decoding="async"></div>
           <div class="scene-shade" aria-hidden="true"></div>
           <div class="scene-copy">
             <div class="actions"><a class="button scene-primary" href="#europe">Explore destination</a><a class="button scene-secondary" href="#europe-plan">Find my study path</a></div>
@@ -163,6 +158,7 @@
         </article>
       </div>
 
+      <div class="stage-shade" aria-hidden="true"></div>
       <div class="scene-copy hero-actions" hidden>
         <div class="actions">
           <a class="button scene-primary" href="#country/uk">Explore destination</a>
@@ -181,87 +177,107 @@
   </div>
 </section>
 
-<!-- ============ Start with your question ============ -->
-<section class="section" id="start" aria-labelledby="start-title">
+<!-- ============ Why edventure: the promise ============ -->
+<section class="section why" id="why" aria-labelledby="why-title">
+  <div class="wrap why-grid">
+    <div class="why-copy">
+      <p class="eyebrow">Why edventure</p>
+      <h2 id="why-title">Clear advice for one of your family’s <span class="accent">biggest decisions.</span></h2>
+      <p class="lede">Where you study shapes your career, your finances and the next few years of your life. We help you compare the options honestly, so you can choose with confidence and without pressure.</p>
+      <div class="actions">
+        <a class="button" href="#book">Book a consultation</a>
+        <a class="button button-quiet" href="#how">See how it works</a>
+      </div>
+    </div>
+    <ul class="promises" role="list">
+      <li class="promise" data-spot>
+        <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5 12 3l8 3.5-8 3.5z"/><path d="M7 8.2V13c0 1.7 2.2 3 5 3s5-1.3 5-3V8.2"/><path d="M20 6.5V12"/></svg></span>
+        <h3>Course first, country second</h3>
+        <p>We start with what you want to learn and where you want it to lead. The right destination usually follows.</p>
+      </li>
+      <li class="promise" data-spot>
+        <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg></span>
+        <h3>The full cost, in rupees</h3>
+        <p>Tuition, rent, food, travel and insurance, counted together before you commit to anything.</p>
+      </li>
+      <li class="promise" data-spot>
+        <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg></span>
+        <h3>Official sources, always linked</h3>
+        <p>Visa and entry rules change. We point you to the government and university pages that hold the current rules.</p>
+      </li>
+      <li class="promise" data-spot>
+        <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6m-6 4h4"/></svg></span>
+        <h3>A written plan you keep</h3>
+        <p>You leave with your shortlist, timeline and next steps in writing, ready to go through with your family.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Starting point ============ -->
+<section class="section section-inset" id="paths" aria-labelledby="paths-title">
   <div class="wrap">
     <div class="section-head split">
       <div>
-        <p class="eyebrow">Start here</p>
-        <h2 id="start-title">Every good plan starts with <span class="accent">an honest question.</span></h2>
+        <p class="eyebrow">Your starting point</p>
+        <h2 id="paths-title">Advice that starts <span class="accent">where you are.</span></h2>
       </div>
-      <p class="lede">Most students we meet arrive with the same five questions. Pick the one on your mind and we’ll show you where to begin, in plain language.</p>
+      <p class="lede">A school leaver, a graduate and a working professional face different decisions. Choose the one closest to you and see where we’d begin.</p>
     </div>
-
-    <div class="ask">
-      <div class="ask-tabs" role="tablist" aria-label="Common planning questions" id="ask-tabs"></div>
-      <div class="ask-panels" id="ask-panels"></div>
+    <div class="paths" id="paths-ui">
+      <div class="seg" role="tablist" aria-label="Your starting point" id="path-tabs"><span class="seg-ink" aria-hidden="true"></span></div>
+      <div class="path-panel" id="path-panel" role="tabpanel" tabindex="0"></div>
     </div>
   </div>
 </section>
 
-<!-- ============ Destination explorer ============ -->
-<section class="section section-inset" id="explore" aria-labelledby="explore-title">
+<!-- ============ How it works ============ -->
+<section class="section" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-head split">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">From first question to first week, <span class="accent">in four clear steps.</span></h2>
+      </div>
+      <p class="lede">You always know what comes next and what you’ll have in hand at the end of each step.</p>
+    </div>
+    <div class="how">
+      <svg class="how-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 4, 200 36, 330 20 S 540 4, 660 20 S 880 36, 1000 20"/></svg>
+      <ol class="how-steps" id="how-steps" role="list"></ol>
+    </div>
+    <div class="how-foot">
+      <p>Starting nine to twelve months before your intake gives you time to compare, apply and prepare without rushing.</p>
+      <a class="button" href="#book">Book a consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Compare destinations ============ -->
+<section class="section section-inset" id="compare" aria-labelledby="compare-title">
   <div class="wrap">
     <div class="section-head split">
       <div>
         <p class="eyebrow">Destinations</p>
-        <h2 id="explore-title">Five places. <span class="accent">One question each.</span></h2>
+        <h2 id="compare-title">Compare destinations <span class="accent">side by side.</span></h2>
       </div>
-      <p class="lede">A country is more than a ranking. Each destination below comes with the question we’d ask first if you were sitting across the table from us.</p>
+      <p class="lede">Pick any two. See how course length, intakes and cities differ, then open the official visa guidance for each.</p>
     </div>
-    <div class="dest-list" id="dest-list"></div>
-    <figure class="dest-preview" id="dest-preview" aria-hidden="true"><img alt="" width="828" height="462"></figure>
+    <div class="cmp-pick" id="cmp-pick" role="group" aria-label="Choose two destinations to compare"></div>
+    <p class="sr-only" id="cmp-status" aria-live="polite"></p>
+    <div class="cmp" id="cmp"></div>
+    <p class="note cmp-note">Typical patterns only. Each course sets its own length, intake dates and entry criteria, so confirm them with the provider.</p>
   </div>
 </section>
 
-<!-- ============ Application journey ============ -->
-<section class="section" id="journey" aria-labelledby="journey-title">
+<!-- ============ Costs ============ -->
+<section class="section" id="costs" aria-labelledby="costs-title">
   <div class="wrap">
     <div class="section-head split">
       <div>
-        <p class="eyebrow">Your journey</p>
-        <h2 id="journey-title">Your study plans, <span class="accent">one step at a time.</span></h2>
+        <p class="eyebrow">Costs and planning</p>
+        <h2 id="costs-title">See the full first year <span class="accent">in rupees.</span></h2>
       </div>
-      <p class="lede">From your first question to your first week on campus. Scroll, drag or tap through the six stages and open the tool that helps with each one.</p>
-    </div>
-    <div class="journey-track" id="journey-track">
-      <div class="journey-story" id="journey-story">
-        <div class="journey-scenes" aria-hidden="true">
-          <img class="current" width="828" height="462" src="assets/cm-nz-2.webp" alt="" loading="lazy">
-          <img class="journey-library" width="768" height="1024" src="assets/cm-library.webp" alt="" loading="lazy">
-          <img width="828" height="462" src="assets/cm-nz-1.webp" alt="" loading="lazy">
-          <img class="journey-notebook" width="768" height="1024" src="assets/cm-study.webp" alt="" loading="lazy">
-          <img class="journey-arrival" width="1672" height="941" src="assets/cm-arrival.webp" alt="" loading="lazy">
-          <img width="828" height="462" src="assets/cm-au-1.webp" alt="" loading="lazy">
-        </div>
-        <div class="journey-navigation">
-          <div class="journey-chapters" role="group" aria-label="Choose an application stage" id="journey-steps"></div>
-          <div class="journey-ruler">
-            <input type="range" id="journey-scrubber" min="0" max="5" step="0.01" value="0" aria-label="Browse the study journey">
-          </div>
-        </div>
-        <div class="journey-detail" id="journey-detail" aria-live="polite" aria-atomic="true"></div>
-        <div class="journey-controls">
-          <span id="journey-position">Step 1 of 6</span>
-          <div class="journey-pager" role="group" aria-label="Browse application stages">
-            <button class="button button-glass" id="journey-prev" type="button">Previous</button>
-            <button class="button button-glass" id="journey-next" type="button">Next step</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Planning tools ============ -->
-<section class="section" id="tools" aria-labelledby="tools-title">
-  <div class="wrap">
-    <div class="section-head split">
-      <div>
-        <p class="eyebrow">Planning tools</p>
-        <h2 id="tools-title">Turn your shortlist <span class="accent">into a plan.</span></h2>
-      </div>
-      <p class="lede">Six free tools that work in your browser. Nothing you type leaves this device unless you save it and choose to share it.</p>
+      <p class="lede">Tuition is only one line of the budget. Add rent, travel and one-off costs at the rate your bank gives you. Everything you type stays on this device.</p>
     </div>
 
     <div class="bento">
@@ -270,7 +286,7 @@
           <span class="symbol" id="quick-icon"></span>
           <div>
             <h3 id="quick-title">Quick first-year estimate</h3>
-            <p>Type the figures from your offer letter and your own research. Watch the total build in rupees.</p>
+            <p>Use the figures from your offer letter and your own research.</p>
           </div>
         </div>
         <form class="quick" id="quick" novalidate>
@@ -300,107 +316,96 @@
           <button class="button" type="button" data-tool="budget">Open the full estimator</button>
         </div>
       </article>
-      <div class="bento-tools" id="toolcards"></div>
+      <div class="tools-side">
+        <h3 class="tools-title">More free planning tools</h3>
+        <div class="bento-tools" id="toolcards"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ Campus life ============ -->
-<section class="section section-inset" id="campus" aria-labelledby="campus-title">
+<!-- ============ Student stories (shown only when real stories are added in app.js) ============ -->
+<section class="section section-inset" id="stories" aria-labelledby="stories-title" hidden>
   <div class="wrap">
     <div class="section-head split">
       <div>
-        <p class="eyebrow">Campus life</p>
-        <h2 id="campus-title">Life beyond <span class="accent">the lecture hall.</span></h2>
+        <p class="eyebrow">Student stories</p>
+        <h2 id="stories-title">In their <span class="accent">own words.</span></h2>
       </div>
-      <p class="lede">The course gets you there. The everyday decides how it feels. Move through an ordinary day and notice the questions worth asking before you choose.</p>
+      <p class="lede">Students and families we’ve worked with, sharing what helped.</p>
     </div>
-
-    <div class="day" id="day">
-      <div class="day-media" aria-hidden="true" id="day-media"></div>
-      <div class="day-copy">
-        <div class="day-panels" id="day-panels" aria-live="polite"></div>
-        <div class="day-route">
-          <div class="day-stops" role="group" aria-label="Choose a time of day" id="day-stops"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="gallery-head">
-      <h3>Picture yourself there</h3>
-      <div class="filters" id="galleryfilters" role="group" aria-label="Filter campus images"></div>
-    </div>
-    <p class="sr-only" id="gallery-status" role="status"></p>
-    <div class="gallery" id="gallery"></div>
+    <div class="stories" id="story-list"></div>
   </div>
 </section>
 
-<!-- ============ How we advise ============ -->
-<section class="section" id="approach" aria-labelledby="approach-title">
-  <div class="wrap">
-    <div class="section-head split">
-      <div>
-        <p class="eyebrow">How we advise</p>
-        <h2 id="approach-title">Advice that <span class="accent">puts you first.</span></h2>
+<!-- ============ For parents ============ -->
+<section class="section section-inset" id="parents" aria-labelledby="parents-title">
+  <div class="wrap parents">
+    <figure class="parents-art">
+      <img src="assets/cm-library.webp" width="768" height="1024" loading="lazy" decoding="async" alt="A student in a red jumper reading a book in a quiet library corner">
+      <figcaption><span class="pa-dot" aria-hidden="true"></span>One plan, shared by the whole family.</figcaption>
+    </figure>
+    <div class="parents-copy">
+      <p class="eyebrow">For parents and guardians</p>
+      <h2 id="parents-title">The answers you need <span class="accent">before you say yes.</span></h2>
+      <p class="lede">Most study abroad decisions are family decisions. Parents and guardians see the same numbers, the same sources and the same plan as the student.</p>
+      <div class="concerns" id="concerns"></div>
+      <div class="actions">
+        <a class="button" href="#book" data-parent>Book a family consultation</a>
+        <a class="button button-quiet" href="#faq">Read common questions</a>
       </div>
-      <p class="lede">A study abroad decision affects your family, your finances and the next few years of your life. These four habits shape every conversation we have.</p>
-    </div>
-    <div class="approach">
-      <figure class="approach-art">
-        <img src="assets/art-arrival.jpg" width="1672" height="941" alt="A student holding a notebook looks up at a university archway" loading="lazy">
-      </figure>
-      <ol class="steps" id="route-list">
-        <li class="step" data-spot>
-          <h3>Course first, country second</h3>
-          <p>We start with what you want to learn and what you want to do afterwards. The right destination usually follows.</p>
-        </li>
-        <li class="step" data-spot>
-          <h3>The full cost, in rupees</h3>
-          <p>Tuition is one line of a longer budget. We count rent, travel, insurance and your first weeks too.</p>
-        </li>
-        <li class="step" data-spot>
-          <h3>Official sources, always linked</h3>
-          <p>Visa and entry rules change. We point you to the government and university pages that hold the current rules.</p>
-        </li>
-        <li class="step" data-spot>
-          <h3>A plan that stays yours</h3>
-          <p>You leave with a written summary of your shortlist, timeline and open questions, ready to share with family.</p>
-        </li>
-      </ol>
     </div>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="section section-inset" id="faq" aria-labelledby="faq-title">
+<section class="section" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq">
     <div class="faq-intro">
       <p class="eyebrow">Questions</p>
-      <h2 id="faq-title">What students <span class="accent">ask us most.</span></h2>
-      <p class="lede">Straight answers to the questions we hear every week. Where the rules belong to a government or a university, we say so.</p>
-      <button class="button button-quiet" type="button" data-tool="consult">Ask your own question</button>
+      <h2 id="faq-title">What families <span class="accent">ask us first.</span></h2>
+      <p class="lede">Straight answers to common questions. Where the rules belong to a government or a university, we say so and link to them.</p>
+      <a class="button button-quiet" href="#book">Ask us your question</a>
     </div>
     <div class="faq-list" id="faq-list"></div>
   </div>
 </section>
 
-<!-- ============ Call to action ============ -->
-<section class="section" id="contact" aria-labelledby="contact-title">
+<!-- ============ Book a consultation ============ -->
+<section class="section book-section" id="book" aria-labelledby="book-title">
   <div class="wrap">
-    <div class="cta">
-      <svg class="cta-routes" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path d="M-20 320 C 220 300, 260 120, 480 140 S 800 330, 1000 190 S 1180 60, 1240 80"/>
-        <path d="M-20 120 C 180 170, 340 330, 600 280 S 900 90, 1240 220"/>
-        <circle cx="480" cy="140" r="5"/><circle cx="1000" cy="190" r="5"/><circle cx="600" cy="280" r="5"/>
+    <div class="book">
+      <svg class="book-routes" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-20 470 C 200 430, 260 220, 470 240 S 760 470, 960 300 S 1160 120, 1240 140"/>
+        <path d="M-20 160 C 160 210, 320 420, 560 380 S 880 160, 1240 300"/>
+        <circle cx="470" cy="240" r="5"/><circle cx="960" cy="300" r="5"/><circle cx="560" cy="380" r="5"/>
       </svg>
-      <div class="cta-copy">
-        <p class="eyebrow">Your next chapter</p>
-        <h2 id="contact-title">Bring your questions. Leave with a plan.</h2>
-        <p>Note your shortlist, your target intake and the questions keeping you up at night. We’ll turn them into a summary you can bring to your first conversation.</p>
+      <div class="book-copy">
+        <p class="eyebrow">Book a consultation</p>
+        <h2 id="book-title">Let’s plan your next step, together.</h2>
+        <p class="book-lede">Tell us a little about your plans. It takes under a minute, and you can bring your family to the conversation.</p>
+        <ol class="next-steps" role="list">
+          <li><b>1</b><div><strong>Share your plans</strong><span>Destination, study level and when you hope to start.</span></div></li>
+          <li><b>2</b><div><strong>We arrange a time</strong><span>A conversation about your goals, results, budget and timing.</span></div></li>
+          <li><b>3</b><div><strong>Leave with a written plan</strong><span>Your shortlist, timeline and next steps, ready to share.</span></div></li>
+        </ol>
       </div>
-      <div class="cta-actions">
-        <button class="button button-lime" type="button" data-tool="consult">Prepare my consultation</button>
-        <button class="button button-glass" type="button" data-tool="checklist">Open the document checklist</button>
+      <div class="book-card">
+        <form class="book-form" id="book-form" novalidate>
+          <h3>Request a consultation</h3>
+          <div class="formgrid">
+            <label class="field field-wide">Full name<input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+            <label class="field field-wide">Phone or WhatsApp number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="24" placeholder="07X XXX XXXX"></label>
+            <label class="field">Destination<select name="destination" id="book-destination"></select></label>
+            <label class="field">Study level<select name="level" id="book-level"></select></label>
+            <label class="field field-wide">When do you hope to start?<select name="start" id="book-start"></select></label>
+            <label class="check field-wide"><input type="checkbox" name="parent" id="book-parent"> I’m a parent or guardian</label>
+          </div>
+          <p class="form-error" id="book-error" role="alert" hidden></p>
+          <button class="button button-block" type="submit">Request my consultation</button>
+          <p class="form-note">By sending this, you agree to be contacted about your consultation.</p>
+        </form>
+        <div class="book-done" id="book-done" hidden tabindex="-1"></div>
       </div>
     </div>
   </div>
@@ -410,15 +415,20 @@
 <div id="countrypage" class="page hide"><div class="wrap" id="countrycontent"></div></div>
 </main>
 
+<div class="sticky-cta" id="sticky-cta">
+  <a class="button button-quiet" href="#costs">Estimate costs</a>
+  <a class="button" href="#book">Book a consultation</a>
+</div>
+
 <footer class="footer">
   <div class="wrap">
     <div class="footgrid">
       <div class="foot-brand">
         <a class="wordmark" href="#home" aria-label="edventure home">edventure</a>
-        <p>Study abroad planning for students in Sri Lanka. Course first, full costs, official sources.</p>
+        <p>Honest study abroad advice for students and families in Sri Lanka. Course first, full costs, official sources.</p>
       </div>
       <nav class="footer-nav" aria-label="Study destinations"><h2>Destinations</h2><a href="#country/uk">United Kingdom</a><a href="#country/au">Australia</a><a href="#country/nz">New Zealand</a><a href="#country/ca">Canada</a><a href="#europe">Europe</a></nav>
-      <nav class="footer-nav" aria-label="Planning resources"><h2>Plan</h2><a href="#start">Start here</a><a href="#journey">Your journey</a><a href="#tools">Planning tools</a><a href="#campus">Campus life</a><a href="#faq">Questions</a></nav>
+      <nav class="footer-nav" aria-label="Planning resources"><h2>Plan</h2><a href="#how">How it works</a><a href="#compare">Compare destinations</a><a href="#costs">Costs and tools</a><a href="#parents">For parents</a><a href="#faq">FAQ</a><a href="#book">Book a consultation</a></nav>
     </div>
     <div class="footer-meta">
       <span>Edventure (PVT) Ltd · Sri Lanka</span>
@@ -430,7 +440,7 @@
 
 <template id="europe-guide">
   <section class="subhero">
-    <img width="2752" height="1536" alt="A European university district beside a canal at dusk" decoding="async">
+    <img width="2048" height="1143" alt="A European university district beside a canal at dusk" decoding="async">
     <div>
       <p class="eyebrow">Europe</p>
       <h1>Study across Europe.</h1>
@@ -440,7 +450,7 @@
   </section>
   <div class="subnav">
     <a class="pill" href="#destination-europe">← Back to the Europe scene</a>
-    <a class="pill" href="#explore">All destinations</a>
+    <a class="pill" href="#compare">Compare destinations</a>
   </div>
   <section class="section" id="europe-plan" aria-labelledby="europe-plan-title">
     <div class="section-head split">

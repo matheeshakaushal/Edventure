@@ -19,7 +19,19 @@ Static site, no build step: `index.html`, `styles.css`, `app.js` (sections, tool
 - Content photos use the two brand styles: Lime Fusion (`assets/lf-*`) and Crimson × Midnight (`assets/cm-*`).
 - Make no claims about admissions, scholarships, partners, results or fees that are not verified. Visa and work-rights content links to official government pages.
 - Do not label or describe any image as AI-generated, in the site or in the docs.
+- Never invent testimonials, statistics or ratings. The stories section in `app.js` stays empty until real, consented stories are supplied.
+
+## Booking form
+
+The consultation form posts nowhere until `CONTACT` in `app.js` has an `endpoint`, `whatsapp` number or `email`. Until then it shows a summary and says nothing was sent. Keep that honesty if you change it.
 
 ## Hero performance
 
-The hero must stay smooth when scenes switch. Animate only `transform` and `opacity`, never put `backdrop-filter` or `filter: drop-shadow` over moving hero layers, and change accessibility attributes only when the active scene changes, not every frame.
+The hero must stay smooth when scenes switch.
+
+- `parallax.js` runs in three modes: compositor (CSS scroll-driven animations, keyframes generated in script), script fallback (spring engine) and static (reduced motion). Test all three after any change.
+- Animate only `transform` and `opacity`. Never put `backdrop-filter` or `filter` over moving hero layers.
+- Keep three layers per scene (landscape with its grade painted inside, title, students) and the single shared `.stage-shade`. Do not add per-scene full-screen layers.
+- Keep hero images at 2,048 px wide or less.
+- Change accessibility attributes only when the active scene changes, not every frame.
+- Anywhere on the page, avoid infinite animations of properties other than `transform` and `opacity`. They repaint every frame and slow the hero.
