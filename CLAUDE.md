@@ -11,7 +11,7 @@ Static site, no build step: `index.html`, `styles.css`, `app.js` (sections, tool
 
 ## Brand rules (edventure Brand Guidelines 2.0)
 
-- Always write the name in lowercase: "edventure".
+- Always write the brand name in lowercase: "edventure". The one exception is the legal company name, written exactly "Edventure (PVT) Ltd" (footer).
 - Colours: Crimson #E7474B, Lime #B8D856, Slate #252B31. Put white text on Deep Red #C92F3C, never on Crimson.
 - Type: Sora 600–700 for headings, DM Sans for body.
 - Meet WCAG 2.2 AA contrast and keyboard access. Respect `prefers-reduced-motion`.

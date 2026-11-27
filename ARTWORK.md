@@ -1,4 +1,4 @@
-# Eduventors artwork
+# edventure artwork
 
 Campus and student imagery is illustrative.
 

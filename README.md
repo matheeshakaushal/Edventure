@@ -35,5 +35,5 @@ Open `index.html` in a desktop browser, or serve the folder as a static site (fo
 
 - Copy makes no claims about admissions, scholarships, partners, outcomes or fees. Visa and work-rights content points to official government pages.
 - No official logo master was supplied, so the name is set as text in Sora.
-- The footer keeps the legal line "Eduventors (Pvt) Ltd · Sri Lanka". Change it if the operating entity differs.
+- The footer legal line reads "Edventure (PVT) Ltd · Sri Lanka". The company name keeps its capitals, and the brand name elsewhere stays lowercase.
 - The quick estimate uses only the figures and exchange rate the visitor enters. Nothing is stored or sent.
