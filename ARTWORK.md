@@ -69,7 +69,15 @@ Content images were colour graded to match the two photography styles in the edv
 - Crimson × Midnight (`cm-*.webp`): evening and focused-study scenes. Midnight Slate shadows, cooled mid-tones, directional light from the upper left and a soft vignette, with crimson details kept at full colour. Used in the application journey and evening campus moments.
 - Hero landscapes also have 1600 px versions (`scene-*-1600w.webp`) for faster decoding.
 
-## v1.10 student story photos
+## v1.10 stories backgrounds and student story photos
+
+| Slot | Supplied | Web files |
+|---|---|---|
+| `stories-light` (new, Lime Fusion) | 1672 × 941, WebP | `bg/stories-light.webp` (98 KB), `bg/stories-light-960w.webp` |
+| `stories-dark` (new, Crimson × Midnight) | 1672 × 941, WebP | `bg/stories-dark.webp` (87 KB), `bg/stories-dark-960w.webp` |
+
+Checked at 100%: no lettering on the map, tag or notebook and no corner marks. The thread runs north to south across a map of Sri Lanka. No people.
+
 
 - Each story can carry the student's own photo: a head-and-shoulders cut-out, transparent WebP, about 800 × 1000 px (4:5), in `assets/stories/`. Real students only, with permission; no generated faces. Brief and background-removal prompt: `docs/image-prompts.md` §7b.
 

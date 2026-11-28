@@ -660,6 +660,14 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .story-filter .pill{padding-inline:16px 10px}
 .story-count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:var(--r-ctl);background:var(--inset);font-size:.76rem;font-weight:700;color:var(--muted)}
 .pill[aria-pressed=true] .story-count{background:color-mix(in srgb,var(--page) 20%,transparent);color:var(--page)}
+/* Background (v1.10): a still life of the journey (a map of Sri Lanka with a crimson thread between pins, tea and a
+   notebook) at the top right, fading into the section colour. The heading, lede and sample note sit on the calm
+   left; the filter pills and the story panel are cards, so they may overlap the photo's lower, faded edge. */
+.stories-head{max-width:min(560px,44%)}
+.stories-head .lede{margin:14px 0 0}
+.stories{position:relative;z-index:1}
+.stories-bleed{--bleed-w:62vw;--solid:4%;--ft:14%;--fb:42%;--pos:60% 42%;bottom:auto;height:min(100%,calc(var(--pad) + clamp(360px,31vw,470px)))}
+@media (min-width:961px){.story-sample-note{max-width:min(520px,44%)}}
 /* Sample stories (preview only): a plain note above the stage and a tag on each story say so. */
 .story-sample-note{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.86rem;font-weight:500;color:var(--muted)}
 .story-sample-note span{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-strong)}
@@ -1017,16 +1025,20 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .nav-shell{padding-left:18px}
   .section-head.split,.bento,.parents,.faq,.book,.visa-guide{grid-template-columns:minmax(0,1fr)}
   /* Backgrounds become full-width bands in the flow, fading top and bottom, with content overlapping them */
-  .why-bleed,.paths-bleed,.parents-bleed{
+  .why-bleed,.paths-bleed,.parents-bleed,.stories-bleed{
     --ft:22%;--fb:34%;position:relative;z-index:0;top:auto;bottom:auto;left:auto;right:auto;width:auto;
     height:var(--band);margin-inline:calc(50% - 50vw);
   }
-  :is(.why-bleed,.paths-bleed,.parents-bleed)::after{background:
+  :is(.why-bleed,.paths-bleed,.parents-bleed,.stories-bleed)::after{background:
     linear-gradient(180deg,var(--b0),var(--b2) calc(var(--ft) * .35),var(--b4) calc(var(--ft) * .7),var(--b5) var(--ft)),
     linear-gradient(0deg,var(--b0),var(--b2) calc(var(--fb) * .35),var(--b4) calc(var(--fb) * .7),var(--b5) var(--fb))}
   .why-copy{min-height:0}
   #why,#paths,#parents{--band:max(170px,var(--bh))}
   .why-bleed{margin-top:4px;margin-bottom:calc(var(--band) * -.38)}
+  /* Student stories: a band under the heading; the filter pills (cards) overlap its faded lower edge. */
+  #stories{--band:clamp(220px,52vw,360px)}
+  .stories-head{max-width:none}
+  .stories-bleed{--pos:72% 55%;margin-top:4px;margin-bottom:calc(var(--band) * -.2)}
   .promises{z-index:1;margin-top:0}
   .paths-bleed{margin-top:-4px;margin-bottom:calc(var(--band) * -.22)}
   .path-panel{z-index:1;max-width:none}

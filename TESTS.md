@@ -8,6 +8,7 @@ Checked in headless Chrome at 1440 × 900 and 390 × 844 (light and dark), plus 
 - How it works: the four "You leave with" boxes measure 86 px tall and share one width and top at 1440 and 1024 px (four and two columns); on a 390 px phone all four are 86 × 298 px. The route still runs through the four node centres.
 - Starting point: the curved route runs exactly from the first node's centre to the third's (1440 px: 159 to 659 px, nodes at 159, 409 and 659 px, all on one line) and draws in on each tab switch; pointing at a decision fills its node in both themes. On phones the route runs down the left and stops at the last node (How it works too).
 - 23-size sweep: no sideways scrolling at any size (the filter pills scroll inside their own strip), no clipped text, no control under 24 px, no text under 12 px.
+- Stories background: `stories-light` in light mode and `stories-dark` in dark mode (960 px copies at 1× on desktop and phones), each fading in once loaded, at 1440, 1280, 1024, 768 and 390 px. Worst-case contrast of the text on the section (eyebrow, heading, lede, sample note, story list), measured pixel by pixel on screenshots with the text hidden: light 5.26:1 (sample note, 1440), 5.30 to 5.50:1 elsewhere; dark 8.83:1 or more.
 - Hero compositor, script-fallback and static modes pass; whole page, a country page, the Europe guide and all six tools on desktop, phone and dark show no console errors; `node test-logic.js` passes all 11 logic tests; the preview builds.
 
 # edventure v1.9 verification

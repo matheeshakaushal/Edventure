@@ -45,6 +45,8 @@ On phones, a call-to-action bar appears after the hero and hides near the bookin
 
 **Starting point uses the How it works route.** The three decisions in each tab now sit on the same curved dashed route as How it works, with numbered nodes (01, 02, 03) that fill when you point at a decision, and the route draws itself in each time you switch tab. On phones the route runs down the left, as in How it works, and both routes now stop at the last node.
 
+**Student stories background.** The owner's two new photos are in: `stories-light` (daylight) and `stories-dark` (blue hour), a still life of a map of Sri Lanka with a crimson thread between brass pins, tea and a notebook. On desktop the photo sits at the top right and fades into the section; the heading and intro moved to the calm left, and the cards overlap its faded lower edge. On phones it is a band under the heading.
+
 **How it works boxes.** The four "You leave with" boxes are now exactly the same size and start level with each other, at every screen size.
 
 ## v1.9 changes

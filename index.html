@@ -359,14 +359,19 @@
 </section>
 
 <!-- ============ Student stories: real stories only, shared with the student's permission (see `stories` in app.js) ============ -->
-<section class="section section-inset" id="stories" aria-labelledby="stories-title">
+<section class="section section-inset has-bleed" id="stories" aria-labelledby="stories-title">
   <div class="wrap">
-    <div class="section-head split">
+    <div class="section-head stories-head">
       <div>
         <p class="eyebrow">Student stories</p>
         <h2 id="stories-title">In their <span class="accent">own words.</span></h2>
       </div>
       <p class="lede" id="stories-lede">This is where students we’ve advised will share their experience: only with their permission, and only in their own words.</p>
+    </div>
+    <div class="bleed bleed-right stories-bleed" aria-hidden="true">
+      <div class="bleed-media"><div class="bleed-layer" data-depth="1">
+        <picture><source data-dark media="not all" srcset="assets/bg/stories-dark-960w.webp 960w, assets/bg/stories-dark.webp 1672w" sizes="(max-width:960px) 100vw, 62vw"><img src="assets/bg/stories-light.webp" srcset="assets/bg/stories-light-960w.webp 960w, assets/bg/stories-light.webp 1672w" sizes="(max-width:960px) 100vw, 62vw" width="1672" height="941" alt="" loading="lazy" decoding="async"></picture>
+      </div></div>
     </div>
     <div class="stories" id="stories-ui"></div>
     <p class="sr-only" id="story-status" aria-live="polite"></p>

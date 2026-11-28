@@ -430,7 +430,7 @@ frame stay soft and low in detail. No hard shadows across the left half.
 ```
 Detail pass for a scene without people: *"Keep the composition, light and colours exactly the same. Re-render at the highest level of photographic detail: stone grain and mortar lines, brick texture, slate roof tiles, leaded window panes, ironwork, moss, individual cobbles, water ripples and leaf veins. Natural and crisp, not sharpened: no halos, nothing new. Keep the left half soft and pale."*
 
-**stories-light** (LF, 16:9). Added v1.9. Student stories sits behind real students' own words, so this photo has **no people and no hands**: a face here would read as one of the students. The journey is told with objects instead: a map with a crimson thread between pins. Use the full Lime Fusion prompt with this scene; the skin and hair lines in MICRO-DETAIL do not apply, so replace that paragraph with the one below.
+**stories-light** (LF, 16:9). Added v1.9; supplied and installed in v1.10. Student stories sits behind real students' own words, so this photo has **no people and no hands**: a face here would read as one of the students. The journey is told with objects instead: a map with a crimson thread between pins. Use the full Lime Fusion prompt with this scene; the skin and hair lines in MICRO-DETAIL do not apply, so replace that paragraph with the one below.
 ```text
 SCENE: A quiet still life on a pale oak table beside a tall window in a bright Colombo
 home, late morning. Everything of interest sits in the right half of the frame: a folded
