@@ -1,477 +1,529 @@
-# edventure image prompt pack
+# edventure image prompt pack (Edition 2: ultra quality)
 
-Prompts for creating every photograph the website uses, in ChatGPT (image generation) or Nano Banana (Gemini image). Each prompt follows edventure Brand Guidelines 2.0 and the two brand photo styles, and is written for natural, high-resolution photographs with fine detail.
+Copy-ready prompts for every photograph the website can replace, for **Gemini** (Nano Banana Pro) and **ChatGPT**. They follow edventure Brand Guidelines 2.0, the two brand photo styles and the website's people scale. They are written for the highest image quality the tools can give, with micro-detail that holds up at a 100% and 200% crop.
 
-**How the prompts are built.** Every image is three blocks pasted together, in this order:
+**What's new in Edition 2**
 
-1. **Master block**: camera, light, skin, fabric and texture rules. The same for every image. ([§3](#3-master-block))
-2. **Style block**: *Lime Fusion* (daylight) or *Crimson × Midnight* (evening). ([§4](#4-style-blocks))
-3. **Slot block**: the scene, the cast, where the subject sits and where the image must stay calm so it can fade into the page. ([§7–§10](#7-section-backgrounds-assetsbg))
+- One complete prompt per style ([§5](#5-the-prompts)). Paste it and replace one line with the scene for your slot.
+- People scale: every scene says how large a head should be in the frame, so new photos match the hero portraits ([§3](#3-people-scale)).
+- A quality workflow with ready follow-up prompts: detail pass, fixes, 4K pass ([§8](#8-quality-workflow)).
+- Tool settings that actually raise resolution, and what prompt words can and cannot do ([§2](#2-tool-settings-for-top-quality)).
 
-Then add the **Avoid list** ([§5](#5-avoid-list)) and the aspect ratio.
+The hero landscapes and student cut-outs are **fixed** (owner decision, v1.5) and are not in this pack. Their old briefs are kept as a record in the appendix.
 
 ---
 
 ## Contents
 
 1. [Quick start](#1-quick-start)
-2. [Brand look in one page](#2-brand-look-in-one-page)
-3. [Master block](#3-master-block)
-4. [Style blocks](#4-style-blocks)
-5. [Avoid list](#5-avoid-list)
-6. [Cast and wardrobe](#6-cast-and-wardrobe)
-7. [Section backgrounds (`assets/bg/`)](#7-section-backgrounds-assetsbg)
-8. [Hero landscapes](#8-hero-landscapes)
-9. [Hero student cut-outs](#9-hero-student-cut-outs)
-10. [Destination gallery (Lime Fusion)](#10-destination-gallery-lime-fusion)
-11. [Fixing and refining a result](#11-fixing-and-refining-a-result)
-12. [Review checklist](#12-review-checklist)
-13. [Export and replace](#13-export-and-replace)
-14. [Using the images responsibly](#14-using-the-images-responsibly)
+2. [Tool settings for top quality](#2-tool-settings-for-top-quality)
+3. [People scale](#3-people-scale)
+4. [Brand look in one page](#4-brand-look-in-one-page)
+5. [The prompts](#5-the-prompts)
+6. [Scenes: section backgrounds](#6-scenes-section-backgrounds)
+7. [Scenes: destination gallery](#7-scenes-destination-gallery)
+8. [Quality workflow](#8-quality-workflow)
+9. [Fixes](#9-fixes)
+10. [Review checklist](#10-review-checklist)
+11. [Export and replace](#11-export-and-replace)
+12. [Using the images responsibly](#12-using-the-images-responsibly)
+13. [Appendix: hero briefs (record only)](#13-appendix-hero-briefs-record-only)
 
 ---
 
 ## 1. Quick start
 
-1. Pick the slot you want to replace from the tables in §7–§10.
-2. Copy the **Master block**, the slot's **Style block** and the **Slot block** into one prompt. Add the **Avoid list** at the end.
-3. Ask for the slot's aspect ratio and the highest resolution the tool offers.
-4. Generate four to eight variations. Keep the most natural one, not the most dramatic one.
-5. Fix small faults with an edit pass (§11), then check it against §12.
-6. Export at the slot's size and file name (§13) and save it over the old file. The website picks it up with no code change.
-
-**ChatGPT.** Write in plain sentences, starting with “Create a photograph:”. Put the Avoid list after “Avoid:”. Say the aspect ratio in words (“landscape, 3:2”). For a cut-out, ask for a transparent background.
-
-**Nano Banana.** Same text. Set the aspect ratio in the tool where you can. To keep a set consistent, upload one approved image from the same set as a reference and add: *“Match the colour grade, light direction and lens look of the reference image. Do not copy its people or layout.”*
-
-**Resolution.** Choose the largest output the tool allows. If the file is smaller than the slot size, enlarge it with a dedicated photo upscaler (not a browser resize) before export, and check faces and hands again at 100 % afterwards.
+1. Pick the slot you want to replace ([§6](#6-scenes-section-backgrounds) or [§7](#7-scenes-destination-gallery)). Note its style, ratio and head size.
+2. Copy the **Lime Fusion** or **Crimson × Midnight** prompt ([§5](#5-the-prompts)). Replace the `SCENE:` line with the slot's scene, and set the ratio on the last line.
+3. In Gemini, choose the Pro image model, the slot's aspect ratio and **4K** ([§2](#2-tool-settings-for-top-quality)). Attach the reference images listed in [§5](#5-the-prompts).
+4. Generate four to eight versions. Keep the most natural one, not the most dramatic one.
+5. Run the quality workflow ([§8](#8-quality-workflow)): detail pass, fixes, 4K pass.
+6. Check it at 100% and 200% against [§10](#10-review-checklist).
+7. Save the master and a site copy ([§11](#11-export-and-replace)), then ask Claude Code to import it.
 
 ---
 
-## 2. Brand look in one page
+## 2. Tool settings for top quality
+
+**Prompt words do not add pixels.** "8K", "ultra HD" or "high resolution" in a prompt can make a result look crisper, but the number of pixels is set by the tool's size setting. The prompt controls detail and realism; the setting controls resolution. Use both.
+
+**Gemini (recommended for final images).** Use the Pro image model (Nano Banana Pro, built on Gemini 3 Pro Image) in the Gemini app or Google AI Studio.
+
+- Set the output to **4K** where offered (about 4096 px on the long side), or 2K if 4K is not available on your plan.
+- Set the aspect ratio in the tool (3:2, 4:3 or 16:9 for the slots in this pack) as well as in the prompt.
+- Attach references: the brand guide pages for the style, and for a set, an approved image from the same set ([§5](#5-the-prompts)).
+
+**ChatGPT (good for drafts and refining).** The ChatGPT app makes images of about 1.5 megapixels (about 1536 × 1024 in 3:2), which is below the size the website needs for a sharp result on large screens.
+
+- Use it to explore scenes and compositions, and for edit passes.
+- For the final image, take the approved draft to Gemini Pro and run the 4K pass ([§8](#8-quality-workflow), step 5).
+- With API access, OpenAI's image API offers sizes up to 3840 × 2160.
+
+**Always check the file.** After downloading, check the pixel size (on a Mac: Get Info; on Windows: Properties, Details). Aim for **at least 2400 px wide** for backgrounds and **1920 px wide** for gallery photos.
+
+**Avoid generic upscalers.** They paint invented texture onto skin and fabric. If a file is too small, use the 4K pass in Gemini Pro instead. If you must upscale, use the gentlest setting and recheck faces and hands at 100%.
+
+*Tool details checked in November 2026: [TechCrunch on Nano Banana Pro](https://techcrunch.com/2025/11/20/google-releases-nano-banana-pro-its-latest-image-generation-model), [Nano Banana Pro resolution tiers](https://docs.krea.ai/user-guide/features/nano-banana-pro.md), [OpenAI image sizes](https://developers.openai.com/api/docs/guides/image-prompting.md), [ChatGPT app resolution report](https://community.openai.com/t/image-generation-resolution-control-in-codex-chatgpt-app-web-broken-since-mid-june/1407532). These change often, so trust what the tool shows you.*
+
+---
+
+## 3. People scale
+
+The hero portraits are the standard for people size across the website (owner decision, v1.6). The site draws each section photo so a head comes out the same height as a head in the hero, about 160 px on a laptop and 64 px on a phone.
+
+That works best when a head (top of the hair to the chin) is **about 15 to 17% of the photo's height**:
+
+- **Larger heads** (close portraits) make the site draw the photo small, so it no longer fills its section.
+- **Smaller heads** (distant people) make the site draw it large, and the section's height caps it, so people end up smaller than in the hero.
+
+| Framing | Head as share of frame height | Use for |
+|---|---|---|
+| Three-quarter length (knees up), one person | 15-17% | Why edventure, Already working |
+| Thigh-up, two or three people | 16-18% | Starting point pairs and groups, gallery |
+| Seated group at a table, 35 mm | 14-16% | Graduate group, For parents, gallery tables |
+| Waist-up portrait | 22-28%: **too close** | Do not use for backgrounds |
+
+Every scene in [§6](#6-scenes-section-backgrounds) and [§7](#7-scenes-destination-gallery) already states its head size and framing. After replacing a photo, measure the head share and update `--head` for that section in `styles.css` ([§11](#11-export-and-replace)).
+
+---
+
+## 4. Brand look in one page
 
 | | Value | How it shows up in photos |
 |---|---|---|
 | Crimson | `#E7474B` (Deep Red `#C92F3C`) | One accent per frame: scarf, jumper, backpack, umbrella, notebook. Never a red cast over the whole image. |
-| Lime | `#B8D856` (light `#E4F68A`) | Fresh foliage, a lime notebook, sage or lime knitwear, green-gold bounce light in daylight images. |
+| Lime | `#B8D856` (light `#E4F68A`) | Fresh foliage, a lime notebook, sage or lime knitwear, green-gold bounce light in daylight. |
 | Slate | `#252B31` (midnight `#151D23`) | Dark jackets, shadows, evening skies, stone in shade. |
-| Page colours | Light `#FAFAF6`, light inset `#EFF2ED`, dark `#14181C`, dark inset `#1B2025` | The calm side of each background image should sit close to these tones so the fade is invisible. |
-| Motif | Route lines and nodes | Paths, walkways, bridges, rail lines and riverbanks that lead the eye. Never drawn into the photo. |
+| Page tones | Light page `#FAFAF6`, light inset `#EFF2ED`, dark page `#14181C`, dark inset `#1B2025` | Each background's calm side sits close to its section's tone, so the fade is invisible ([§6](#6-scenes-section-backgrounds) names the tone per slot). |
+| Motif | Route lines and nodes | Paths, walkways, bridges and riverbanks that lead the eye. Never drawn into the photo. |
 | Mood | Clear, honest, encouraging | Real campus life, families planning together, quiet confidence. Not luxury, not hype. |
 
-**Two photo styles**
+**Two photo styles** (brand guide pages 14-16)
 
-- **Lime Fusion (LF)**: daylight, fresh and optimistic. Used for the light theme and the destination galleries.
-- **Crimson × Midnight (CM)**: evening, calm and cinematic, with crimson as the only strong colour. Used for the dark theme and the booking section.
+- **Lime Fusion (LF):** daylight, fresh and optimistic, open shade or filtered sun. Used for light-theme backgrounds and the destination gallery.
+- **Crimson × Midnight (CM):** evening, calm and cinematic, one motivated warm key, crimson as the only strong colour. Used for dark-theme backgrounds and the booking section.
 
-**Which style goes where**
+**Cast and wardrobe.** Most visitors are Sri Lankan students and families.
 
-- `*-light` background slots: Lime Fusion.
-- `*-dark` background slots and `book`: Crimson × Midnight.
-- Gallery `lf-*`: Lime Fusion.
-- Hero landscapes: the destination's own light, as described per slot.
-
----
-
-## 3. Master block
-
-Paste this first, unchanged, for every image.
-
-```text
-Create a photograph. Editorial documentary photography of real life, captured on a
-full-frame mirrorless camera (Sony α7R V class, 61 MP) with a professional prime lens,
-processed from RAW with true-to-life colour. Ultra-high resolution with fine micro-detail
-that holds up at a 100% crop.
-
-People: natural, unretouched skin with visible pores, fine facial hair, slight unevenness
-of tone, natural under-eye texture and tiny imperfections. Individual flyaway hairs and
-real hair texture. Eyes with natural catchlights from the scene's light and a little
-asymmetry. Natural teeth, not bleached. Relaxed, anatomically correct hands with five
-fingers and natural nails. Genuine, mid-moment expressions: people talking, listening,
-laughing or thinking, not posing. Nobody looks into the lens unless the brief says so.
-
-Materials: real fabric texture (knit stitches, wool fibres, cotton creases, denim twill,
-slight pilling), worn edges on bags and books, paper grain, scuffed paving, weathered
-stone, glass with true reflections, leaves with veins and small blemishes.
-
-Light and optics: physically plausible light from one main direction with soft natural
-fill, true contact shadows, gentle subsurface glow on backlit ears and fingers. Optical
-depth of field with smooth, round bokeh; focus exactly on the nearest eye of the main
-subject. Mild natural lens vignetting, faint chromatic fringing only on very high-contrast
-edges, fine luminance grain like ISO 200-400. Level horizon, correct perspective,
-realistic scale between people and buildings.
-
-Content rules: no readable text, signage, logos, brand marks or university crests
-anywhere in the frame. No watermark, border or caption.
-```
-
-**Lens guide** (the slot blocks name one)
-
-| Use | Lens and settings |
-|---|---|
-| Environmental portrait, one or two people | 50 mm f/1.4 at f/2, 1/500 s |
-| Close, intimate single portrait | 85 mm f/1.4 at f/1.8 |
-| Small group with place visible | 35 mm f/1.4 at f/2.8 |
-| Landscape with landmark | 24-70 mm f/2.8 at 35-50 mm, f/8, tripod |
-| Evening scenes | Same lenses, wide open, ISO 800-1600, natural noise |
+- **People:** lead subjects are students aged 18 to 30 of Sri Lankan and wider South Asian heritage, with a natural mix of other international students. Parents in their 40s or 50s. Mix body types, hair textures and heights. Glasses, hijabs and everyday jewellery are welcome where natural.
+- **Clothing:** contemporary, modest, everyday campus clothes, layered for each destination's climate. Per frame: one lime or sage piece, at most one crimson piece, the rest neutral (cream, oat, denim, charcoal, navy, slate). No brand names or logos on clothes, bags, laptops or cups.
+- **Expressions:** thoughtful, curious, relieved, quietly confident, laughing with friends. No exaggerated poses.
+- **Across the set:** never reuse the same face in different slots.
 
 ---
 
-## 4. Style blocks
+## 5. The prompts
+
+Paste one of these as a single message. Replace the `SCENE:` line with your slot's scene from [§6](#6-scenes-section-backgrounds) or [§7](#7-scenes-destination-gallery), and set `RATIO` on the last line. Do not shorten the rest: each line adds detail.
+
+**References to attach (Gemini, or ChatGPT with uploads)**
+
+- Brand guide page 15 (Lime Fusion) or page 16 (Crimson × Midnight), as a style reference.
+- For a set (light and dark of the same slot, or the three Starting point tabs), the approved image from that set, so the grade and lens look match.
+- Add this sentence when you attach references: *"Use the attached images only as a reference for colour grade, light quality, lens look and realism. Do not copy their people, faces or layout."*
 
 ### Lime Fusion (daylight)
 
 ```text
-Style: Lime Fusion. Bright late-morning or early-afternoon daylight, clean and optimistic.
-Soft contrast with open, airy shadows and a gentle green-gold bounce from grass and trees.
-The palette leans towards fresh greens, sage and lime (#B8D856, #E4F68A) in foliage and
-one clothing accent, with one crimson accent (#E7474B) such as a scarf, jumper or notebook.
-Everything else is neutral: cream, oat, denim, charcoal slate (#252B31). Skin tones stay
-true and warm; whites are slightly warm (#FAFAF6), never blue. Natural, not saturated.
+Create a photograph for the edventure website, an honest study-abroad guide for students
+and families in Sri Lanka.
+
+SCENE: [paste the scene for your slot here]
+
+CAPTURE: Editorial documentary photograph of a real, unstaged moment. Shot on a Sony
+Alpha 1 II full-frame camera with a Sony G Master prime lens at the focal length and
+aperture named in the scene, from RAW, developed in a 16-bit workflow with true-to-life
+colour and exported in sRGB. Critically sharp at the focal plane, focus exactly on the
+nearest eye of the main subject, with natural optical fall-off and smooth, round bokeh.
+Native high resolution with real micro-detail that holds up at a 100% and 200% crop.
+
+MICRO-DETAIL: Real, unretouched skin with visible pores, fine vellus hair, subtle tone
+variation, natural under-eye texture and small natural marks. Individually defined
+eyelashes and eyebrow hairs, iris fibre detail, clear catchlights that match the light
+source. Hair with individual strands, flyaways and natural separation at the edges.
+Clothing with visible weave, knit stitches, wool fibres, seams, stitching, buttons and
+zips, and natural creases. Props with paper grain, page edges, worn corners, a matte
+laptop lid and ceramic glaze. Surroundings with stone grain and mortar lines, brick
+texture, bark, leaf veins, individual grass blades and true glass reflections.
+
+LIGHT AND COLOUR (Lime Fusion): Late-morning or early-afternoon daylight in open shade
+or filtered sun, with realistic sky fill and a gentle green-gold bounce from grass and
+leaves. One dominant light direction, soft natural fill, true contact shadows under feet
+and props, gentle subsurface glow on backlit ears and fingers. Fresh, believable greens
+and one lime or sage accent (#B8D856, #E4F68A); at most one crimson accent (#E7474B);
+everything else neutral: cream, oat, denim, charcoal slate (#252B31). Clean whites that
+keep their detail, slightly warm (#FAFAF6), never blue. True, warm skin tones.
+
+TONAL FINISH: Natural high dynamic range in a standard-dynamic-range image: highlight
+detail kept in sky, windows and white fabric, shadows lifted gently, natural midtone
+contrast, no clipping, no crushed blacks, fine organic grain like ISO 100-200.
+
+RULES: No readable text, signs, logos, brand marks, university names, crests or flags
+with text anywhere in the frame. No watermark, border, caption or frame.
+
+AVOID: plastic or waxy skin, beauty retouching, airbrushing, smoothing, over-sharpening,
+halos, HDR look, fluorescent or neon greens, oversaturated colour, flat diffuse light,
+lost detail in white clothing, fixed or wide stock-photo smiles, everyone looking at the
+camera, illustration, painting, 3D render, CGI look, doll-like or identical faces, the
+same face repeated, extra or missing fingers, fused or bent hands, warped glasses,
+mismatched earrings, floating objects, impossible shadows, warped or melting
+architecture, gibberish lettering, lens-flare streaks, fisheye distortion, tilted
+horizon, heavy vignette.
+
+OUTPUT: Photorealistic, the highest resolution available, aspect ratio RATIO, landscape,
+no borders.
 ```
 
 ### Crimson × Midnight (evening)
 
 ```text
-Style: Crimson x Midnight. Blue hour or early evening. Cool midnight-slate shadows
-(#151D23, #252B31) and cooled, slightly desaturated mid-tones. One warm key light from the
-upper left: a low sun, a window or a street lamp. A gentle natural vignette. Crimson
-(#E7474B, #C92F3C) is the only saturated colour in the frame, on one object such as a
-scarf, jumper, umbrella or book; everything else is cool neutral. Calm and cinematic but
-believable, with fine grain and real low-light noise in the shadows.
+Create a photograph for the edventure website, an honest study-abroad guide for students
+and families in Sri Lanka.
+
+SCENE: [paste the scene for your slot here]
+
+CAPTURE: Editorial documentary photograph of a real, unstaged moment. Shot on a Sony
+Alpha 1 II full-frame camera with a Sony G Master prime lens at the focal length and
+aperture named in the scene, from RAW, developed in a 16-bit workflow with true-to-life
+colour and exported in sRGB. Critically sharp at the focal plane, focus exactly on the
+nearest eye of the main subject, with natural optical fall-off and smooth, round bokeh.
+Native high resolution with real micro-detail that holds up at a 100% and 200% crop.
+
+MICRO-DETAIL: Real, unretouched skin with visible pores, fine vellus hair, subtle tone
+variation, natural under-eye texture and small natural marks. Individually defined
+eyelashes and eyebrow hairs, iris fibre detail, clear catchlights that match the light
+source. Hair with individual strands, flyaways and natural separation at the edges.
+Clothing with visible weave, knit stitches, wool fibres, seams, stitching, buttons and
+zips, and natural creases. Props with paper grain, page edges, worn corners, a matte
+laptop lid and ceramic glaze. Surroundings with stone grain and mortar lines, brick
+texture, wet paving, bark and true glass reflections.
+
+LIGHT AND COLOUR (Crimson x Midnight): Blue hour or early evening. One motivated warm
+key light from a window, a lamp or a low sun, with ambient fill about one to two stops
+lower; a subtle edge light only where the scene explains it. Cool midnight-slate
+shadows (#151D23, #252B31) that keep their detail. Crimson (#E7474B, #C92F3C) is the only
+saturated colour, on one garment or object; everything else is cool neutral. Skin keeps
+its natural colour with no colour cast. A gentle natural vignette.
+
+TONAL FINISH: Natural high dynamic range in a standard-dynamic-range image: detail kept
+in lit windows and lamps, shadows lifted gently so faces and dark clothing keep texture,
+natural midtone contrast, no clipping, fine real low-light grain like ISO 800-1600.
+
+RULES: No readable text, signs, logos, brand marks, university names, crests or flags
+with text anywhere in the frame. No watermark, border, caption or frame.
+
+AVOID: crushed blacks, colour casts on skin, a red or blue cast over the whole image,
+implausible reflections, artificial-looking rim light, glowing outlines, plastic or waxy
+skin, beauty retouching, smoothing, over-sharpening, halos, HDR look, oversaturated
+colour, illustration, painting, 3D render, CGI look, doll-like or identical faces, the
+same face repeated, extra or missing fingers, fused or bent hands, warped glasses,
+mismatched earrings, floating objects, impossible shadows, warped or melting
+architecture, gibberish lettering, lens-flare streaks, fisheye distortion, tilted
+horizon, heavy vignette.
+
+OUTPUT: Photorealistic, the highest resolution available, aspect ratio RATIO, landscape,
+no borders.
 ```
+
+**Working in one chat.** To make a matching set, keep using the same chat. After the first approved image, start the next prompt with: *"Same photographer, same camera, same grade as the approved image above, new scene:"*
 
 ---
 
-## 5. Avoid list
+## 6. Scenes: section backgrounds
 
-Add this at the end of every prompt. In ChatGPT and Nano Banana, write it as a sentence starting “Avoid:”.
+These photos sit behind homepage sections and fade into the section colour. Each scene names:
 
+- **subject zone:** where the people stand
+- **calm zone:** soft, low in detail and close to the section tone, so the fade is invisible
+- **head size:** from [§3](#3-people-scale)
+
+Leave clear headroom: the top 15% of the frame fades away.
+
+| Slot | Section | Style | Ratio | Head size | Subject zone | Calm zone tone |
+|---|---|---|---|---|---|---|
+| `why-light` | Why edventure | LF | 3:2 | 15-17% | right third | left half, `#FAFAF6` |
+| `why-dark` | Why edventure | CM | 3:2 | 15-17% | right third | left half, `#14181C` |
+| `path-school-light` | Starting point: after O/Ls or A/Ls | LF | 3:2 | 16-18% | centre-right | left third, `#EFF2ED` |
+| `path-school-dark` | same | CM | 3:2 | 16-18% | centre-right | left third, `#1B2025` |
+| `path-graduate-light` | Starting point: after a degree or HND | LF | 3:2 | 14-16% | centre-right | left third, `#EFF2ED` |
+| `path-graduate-dark` | same | CM | 3:2 | 14-16% | centre-right | left third, `#1B2025` |
+| `path-working-light` | Starting point: already working | LF | 3:2 | 15-17% | centre-right | left third, `#EFF2ED` |
+| `path-working-dark` | same | CM | 3:2 | 15-17% | centre-right | left third, `#1B2025` |
+| `parents-light` | For parents | LF | 4:3 | 14-16% | left-centre | right half, `#EFF2ED` |
+| `parents-dark` | For parents | CM | 4:3 | 14-16% | left-centre | right half, `#1B2025` |
+| `book` | Book a consultation | CM | 16:9 | no people | right half | left half, deep blue-slate |
+
+On phones these images become full-width bands that fade at the top and bottom. Keep faces between 25% and 60% of the frame height, so they survive both crops.
+
+**why-light** (LF, 3:2)
 ```text
-Avoid: plastic or waxy skin, beauty retouching, airbrushing, over-sharpening, HDR halos,
-oversaturated colour, illustration, painting, 3D render, CGI or video-game look, doll-like
-or identical faces, the same face repeated, extra or missing fingers, fused or bent hands,
-warped glasses, mismatched earrings, floating objects, impossible shadows, duplicated
-limbs, perfect symmetry, very white teeth, wide stock-photo grins, everyone looking at the
-camera, studio backdrop (unless asked), readable text, gibberish lettering, signage,
-logos, brand names, university crests or flags with text, watermarks, borders, captions,
-lens-flare streaks, fisheye distortion, tilted horizon, heavy vignette, red colour cast.
+SCENE: A Sri Lankan woman student, about 20, on her first morning on a university campus
+abroad, standing on a stone path and looking up and slightly to the left with a calm,
+hopeful smile. She holds a crimson notebook against a cream cable-knit jumper and wears a
+sage canvas backpack on one shoulder. Behind her, softly out of focus, a historic stone
+archway, young trees in fresh leaf and a few students walking far away. Framing:
+three-quarter length from the knees up, 35mm f/2, eye level. She stands in the right third
+of the frame; her head (hair to chin) is about 16% of the frame height, with her face at
+about 30-35% from the top and generous headroom. The left half of the frame is bright,
+soft and almost featureless sunlit stone and haze, close to warm off-white (#FAFAF6).
 ```
 
----
-
-## 6. Cast and wardrobe
-
-**People.** Most visitors are Sri Lankan students and their families. Lead subjects are students aged 18 to 30 of Sri Lankan and wider South Asian heritage, with a natural mix of other international students around them. Families in the parents slots: one or two parents in their 40s or 50s with a student. Mix body types, hair textures and heights. Glasses, hijabs and everyday jewellery are welcome where natural.
-
-**Clothing.** Contemporary, modest, everyday campus clothes. Layer for the climate of each destination. Per frame: one lime or sage piece, at most one crimson piece, the rest neutral (cream, oat, denim, charcoal, navy, slate). No visible brand names or logos on clothing, bags, laptops or cups.
-
-**Props.** Notebooks (lime, crimson, kraft brown), a laptop with a plain lid, a reusable cup, backpacks, folders, printed course guides with no readable text.
-
-**Expressions.** Thoughtful, curious, relieved, quietly confident, laughing with friends. No exaggerated poses or celebration jumps.
-
-**Keep the set believable.** Do not reuse the same face across different slots. Give each destination its own cast.
-
----
-
-## 7. Section backgrounds (`assets/bg/`)
-
-These photos sit behind the home page sections and fade into the page colour, so composition matters more than anywhere else. Each slot names a **subject zone** (where the people are) and a **calm zone** (soft, low-detail and close to the page tone, so the fade is invisible). Leave clear headroom above heads: the top 15 % of the frame fades away.
-
-| Slot file | Section | Style | Ratio and export size | Subject zone | Calm zone |
-|---|---|---|---|---|---|
-| `why-light.webp` | Why edventure | LF | 3:2 · 2400 × 1600 | right third | left half, light |
-| `why-dark.webp` | Why edventure | CM | 3:2 · 2400 × 1600 | right third | left half, dark |
-| `path-school-light.webp` | Starting point: after O/Ls or A/Ls | LF | 3:2 · 2400 × 1600 | centre-right | left third, light |
-| `path-school-dark.webp` | same | CM | 3:2 · 2400 × 1600 | centre-right | left third, dark |
-| `path-graduate-light.webp` | Starting point: after a degree or HND | LF | 3:2 · 2400 × 1600 | centre-right | left third, light |
-| `path-graduate-dark.webp` | same | CM | 3:2 · 2400 × 1600 | centre-right | left third, dark |
-| `path-working-light.webp` | Starting point: already working | LF | 3:2 · 2400 × 1600 | centre-right | left third, light |
-| `path-working-dark.webp` | same | CM | 3:2 · 2400 × 1600 | centre-right | left third, dark |
-| `parents-light.webp` | For parents | LF | 4:3 · 2400 × 1800 | left-centre | right half, light |
-| `parents-dark.webp` | For parents | CM | 4:3 · 2400 × 1800 | left-centre | right half, dark |
-| `book.webp` | Book a consultation | CM | 16:9 · 2400 × 1350 | no people, or tiny distant figures | left half, dark |
-
-> On phones these images become full-width bands that fade at the top and bottom. Keep faces between 25 % and 60 % of the frame height so they survive both crops.
-
-### `why-light.webp` (LF, 3:2)
-
+**why-dark** (CM, 3:2)
 ```text
-Slot: A Sri Lankan woman student, about 20, stands on a university path on her first
-morning abroad, looking up and slightly to the left with a calm, hopeful smile, holding a
-crimson notebook against a cream knit jumper, a sage canvas backpack on one shoulder.
-Behind her, softly out of focus, a historic stone archway and young trees in fresh leaf.
-Framing: waist-up, 50mm f/1.4 at f/2, she stands in the right third of the frame, face
-at about 35% from the top, with generous headroom. The left half of the frame is a bright,
-soft, almost featureless background of pale stone and sunlit haze, close to warm off-white
-(#FAFAF6), so it can fade into a white page. Landscape 3:2.
+SCENE: Two students, a Sri Lankan man and woman in their early twenties, walk side by
+side through a stone university quadrangle at blue hour, talking and smiling, coats on;
+she wears a crimson wool scarf. Warm light from a lit window on the upper left catches
+their faces. Framing: thigh-up, 35mm f/1.8, eye level. Both stand in the right third of
+the frame; each head is about 16% of the frame height, faces at about 30-40% from the top.
+The left half is deep, quiet slate shadow (#14181C) with only a hint of stone texture.
 ```
 
-### `why-dark.webp` (CM, 3:2)
-
+**path-school-light** (LF, 3:2): after O/Ls or A/Ls
 ```text
-Slot: Two students, a Sri Lankan man and woman in their early twenties, walk side by side
-through a stone university quadrangle at blue hour, talking and smiling, coats on, she
-wears a crimson wool scarf. Warm light from a lit window on the upper left catches their
-faces. Framing: thigh-up, 50mm at f/1.8, both in the right third of the frame, faces at
-about 35-40% from the top. The left half is deep, quiet slate shadow (#14181C) with only a
-hint of stone texture, so it can fade into a dark page. Landscape 3:2.
+SCENE: Two first-year students, about 18 or 19, a Sri Lankan woman and man, walk and
+laugh across a green campus lawn on a sunny morning. She wears a lime knit jumper with
+white headphones around her neck; he carries a crimson folder. Modern glass-and-timber
+campus buildings behind them and students sitting on the grass far behind, softly out of
+focus. Framing: thigh-up, 35mm f/2, eye level. The pair stands centre-right; each head is
+about 17% of the frame height, faces at about 30-40% from the top. The left third is soft
+green and pale sky, low in detail, close to a light grey-green (#EFF2ED).
 ```
 
-### `path-school-light.webp` (LF, 3:2) — after O/Ls or A/Ls
-
+**path-school-dark** (CM, 3:2)
 ```text
-Slot: Two first-year students, about 18 or 19, Sri Lankan woman and man, walk and laugh
-across a green campus lawn on a sunny morning; she wears a lime knit jumper and white
-headphones around her neck, he carries a crimson folder. Modern glass and timber campus
-buildings behind them, students sitting on the grass far behind, softly out of focus.
-Framing: thigh-up, 35mm f/2, the pair sits centre-right, faces at about 35% from the top.
-The left third is soft green and pale sky, low in detail and light in tone. Landscape 3:2.
+SCENE: Three first-year students walk out of a modern campus building in the early
+evening, chatting, backpacks on. A Sri Lankan woman in a crimson jumper is nearest the
+camera, mid-laugh. Warm light spills from the building's tall windows on the upper left.
+Framing: thigh-up, 35mm f/1.8, eye level. The group stands centre-right; each head is about
+17% of the frame height. The left third is deep slate shadow (#1B2025) with soft,
+out-of-focus window glow.
 ```
 
-### `path-school-dark.webp` (CM, 3:2)
-
+**path-graduate-light** (LF, 3:2): after a degree or HND
 ```text
-Slot: A small group of three first-year students walks out of a modern campus building
-in the early evening, chatting, backpacks on; one Sri Lankan woman in a crimson jumper is
-nearest the camera, mid-laugh. Warm light spills from the building's tall windows on the
-upper left. Framing: thigh-up, 35mm f/1.8, group centre-right. The left third is deep
-slate shadow with soft out-of-focus window glow. Landscape 3:2.
+SCENE: Four postgraduate students in their mid-twenties work around a laptop at an
+outdoor wooden table beside a modern campus building. A Sri Lankan man explains a point
+with an open hand while the others listen; a lime notebook and a reusable cup on the
+table (no logos, laptop screen not readable). Hills and trees far behind, softly blurred.
+Framing: seated group, 35mm f/2.8, slightly above table height. The table and group sit
+centre-right; each head is about 15% of the frame height, faces at about 35-45% from the
+top. The left third is soft, bright foliage and sky, close to a light grey-green (#EFF2ED).
 ```
 
-### `path-graduate-light.webp` (LF, 3:2) — after a degree or HND
-
+**path-graduate-dark** (CM, 3:2)
 ```text
-Slot: Three or four postgraduate students in their mid-twenties work around a laptop on
-an outdoor wooden table beside a modern campus building, one Sri Lankan man explaining a
-point with an open hand while the others listen; a lime notebook and a reusable cup on the
-table. Mountains or trees far behind, softly blurred. Framing: 35mm f/2.8, the table and
-group sit centre-right, faces at about 35-45% from the top. The left third is soft,
-bright foliage and sky, low in detail. Landscape 3:2.
+SCENE: Postgraduate students in their mid-twenties at a long table in a campus study
+space after dark. A Sri Lankan woman in a crimson cardigan leans in to point at a laptop
+screen (screen content not readable), two others listening. A warm desk lamp on the upper
+left, cool shadows elsewhere. Framing: seated group, 35mm f/1.8. The group sits
+centre-right; each head is about 15% of the frame height. The left third is quiet slate
+darkness (#1B2025) with a few soft bokeh lights.
 ```
 
-### `path-graduate-dark.webp` (CM, 3:2)
-
+**path-working-light** (LF, 3:2): already working
 ```text
-Slot: Postgraduate students in their mid-twenties at a long table in a campus study
-space after dark, one Sri Lankan woman in a crimson cardigan leaning in to point at a
-laptop screen (screen content not readable), two others listening. A warm desk lamp on
-the upper left, cool shadows elsewhere. Framing: 35mm f/1.8, group centre-right. The left
-third is quiet slate darkness with a few soft bokeh lights. Landscape 3:2.
-```
-
-### `path-working-light.webp` (LF, 3:2) — already working
-
-```text
-Slot: A Sri Lankan professional in her late twenties, smart-casual (oat blazer over a
+SCENE: A Sri Lankan professional in her late twenties, smart-casual (oat blazer over a
 lime knit top), stands on a campus walkway between modern buildings and autumn trees,
-holding a coffee cup and smiling up at the leaves, considering her next step. Framing:
-waist-up, 50mm f/1.8, she sits centre-right, face at about 35% from the top. The left
-third is bright, soft, out-of-focus foliage and pale building facade. Landscape 3:2.
+holding a reusable coffee cup and smiling up at the leaves, thinking about her next step.
+Framing: three-quarter length from the knees up, 35mm f/2, eye level. She stands
+centre-right; her head is about 16% of the frame height, face at about 30-35% from the
+top. The left third is bright, soft, out-of-focus foliage and a pale building facade,
+close to a light grey-green (#EFF2ED).
 ```
 
-### `path-working-dark.webp` (CM, 3:2)
-
+**path-working-dark** (CM, 3:2)
 ```text
-Slot: A Sri Lankan man in his late twenties in a charcoal overcoat and crimson scarf
-walks out of a university library at dusk with a laptop bag, a thoughtful half-smile.
+SCENE: A Sri Lankan man in his late twenties in a charcoal overcoat and crimson scarf
+walks out of a university library at dusk with a laptop bag and a thoughtful half-smile.
 Warm light from the library entrance on the upper left, a few red autumn leaves on the
-path. Framing: waist-up, 50mm f/1.6, centre-right. The left third is deep slate shadow
-with faint stone texture. Landscape 3:2.
+wet path. Framing: three-quarter length from the knees up, 35mm f/1.8, eye level. He walks
+centre-right; his head is about 16% of the frame height. The left third is deep slate
+shadow (#1B2025) with faint stone texture.
 ```
 
-### `parents-light.webp` (LF, 4:3)
-
+**parents-light** (LF, 4:3)
 ```text
-Slot: A Sri Lankan family at home planning together: a mother and father in their late
+SCENE: A Sri Lankan family planning together at home: a mother and father in their late
 40s sit at a sunlit dining table with their daughter, about 19, looking at printed course
 guides and a laptop (no readable text). The daughter explains something; the parents lean
-in, attentive and reassured. A teapot and cups, a lime notebook, soft morning light from a
-window on the upper left. Framing: 35mm f/2.8, the family sits left-centre, faces at about
-35-45% from the top. The right half of the frame is a bright, softly blurred wall and
-window light, close to warm off-white (#EFF2ED to #FAFAF6). Landscape 4:3.
+in, attentive and reassured. A teapot and cups and a lime notebook on the table, soft
+morning light from a window on the upper left. Framing: seated group, 35mm f/2.8, eye level
+at the table. The family sits left-centre; each head is about 15% of the frame height,
+faces at about 35-45% from the top. The right half is a bright, softly blurred wall and
+window light, close to a light grey-green (#EFF2ED).
 ```
 
-### `parents-dark.webp` (CM, 4:3)
-
+**parents-dark** (CM, 4:3)
 ```text
-Slot: The same kind of family moment in the evening: a Sri Lankan father and mother in
+SCENE: The same kind of family moment in the evening: a Sri Lankan father and mother in
 their 50s and their son, about 22, at a kitchen table under a warm pendant lamp, reviewing
-a written study plan together; the son wears a crimson jumper. Calm, trusting expressions.
-Framing: 35mm f/2, family left-centre. The right half is quiet slate shadow (#1B2025) with
-a hint of a dark window. Landscape 4:3.
+a written study plan together (no readable text); the son wears a crimson jumper. Calm,
+trusting expressions. Framing: seated group, 35mm f/2, eye level at the table. The family
+sits left-centre; each head is about 15% of the frame height. The right half is quiet
+slate shadow (#1B2025) with a hint of a dark window.
 ```
 
-### `book.webp` (CM, 16:9)
-
+**book** (CM, 16:9)
 ```text
-Slot: A historic European university town at blue hour, seen across a calm canal: stone
-and brick gabled buildings with warm lit windows on the right, a slender college tower in
-the middle distance, an old stone bridge, an iron street lamp and a wet cobbled embankment
-in the foreground. At most a few tiny, distant figures. Framing: 35mm, f/8, tripod, eye
-level. The left half is calm: still water and deep blue-slate sky with little detail, so
-white text can sit over it. Landscape 16:9.
+SCENE: A historic European university town at blue hour, seen across a calm canal:
+stone and brick gabled buildings with warm lit windows on the right, a slender college
+tower in the middle distance, an old stone bridge, an iron street lamp and a wet cobbled
+embankment in the foreground. At most a few tiny, distant figures with no visible faces.
+Framing: 35mm f/8, tripod, eye level, long exposure so the water is glassy. The left half
+is calm: still water and deep blue-slate sky with little detail, so white text can sit
+over it.
 ```
 
 ---
 
-## 8. Hero landscapes
+## 7. Scenes: destination gallery
 
-> **Fixed (owner decision, v1.5).** The hero keeps its v1.3 images. Do not create, import or replace hero landscapes or student cut-outs. This section is kept only as a record of how the current hero images were briefed.
+Lime Fusion, **16:9**, lens 35-50 mm at f/2-2.8, thigh-up groups with each head **about 16-18% of the frame height**. These photos appear on the destination pages, in the destinations menu and in the photo viewer.
 
-The hero keeps its current layout, so new landscapes must match the existing composition: a framing branch or foliage in the top-left corner, the landmark in the middle distance right of centre, water or open ground in the lower half where the student pair stands, and calm sky in the upper centre where the destination title sits. **No people** (the students are a separate layer).
+The website's image descriptions (`photoAlt` in `app.js`) describe exactly these scenes. If you change a scene, update its description too.
 
-| File (master) | Ratio and size | Light |
-|---|---|---|
-| `scene-uk.webp` | 16:9 · 2752 × 1536 | sunset, warm sky |
-| `scene-au.webp` | same | clear late morning |
-| `scene-nz.webp` | same | bright afternoon, scattered cloud |
-| `scene-ca.webp` | same | golden autumn afternoon |
-| `scene-europe.webp` | same | soft late afternoon |
-| `scene-europe-night.webp` | same | blue hour, lamps on (dark theme) |
-
-Shared slot text for every landscape:
+Use the Lime Fusion prompt with this scene line, filling in the scene from the table:
 
 ```text
-Slot rules: Wide landscape photograph, no people. Shot from a riverside or harbourside
-viewpoint at eye level with a 24-70mm lens at about 35mm, f/8, tripod. Foreground framing
-branch or foliage entering from the top-left corner, slightly out of focus. Landmark in the
-middle distance, right of centre. Water or open lawn across the lower half, clear and
-uncluttered in the lower middle. Calm, simple sky in the upper centre. Real atmospheric
-haze, true reflections, natural weathering on stone and metal. Landscape 16:9.
+SCENE: [scene from the table]. The lead subject is a Sri Lankan student; the others are a
+natural international mix. A candid moment: people interact with each other, not the
+camera. Framing: thigh-up, 35-50mm f/2-2.8, eye level; the main subject sits on a third
+line, each head about 17% of the frame height, faces at about 30-40% from the top. Real
+campus life softly out of focus behind them.
 ```
-
-Per destination (add after the shared text):
-
-- **UK** — *“Westminster seen across the River Thames at sunset: the Houses of Parliament and the clock tower, Westminster Bridge with its green arches, a dramatic but natural red-orange sky with soft cloud, warm reflections on the river, a stone embankment wall in the lower left, an old plane tree framing the top left.”*
-- **Australia** — *“Sydney Harbour on a clear late morning: the Opera House sails and the Harbour Bridge, deep blue water with gentle ripples, sandstone rocks and ferns in the lower left foreground, a eucalyptus branch framing the top left.”*
-- **New Zealand** — *“Auckland skyline and the Sky Tower across the Waitematā Harbour on a bright afternoon with scattered white cloud, small boats on the water, a green volcanic cone on the right, a grassy bank, flax and native shrubs in the lower left, a pōhutukawa branch framing the top left.”*
-- **Canada** — *“The Toronto skyline and the CN Tower across Lake Ontario on a golden autumn afternoon, calm water with long reflections, flat lakeside rocks in the lower left, a red maple branch framing the top left with a few leaves on the rocks.”*
-- **Europe** — *“A historic European university district beside a canal in soft late-afternoon light: gabled brick and stone buildings on the right, a college tower in the middle distance, a low stone bridge, an iron street lamp and a bench on a cobbled embankment in the lower left, a tree with a few red leaves framing the top left.”*
-- **Europe, night** — *Same viewpoint and buildings as Europe, at blue hour: warm lit windows, the street lamp on, a lit tram crossing the bridge, deep blue sky with the last light on the horizon.* Generate it from the approved day image using an edit (“Change the time of day to blue hour. Keep the viewpoint, buildings and framing identical.”) so the two line up.
-
----
-
-## 9. Hero student cut-outs
-
-> **Fixed (owner decision, v1.5).** The hero keeps its v1.3 images. Do not create, import or replace hero landscapes or student cut-outs. This section is kept only as a record of how the current hero images were briefed.
-
-One pair of students per destination, walking and talking to each other, shown thigh-up. Each cut-out sits over its landscape, so the light must match that scene.
-
-| File (master) | Ratio and size | Background |
-|---|---|---|
-| `students-{uk,au,nz,ca,europe}-2592w.webp` | 3:2 · 2592 × 1728 | transparent |
-
-Shared slot text:
-
-```text
-Slot rules: Two university students walking side by side towards the camera, slightly
-turned to each other mid-conversation, one gesturing with an open hand, both holding
-notebooks or folders, backpacks on. Framed from mid-thigh up, centred, filling about 60%
-of the frame height, heads at about 15% from the top. 50mm f/4 so both are sharp. Light
-direction and colour must match the scene named below. Plain transparent background
-(if transparency is not available: a flat, even mid-grey #808080 seamless background
-with no shadows, for cutting out later). Clean, detailed hair edges.
-```
-
-Per destination:
-
-- **UK** — *“Matches a warm sunset backlight from the right. A Black British woman in a camel check coat with a crimson-and-navy notebook, and a Sri Lankan man in glasses with a navy overcoat and a long crimson wool scarf.”*
-- **Australia** — *“Matches bright late-morning sun from the upper left. A woman with auburn hair in a sage utility jacket carrying a navy folder, and a Sri Lankan man in a light grey overshirt with a lime-green backpack and a green notebook.”*
-- **New Zealand** — *“Matches bright afternoon light from the left. A Sri Lankan woman with a ponytail in an olive field jacket holding a lime notebook, and a man with curly dark hair in a navy zip jacket with a dark notebook.”*
-- **Canada** — *“Matches golden autumn light from the left. A young man in a crimson beanie and navy wool jacket with a crimson backpack, and a Sri Lankan man in a charcoal coat with a burgundy scarf and kraft notebooks.”*
-- **Europe** — *“Matches soft late-afternoon light from the left. A Sri Lankan man in a navy overshirt with a crimson backpack, and a Black woman with long braids in a cream cable-knit jumper with a crimson backpack and a kraft notebook.”*
-
-After cutting out: keep soft, natural hair edges (no halo), no ground shadow, and export as WebP with transparency at 2592, 2048 and 1296 px wide (§13).
-
----
-
-## 10. Destination gallery (Lime Fusion)
-
-Used on the destination pages, in the destinations menu and in the photo viewer. Keep each scene close to the description below: the website's image descriptions (alt text in `app.js`, `photoAlt`) describe exactly these scenes. If you change a scene, update its description too.
-
-All gallery images: **16:9, export 1656 × 924**, Lime Fusion style, 35-50 mm, f/2-2.8.
 
 | File | Scene |
 |---|---|
-| `lf-uk-1.webp` | A student in a crimson scarf holding a book outside a historic stone university building, autumn morning, looking up and smiling. |
-| `lf-uk-2.webp` | Students in scarves chatting as they walk across a stone quadrangle, Gothic windows behind, a red-leafed creeper on the wall. |
-| `lf-uk-3.webp` | A student holding a tablet smiles while walking with friends past Gothic buildings on a bright, cool day. |
-| `lf-au-1.webp` | Three students with backpacks and folders talking on a sunny campus lawn, modern buildings and gum trees behind. |
-| `lf-au-2.webp` | Three students chatting on a campus path beside a glass-fronted building, students on the grass behind. |
-| `lf-au-3.webp` | Two students laughing as they walk across a green campus lawn in morning sun. |
-| `lf-nz-1.webp` | Four students working on a laptop at an outdoor table with snow-capped mountains behind. |
-| `lf-nz-2.webp` | Students discussing a group project around a laptop outside a modern timber-and-glass building. |
-| `lf-nz-3.webp` | Students sharing notes at an outdoor table while one points to a laptop screen (screen not readable), lake and hills behind. |
-| `lf-ca-1.webp` | Two students talking on an autumn campus path lined with red maple trees. |
-| `lf-ca-2.webp` | Students walking together between modern campus buildings and autumn maples. |
-| `lf-ca-3.webp` | A student holding a coffee cup smiles up at red autumn leaves on campus. |
+| `lf-uk-1` | A student in a crimson scarf holding a book outside a historic stone university building, autumn morning, looking up and smiling. |
+| `lf-uk-2` | Students in scarves chatting as they walk across a stone quadrangle, Gothic windows behind, a red-leafed creeper on the wall. |
+| `lf-uk-3` | A student holding a tablet smiles while walking with friends past Gothic buildings on a bright, cool day. |
+| `lf-au-1` | Three students with backpacks and folders talking on a sunny campus lawn, modern buildings and gum trees behind. |
+| `lf-au-2` | Three students chatting on a campus path beside a glass-fronted building, students on the grass behind. |
+| `lf-au-3` | Two students laughing as they walk across a green campus lawn in morning sun. |
+| `lf-nz-1` | Four students working on a laptop at an outdoor table with snow-capped mountains behind. |
+| `lf-nz-2` | Students discussing a group project around a laptop outside a modern timber-and-glass building. |
+| `lf-nz-3` | Students sharing notes at an outdoor table while one points to a laptop screen (screen not readable), lake and hills behind. |
+| `lf-ca-1` | Two students talking on an autumn campus path lined with red maple trees. |
+| `lf-ca-2` | Students walking together between modern campus buildings and autumn maples. |
+| `lf-ca-3` | A student holding a coffee cup smiles up at red autumn leaves on campus. |
 
-Slot text template (fill in the scene):
-
-```text
-Slot: [scene from the table]. Lead subject is a Sri Lankan student; the others are a
-natural international mix. Candid moment, people interacting with each other, not the
-camera. Main subject on a third line, face at about 35-40% from the top. Background
-softly out of focus with real campus life. Landscape 16:9.
-```
+Variety tip from the v1.4 review: several gallery photos led with a similar woman in a lime jumper, and all three New Zealand photos were laptop scenes. Vary the lead person, the accent garment and the activity across each destination's three photos.
 
 ---
 
-## 11. Fixing and refining a result
+## 8. Quality workflow
 
-Use these as follow-up messages in the same chat (ChatGPT) or as edit prompts (Nano Banana). Change one thing at a time.
+Send these as follow-up messages in the same chat (ChatGPT) or as edits on the image (Gemini). Change one thing per message, and keep the approved version before each step.
 
-- **Skin too smooth:** “Keep everything the same. Restore natural skin texture with visible pores and fine facial hair; remove any retouched look.”
-- **Too saturated or too sharp:** “Keep the composition. Lower saturation by about 15%, soften the contrast, and remove over-sharpening halos.”
-- **Hands:** “Fix the left hand of the woman so it has five natural fingers holding the notebook. Change nothing else.”
-- **Text or logos:** “Remove all lettering from the signs, cups, laptop and clothing. Keep the surfaces and their texture.”
-- **More room for the fade:** “Extend the scene on the left by 30% with more of the same soft, out-of-focus background. Keep the people exactly as they are.”
-- **Subject in the wrong place:** “Recompose so the two students sit in the right third of the frame; extend the background on the left.”
-- **Light mismatch (cut-outs):** “Relight the students so the key light comes from the upper left, warm, matching a late-afternoon scene.”
-- **Colour accent:** “Change the scarf to crimson (#E7474B). Keep its fabric texture and folds.”
+1. **Generate and choose.** Make four to eight versions with the full prompt. Choose by realism first (hands, eyes, light), then composition, then mood.
+
+2. **Detail pass.** Re-renders the image with more fine detail without changing it.
+   ```text
+   Keep the composition, the people, their faces, poses, clothing, colours and light
+   exactly the same. Re-render at the highest level of photographic detail: individual
+   hair strands and flyaways, skin pores and fine vellus hair, defined eyelashes and iris
+   texture, fabric weave and knit stitches, seams and stitching, paper fibres, stone grain
+   and leaf veins. Natural and crisp, not sharpened: no halos, no smoothing, nothing new.
+   ```
+
+3. **Faces and eyes.**
+   ```text
+   Keep each person's identity, expression and pose. Make both eyes of every person look
+   in the same direction, with round pupils, natural catchlights from the scene's light
+   and real eyelash detail. Keep natural skin texture. Change nothing else.
+   ```
+
+4. **Hands and small objects.** Use the fixes in [§9](#9-fixes) for anything that is wrong.
+
+5. **4K pass (Gemini Pro, 4K selected).** Use this when the file is under 2400 px wide, or when it came from ChatGPT.
+   ```text
+   Output this exact image at 4K resolution. Preserve every person's identity and every
+   detail of the composition, colour and light. Add no new objects and change nothing;
+   only increase true resolution and fine detail.
+   ```
+
+6. **Match the set.** Attach the approved image from the same set.
+   ```text
+   Match the colour grade, contrast, light direction and lens look of the attached
+   approved image. Do not change the people, faces or layout of this image.
+   ```
+
+7. **Final check** at 100% and 200% against [§10](#10-review-checklist). If anything fails, go back one step instead of starting again.
 
 ---
 
-## 12. Review checklist
+## 9. Fixes
 
-Check every image at 100 % before you use it.
+- **Skin too smooth:** "Keep everything the same. Restore natural skin texture with visible pores and fine facial hair; remove any retouched look."
+- **Too saturated or too sharp:** "Keep the composition. Lower saturation by about 15%, soften the contrast slightly and remove over-sharpening halos."
+- **Hands:** "Fix the left hand of the woman so it has five natural fingers holding the notebook, with natural nails and knuckles. Change nothing else."
+- **Text or logos:** "Remove all lettering from the signs, cups, laptop and clothing. Keep the surfaces and their texture."
+- **People too large for the people scale:** "Pull the camera back so the full scene shows from the knees up and each head is about 16% of the frame height. Extend the background naturally. Keep the people exactly as they are."
+- **More room for the fade:** "Extend the scene on the left by 30% with more of the same soft, out-of-focus background. Keep the people exactly as they are."
+- **Subject in the wrong place:** "Recompose so the two students stand in the right third of the frame; extend the background on the left."
+- **Colour accent:** "Change the scarf to crimson (#E7474B). Keep its fabric texture and folds."
+- **Crushed shadows (Crimson × Midnight):** "Lift the deepest shadows gently so the dark coats and hair keep texture. Keep the evening mood and the warm key light."
+- **White clothing lost (Lime Fusion):** "Recover detail in the white and cream clothing: knit stitches and folds visible, no clipped highlights."
+
+---
+
+## 10. Review checklist
+
+Check every image at **100% and 200%** before you use it.
+
+**Micro-detail**
+
+- [ ] Hair shows individual strands and natural edges, with no smudged or painted areas.
+- [ ] Skin shows pores and natural variation, with no wax, plastic or blotchy patches.
+- [ ] Eyes match in direction and size, pupils are round, and catchlights match the light source.
+- [ ] Teeth, ears, earrings and glasses frames are complete and consistent on both sides.
+- [ ] Fabric weave, knit stitches and seams continue cleanly, with no melted patterns.
+- [ ] Background architecture has straight, continuous lines; railings and windows repeat correctly.
+- [ ] Distant people have normal limbs and faces, and nobody is duplicated.
 
 **Realism**
 
-- [ ] Hands, fingers, nails, glasses, earrings and bag straps are correct and consistent.
-- [ ] Eyes look in the same direction, with catchlights that match the light source.
-- [ ] Skin shows natural texture; hair has real strands and flyaways.
-- [ ] Shadows fall one way and people touch the ground or seats believably.
-- [ ] No two people share the same face, in this image or across the set.
-- [ ] No warped architecture, melted railings or impossible reflections.
+- [ ] Hands: five fingers each, natural nails, a believable grip on objects.
+- [ ] Shadows fall one way, and people and objects touch the ground or seats.
+- [ ] Reflections in glass and water match what is in front of them.
 
 **Brand**
 
-- [ ] The style matches its slot (Lime Fusion or Crimson × Midnight).
+- [ ] The style matches its slot: Lime Fusion (fresh, open shade) or Crimson × Midnight (one warm key, cool shadows).
 - [ ] One crimson accent at most; lime or sage present in Lime Fusion images.
-- [ ] Lead subject reflects the Sri Lankan audience; the cast is varied across the set.
-- [ ] The calm zone is soft, low in detail and close to the page tone (§7).
-- [ ] Faces sit between 25 % and 60 % of the frame height in background slots.
+- [ ] Lime Fusion: no fluorescent greens, no fixed smiles, no flat light, white clothing keeps its detail.
+- [ ] Crimson × Midnight: no crushed blacks, no colour cast on skin, no artificial rim light.
+- [ ] The lead subject reflects the Sri Lankan audience; the cast varies across the set.
+- [ ] The calm zone is soft, low in detail and close to the section tone ([§6](#6-scenes-section-backgrounds)).
+
+**People scale**
+
+- [ ] Each head is within the slot's head size ([§3](#3-people-scale)).
+- [ ] Faces sit between 25% and 60% of the frame height in background slots.
 
 **Content**
 
 - [ ] No readable text, logos, crests, flags with text or brand names.
 - [ ] Nothing suggests a specific university, partnership, scholarship, visa outcome or result.
-- [ ] The scene still matches its alt text (gallery images).
+- [ ] Gallery images still match their descriptions in `app.js`.
+
+**File**
+
+- [ ] At least 2400 px wide for backgrounds and 1920 px wide for gallery photos, at the slot's ratio.
 
 ---
 
-## 13. Export and replace
+## 11. Export and replace
 
-Save the generated images as PNG in one pack folder, named by slot:
+1. **Keep the master.** Save the final image as PNG in sRGB at its full size (4K if you have it), with its prompt, the tool and model name, the date, the settings and each edit step. The brand guide (page 21) asks for this record.
+2. **Make the site copy.** Resize the master down (never up) to **2400 px wide** for backgrounds and **1920 px wide** for gallery photos. Save it as PNG, named by slot, in a pack folder:
+   ```
+   <pack>/backgrounds/<slot>.png        e.g. why-light.png, path-school-dark.png, book.png
+   <pack>/gallery/lf-<x>-<n>.png        e.g. lf-uk-1.png
+   ```
+3. **Import.** Give the pack to Claude Code with: *"Import this image pack with tools/import-images.py, update the srcset widths in index.html and the gallery size in app.js to the new widths, measure the head share of each new photo and set --head in styles.css, then check the people scale, light and dark themes and phones."*
 
-```
-<pack>/backgrounds/<slot>.png        e.g. why-light.png, path-school-dark.png, book.png
-<pack>/gallery/lf-<x>-<n>.png        e.g. lf-uk-1.png
-```
-
-Then run `python3 -I tools/import-images.py <pack>`. It writes these WebP files into `assets/`, where `<w>` is the image's own width:
+`python3 -I tools/import-images.py <pack>` writes these WebP files into `assets/`, where `<w>` is the image's own width:
 
 | Set | Files written |
 |---|---|
@@ -480,18 +532,34 @@ Then run `python3 -I tools/import-images.py <pack>`. It writes these WebP files 
 
 Notes:
 
-- Hero images are fixed at the v1.3 set. The script skips a pack's `hero/` and `students/` folders and never writes `scene-*` or `students-*` files.
-- Nothing is ever enlarged, so a smaller image is served at its own size.
-- If an image's width differs from the current one (1536 px for most backgrounds, 1672 px for the gallery), update the matching srcset widths in `index.html` and the gallery file name in `app.js`.
-- Keep the same aspect ratio as the slot. The page crops with `object-fit: cover`, so a different ratio still works but may cut off a face.
-- People scale: the site draws each section photo so its people match the hero cut-outs. After replacing a photo with people, measure the head height (top of hair to chin) as a share of the photo's height and update that section's `--head` in `styles.css`. Frame people so a head is roughly 15 to 20% of the photo's height; closer portraits end up drawn small.
-- After replacing images, open the site in both light and dark themes and on a phone, and check that each fade is invisible.
+- **Hero images are fixed** at the v1.3 set. The script skips a pack's `hero/` and `students/` folders and never writes `scene-*` or `students-*` files.
+- **No enlarging.** The import tool never enlarges, so a smaller image is served at its own size.
+- **New widths.** If a width differs from the current one (1536 px for most backgrounds, 1672 px for the gallery), the srcset widths in `index.html` and the gallery file name in `app.js` must be updated.
+- **Same ratio.** Keep the slot's aspect ratio. The page crops with `object-fit: cover`, so a different ratio still works but may cut off a face.
+- **People scale.** After replacing a photo with people, measure the head height (top of hair to chin) as a share of the photo's height and update that section's `--head` in `styles.css`.
+- **Final look.** Open the site in light and dark themes and on a phone, and check that each fade is invisible.
 
 ---
 
-## 14. Using the images responsibly
+## 12. Using the images responsibly
 
 - These are illustrative photographs of people who are not edventure students or clients. Do not attach names, quotes, results or stories to them. The stories section stays empty until real, consented stories are supplied.
 - Do not show real university names, crests or logos, so no image implies a partnership that has not been verified.
 - Landmarks are fine. Keep visa, admissions and cost claims out of images entirely; those belong in the text, linked to official sources.
 - Follow the terms of the tool you use, and keep its output records with your project files.
+
+---
+
+## 13. Appendix: hero briefs (record only)
+
+> **Fixed (owner decision, v1.5).** The hero keeps its v1.3 images. Do not create, import or replace hero landscapes or student cut-outs. This record shows how the current hero images were briefed.
+
+**Landscapes** (16:9, 2752 × 1536 masters, no people): a framing branch or foliage in the top-left corner, the landmark in the middle distance right of centre, water or open ground in the lower half, calm sky in the upper centre. Shot from a riverside or harbourside viewpoint at eye level, 24-70 mm at about 35 mm, f/8, tripod.
+
+- **UK:** Westminster across the River Thames at sunset, the Houses of Parliament and the clock tower, Westminster Bridge, an old plane tree framing the top left.
+- **Australia:** Sydney Harbour on a clear late morning, the Opera House and the Harbour Bridge, sandstone rocks and ferns, a eucalyptus branch.
+- **New Zealand:** the Auckland skyline and the Sky Tower across the Waitematā Harbour on a bright afternoon, a green volcanic cone, flax and native shrubs, a pōhutukawa branch.
+- **Canada:** the Toronto skyline and the CN Tower across Lake Ontario on a golden autumn afternoon, flat lakeside rocks, a red maple branch.
+- **Europe:** a historic European university district beside a canal in soft late-afternoon light, gabled buildings, a college tower, a low stone bridge, a street lamp and bench. **Europe, night:** the same view at blue hour.
+
+**Student cut-outs** (3:2, 2592 × 1728, transparent): two students per destination walking towards the camera mid-conversation, thigh-up, heads at about 15% from the top, light matched to the landscape. These portraits set the people scale for the whole website ([§3](#3-people-scale)).

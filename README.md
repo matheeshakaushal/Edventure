@@ -8,8 +8,8 @@ Open `index.html` in a desktop browser, or serve the folder as a static site (fo
 
 - `node test-logic.js` runs the planning-tool logic checks.
 - `node build-preview.js <output.html>` builds a single self-contained preview file with every image embedded. The output is ignored by git.
-- `python3 -I tools/import-images.py <pack folder>` turns an image pack (PNG files named by slot) into the WebP files the site uses, with smaller copies for phones (needs Pillow). It skips hero images, which are fixed. The pack layout is in `docs/image-prompts.md` §13.
-- `docs/image-prompts.md` holds the prompts for creating new photography for every image slot, with sizes, file names and a review checklist.
+- `python3 -I tools/import-images.py <pack folder>` turns an image pack (PNG files named by slot) into the WebP files the site uses, with smaller copies for phones (needs Pillow). It skips hero images, which are fixed. The pack layout is in `docs/image-prompts.md` §11.
+- `docs/image-prompts.md` (Edition 2, ultra quality) holds a complete prompt for each photo style and a scene for every image slot, with people-scale framing, tool settings for 4K results, a quality workflow and a review checklist.
 
 ## Make the booking form live
 

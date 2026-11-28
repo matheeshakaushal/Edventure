@@ -9,7 +9,7 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 - Serve: `python3 -m http.server 8765`, then open http://localhost:8765
 - Logic tests: `node test-logic.js`
 - Standalone preview: `node build-preview.js out.html` (not committed)
-- Import an image pack: `python3 -I tools/import-images.py <pack folder>` (PNG files named by slot, see `docs/image-prompts.md` §13). It never touches hero images.
+- Import an image pack: `python3 -I tools/import-images.py <pack folder>` (PNG files named by slot, see `docs/image-prompts.md` §11). It never touches hero images.
 
 ## Brand rules (edventure Brand Guidelines 2.0)
 

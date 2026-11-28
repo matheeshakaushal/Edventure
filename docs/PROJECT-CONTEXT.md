@@ -50,6 +50,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 10. **v1.6.**
    - **Compare was still too large.** It is now about 30% shorter. The table has four rows (course length, start dates, currency and cities, the question to ask), the destination links sit under each name, and the start-month planner is one slim strip.
    - **People must never look bigger than in the hero.** The hero portraits are the standard for people size across the website, for consistency. Section photos are sized so a head matches a head in the hero cut-outs, at every screen size. The destination page's top photo does the same on phones.
+   - **Ultra-quality prompt pack.** The owner asked for prompts that give ultra-clear images matching each section and the design language, with micro-detail at the highest quality. `docs/image-prompts.md` Edition 2 has one complete prompt per photo style, a scene per slot with people-scale framing, tool settings (Gemini Pro image at 4K for finals), a quality workflow (detail pass, fixes, 4K pass) and a 100%/200% review checklist.
    - **A minimalistic hero slide indicator.** The side rail became five small nodes on a hairline route along the bottom of the hero. The fill follows the scroll, and the current scene's node is lime. It is the only scene indicator; it shows no labels.
 
 ## How the site is built
@@ -76,7 +77,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 
 ## Images
 
-The full pack layout, file names and sizes are in `docs/image-prompts.md` §13 and `ARTWORK.md` (v1.4 section). Notes from the v1.4 review:
+The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 and `ARTWORK.md` (v1.4 section). Notes from the v1.4 review:
 
 - **Hero (v1.5):** the hero uses the v1.3 files again: landscapes at 1600 and 2048 px, and cut-outs at 1296 and 2048 px. The hero and student PNGs in the v1.4 handoff package (`images-originals/hero`, `images-originals/students`) are the v1.4 pack images. The site does not use them; keep them only as a record.
 - **Resolution:** the pack is smaller than the prompt targets. Backgrounds are 1536 px wide (target 2400). Nothing is enlarged, so photos are a little soft on large high-density screens. A larger re-export of any slot only needs `tools/import-images.py` run again and new srcset widths.
