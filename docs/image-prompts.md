@@ -251,7 +251,8 @@ Leave clear headroom: the top 15% of the frame fades away.
 | `path-working-dark` | same | CM | 3:2 | 15-17% | centre-right | left third, `#1B2025` |
 | `parents-light` | For parents | LF | 4:3 | 14-16% | left-centre | right half, `#EFF2ED` |
 | `parents-dark` | For parents | CM | 4:3 | 14-16% | left-centre | right half, `#1B2025` |
-| `book` | Book a consultation | CM | 16:9 | no people | right half | left half, deep blue-slate |
+| `book-light` | Book a consultation (light theme) | LF | 16:9 | no people | right half | left half, `#FAFAF6` |
+| `book` | Book a consultation (dark theme) | CM | 16:9 | no people | right half | left half, deep blue-slate |
 
 On phones these images become full-width bands that fade at the top and bottom. Keep faces between 25% and 60% of the frame height, so they survive both crops.
 
@@ -373,6 +374,39 @@ Framing: 35mm f/8, tripod, eye level, long exposure so the water is glassy. The 
 is calm: still water and deep blue-slate sky with little detail, so white text can sit
 over it.
 ```
+
+**book-light** (LF, 16:9). Light-theme partner of `book` (added v1.7). The best match comes from editing the approved `book` image, so the two themes share one viewpoint. Attach `book` in Gemini (Pro image model, 4K, 16:9) and send:
+```text
+Edit the attached photograph. Keep the exact viewpoint, lens, framing, buildings, college
+tower, stone bridge, street lamp and embankment identical. Change the time of day to a
+bright, fresh late morning in soft open daylight: a pale, hazy sky, a gentle green-gold
+bounce from the trees, warm natural stone and brick colours, fresh lime-green spring
+leaves on the trees, the street lamp off, windows unlit with soft daylight reflections,
+dry cobbles. Make the left half of the frame calm and high-key: pale morning sky and a
+soft mist over the still water, very low in detail and contrast, close to warm off-white
+(#FAFAF6), so dark text can sit over it. Keep the top and bottom fifth of the frame soft.
+Add one small crimson accent on the right side, such as a crimson-painted door. No
+people, except at most two tiny distant figures on the bridge with no visible faces. Keep
+full photographic micro-detail on the right: stone grain and mortar lines, brick texture,
+slate roof tiles, leaded window panes, ironwork, moss on the bridge, individual cobbles,
+leaf veins. No readable text, signs or logos. Output at the highest resolution, 16:9.
+```
+Without the reference, use the full Lime Fusion prompt with this scene (no people, so the skin and hair lines in MICRO-DETAIL do not apply):
+```text
+SCENE: A historic European university town beside a calm canal on a bright, fresh late
+morning in soft open daylight. In the right half: warm stone and brick gabled college
+buildings with leaded windows and climbing ivy, a slender stone college tower in the
+middle distance, an old three-arched stone bridge, a dark green iron street lamp (off) and
+a dry cobbled embankment with a few fallen leaves, fresh lime-green leaves on young trees
+along the water, one crimson-painted door. No people, except at most two tiny distant
+figures on the bridge with no visible faces. Framing: 35mm f/8, tripod, eye level from the
+canal path, long exposure so the water is glassy. The left half is calm and high-key: a
+pale morning sky and soft mist over still water, very low in detail and contrast, close to
+warm off-white (#FAFAF6) and light grey-green (#EFF2ED), so dark text can sit over it; far
+trees on the opposite bank only as pale, hazy shapes. The top and bottom fifth of the
+frame stay soft and low in detail. No hard shadows across the left half.
+```
+Detail pass for a scene without people: *"Keep the composition, light and colours exactly the same. Re-render at the highest level of photographic detail: stone grain and mortar lines, brick texture, slate roof tiles, leaded window panes, ironwork, moss, individual cobbles, water ripples and leaf veins. Natural and crisp, not sharpened: no halos, nothing new. Keep the left half soft and pale."*
 
 ---
 
