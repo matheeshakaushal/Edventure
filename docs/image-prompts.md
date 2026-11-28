@@ -342,16 +342,36 @@ centre-right; his head is about 16% of the frame height. The left third is deep 
 shadow (#1B2025) with faint stone texture.
 ```
 
-**parents-light** (LF, 4:3)
+**parents-light** (LF, 4:3). For a matching pair, make it the daytime twin of the approved `parents-dark` photo: attach `parents-dark` in Gemini (Pro image model, 4K, 4:3) and send:
 ```text
-SCENE: A Sri Lankan family planning together at home: a mother and father in their late
-40s sit at a sunlit dining table with their daughter, about 19, looking at printed course
-guides and a laptop (no readable text). The daughter explains something; the parents lean
-in, attentive and reassured. A teapot and cups and a lime notebook on the table, soft
-morning light from a window on the upper left. Framing: seated group, 35mm f/2.8, eye level
-at the table. The family sits left-centre; each head is about 15% of the frame height,
-faces at about 35-45% from the top. The right half is a bright, softly blurred wall and
-window light, close to a light grey-green (#EFF2ED).
+Edit the attached photograph. Keep the same family exactly: the father, the mother and
+their son, with the same faces, hair, glasses, clothing (the son's crimson jumper), poses,
+expressions and hands, the laptop, the printed plan, the notebook and the table. Keep the
+viewpoint, lens and framing identical. Change the scene to a bright, fresh morning at home
+in soft daylight: the pendant lamp off, soft window light from the upper left, a light
+warm-white wall (#FAFAF6), the potted plant with fresh lime-green leaves, warm natural wood
+tones, true warm skin tones with soft, open shadows and natural catchlights from the
+window. Make the right half of the frame calm and high-key: a softly blurred light wall
+and window glow, very low in detail and contrast, close to light grey-green (#EFF2ED).
+Keep natural skin texture with visible pores and fine hair, individual hair strands,
+knit stitches in the jumper, paper grain and wood grain. No readable text on the papers
+or laptop, no logos. Output at the highest resolution, 4:3.
+```
+Or a new scene, with the full Lime Fusion prompt:
+```text
+SCENE: A Sri Lankan family planning together at home on a bright morning: a father and
+mother in their late 40s or early 50s and their son, about 21, sit side by side at a
+wooden dining table, looking together at a printed study plan and a laptop (no readable
+text). The son explains a point with an open hand; the mother smiles, reassured; the
+father listens with a hand at his chin. The son wears a crimson knit jumper (the only
+crimson in the frame), the mother a sage-green cotton kurta, the father a light grey
+shirt; both parents wear reading glasses. A white teapot and cups, a lime notebook and a
+green potted plant. Soft daylight from a large window on the upper left. Framing: seated
+group, 35mm f/2.8, eye level at the table. The family sits in the left 60% of the frame;
+each head (top of hair to chin) is about 15% of the frame height, faces at about 40-55%
+from the top, hands and table in the lower third, no face in the bottom-left quarter (a
+caption sits there). Clear headroom above heads. The right 40% is a bright, softly blurred
+warm-white wall and window glow, very low in detail, close to light grey-green (#EFF2ED).
 ```
 
 **parents-dark** (CM, 4:3)
