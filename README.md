@@ -37,7 +37,7 @@ On phones, a call-to-action bar appears after the hero and hides near the bookin
 
 ## v1.9 changes
 
-**Vertical slide indicator.** The hero's five nodes now sit on a vertical hairline at the right edge, centred in the screen (below the title and copy on narrow phones). The fill runs down the route as you scroll, the current scene's node is lime, and each node is a button to its scene. A thin dark ring keeps the nodes visible over bright skies.
+**Vertical slide indicator.** The hero's indicator is now five small dots on a faint vertical hairline at the right edge, centred in the screen (below the title and copy on narrow phones): 24 × 120 px, 5 px dots, no labels or glow. The current scene's dot is lime and the hairline fills down to it as you scroll. Each dot is a button to its scene, and a 1 px dark ring keeps the dots visible over bright skies.
 
 **Faster images.**
 

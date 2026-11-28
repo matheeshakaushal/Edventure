@@ -2,7 +2,7 @@
 
 Checked in headless Chrome at 23 screen sizes (320 × 568 to 2560 × 1440, tablets portrait and landscape, phones held sideways), light and dark themes, with reduced motion, touch emulation and throttled networks.
 
-- Slide indicator: five nodes on a vertical route at the right edge in compositor, script-fallback and static modes; the current scene's node is lime and the fill follows the scroll. It never touches the title, copy, buttons or navigation at any of the 23 sizes (on narrow phones it sits below the copy; on short screens the nodes are 24 to 26 px apart).
+- Slide indicator: five 5 px dots on a vertical hairline at the right edge, 24 × 120 px, in compositor, script-fallback and static modes; the current scene's dot is lime and the fill follows the scroll. Each dot is a 24 px button. It never touches the title, copy, buttons or navigation at any of the 23 sizes (on narrow phones it sits below the copy).
 - Image loading (one visitor scrolling through the hero at a normal pace, then down the page; cache off):
   - 10 Mbps, 70 ms: first scene on screen at 0.83 s (v1.8 1.27 s) on a 2× laptop, 0.72 s (v1.8 1.00 s) on a phone; time any on-screen photo was still loading 0.7 s (v1.8 1.2 s) and 0.5 s (v1.8 0.9 s).
   - 4 Mbps, 150 ms: first scene at 2.06 s (v1.8 3.62 s) on a laptop, 1.69 s (v1.8 2.55 s) on a phone. The other scenes now arrive one after another instead of all at once; a scene not yet loaded shows its colour placeholder, never a black frame.
@@ -10,8 +10,9 @@ Checked in headless Chrome at 23 screen sizes (320 × 568 to 2560 × 1440, table
 - Smooth scrolling: three wheel notches glide across about 25 frames instead of stepping, and the hero still settles on the next scene. The End key mid-glide takes over and reaches the bottom; a wheel over an open dialog leaves the page still; with reduced motion the page scrolls natively.
 - Student stories: the shipped page shows the honest "coming soon" panel in both themes and on phones. With clearly marked sample data injected into the test browser only: the filter (counts, live status "Showing 2 stories from the United Kingdom."), previous/next (focus stays on the button, status announced), arrow keys across the list, and the destination link all work.
 - Responsive sweep: no sideways scrolling at any size (v1.8 could be nudged 5 to 25 px between 568 and 1280 px wide), no clipped text, no control smaller than 24 × 24 px, no text under 12 px. Phones held sideways show the hero buttons on screen.
-- Hero smoothness against v1.8 (2× pixel density, 4× CPU slowdown): measurement in progress; results follow in the next commit.
-- Hero compositor, script-fallback and static modes pass: all five scenes reached, rail clicks travel to Europe and, in static mode, switch to New Zealand; no console errors. Site-wide regression, Compare keyboard checks, logic tests and the preview build follow in the next commit.
+- Hero smoothness (2× pixel density, 4× CPU slowdown, one wheel pass through all scenes, six alternating runs each): frames over 33 ms v1.8 10, 4, 10, 12, 11, 11 (median 10.5); v1.9 6, 9, 12, 12, 22, 6 (median 10.5); longest frame v1.8 67 to 100 ms, v1.9 50 to 83 ms. With the glide the same pass takes more frames (160 against 135) and about 1.6× the script time, because the glide moves the page in every frame of a gesture. v1.9 with the glide switched off: 14, 8, 9, 12, 9, 8.
+- Hero compositor, script-fallback and static modes pass: all five scenes reached, rail clicks travel to Europe and, in static mode, switch to New Zealand; no console errors.
+- Whole page, a country page, the Europe guide and all six tools on desktop, phone and dark: no console errors. Compare keyboard and live-region checks pass. `node test-logic.js` passes all 11 logic tests. The single-file preview builds and runs with no errors (hero photos, stories panel and section photos all load).
 
 # edventure v1.8 verification
 

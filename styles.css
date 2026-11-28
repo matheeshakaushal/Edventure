@@ -311,20 +311,19 @@ p{margin:0 0 1rem;text-wrap:pretty}
 @keyframes hero-people{from{opacity:0;transform:translateY(60px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes hero-copy{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
-/* Slide indicator (v1.9): five nodes on a vertical hairline route at the right edge of the hero, centred
-   in the screen. The fill runs down the route with the scroll (transform only) and the current scene's node
-   turns lime. Each node is a button named for its scene; there are no visible labels. A dark ring around
-   every dot keeps the nodes visible over bright skies without a filter or an extra layer. */
-.hero-rail{position:absolute;z-index:7;right:clamp(6px,1.6vw,28px);top:0;bottom:0;height:max-content;margin-block:auto;color:#fff}
+/* Slide indicator (v1.9): five small dots on a faint vertical hairline at the right edge of the hero, centred
+   in the screen. The current scene's dot is lime; the hairline fills down to it with the scroll (transform only).
+   Each dot is a 24 px button named for its scene; there are no visible labels. A 1 px dark ring keeps the dots
+   visible over bright skies without a filter or an extra layer. */
+.hero-rail{position:absolute;z-index:7;right:clamp(4px,1.1vw,18px);top:0;bottom:0;height:max-content;margin-block:auto;color:#fff}
 .rail-body{position:relative;display:flex;flex-direction:column;align-items:center}
-.rail-line{position:absolute;top:16px;bottom:16px;left:50%;width:1px;margin-left:-.5px;background:rgba(255,255,255,.4);box-shadow:0 0 0 .5px rgba(21,29,35,.25)}
-.rail-line i{position:absolute;inset:0;background:#E4F68A;transform-origin:center top;transform:scaleY(0)}
-.rail-node{position:relative;display:grid;place-items:center;min-width:32px;min-height:32px;padding:0;color:#fff}
+.rail-line{position:absolute;top:12px;bottom:12px;left:50%;width:1px;margin-left:-.5px;background:rgba(255,255,255,.28)}
+.rail-line i{position:absolute;inset:0;background:rgba(228,246,138,.9);transform-origin:center top;transform:scaleY(0)}
+.rail-node{position:relative;display:grid;place-items:center;min-width:24px;min-height:24px;padding:0;color:#fff}
 .rail-node .rail-label{display:none}
-.rail-node .rail-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 0 0 1.5px rgba(21,29,35,.55);transition:transform .35s var(--ease-out),background .25s}
-.rail-node.passed .rail-dot{background:#fff}
-.rail-node[aria-current=step] .rail-dot{background:#E4F68A;transform:scale(1.6);box-shadow:0 0 0 1px rgba(21,29,35,.6),0 0 0 4px rgba(228,246,138,.24)}
-.rail-node:not([aria-current]):hover .rail-dot{background:#fff;transform:scale(1.35)}
+.rail-node .rail-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(21,29,35,.4);transition:transform .35s var(--ease-out),background .25s}
+.rail-node[aria-current=step] .rail-dot{background:#E4F68A;transform:scale(1.5)}
+.rail-node:not([aria-current]):hover .rail-dot{background:#fff;transform:scale(1.3)}
 
 .hero-cue{
   position:absolute;z-index:7;left:0;right:0;margin-inline:auto;width:44px;bottom:clamp(96px,14vh,128px);
@@ -1073,10 +1072,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .scene-copy .button{min-height:46px;padding-inline:18px;font-size:.9rem}
   .hero-cue{display:none!important}
   /* The rail stays centred, but never higher than just below the scene's title and copy (narrow phones). */
-  .hero-rail{top:max(calc(50% - 80px),calc(clamp(110px,20svh,180px) + 10vw + 116px));bottom:auto;margin:0}
-}
-@media (max-width:680px) and (max-height:700px){
-  .rail-node{min-height:26px}
+  .hero-rail{top:max(calc(50% - 60px),calc(clamp(110px,20svh,180px) + 10vw + 116px));bottom:auto;margin:0}
   .promises{grid-template-columns:minmax(0,1fr)}
   .promise{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px}
   .promise h3{margin:2px 0 4px}
@@ -1123,7 +1119,6 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .destination-enhanced .destination-scene .scene-students{bottom:-20%}
   .hero-cue{display:none!important}
   .hero-rail{top:0;bottom:0;margin-block:auto}
-  .rail-node{min-height:24px}
   .scene-copy,.destination-enhanced .hero-actions{padding-bottom:12px}
 }
 
