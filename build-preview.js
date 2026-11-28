@@ -5,7 +5,7 @@ const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8');
 const assets = path.join(__dirname, 'assets');
 const mime = {'.jpg':'jpeg','.webp':'webp','.png':'png'};
 const uri = name => `data:image/${mime[path.extname(name)]};base64,` + fs.readFileSync(path.join(assets, name)).toString('base64');
-const embed = text => text.replace(/assets\/([a-z0-9-]+\.(?:webp|jpg|png))/g, (_, name) => uri(name));
+const embed = text => text.replace(/assets\/((?:bg\/)?[a-z0-9-]+\.(?:webp|jpg|png))/g, (_, name) => uri(name));
 const lookup = 'return `assets/lf-${country}-${number}.webp`;';
 const source = read('app.js');
 if (!source.includes(lookup)) throw new Error('Image source expression changed');
@@ -17,4 +17,4 @@ const html = read('index.html')
   .replace('<link rel="stylesheet" href="styles.css">', () => '<style>\n' + read('styles.css') + '</style>')
   .replace('<script src="app.js"></script>', () => '<script>\n' + app + '</script>')
   .replace('<script src="parallax.js"></script>', () => '<script>\n' + read('parallax.js') + '</script>');
-fs.writeFileSync(process.argv[2] || path.join(__dirname, 'edventure_Website_Preview_v1.2.html'), embed(html));
+fs.writeFileSync(process.argv[2] || path.join(__dirname, 'edventure_Website_Preview_v1.3.html'), embed(html));

@@ -1,4 +1,4 @@
-# edventure website v1.2
+# edventure website v1.3
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -9,6 +9,8 @@ Open `index.html` in a desktop browser, or serve the folder as a static site (fo
 - `node test-logic.js` runs the planning-tool logic checks.
 - `node build-preview.js <output.html>` builds a single self-contained preview file with every image embedded. The output is ignored by git.
 - `python3 tools/grade.py` regrades the content images from the originals in `assets/` (needs numpy and Pillow).
+- `python3 tools/make-bg.py` builds any missing section background in `assets/bg/` from the current photos. It never overwrites an existing file unless you add `--force`.
+- `docs/image-prompts.md` holds the prompts for creating new photography for every image slot, with sizes, file names and a review checklist.
 
 ## Make the booking form live
 
@@ -23,7 +25,7 @@ The consultation form works without a server. Until it is connected, it prepares
 The homepage follows the order families usually need when deciding: why trust us, what applies to me, how it works, where to go, what it costs, what parents need, remaining questions, then booking.
 
 1. **Hero:** the scroll-driven destinations (design unchanged).
-2. **Why edventure:** the value proposition, four promises and the main call to action.
+2. **Why edventure:** the value proposition, four promises and the main call to action, over a full-bleed photo.
 3. **Your starting point:** tabs for school leavers, graduates and working professionals, each with the decisions that matter, routes to explore and the right tools.
 4. **How it works:** four steps, each stating what the family leaves with.
 5. **Compare destinations:** any two side by side (course length, intakes, currency, cities, the question to ask, official links).
@@ -33,6 +35,23 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.3 changes
+
+**Photos behind the content, not in boxes.** The Why edventure, Starting point, Compare, For parents and Book sections now use full-bleed background photographs that fade into the section colour, in both themes. Light theme uses Lime Fusion daylight photos; dark theme uses Crimson × Midnight evening photos.
+
+- *Why edventure:* the photo sits to the right of the copy and fades under the four promise cards.
+- *Starting point:* each tab has its own background, and pointing at a tab previews it.
+- *Compare:* the two chosen destinations' landscapes meet in the middle behind the cards and cross-fade when the choice changes. Hovering a card brings its landscape forward.
+- *For parents:* the photo fills the left side with a caption chip.
+- *Book a consultation:* an evening campus town behind the form, under a dark wash for readable white text.
+- On phones, each photo becomes a full-width band that fades at the top and bottom, with the content overlapping it.
+
+**Movement.** Background photos drift more slowly than the page as you scroll (a parallax effect run by the browser's compositor, with a light script fallback). With a mouse, photos and the caption chip ease towards the cursor at different depths, cards tilt slightly, and section buttons lean towards the pointer. With reduced motion, or on touch screens, all of this is off.
+
+**Image slots.** Background photos live in `assets/bg/` with one file per slot. The current files are prepared from the existing photos as stand-ins; replace any of them with a new image of the same name and shape, using the prompts in `docs/image-prompts.md`.
+
+**Performance.** Hero transitions measure the same as v1.2 (same test, within run-to-run noise). Only `transform`, `translate` and `opacity` change while scrolling or pointing, and there are no filters, backdrop filters or infinite animations. Background photos are decoded before they scroll into view.
 
 ## v1.2 changes
 

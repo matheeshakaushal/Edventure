@@ -1,4 +1,4 @@
-/* edventure website · v1.2
+/* edventure website · v1.3
    Destination data, planning tools, navigation and section interactions. */
 
 const D = {
@@ -447,25 +447,29 @@ const paths = [
      ['Direct entry or a foundation year?','Your results and the course’s entry criteria decide. A foundation or pathway programme can be the right bridge.'],
      ['Three years or four?','Course length changes the total budget, not just the first year. Compare the full degree.'],
      ['Which city feels right?','Rent, travel and daily costs vary more between cities than most people expect.']],
-   routes:['Foundation or pathway','Bachelor’s degree','Diploma to degree'], tools:['path','budget'], photo:'au-3'},
+   routes:['Foundation or pathway','Bachelor’s degree','Diploma to degree'], tools:['path','budget'], bg:'school'},
   {tab:'After a degree or HND', title:'Taking the next step up',
    lead:'You know your field. Now it’s about the right specialisation, a realistic timeline and a course that leads where you want to go.',
    decisions:[
      ['Taught master’s or research degree?','A taught course follows modules and assessments. Research means a supervisor and your own project.'],
      ['One year or two?','Compare course length, placements and what each option adds to the total cost.'],
      ['How will your HND or diploma count?','Ask each university how it assesses prior study, whether for entry, top-up or advanced standing.']],
-   routes:['Taught master’s','Research degree','Top-up degree','Postgraduate diploma'], tools:['path','timeline'], photo:'nz-2'},
+   routes:['Taught master’s','Research degree','Top-up degree','Postgraduate diploma'], tools:['path','timeline'], bg:'graduate'},
   {tab:'Already working', title:'Studying for your next role',
    lead:'You’re weighing a career move against time away from work and income. The right course should earn its place in your plan.',
    decisions:[
      ['Which course leads to the work you want?','Look at the modules, projects and where graduates of the course go on to work.'],
      ['Full-time or part-time?','Study and work conditions differ by destination and visa. Check the official guidance before you plan around them.'],
      ['When can you step away?','Plan around intake dates, your notice period and the savings you’ll need while you study.']],
-   routes:['Master’s degree','Postgraduate certificate','Specialist short course'], tools:['readiness','budget'], photo:'ca-3'}
+   routes:['Master’s degree','Postgraduate certificate','Specialist short course'], tools:['readiness','budget'], bg:'working'}
 ];
 const toolName = Object.fromEntries(toolInfo.map(t => [t[0], t[1]]));
+/* Theme-specific pictures: a <source data-dark> is switched on only in the dark theme. */
+const darkMedia = () => document.documentElement.dataset.theme === 'dark' ? 'all' : 'not all';
 (function startingPoint() {
   const tabs = $('path-tabs'), panel = $('path-panel'), ink = tabs.querySelector('.seg-ink');
+  const pics = paths.map(p => document.querySelector(`#path-bg [data-path="${p.bg}"]`));
+  const showBg = i => pics.forEach((pic, n) => pic.classList.toggle('is-on', n === i));
   tabs.insertAdjacentHTML('beforeend', paths.map((p, i) => `<button class="seg-tab" type="button" role="tab" id="path-tab-${i}" aria-controls="path-panel" aria-selected="false" tabindex="-1">${p.tab}</button>`).join(''));
   const buttons = [...tabs.querySelectorAll('.seg-tab')];
   let index = -1;
@@ -481,7 +485,7 @@ const toolName = Object.fromEntries(toolInfo.map(t => [t[0], t[1]]));
     const p = paths[i];
     buttons.forEach((b, n) => { b.setAttribute('aria-selected', String(n === i)); b.tabIndex = n === i ? 0 : -1; });
     panel.setAttribute('aria-labelledby', `path-tab-${i}`);
-    const [country, number] = p.photo.split('-');
+    showBg(i);
     panel.innerHTML = `<div class="path-main">
         <h3>${p.title}</h3>
         <p class="path-lead">${p.lead}</p>
@@ -491,13 +495,15 @@ const toolName = Object.fromEntries(toolInfo.map(t => [t[0], t[1]]));
           <div><p class="path-label">Try first</p><div class="path-tools">${p.tools.map(t => `<button class="path-tool" type="button" data-tool="${t}"><span class="symbol">${toolIcon(t, 18)}</span>${toolName[t]}</button>`).join('')}</div></div>
           <a class="button" href="#book">Talk it through with us</a>
         </div>
-      </div>
-      <div class="path-side"><img src="${photoSource(country, number)}" width="828" height="462" alt="${esc(photoAlt[p.photo])}" loading="lazy" decoding="async"></div>`;
+      </div>`;
     if (!motionIsReduced()) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
     placeInk();
     if (focus) buttons[i].focus();
   }
   tabs.addEventListener('click', e => { const b = e.target.closest('.seg-tab'); if (b) show(buttons.indexOf(b)); });
+  // Pointing at a tab previews its background; leaving the tabs returns to the chosen one.
+  tabs.addEventListener('pointerover', e => { const b = e.target.closest('.seg-tab'); if (b && e.pointerType === 'mouse') showBg(buttons.indexOf(b)); });
+  tabs.addEventListener('pointerleave', () => showBg(index));
   tabs.addEventListener('keydown', e => {
     const moves = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1};
     let next;
@@ -538,18 +544,42 @@ const destFacts = {
 };
 const europeInfo = {name:'Europe', currency:'EUR in many countries, local currencies in others', cities:'Many student cities across the region', life:'Which language is the course taught and assessed in, and what does it cost in total?', official:'https://education.ec.europa.eu/study-in-europe', officialLabel:'European Commission study guides'};
 (function compareDestinations() {
-  const pick = $('cmp-pick'), out = $('cmp');
+  const pick = $('cmp-pick'), out = $('cmp'), stage = $('cmp-stage');
   const all = [...keys, 'europe'];
   let chosen = ['uk', 'au'];
   pick.innerHTML = all.map(k => `<button class="pill cmp-chip" type="button" data-cmp="${k}" aria-pressed="false"><span class="cmp-dot" aria-hidden="true"></span>${k === 'europe' ? 'Europe' : D[k].name}</button>`).join('') + '<span class="cmp-hint" aria-hidden="true">Choose two</span>';
   function info(k) { return k === 'europe' ? europeInfo : D[k]; }
+  // The stage reuses the hero landscapes: same files, so they usually come from cache.
+  const sizes = '(max-width:760px) 100vw, 50vw';
+  const heroImage = k => document.querySelector(`.destination-scene[data-destination="${k}"] .scene-landscape img`);
+  stage.innerHTML = [0, 1].map(slot => `<div class="cmp-half" data-slot="${slot}"><div class="bleed-media"><div class="bleed-layer" data-depth="${slot ? 1.3 : 0.9}"></div></div><span class="cmp-tag"><span class="cmp-dot"></span><b></b></span></div>`).join('');
+  function scene(k) {
+    const hero = heroImage(k);
+    const night = k === 'europe' ? `<source data-dark media="${darkMedia()}" srcset="${$('europe-night').getAttribute('srcset')}" sizes="${sizes}">` : '';
+    return `<picture class="bleed-pic" data-k="${k}">${night}<img src="${hero.getAttribute('src')}" srcset="${hero.getAttribute('srcset')}" sizes="${sizes}" width="2048" height="1143" alt="" loading="lazy" decoding="async"></picture>`;
+  }
+  function setHalf(slot, k) {
+    const half = stage.querySelector(`.cmp-half[data-slot="${slot}"]`), layer = half.querySelector('.bleed-layer');
+    half.querySelector('b').textContent = info(k).name;
+    if (layer.dataset.k === k) return;
+    const first = !layer.dataset.k;
+    layer.dataset.k = k;
+    let pic = layer.querySelector(`[data-k="${k}"]`);
+    if (!pic) { layer.insertAdjacentHTML('beforeend', scene(k)); pic = layer.lastElementChild; }
+    const img = pic.querySelector('img');
+    const swap = () => { if (layer.dataset.k === k) for (const other of layer.children) other.classList.toggle('is-on', other === pic); };
+    // Cross-fade only once the new landscape is decoded, so the stage never flashes empty.
+    if (first || img.complete || motionIsReduced()) swap(); else img.decode().then(swap, swap);
+  }
+  out.addEventListener('pointerover', e => { const c = e.target.closest('.cmp-card'); if (c) stage.dataset.hot = c.dataset.slot; });
+  out.addEventListener('pointerleave', () => { delete stage.dataset.hot; });
+  out.addEventListener('focusin', e => { const c = e.target.closest('.cmp-card'); if (c) stage.dataset.hot = c.dataset.slot; });
+  out.addEventListener('focusout', e => { if (!out.contains(e.relatedTarget)) delete stage.dataset.hot; });
   function card(k, slot) {
     const d = info(k), f = destFacts[k];
-    const img = k === 'europe' ? 'assets/scene-europe-1600w.webp' : photoSource(k, 2);
-    const alt = k === 'europe' ? 'A European university district beside a canal' : photoAlt[`${k}-2`];
     const href = k === 'europe' ? '#europe' : `#country/${k}`;
     return `<article class="cmp-card" data-slot="${slot}" aria-label="${d.name}">
-      <div class="cmp-media"><img src="${img}" width="828" height="462" alt="${esc(alt)}" loading="lazy" decoding="async"><h3>${d.name}</h3></div>
+      <div class="cmp-head"><span class="cmp-dot" aria-hidden="true"></span><h3>${d.name}</h3></div>
       <dl class="cmp-facts">
         <div><dt>Bachelor’s degree</dt><dd>${f.ug}</dd></div>
         <div><dt>Master’s degree</dt><dd>${f.pg}</dd></div>
@@ -571,6 +601,7 @@ const europeInfo = {name:'Europe', currency:'EUR in many countries, local curren
       b.dataset.slot = slot >= 0 ? slot : '';
     }
     out.innerHTML = chosen.map((k, i) => card(k, i)).join('<span class="cmp-vs" aria-hidden="true">vs</span>');
+    chosen.forEach((k, i) => setHalf(i, k));
     if (changedSlot !== undefined && !motionIsReduced()) out.querySelectorAll('.cmp-card')[changedSlot]?.classList.add('swap');
     $('cmp-status').textContent = `Comparing ${info(chosen[0]).name} and ${info(chosen[1]).name}.`;
   }
@@ -782,6 +813,127 @@ document.addEventListener('pointermove', e => {
   card.style.setProperty('--my', `${e.clientY - r.top}px`);
 }, {passive:true});
 
+/* ---------- Background parallax and pointer effects ----------
+   Scroll: .bleed-media drifts with a CSS scroll timeline; browsers without one get a light
+   script fallback. Pointer (mouse with motion allowed only): [data-depth] layers ease toward
+   the cursor, cards tilt, and section buttons lean toward the cursor. Everything here writes
+   translate, transform or custom properties used only by transform. */
+(function sectionMotion() {
+  const root = document.documentElement;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const scrollTimeline = window.CSS?.supports?.('animation-timeline: view()');
+  const sections = [...document.querySelectorAll('#homepage .has-bleed, #compare')];
+  const depthLayers = new Map(sections.map(sec => [sec, [...sec.querySelectorAll('[data-depth]')].map(el => [el, +el.dataset.depth || 1])]));
+  const visible = new Set();
+  let enabled = false;
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+        // Scroll animations run only near the viewport, so off-screen sections cost nothing per frame.
+        e.target.classList.toggle('is-near', e.isIntersecting);
+      }
+      if (!scrollTimeline) queueDrift();
+    }, {rootMargin:'10% 0px'});
+    sections.forEach(sec => io.observe(sec));
+    // Decode background photos before they scroll into view, so painting them never stalls a frame.
+    const early = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        early.unobserve(e.target);
+        e.target.querySelectorAll('.bleed img, .cmp-stage img').forEach(img => { img.loading = 'eager'; img.decode?.().catch(() => {}); });
+      }
+    }, {rootMargin:'90% 0px'});
+    sections.forEach(sec => early.observe(sec));
+  } else sections.forEach(sec => { visible.add(sec); sec.classList.add('is-near'); });
+
+  /* Pointer depth: ease toward the cursor, stop the loop once settled. */
+  let tx = 0, ty = 0, cx = 0, cy = 0, frame = 0;
+  function tick() {
+    frame = 0;
+    cx += (tx - cx) * .07;
+    cy += (ty - cy) * .07;
+    for (const sec of visible) for (const [el, d] of depthLayers.get(sec) || []) {
+      el.style.translate = `${(-cx * d * 10).toFixed(2)}px ${(-cy * d * 7).toFixed(2)}px`;
+    }
+    if (Math.abs(tx - cx) > .001 || Math.abs(ty - cy) > .001) frame = requestAnimationFrame(tick);
+  }
+  addEventListener('pointermove', e => {
+    if (!enabled || e.pointerType !== 'mouse') return;
+    tx = e.clientX / innerWidth * 2 - 1;
+    ty = e.clientY / innerHeight * 2 - 1;
+    if (!frame && visible.size) frame = requestAnimationFrame(tick);
+  }, {passive:true});
+
+  /* Card tilt and magnetic buttons, by delegation so re-rendered cards and buttons join in. */
+  const tiltable = '.promise, .cmp-card, .bento-tools .tool';
+  const magnetic = '#homepage .section .button:not([type=submit])';
+  let tiltCard = null, magnet = null;
+  function clearTilt() {
+    if (!tiltCard) return;
+    tiltCard.style.removeProperty('--rx');
+    tiltCard.style.removeProperty('--ry');
+    tiltCard = null;
+  }
+  function clearMagnet() {
+    if (!magnet) return;
+    magnet.style.translate = '';
+    magnet = null;
+  }
+  document.addEventListener('pointermove', e => {
+    if (!enabled || e.pointerType !== 'mouse') return;
+    const card = e.target.closest?.(tiltable);
+    if (card !== tiltCard) clearTilt();
+    if (card) {
+      tiltCard = card;
+      const r = card.getBoundingClientRect();
+      const amount = r.width > 420 ? 2.5 : 6;
+      card.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - .5) * amount).toFixed(2)}deg`);
+      card.style.setProperty('--rx', `${((.5 - (e.clientY - r.top) / r.height) * amount * .8).toFixed(2)}deg`);
+    }
+    const button = e.target.closest?.(magnetic);
+    if (button !== magnet) clearMagnet();
+    if (button) {
+      magnet = button;
+      const r = button.getBoundingClientRect();
+      button.style.translate = `${((e.clientX - r.left - r.width / 2) * .22).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .3).toFixed(1)}px`;
+    }
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave', () => { clearTilt(); clearMagnet(); tx = 0; ty = 0; if (enabled && !frame) frame = requestAnimationFrame(tick); });
+
+  /* Scroll drift fallback for browsers without scroll timelines. */
+  let driftFrame = 0;
+  function drift() {
+    driftFrame = 0;
+    if (motionIsReduced()) return;
+    const moves = [];
+    for (const sec of visible) for (const media of sec.querySelectorAll('.bleed-media')) {
+      const r = media.parentElement.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+      moves.push([media, `translate3d(0,${((p - .5) * 14).toFixed(2)}%,0)`]);
+    }
+    for (const [media, value] of moves) media.style.transform = value;
+  }
+  function queueDrift() { if (!driftFrame) driftFrame = requestAnimationFrame(drift); }
+  if (!scrollTimeline) addEventListener('scroll', queueDrift, {passive:true});
+
+  function sync() {
+    enabled = !motionIsReduced() && fine.matches;
+    root.classList.toggle('pointer-fx', enabled);
+    if (enabled) return;
+    cancelAnimationFrame(frame);
+    frame = 0; tx = ty = cx = cy = 0;
+    clearTilt(); clearMagnet();
+    for (const list of depthLayers.values()) for (const [el] of list) el.style.translate = '';
+    if (motionIsReduced()) document.querySelectorAll('.bleed-media').forEach(media => { media.style.transform = ''; });
+    else if (!scrollTimeline) queueDrift();
+  }
+  fine.addEventListener('change', sync);
+  document.addEventListener('destination-motion-change', sync);
+  sync();
+})();
+
 /* ---------- Navigation ---------- */
 const header = $('site-header');
 const navLinks = $('nav-links');
@@ -900,7 +1052,7 @@ document.addEventListener('page-change', () => { setSpy(null); updateHeader(true
 /* ---------- Theme switch ---------- */
 function setTheme(dark) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('europe-night').media = dark ? 'all' : 'not all';
+  document.querySelectorAll('source[data-dark]').forEach(source => { source.media = dark ? 'all' : 'not all'; });
   $('theme').setAttribute('aria-checked', String(dark));
   document.querySelector('meta[name=theme-color]').content = dark ? '#14181C' : '#151D23';
 }
@@ -959,7 +1111,7 @@ function markReveals() {
   const groups = [
     ['.section-head', null], ['.why-copy', null], ['.promise', null], ['.seg', null], ['.path-panel', 'scale'],
     ['.how', null], ['.how-foot', null], ['.cmp-pick', null], ['.cmp', 'scale'], ['.bento-feature', 'scale'], ['.tools-side', null],
-    ['.parents-art', 'scale'], ['.parents-copy', null], ['.faq-intro', null], ['.book', 'scale'],
+    ['.bleed', 'fade'], ['.cmp-stage', 'fade'], ['.parents-chip', null], ['.parents-copy', null], ['.faq-intro', null], ['.book', 'scale'],
     ['.facts > div', null], ['.visa-guide', null], ['.country-cta', 'scale']
   ];
   for (const [sel, kind] of groups) document.querySelectorAll(sel).forEach((el, i) => {

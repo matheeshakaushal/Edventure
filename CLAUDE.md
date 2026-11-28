@@ -8,6 +8,7 @@ Static site, no build step: `index.html`, `styles.css`, `app.js` (sections, tool
 - Logic tests: `node test-logic.js`
 - Standalone preview: `node build-preview.js out.html` (not committed)
 - Regrade content images: `python3 tools/grade.py`
+- Build missing section backgrounds: `python3 tools/make-bg.py` (`--force` overwrites every slot)
 
 ## Brand rules (edventure Brand Guidelines 2.0)
 
@@ -17,6 +18,7 @@ Static site, no build step: `index.html`, `styles.css`, `app.js` (sections, tool
 - Meet WCAG 2.2 AA contrast and keyboard access. Respect `prefers-reduced-motion`.
 - Use route-line motifs (lines and nodes) for decoration.
 - Content photos use the two brand styles: Lime Fusion (`assets/lf-*`) and Crimson × Midnight (`assets/cm-*`).
+- Section backgrounds (`assets/bg/`) are full-bleed photos that fade into the section colour (`--bg`). Light theme slots use Lime Fusion, dark theme slots and `book` use Crimson × Midnight. Theme-specific pictures use `<source data-dark media="not all">`, switched in `setTheme`. Keep text on the solid part of a fade or on a card. Prompts for every slot are in `docs/image-prompts.md`.
 - Make no claims about admissions, scholarships, partners, results or fees that are not verified. Visa and work-rights content links to official government pages.
 - Do not label or describe any image as AI-generated, in the site or in the docs.
 - Never invent testimonials, statistics or ratings. The stories section in `app.js` stays empty until real, consented stories are supplied.
@@ -35,3 +37,4 @@ The hero must stay smooth when scenes switch.
 - Keep hero images at 2,048 px wide or less.
 - Change accessibility attributes only when the active scene changes, not every frame.
 - Anywhere on the page, avoid infinite animations of properties other than `transform` and `opacity`. They repaint every frame and slow the hero.
+- Section backgrounds follow the same rules: scroll parallax animates `transform` on `.bleed-media`, pointer depth writes `translate` on `[data-depth]`, and fades are static. Pointer effects run only for a mouse with motion allowed (`.pointer-fx`).

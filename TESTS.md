@@ -1,3 +1,17 @@
+# edventure v1.3 verification
+
+Checked in headless Chrome at 1440 × 900, 1100 × 900, 1920 × 900 and 390 × 844, light and dark themes, with reduced motion and with touch emulation.
+
+- Full-bleed backgrounds fade into the section colour in light and dark themes, at desktop widths and as bands on phones. Text sits only on the solid part of each fade or on its own card.
+- Dark theme switches every theme-specific picture, including the hero's Europe night scene, and loads the dark background files.
+- Scroll parallax runs from a scroll timeline; with scroll timelines switched off, the script fallback moves the backgrounds instead.
+- With a mouse: backgrounds follow the pointer, promise cards tilt, section buttons lean towards the pointer, pointing at a Starting point tab previews its background and leaving the tabs restores it, hovering a compare card highlights its landscape.
+- Reduced motion: no parallax, no pointer effects, no scroll animation. Touch screens: no pointer effects.
+- Compare: picking a new destination cross-fades both landscapes and updates their labels.
+- Hero performance (2× pixel density, 4× CPU slowdown, one pass through all scenes, alternating runs of both versions): the same as v1.2 within run-to-run noise. Frames over 33 ms: v1.2 33 to 41, v1.3 29 to 49. Main-thread paint stays under 5 ms and layout at 0 ms in both. Background scroll animations run only for sections near the viewport, so the hero does not pay for them.
+- The sections after the hero cost more to draw than v1.2 in this test browser, which renders without a GPU; the extra time is in drawing the large photos, not in page scripts, layout or paint.
+- All v1.2 interaction checks below still pass, and `node test-logic.js` passes all 11 logic tests.
+
 # edventure v1.2 verification
 
 Checked in headless Chrome at 1440 × 900 and 390 × 844, light and dark themes, and with reduced motion.

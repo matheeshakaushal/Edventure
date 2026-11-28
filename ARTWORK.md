@@ -66,3 +66,19 @@ Content images were colour graded to match the two photography styles in the edv
 - Lime Fusion (`lf-*.webp`): daylight campus scenes with a soft Lime Fusion gradient map and a gentle lift. Used in the gallery, destination cards, destination pages and daytime campus moments.
 - Crimson × Midnight (`cm-*.webp`): evening and focused-study scenes. Midnight Slate shadows, cooled mid-tones, directional light from the upper left and a soft vignette, with crimson details kept at full colour. Used in the application journey and evening campus moments.
 - Hero landscapes also have 1600 px versions (`scene-*-1600w.webp`) for faster decoding.
+
+## v1.3 section backgrounds
+
+Full-bleed section backgrounds live in `assets/bg/`, one file per slot. They were prepared from the graded photos by `tools/make-bg.py` (enlarged with a fine grain where the source was smaller than the slot) and are stand-ins until new photography is made with `docs/image-prompts.md`.
+
+| Slot | Prepared from |
+|---|---|
+| `why-light`, `why-dark` | `cm-arrival`, `cm-uk-2` |
+| `path-school-light`, `path-school-dark` | `lf-au-3`, `cm-au-1` |
+| `path-graduate-light`, `path-graduate-dark` | `lf-nz-2`, `cm-nz-1` |
+| `path-working-light`, `path-working-dark` | `lf-ca-3`, `cm-ca-3` |
+| `parents-light`, `parents-dark` | `cm-library`, `cm-nz-2` |
+| `book` | `scene-europe-night` (cropped) |
+
+The compare section reuses the hero landscapes, so it adds no new files.
+

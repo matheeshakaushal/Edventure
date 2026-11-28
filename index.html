@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edventure-version" content="1.2.0">
+<meta name="edventure-version" content="1.3.0">
 <meta name="theme-color" content="#151D23">
 <meta name="description" content="Honest study abroad advice for students and families in Sri Lanka. Compare the UK, Australia, New Zealand, Canada and Europe, see the full first-year cost in rupees and book a consultation.">
 <title>edventure | Plan your study abroad journey from Sri Lanka</title>
@@ -142,7 +142,7 @@
         </article>
         <article class="destination-scene" id="scene-panel-europe" data-destination="europe" aria-labelledby="scene-europe">
           <picture class="scene-landscape">
-            <source id="europe-night" media="not all" srcset="assets/scene-europe-night-1600w.webp 1600w, assets/scene-europe-night-2048w.webp 2048w" sizes="100vw">
+            <source id="europe-night" data-dark media="not all" srcset="assets/scene-europe-night-1600w.webp 1600w, assets/scene-europe-night-2048w.webp 2048w" sizes="100vw">
             <img src="assets/scene-europe-1600w.webp" srcset="assets/scene-europe-1600w.webp 1600w, assets/scene-europe-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="A European university district beside a canal" loading="lazy" decoding="async">
           </picture>
           <div class="scene-masthead">
@@ -178,8 +178,8 @@
 </section>
 
 <!-- ============ Why edventure: the promise ============ -->
-<section class="section why" id="why" aria-labelledby="why-title">
-  <div class="wrap why-grid">
+<section class="section why has-bleed" id="why" aria-labelledby="why-title">
+  <div class="wrap">
     <div class="why-copy">
       <p class="eyebrow">Why edventure</p>
       <h2 id="why-title">Clear advice for one of your family’s <span class="accent">biggest decisions.</span></h2>
@@ -188,6 +188,11 @@
         <a class="button" href="#book">Book a consultation</a>
         <a class="button button-quiet" href="#how">See how it works</a>
       </div>
+    </div>
+    <div class="bleed bleed-right why-bleed" aria-hidden="true">
+      <div class="bleed-media"><div class="bleed-layer" data-depth="1">
+        <picture><source data-dark media="not all" srcset="assets/bg/why-dark.webp"><img src="assets/bg/why-light.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"></picture>
+      </div></div>
     </div>
     <ul class="promises" role="list">
       <li class="promise" data-spot>
@@ -215,7 +220,7 @@
 </section>
 
 <!-- ============ Starting point ============ -->
-<section class="section section-inset" id="paths" aria-labelledby="paths-title">
+<section class="section section-inset has-bleed" id="paths" aria-labelledby="paths-title">
   <div class="wrap">
     <div class="section-head split">
       <div>
@@ -226,6 +231,13 @@
     </div>
     <div class="paths" id="paths-ui">
       <div class="seg" role="tablist" aria-label="Your starting point" id="path-tabs"><span class="seg-ink" aria-hidden="true"></span></div>
+      <div class="bleed bleed-right paths-bleed" aria-hidden="true">
+        <div class="bleed-media"><div class="bleed-layer" data-depth="1" id="path-bg">
+          <picture class="bleed-pic" data-path="school"><source data-dark media="not all" srcset="assets/bg/path-school-dark.webp"><img src="assets/bg/path-school-light.webp" width="1656" height="924" alt="" loading="lazy" decoding="async"></picture>
+          <picture class="bleed-pic" data-path="graduate"><source data-dark media="not all" srcset="assets/bg/path-graduate-dark.webp"><img src="assets/bg/path-graduate-light.webp" width="1656" height="924" alt="" loading="lazy" decoding="async"></picture>
+          <picture class="bleed-pic" data-path="working"><source data-dark media="not all" srcset="assets/bg/path-working-dark.webp"><img src="assets/bg/path-working-light.webp" width="1656" height="924" alt="" loading="lazy" decoding="async"></picture>
+        </div></div>
+      </div>
       <div class="path-panel" id="path-panel" role="tabpanel" tabindex="0"></div>
     </div>
   </div>
@@ -264,6 +276,7 @@
     </div>
     <div class="cmp-pick" id="cmp-pick" role="group" aria-label="Choose two destinations to compare"></div>
     <p class="sr-only" id="cmp-status" aria-live="polite"></p>
+    <div class="cmp-stage" id="cmp-stage" aria-hidden="true"></div>
     <div class="cmp" id="cmp"></div>
     <p class="note cmp-note">Typical patterns only. Each course sets its own length, intake dates and entry criteria, so confirm them with the provider.</p>
   </div>
@@ -339,12 +352,16 @@
 </section>
 
 <!-- ============ For parents ============ -->
-<section class="section section-inset" id="parents" aria-labelledby="parents-title">
+<section class="section section-inset has-bleed" id="parents" aria-labelledby="parents-title">
   <div class="wrap parents">
-    <figure class="parents-art">
-      <img src="assets/cm-library.webp" width="768" height="1024" loading="lazy" decoding="async" alt="A student in a red jumper reading a book in a quiet library corner">
-      <figcaption><span class="pa-dot" aria-hidden="true"></span>One plan, shared by the whole family.</figcaption>
-    </figure>
+    <div class="bleed bleed-left parents-bleed" aria-hidden="true">
+      <div class="bleed-media"><div class="bleed-layer" data-depth="1">
+        <picture><source data-dark media="not all" srcset="assets/bg/parents-dark.webp"><img src="assets/bg/parents-light.webp" width="1152" height="1536" alt="" loading="lazy" decoding="async"></picture>
+      </div></div>
+    </div>
+    <div class="parents-aside">
+      <p class="parents-chip" data-depth="2"><span class="pa-dot" aria-hidden="true"></span>One plan, shared by the whole family.</p>
+    </div>
     <div class="parents-copy">
       <p class="eyebrow">For parents and guardians</p>
       <h2 id="parents-title">The answers you need <span class="accent">before you say yes.</span></h2>
@@ -372,10 +389,15 @@
 </section>
 
 <!-- ============ Book a consultation ============ -->
-<section class="section book-section" id="book" aria-labelledby="book-title">
+<section class="section book-section has-bleed" id="book" aria-labelledby="book-title">
+  <div class="bleed bleed-full book-bleed" aria-hidden="true">
+    <div class="bleed-media"><div class="bleed-layer" data-depth="0.8">
+      <img src="assets/bg/book.webp" width="1600" height="982" alt="" loading="lazy" decoding="async">
+    </div></div>
+  </div>
   <div class="wrap">
     <div class="book">
-      <svg class="book-routes" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <svg class="book-routes" data-depth="2" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <path d="M-20 470 C 200 430, 260 220, 470 240 S 760 470, 960 300 S 1160 120, 1240 140"/>
         <path d="M-20 160 C 160 210, 320 420, 560 380 S 880 160, 1240 300"/>
         <circle cx="470" cy="240" r="5"/><circle cx="960" cy="300" r="5"/><circle cx="560" cy="380" r="5"/>
