@@ -1,5 +1,5 @@
 /* =========================================================
-   edventure website · v1.7
+   edventure website · v1.8
    Brand: edventure Brand Guidelines 2.0
    Crimson #E7474B · Lime #B8D856 · Slate #252B31
    Sora (headings) · DM Sans (body)
@@ -358,7 +358,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 /* Starting point: the three tabs share one frame, so each theme takes its largest head (light: working 16%; dark: working 19%). */
 #paths{--head:.16;--ar:1.5}
 [data-theme=dark] #paths{--head:.19}
-#parents{--head:.14;--ar:1.333}
+#parents{--head:.185;--ar:1.333}
 [data-theme=dark] #parents{--head:.145}
 .bleed{
   --b0:var(--bg);
@@ -655,6 +655,20 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .book-card{border-radius:20px;background:var(--panel);color:var(--ink);padding:clamp(20px,2.4vw,28px);box-shadow:var(--shadow-lg)}
 .book-card :focus-visible{outline-color:var(--focus)}
 .book-form h3{margin:0 0 16px;font-size:1.2rem}
+/* Light theme: the daylight canal photo (book-light) under a light wash, with dark text on its pale, misty left side. */
+:root:not([data-theme=dark]) .book-bleed::after{background:
+  linear-gradient(180deg,var(--b0),var(--b1) 3%,var(--b2) 7%,var(--b3) 11%,var(--b4) 15%,var(--b5) 19%),
+  linear-gradient(0deg,var(--b0),var(--b1) 3%,var(--b2) 7%,var(--b3) 11%,var(--b4) 15%,var(--b5) 19%),
+  linear-gradient(90deg,rgba(250,250,246,.9) 0%,rgba(250,250,246,.86) 50%,rgba(250,250,246,.2) 64%,rgba(250,250,246,0) 76%)}
+:root:not([data-theme=dark]) .book{color:var(--ink)}
+:root:not([data-theme=dark]) .book .eyebrow{color:var(--ink)}
+:root:not([data-theme=dark]) .book .eyebrow::before{--n:var(--node)}
+:root:not([data-theme=dark]) .book-lede,:root:not([data-theme=dark]) .next-steps span{color:var(--muted)}
+:root:not([data-theme=dark]) .book :focus-visible{outline-color:var(--focus)}
+:root:not([data-theme=dark]) .book-routes path{stroke:color-mix(in srgb,var(--node) 26%,transparent)}
+:root:not([data-theme=dark]) .book-routes path:nth-child(2){stroke:color-mix(in srgb,var(--fusion) 30%,transparent)}
+:root:not([data-theme=dark]) .book-routes circle{fill:var(--node)}
+:root:not([data-theme=dark]) .book-routes circle:nth-of-type(2){fill:var(--fusion)}
 .book-form .formgrid{gap:12px 14px}
 .field input[aria-invalid=true]{border-color:var(--deep-red);box-shadow:0 0 0 3px color-mix(in srgb,var(--deep-red) 20%,transparent)}
 [data-theme=dark] .field input[aria-invalid=true]{border-color:var(--rose)}
@@ -937,6 +951,10 @@ table a{text-decoration:underline;text-underline-offset:3px}
     linear-gradient(180deg,var(--b0),var(--b1) 2%,var(--b2) 5%,var(--b3) 8%,var(--b4) 11%,var(--b5) 14%),
     linear-gradient(0deg,var(--b0),var(--b1) 2%,var(--b2) 5%,var(--b3) 8%,var(--b4) 11%,var(--b5) 14%),
     linear-gradient(rgba(21,29,35,.84),rgba(21,29,35,.84))}
+  :root:not([data-theme=dark]) .book-bleed::after{background:
+    linear-gradient(180deg,var(--b0),var(--b1) 2%,var(--b2) 5%,var(--b3) 8%,var(--b4) 11%,var(--b5) 14%),
+    linear-gradient(0deg,var(--b0),var(--b1) 2%,var(--b2) 5%,var(--b3) 8%,var(--b4) 11%,var(--b5) 14%),
+    linear-gradient(rgba(250,250,246,.88),rgba(250,250,246,.88))}
   .sticky-cta{
     position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;
     padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);

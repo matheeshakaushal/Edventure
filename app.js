@@ -1,4 +1,4 @@
-/* edventure website · v1.7
+/* edventure website · v1.8
    Destination data, planning tools, navigation and section interactions. */
 
 const D = {

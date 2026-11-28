@@ -1,3 +1,11 @@
+# edventure v1.8 verification
+
+Checked in headless Chrome at 1440 × 900, 1280 × 800 and 390 × 844, light and dark themes, with reduced motion.
+
+- Book a consultation loads `book-light` in light mode and `book` in dark mode (the 960 px copies on phones). Worst-case contrast of the light-mode text against the photo and wash, measured pixel by pixel across every text box with decorations hidden: step descriptions 4.61:1 (1440), 4.69:1 (1280), 4.88:1 (phone); headings and step titles 10.8:1 or more. Dark mode unchanged.
+- For parents, light mode: the new photo's people measure 162 px against the hero's 162 px at 1440 × 900, and equal to the hero on tablet and phone; faces sit clear of the caption chip.
+- Hero compositor, script-fallback and static modes still pass; whole page, a country page, the Europe guide and all six tools show no console errors; `node test-logic.js` passes all 11 logic tests; the preview builds.
+
 # edventure v1.7 verification
 
 Checked in headless Chrome at 1440 × 900, 1280 × 800, 1920 × 1080, 1024 × 800, 820 × 1180, 390 × 844, 360 and 320 px wide, light and dark themes, with reduced motion and touch emulation.

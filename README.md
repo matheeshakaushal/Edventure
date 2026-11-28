@@ -1,4 +1,4 @@
-# edventure website v1.7
+# edventure website v1.8
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -34,6 +34,10 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.8 changes
+
+**Light theme photos that match.** Book a consultation now has a daylight photo for light mode (`assets/bg/book-light.webp`: the same canal and college town by day, with a pale, misty left side). In light mode the section uses dark text on a light wash, and its route lines use the light-theme colours; dark mode keeps the blue-hour photo and white text. For parents has a new light-mode photo, the daytime twin of the dark-mode family, sized to the hero's people scale.
 
 ## v1.7 changes
 
