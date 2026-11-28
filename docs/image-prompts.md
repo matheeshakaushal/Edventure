@@ -631,6 +631,48 @@ Return one photograph only.
 - Compare the result with the original side by side at 100%: every face must be the same person, hands and clothes unchanged, nothing added or moved. If anything changed, generate again.
 - Keep the file name, so the result goes back into the right slot. The framing must stay the same, or the people-scale measurements change.
 
+**Batch version (v1.14, owner request).** Attach five to seven images at once (one folder of the download at a time) and send:
+
+```text
+I'm attaching several photographs from my website. Enhance EACH one separately to the
+highest possible quality WITHOUT changing what is in it. Work through them one at a time,
+in the order attached. Before each result, write the original file name. After each one,
+continue with the next until all are done.
+
+For every image, keep exactly:
+- the same composition, framing, crop, camera angle and aspect ratio as that image
+- the same people: identical faces, features, expressions, skin tone, hair, body shape,
+  pose, hands and clothing
+- every object, building, plant and background element in place; nothing added,
+  removed or moved
+- the same light, time of day, colours, white balance and mood (daylight stays daylight;
+  evening and blue hour stay evening)
+- the same depth of field: soft, out-of-focus areas stay soft
+
+Improve only the quality:
+- The highest resolution available, at the same aspect ratio as the original.
+- Tack-sharp, crisp detail wherever the original is in focus, like a high-end full-frame
+  camera with a premium prime lens at its sharpest aperture: crisp eyes, eyelashes and
+  catchlights; individual hair strands; clear fabric weave, knit stitches and seams; sharp
+  edges on stone, brick, wood, paper, glass, leaves and grass.
+- Skin: clean, even and healthy, like a professional editorial model portrait after
+  subtle high-end retouching. Remove blemishes, spots, redness, shine and uneven patches,
+  but keep fine natural pore texture and each person's natural skin tone. Never blurred,
+  plastic, waxy or airbrushed.
+- Remove compression artefacts, noise, smearing, haze and colour banding; keep smooth,
+  clean gradients in skies, walls and out-of-focus areas.
+- Natural photographic sharpness: no over-sharpening, halos, crunchy edges or HDR look.
+
+Do NOT: change anyone's face, identity, age, body shape or features; make anyone look
+different, slimmer, younger or more glamorous; add makeup; change expressions, eyes or
+teeth; add or remove any person or object; add text, logos, watermarks or borders; change
+the background; or add a painterly, illustrated or CGI look.
+```
+
+If only one image comes back, reply "next". Owner decision (v1.14): skin should look clean and even, like a lightly retouched editorial model portrait, while keeping fine pore texture; this replaces the "unretouched skin" line in §5 for enhancement passes.
+
+**Why section photos look softer than the hero portraits.** The hero cut-outs are drawn smaller than their pixel size; section photos are cropped and enlarged to fill their sections (up to about 1,700 px wide, 3,400 device pixels on a 2× screen) from 1,448 to 1,672 px files. For hero-level crispness they need to be about 3,000 px wide or more: use Gemini with 4K output (same prompt) or an upscaler, and the site will add the larger files for 2× screens.
+
 ## 10. Review checklist
 
 Check every image at **100% and 200%** before you use it.

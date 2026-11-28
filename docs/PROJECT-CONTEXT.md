@@ -83,6 +83,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+19. **Enhancement, round 2 (after v1.14).** The owner found the photos still not sharp enough and asked for model-like clean skin texture, one prompt for all images, and one download of every image except the hero. Supplied: a zip of all 26 non-hero images (home light, home dark, destination gallery) and the batch prompt (`docs/image-prompts.md` §9b). Explained: ChatGPT returns about 1,536 px, but the section photos are drawn up to about 1,700 px wide (3,400 device pixels on 2× screens), so hero-level crispness needs files of about 3,000 px or more (Gemini 4K or an upscaler).
 18. **v1.14.** The owner supplied ChatGPT-enhanced versions of the seven light-mode photos. Six installed as supplied (same size and framing, 4% to 37% sharper, faces unchanged at 100%). `book-light` kept its previous file, which measured sharper than the enhanced one (the owner can ask to swap it).
 
 ## How the site is built
