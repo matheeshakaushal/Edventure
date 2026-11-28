@@ -23,6 +23,8 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 - Section backgrounds (`assets/bg/`, each with a `-960w` copy for phones) are full-bleed photos that fade into the section colour (`--bg`). Light theme slots use Lime Fusion, dark theme slots and `book` use Crimson × Midnight. Theme-specific pictures use `<source data-dark media="not all">`, switched in `setTheme`. Keep text on the solid part of a fade or on a card. Prompts for every slot are in `docs/image-prompts.md`.
 - Compare destinations uses no destination photos or faded image backgrounds.
 - Cards never get a one-sided coloured edge line (a stripe on one edge). Put colour in dots, nodes and marks.
+- People scale (owner decision, v1.6): the hero cut-outs are the standard. No photo shows people larger than the hero does. A section photo with people sets `--head` (head height as a share of the photo's height, per theme) on its section, and `styles.css` sizes it from `--people-w` and `--head-k`. Measure `--head` again whenever a photo is replaced.
+- Keep the hero slide indicator minimal: five nodes on a hairline route along the bottom of the hero (`#hero-rail`). No second indicator, no labels, no progress bar in the nav.
 - Make no claims about admissions, scholarships, partners, results or fees that are not verified. Visa and work-rights content links to official government pages.
 - Do not label or describe any image as AI-generated, in the site or in the docs.
 - Never invent testimonials, statistics or ratings. The stories section in `app.js` stays empty until real, consented stories are supplied.

@@ -1,3 +1,13 @@
+# edventure v1.6 verification
+
+Checked in headless Chrome at 1440 × 900, 1280 × 640, 1024 × 800, 820 × 1180, 390 × 844, 360 and 320 px wide, light and dark themes, with reduced motion and with touch emulation.
+
+- People scale: head heights measured against the hero cut-outs (160 px at 1440 × 900, 134 px at 820 px wide, 64 px at 390 px). Why edventure, Starting point and For parents now match within about 5% in light theme on desktop, tablet and phone (measured on screenshots at 1440 × 900: Starting point about 165 px, For parents about 150 px). In dark theme the Why and For parents photos are held by their section height, so their people are slightly smaller (148 and 135 px), never larger. The destination page's top photo on a phone is drawn 320 px tall (heads about 64 px), fading into the card.
+- Compare: 1,441 → 1,038 px tall at 1440 × 900, 1,550 → 1,060 px at 1024 × 800, 2,140 → 1,493 px on a phone. Picker, swap, level switch and start-month planner work as in v1.5; header links have full names for screen readers; month buttons stay at least 24 px wide from 360 px up.
+- Slide indicator: in compositor, script-fallback and static (reduced motion) modes the indicator sits centred under the hero buttons with at least 12 px between them (desktop, phone and a 1280 × 640 laptop). The fill follows the scroll, and clicking the third node travels to New Zealand and marks it current. It is hidden on very short landscape screens, as the rail was.
+- Hero performance (2× pixel density, 4× CPU slowdown, one wheel pass through all scenes, three alternating runs each): v1.5 10, 11 and 11 frames over 33 ms, v1.6 7, 9 and 11. Layout 5 to 11 ms in both.
+- Whole page, a country page, the Europe guide and all six tools on desktop, phone and dark: no console errors or warnings. `node test-logic.js` passes all 11 logic tests. `node build-preview.js` builds the single-file preview.
+
 # edventure v1.5 verification
 
 Checked in headless Chrome at 1440 × 900, 1024 × 800, 390 × 844, 375, 360 and 320 px wide, light and dark themes, with reduced motion and with touch emulation.

@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.5** (November 2026).
+Current version: **1.6** (November 2026).
 
 ## What this is
 
@@ -47,6 +47,10 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
    - **Compare destinations was redesigned.** The owner disliked the v1.4 card design. The new design must be interactive, match the theme and be easy for students to use.
    - **No destination photos in Compare.** The section does not use destination images as faded backgrounds. This is the one exception to the full-bleed photo rule.
    - **No one-sided coloured edge lines on cards.** This means no coloured stripe on a single edge (top, left or right). Colour sits in dots, nodes and marks instead. This applies to every card on the site.
+10. **v1.6.**
+   - **Compare was still too large.** It is now about 30% shorter. The table has four rows (course length, start dates, currency and cities, the question to ask), the destination links sit under each name, and the start-month planner is one slim strip.
+   - **People must never look bigger than in the hero.** The hero portraits are the standard for people size across the website, for consistency. Section photos are sized so a head matches a head in the hero cut-outs, at every screen size. The destination page's top photo does the same on phones.
+   - **A minimalistic hero slide indicator.** The side rail became five small nodes on a hairline route along the bottom of the hero. The fill follows the scroll, and the current scene's node is lime. It is the only scene indicator; it shows no labels.
 
 ## How the site is built
 
@@ -61,10 +65,11 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
   - `#faq`
   - `#book` Book a consultation
   - footer
-- **Hero:** five scenes (uk, au, nz, ca, europe; Europe has a night landscape in dark theme). Each scene has three layers: landscape, title and student cut-out. One shared `.stage-shade` sits above them. A minimal rail on the side is the scene indicator. `parallax.js` runs it in compositor, script-fallback or static mode.
+- **Hero:** five scenes (uk, au, nz, ca, europe; Europe has a night landscape in dark theme). Each scene has three layers: landscape, title and student cut-out. One shared `.stage-shade` sits above them. A minimal slide indicator (five nodes on a hairline route, `#hero-rail`) sits along the bottom; each node is a button that travels to its scene. `parallax.js` runs it in compositor, script-fallback or static mode.
 - **Routes** (hash): `#country/<uk|au|nz|ca>` destination pages with a photo gallery, `#europe` the Europe guide.
 - **Planning tools** (dialogs, `toolInfo` in `app.js`): study path finder, fund estimator (rupees, uses only what the visitor enters), destination compare, intake planner, document checklist (saved on the device only) and readiness check.
-- **Compare destinations** (`compareDestinations` in `app.js`): a route-line picker for two destinations, a Bachelor's or Master's switch, a swap button, and one comparison table. The table rows are course length, start dates (with a start-month planner), currency, student cities, questions to ask and next steps. The planner shows the next typical intake after the month a student picks. The data is in `destFacts` and is labelled as typical patterns.
+- **Compare destinations** (`compareDestinations` in `app.js`): a route-line picker for two destinations, a Bachelor's or Master's switch, a swap button, and one compact comparison table. The header carries each destination's name, its page link and its official guidance link. The rows are course length, start dates (with a slim start-month planner), currency and cities, and the question to ask. The planner shows the next typical intake after the month a student picks. The data is in `destFacts` and is labelled as typical patterns.
+- **People scale:** `--people-w` (the hero cut-out width) and `--head-k` (a head is 16.4% of it) on `:root`. `#why`, `#paths` and `#parents` set `--head` per theme, which gives each photo its drawn height `--ph` and box height `--bh`. On phones and tablets the photo bands take their height from it too.
 - **Section backgrounds:** `.bleed` components with static fades. They have scroll parallax and pointer depth, card tilt and magnetic buttons, all in the `sectionMotion` part of `app.js`. All of it is off with reduced motion or touch.
 - **Booking form:** `CONTACT = {endpoint, whatsapp, email}` in `app.js` is empty. Until one is set, the form shows a summary and says plainly that nothing was sent.
 - **Stories:** `const stories = []` in `app.js`. The section stays hidden until real, consented stories are added.
@@ -76,6 +81,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §13 a
 - **Hero (v1.5):** the hero uses the v1.3 files again: landscapes at 1600 and 2048 px, and cut-outs at 1296 and 2048 px. The hero and student PNGs in the v1.4 handoff package (`images-originals/hero`, `images-originals/students`) are the v1.4 pack images. The site does not use them; keep them only as a record.
 - **Resolution:** the pack is smaller than the prompt targets. Backgrounds are 1536 px wide (target 2400). Nothing is enlarged, so photos are a little soft on large high-density screens. A larger re-export of any slot only needs `tools/import-images.py` run again and new srcset widths.
 - **Gallery:** several photos lead with a similar-looking woman in a lime jumper. The three New Zealand photos are all laptop-at-a-table scenes.
+- **People scale (v1.6):** head shares used: Why light 20%, dark 13%; Starting point 18%; For parents light 18%, dark 13%; gallery photos about 20%. In dark theme the Why and For parents photos are capped by their section height, so their people are slightly smaller than the hero (never larger).
 - **Parents background:** the wide three-person photo puts one person partly in the fade on desktop.
 - **Cut-outs:** alpha values of 245 or more were made fully opaque so the figures are solid.
 - **Format:** WebP. AVIF would be about a third smaller, but iPhones on iOS 15 or older cannot show it, so it would need a WebP fallback for every picture. This is a possible next step.
@@ -105,3 +111,4 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §13 a
 - v1.3: full-bleed photo backgrounds with fades, parallax and pointer effects, image prompt pack.
 - v1.4: the supplied image pack in every slot, responsive WebP sizes, and this context file.
 - v1.5: v1.3 hero images restored and fixed; Compare destinations redesigned as an interactive, student-focused table with no background photos.
+- v1.6: Compare made compact; people in every photo sized to the hero standard; minimal hero slide indicator along the bottom.

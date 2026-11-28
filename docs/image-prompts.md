@@ -484,6 +484,7 @@ Notes:
 - Nothing is ever enlarged, so a smaller image is served at its own size.
 - If an image's width differs from the current one (1536 px for most backgrounds, 1672 px for the gallery), update the matching srcset widths in `index.html` and the gallery file name in `app.js`.
 - Keep the same aspect ratio as the slot. The page crops with `object-fit: cover`, so a different ratio still works but may cut off a face.
+- People scale: the site draws each section photo so its people match the hero cut-outs. After replacing a photo with people, measure the head height (top of hair to chin) as a share of the photo's height and update that section's `--head` in `styles.css`. Frame people so a head is roughly 15 to 20% of the photo's height; closer portraits end up drawn small.
 - After replacing images, open the site in both light and dark themes and on a phone, and check that each fade is invisible.
 
 ---

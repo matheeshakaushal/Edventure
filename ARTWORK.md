@@ -69,6 +69,10 @@ Content images were colour graded to match the two photography styles in the edv
 - Crimson × Midnight (`cm-*.webp`): evening and focused-study scenes. Midnight Slate shadows, cooled mid-tones, directional light from the upper left and a soft vignette, with crimson details kept at full colour. Used in the application journey and evening campus moments.
 - Hero landscapes also have 1600 px versions (`scene-*-1600w.webp`) for faster decoding.
 
+## v1.6 people scale
+
+No image files changed. The site now draws section photos so people match the hero cut-outs (see `docs/PROJECT-CONTEXT.md`, People scale). When a photo is replaced, measure its head height as a share of the photo's height and update `--head` for that section in `styles.css`.
+
 ## v1.5 hero
 
 The hero is back to its v1.3 images, and they are fixed: do not change them again (owner decision).

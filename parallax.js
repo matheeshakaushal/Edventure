@@ -65,7 +65,7 @@
   rail.hidden = false;
   cue.hidden = false;
 
-  /* ---- Rail (scroll indicator) ---- */
+  /* ---- Rail (slide indicator along the bottom of the hero) ---- */
   rail.innerHTML = `<div class="rail-body"><div class="rail-line"><i></i></div>${layers.map((l, i) =>
       `<button class="rail-node" type="button" data-scene="${i}" aria-label="${l.title}"><span class="rail-label">${l.title}</span><span class="rail-dot"></span></button>`).join('')}</div>`;
   const railFill = rail.querySelector('.rail-line i');
@@ -132,7 +132,7 @@
       css += `${on} .scene-students{animation-name:hp${i}}`;
       css += `${on} .scene-masthead{animation-name:hmo${i},ht${i}}`;
     });
-    css += '@keyframes hrail{from{transform:scaleY(0)}to{transform:scaleY(1)}}.hero-css .rail-line i{animation-name:hrail}';
+    css += '@keyframes hrail{from{transform:scaleX(0)}to{transform:scaleX(1)}}.hero-css .rail-line i{animation-name:hrail}';
     sheet.textContent = css;
   }
 
@@ -251,7 +251,7 @@
       write(l, 'people', l.people, 'transform', `translate3d(0,${(-slide * t.people).toFixed(1)}px,0)`);
       write(l, 'mast', l.mast, 'transform', `translate3d(0,${(slide * t.title).toFixed(1)}px,0)`);
     });
-    railFill.style.transform = `scaleY(${(position / last).toFixed(4)})`;
+    railFill.style.transform = `scaleX(${(position / last).toFixed(4)})`;
   }
 
   /* Pointer depth uses the separate translate property, so it combines with

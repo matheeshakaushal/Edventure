@@ -1,4 +1,4 @@
-/* edventure website · v1.5
+/* edventure website · v1.6
    Destination data, planning tools, navigation and section interactions. */
 
 const D = {
@@ -595,34 +595,32 @@ const europeInfo = {name:'Europe', short:'Europe', desc:'Which language will you
     }).join('');
     const legend = (k, slot) => `<span data-slot="${slot}"><span class="cmp-dot" aria-hidden="true"></span>${info(k).short}</span>`;
     return `<div class="cmp-row cmp-plan-row" role="row" data-row="plan"><div class="sr-only" role="rowheader">Plan your start</div><div class="cmp-plan" role="cell" aria-colspan="2">
-      <div class="plan-head"><p id="plan-label">When would you like to start?</p><p class="plan-legend" aria-hidden="true">${legend(a, 0)}${legend(b, 1)}</p></div>
+      <div class="plan-head"><p id="plan-label">When would you like to start? <span>${start ? `Starting in ${monthName[start - 1]}.` : 'Pick a month.'}</span></p><p class="plan-legend" aria-hidden="true">${legend(a, 0)}${legend(b, 1)}</p></div>
       <div class="plan-grid${start ? ' has-pick' : ''}" style="--col:${start || 1}">
         <span class="plan-band" aria-hidden="true"></span>
         <span class="plan-lane" aria-hidden="true">${dots(a, 0)}</span>
         <span class="plan-months" role="group" aria-labelledby="plan-label">${monthShort.map((m, i) => `<button class="plan-month" type="button" data-month="${i + 1}" aria-pressed="${start === i + 1}" aria-label="${monthName[i]}" style="grid-column:${i + 1}">${m}</button>`).join('')}</span>
         <span class="plan-lane" aria-hidden="true">${dots(b, 1)}</span>
       </div>
-      <p class="plan-hint">${start ? `Starting in ${monthName[start - 1]}. Pick another month to compare again.` : 'Pick a month to see the next typical intake in each destination.'}</p>
     </div></div>`;
   }
   function board() {
     const [a, b] = chosen, A = info(a), B = info(b);
     const pair = fn => cell(0, fn(a, info(a), destFacts[a], b)) + cell(1, fn(b, info(b), destFacts[b], a));
-    const head = (k, d, slot) => `<div class="cmp-side" role="columnheader" data-slot="${slot}"><h3><span class="cmp-dot" aria-hidden="true"></span>${d.name}</h3><p>${d.desc}</p><span class="sr-only">(${sideName[slot]} column)</span></div>`;
+    const links = (k, d) => `<span class="cmp-links"><a class="text-link" href="${k === 'europe' ? '#europe' : `#country/${k}`}">Explore<span class="sr-only"> ${d.name}</span>&nbsp;<span aria-hidden="true">→</span></a><a class="text-link" href="${d.official}" target="_blank" rel="noopener noreferrer">${k === 'europe' ? 'Study guides' : 'Visa guidance'}<span class="sr-only"> for ${d.name} (official site)</span>&nbsp;<span aria-hidden="true">↗</span></a></span>`;
+    const head = (k, d, slot) => `<div class="cmp-side" role="columnheader" data-slot="${slot}"><h3><span class="cmp-dot" aria-hidden="true"></span>${d.name}<span class="sr-only"> (${sideName[slot]} column)</span></h3>${links(k, d)}</div>`;
     const usual = k => destFacts[k][level + 'Y'][0];
-    const length = (k, d, f, other) => `<p class="cmp-big">${f[level + 'Short']}${usual(k) < usual(other) ? ' <span class="cmp-flag">Usually shorter</span>' : ''}</p>${years(f[level + 'Y'])}${f[level] === `Usually ${f[level + 'Short']}` ? '' : `<p class="cmp-detail">${f[level]}</p>`}`;
+    const length = (k, d, f, other) => `<p class="cmp-line"><b class="cmp-big">${f[level + 'Short']}</b>${years(f[level + 'Y'])}${usual(k) < usual(other) ? '<span class="cmp-flag">Usually shorter</span>' : ''}</p>${f[level] === `Usually ${f[level + 'Short']}` ? '' : `<p class="cmp-detail">${f[level]}</p>`}`;
     const chips = (k, f) => monthShort.map((m, i) => f.main.includes(i + 1) ? `<span class="cmp-month is-main">${m}</span>` : f.some.includes(i + 1) ? `<span class="cmp-month is-some">${m}<span class="sr-only"> (some courses)</span></span>` : '').join('');
-    const starts = (k, d, f) => `<p class="cmp-months">${chips(k, f)}</p><p class="cmp-detail">${f.intakes}</p>${start ? `<p class="cmp-result">${nextStart(k).text}</p>` : ''}`;
+    const starts = (k, d, f) => `<p class="cmp-months">${chips(k, f)}<span class="sr-only">${f.intakes}.</span></p>${start ? `<p class="cmp-result">${nextStart(k).text}</p>` : ''}`;
     const city = s => s.split(' · ').map(c => `<span class="cmp-city">${c}</span>`).join('');
-    const go = (k, d) => `<a class="button button-sm" href="${k === 'europe' ? '#europe' : `#country/${k}`}">Explore ${k === 'uk' ? 'the UK' : d.name}</a><a class="text-link" href="${d.official}" target="_blank" rel="noopener noreferrer">${k === 'europe' ? 'Official study guides' : 'Official visa guidance'}&nbsp;<span aria-hidden="true">↗</span></a>`;
-    return `<div class="cmp-row cmp-top" role="row"><div class="cmp-label" role="columnheader"><span class="cmp-node" aria-hidden="true"></span><span>Your comparison</span></div>${head(a, A, 0)}${head(b, B, 1)}</div>`
+    const money = (k, d) => `<p class="cmp-line"><b class="cmp-big">${d.currency}</b></p><p class="cmp-cities">${city(d.cities)}</p>`;
+    return `<div class="cmp-row cmp-top" role="row"><div class="cmp-label" role="columnheader"><span class="cmp-node" aria-hidden="true"></span><span>Comparing</span></div>${head(a, A, 0)}${head(b, B, 1)}</div>`
       + row('length', 'Course length', pair(length), '', levelName[level])
       + row('starts', 'Start dates', pair(starts), '', 'Main intakes')
       + planner()
-      + row('currency', 'Currency', pair((k, d) => `<p class="cmp-big">${d.currency}</p>`), '', 'What you’ll pay in')
-      + row('cities', 'Student cities', pair((k, d) => `<p class="cmp-cities">${city(d.cities)}</p>`))
-      + row('ask', 'Ask before you apply', pair((k, d) => `<p class="cmp-ask">${d.life}</p>`))
-      + row('next', 'Next step', cell(0, go(a, A), ' cmp-go') + cell(1, go(b, B), ' cmp-go'));
+      + row('money', 'Currency and cities', pair(money))
+      + row('ask', 'Ask before you apply', pair((k, d) => `<p class="cmp-ask">${d.life}</p>`));
   }
   function render(changed = [], focusMonth) {
     for (const s of stops.querySelectorAll('[data-cmp]')) {

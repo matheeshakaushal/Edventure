@@ -1,4 +1,4 @@
-# edventure website v1.5
+# edventure website v1.6
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -23,7 +23,7 @@ The consultation form works without a server. Until it is connected, it prepares
 
 The homepage follows the order families usually need when deciding: why trust us, what applies to me, how it works, where to go, what it costs, what parents need, remaining questions, then booking.
 
-1. **Hero:** the scroll-driven destinations (design unchanged).
+1. **Hero:** the scroll-driven destinations, with a minimal slide indicator along the bottom.
 2. **Why edventure:** the value proposition, four promises and the main call to action, over a full-bleed photo.
 3. **Your starting point:** tabs for school leavers, graduates and working professionals, each with the decisions that matter, routes to explore and the right tools.
 4. **How it works:** four steps, each stating what the family leaves with.
@@ -34,6 +34,18 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.6 changes
+
+**Compare destinations, compact.** The section is about 30% shorter (1,441 to 1,038 px tall at 1440 × 900, 2,140 to 1,493 px on a phone) with the same information and interactions:
+
+- The destination page and official guidance links sit under each destination's name.
+- Four rows: course length (with year bars on the same line), start dates (month chips, and the next intake once a month is picked), currency and cities together, and the question to ask before applying.
+- The start-month planner is one slim strip.
+
+**People at the hero's scale everywhere.** The hero portraits are the standard. A head in the hero cut-outs is about 16% of the cut-out's width (about 160 px on a 1440 × 900 laptop, 64 px on a phone). The Why edventure, Starting point and For parents photos are now drawn so their people come out the same size, on desktop, tablet and phone (Why edventure was 1.8 times larger and For parents 1.4 times). On phones, the destination page's top photo keeps the same scale and fades into its card. Gallery cards and the enlarged photo view already show people smaller than the hero.
+
+**A minimal slide indicator.** The side rail became five small nodes on a hairline route along the bottom of the hero. The line fills as you scroll and the current scene's node turns lime. Each node is a button that travels to its destination. It replaces the side rail, so there is still one indicator.
 
 ## v1.5 changes
 
