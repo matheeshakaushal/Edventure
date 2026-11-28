@@ -1,4 +1,4 @@
-# edventure website v1.10
+# edventure website v1.11
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -34,6 +34,12 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.11 changes
+
+**Smoother photo fades.** Every section photo (not the hero) now fades into its section on a nine-stop cosine curve, with no visible start, end or bend, and the fades are longer. Book a consultation's light wash and the phone photo bands use the same curve.
+
+**Full-height section photos.** On desktop and laptop the photos run the full height of their section wherever the people scale allows: Why edventure, Student stories, Book a consultation and For parents (dark). Where a section is taller than its photo can be drawn without making people larger than the hero (Starting point; For parents in light mode), the photo is as tall as the people scale allows, sits where its people belong and dissolves into the section colour on every edge. Starting point's heading now sits on the left, like Student stories, so the photo can run up the right side.
 
 ## v1.10 changes
 

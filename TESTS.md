@@ -1,4 +1,13 @@
-# edventure v1.10 verification
+# edventure v1.11 verification
+
+Checked in headless Chrome at 1440 × 900, 1280 × 800, 1024 × 768 and 390 × 844, light and dark, plus the 23-size sweep.
+
+- Section photos on desktop: Why edventure, Student stories, Book a consultation and For parents (dark) span the full section height; Starting point (light 830 of 1,099 px, dark 694 px) and For parents light (714 of 851 px) keep the people-scale height. People are drawn at the hero's scale or smaller everywhere (photo heights equal or below `--ph`).
+- Fades inspected at 100%: no visible start line, end line or band in either theme; the Starting point photo now dissolves over about 315 px at its top.
+- Contrast of every text box that sits on a section (not a card), measured pixel by pixel with the text hidden, 1440, 1280 and 1024 px, both themes: lowest 4.60:1 (Book a consultation step text, light, unchanged from v1.8); headings, ledes and notes 4.7:1 or more (light) and 8.8:1 or more (dark).
+- Scrolling through the photo sections (Why edventure to Book a consultation, 2× density, 4× CPU slowdown, five alternating runs): frames over 33 ms v1.10 2, 6, 4, 7, 5; v1.11 6, 8, 8, 10, 12; longest frame 50 to 67 ms against 67 to 83 ms. The larger, full-height photo layers cost a few more slow frames per pass. A trial with a moving edge mask was slower still (17 to 19) and was dropped.
+- 23-size sweep: no sideways scrolling, clipped text, small controls or tiny text. Hero modes, the whole page, a country page, the Europe guide and all six tools: no console errors. `node test-logic.js` passes all 11 logic tests.
+
 
 Checked in headless Chrome at 1440 × 900 and 390 × 844 (light and dark), plus the 23-size sweep.
 

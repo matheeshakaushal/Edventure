@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.10** (November 2026).
+Current version: **1.11** (November 2026).
 
 ## What this is
 
@@ -73,6 +73,10 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
    - **Starting point matches How it works.** The owner asked for the decision line in "Advice that starts where you are" to use the How it works route design and interaction: numbered 44 px nodes on the curved dashed route, the node fills on hover, the route draws in on each tab. On phones both routes run vertically and stop at the last node.
    - **Equal "You leave with" boxes.** The owner asked for the four boxes in How it works to match in size. They share one height and start level (subgrid, with a minimum height as the fallback and on phones).
    - **Before launch:** set `SHOW_SAMPLE_STORIES = false` in `app.js` (or add real stories, which replaces the samples).
+15. **v1.11.**
+   - **Smooth fades.** The owner found the photo fades not smooth. All section photo fades now use a nine-stop cosine curve and are longer; the Book light wash and phone bands too.
+   - **Full-height section photos.** The owner asked for section photos to fill the section's full height with fades to match. Done wherever the people scale allows. Starting point (both themes) and For parents (light) would show people larger than the hero at full height, so there the photo keeps the people-scale height and dissolves into the section on every edge. If the owner prefers full height there too, people in those photos would be up to about 1.3× the hero's size: that would reverse decision 10, so it needs the owner's say.
+   - Starting point's heading moved to the left (stacked) so the photo can run up the right side without text over it.
 
 ## How the site is built
 
@@ -141,4 +145,5 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.7: the owner's new image set (backgrounds, gallery, hero cut-outs); people scale re-measured; gallery views sized per photo.
 - v1.8: light-theme photos for Book a consultation (new `book-light` slot, light look in light mode) and For parents.
 - v1.9: vertical slide indicator on the right; hero scenes load in order with placeholders and fade-in; smooth wheel scrolling; responsive fixes; interactive Student stories section for real stories.
-- v1.10: labelled sample stories (first names only), a photo slot for each student's own cut-out photo, a one-row filter on phones.
+- v1.10: labelled sample stories (first names only), a photo slot for each student's own cut-out photo, a one-row filter on phones, Student stories background photos, Starting point on the How it works route.
+- v1.11: smooth cosine fades on all section photos; full-height section photos where the people scale allows.

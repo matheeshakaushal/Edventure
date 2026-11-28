@@ -1,5 +1,5 @@
 /* =========================================================
-   edventure website · v1.10
+   edventure website · v1.11
    Brand: edventure Brand Guidelines 2.0
    Crimson #E7474B · Lime #B8D856 · Slate #252B31
    Sora (headings) · DM Sans (body)
@@ -382,6 +382,16 @@ p{margin:0 0 1rem;text-wrap:pretty}
   --b3:color-mix(in srgb,var(--bg) 36%,transparent);
   --b4:color-mix(in srgb,var(--bg) 13%,transparent);
   --b5:color-mix(in srgb,var(--bg) 0%,transparent);
+  /* Smooth fades (v1.10): nine stops on a cosine ease, so a fade has no visible start, end or bend. */
+  --k0:color-mix(in srgb,var(--bg) 100.0%,transparent);
+  --k1:color-mix(in srgb,var(--bg) 96.2%,transparent);
+  --k2:color-mix(in srgb,var(--bg) 85.4%,transparent);
+  --k3:color-mix(in srgb,var(--bg) 69.1%,transparent);
+  --k4:color-mix(in srgb,var(--bg) 50.0%,transparent);
+  --k5:color-mix(in srgb,var(--bg) 30.9%,transparent);
+  --k6:color-mix(in srgb,var(--bg) 14.6%,transparent);
+  --k7:color-mix(in srgb,var(--bg) 3.8%,transparent);
+  --k8:color-mix(in srgb,var(--bg) 0.0%,transparent);
   position:absolute;z-index:-1;top:0;bottom:0;overflow:hidden;pointer-events:none;background:var(--bg);
 }
 .bleed-right{right:0;width:var(--bleed-w,64vw)}
@@ -392,18 +402,21 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .bleed-layer > :is(picture,img){position:absolute;inset:0;display:block}
 .bleed-layer img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 40%)}
 .bleed::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
-/* Fades: an eased ramp from the section colour to clear, so there is no visible edge. */
+/* Fades: a cosine-eased ramp from the section colour to clear on every open edge, so there is no visible
+   edge or band. --ts/--bs hold the section colour solid before a top/bottom fade starts (where text sits
+   above the photo); --solid and --fs do the same for the side fade. */
 .bleed-right::after{background:
-  linear-gradient(180deg,var(--b0),var(--b2) calc(var(--ft,16%) * .35),var(--b4) calc(var(--ft,16%) * .7),var(--b5) var(--ft,16%)),
-  linear-gradient(0deg,var(--b0),var(--b2) calc(var(--fb,20%) * .35),var(--b4) calc(var(--fb,20%) * .7),var(--b5) var(--fb,20%)),
-  linear-gradient(90deg,var(--b0) var(--solid,8%),var(--b1) calc(var(--solid,8%) + 7%),var(--b2) calc(var(--solid,8%) + 15%),var(--b3) calc(var(--solid,8%) + 24%),var(--b4) calc(var(--solid,8%) + 34%),var(--b5) calc(var(--solid,8%) + 46%))}
+  linear-gradient(180deg,var(--k0) var(--ts,0px),var(--k1) calc(var(--ts,0px) + var(--ft,16%) * 0.125),var(--k2) calc(var(--ts,0px) + var(--ft,16%) * 0.250),var(--k3) calc(var(--ts,0px) + var(--ft,16%) * 0.375),var(--k4) calc(var(--ts,0px) + var(--ft,16%) * 0.500),var(--k5) calc(var(--ts,0px) + var(--ft,16%) * 0.625),var(--k6) calc(var(--ts,0px) + var(--ft,16%) * 0.750),var(--k7) calc(var(--ts,0px) + var(--ft,16%) * 0.875),var(--k8) calc(var(--ts,0px) + var(--ft,16%) * 1.000)),
+  linear-gradient(0deg,var(--k0) var(--bs,0px),var(--k1) calc(var(--bs,0px) + var(--fb,20%) * 0.125),var(--k2) calc(var(--bs,0px) + var(--fb,20%) * 0.250),var(--k3) calc(var(--bs,0px) + var(--fb,20%) * 0.375),var(--k4) calc(var(--bs,0px) + var(--fb,20%) * 0.500),var(--k5) calc(var(--bs,0px) + var(--fb,20%) * 0.625),var(--k6) calc(var(--bs,0px) + var(--fb,20%) * 0.750),var(--k7) calc(var(--bs,0px) + var(--fb,20%) * 0.875),var(--k8) calc(var(--bs,0px) + var(--fb,20%) * 1.000)),
+  linear-gradient(90deg,var(--k0) var(--solid,8%),var(--k1) calc(var(--solid,8%) + var(--fs,48%) * 0.125),var(--k2) calc(var(--solid,8%) + var(--fs,48%) * 0.250),var(--k3) calc(var(--solid,8%) + var(--fs,48%) * 0.375),var(--k4) calc(var(--solid,8%) + var(--fs,48%) * 0.500),var(--k5) calc(var(--solid,8%) + var(--fs,48%) * 0.625),var(--k6) calc(var(--solid,8%) + var(--fs,48%) * 0.750),var(--k7) calc(var(--solid,8%) + var(--fs,48%) * 0.875),var(--k8) calc(var(--solid,8%) + var(--fs,48%) * 1.000))}
 .bleed-left::after{background:
-  linear-gradient(180deg,var(--b0),var(--b2) calc(var(--ft,16%) * .35),var(--b4) calc(var(--ft,16%) * .7),var(--b5) var(--ft,16%)),
-  linear-gradient(0deg,var(--b0),var(--b2) calc(var(--fb,20%) * .35),var(--b4) calc(var(--fb,20%) * .7),var(--b5) var(--fb,20%)),
-  linear-gradient(270deg,var(--b0) var(--solid,8%),var(--b1) calc(var(--solid,8%) + 7%),var(--b2) calc(var(--solid,8%) + 15%),var(--b3) calc(var(--solid,8%) + 24%),var(--b4) calc(var(--solid,8%) + 34%),var(--b5) calc(var(--solid,8%) + 46%))}
-/* A photo fades in once it has fully arrived (app.js marks it .is-ready), so it is never drawn half-loaded. */
-.img-fade .bleed img{opacity:0;transition:opacity .7s var(--ease-out)}
-.img-fade .bleed img.is-ready{opacity:1}
+  linear-gradient(180deg,var(--k0) var(--ts,0px),var(--k1) calc(var(--ts,0px) + var(--ft,16%) * 0.125),var(--k2) calc(var(--ts,0px) + var(--ft,16%) * 0.250),var(--k3) calc(var(--ts,0px) + var(--ft,16%) * 0.375),var(--k4) calc(var(--ts,0px) + var(--ft,16%) * 0.500),var(--k5) calc(var(--ts,0px) + var(--ft,16%) * 0.625),var(--k6) calc(var(--ts,0px) + var(--ft,16%) * 0.750),var(--k7) calc(var(--ts,0px) + var(--ft,16%) * 0.875),var(--k8) calc(var(--ts,0px) + var(--ft,16%) * 1.000)),
+  linear-gradient(0deg,var(--k0) var(--bs,0px),var(--k1) calc(var(--bs,0px) + var(--fb,20%) * 0.125),var(--k2) calc(var(--bs,0px) + var(--fb,20%) * 0.250),var(--k3) calc(var(--bs,0px) + var(--fb,20%) * 0.375),var(--k4) calc(var(--bs,0px) + var(--fb,20%) * 0.500),var(--k5) calc(var(--bs,0px) + var(--fb,20%) * 0.625),var(--k6) calc(var(--bs,0px) + var(--fb,20%) * 0.750),var(--k7) calc(var(--bs,0px) + var(--fb,20%) * 0.875),var(--k8) calc(var(--bs,0px) + var(--fb,20%) * 1.000)),
+  linear-gradient(270deg,var(--k0) var(--solid,8%),var(--k1) calc(var(--solid,8%) + var(--fs,48%) * 0.125),var(--k2) calc(var(--solid,8%) + var(--fs,48%) * 0.250),var(--k3) calc(var(--solid,8%) + var(--fs,48%) * 0.375),var(--k4) calc(var(--solid,8%) + var(--fs,48%) * 0.500),var(--k5) calc(var(--solid,8%) + var(--fs,48%) * 0.625),var(--k6) calc(var(--solid,8%) + var(--fs,48%) * 0.750),var(--k7) calc(var(--solid,8%) + var(--fs,48%) * 0.875),var(--k8) calc(var(--solid,8%) + var(--fs,48%) * 1.000))}
+/* A photo with people fills the section's full height wherever the people scale allows. Where the section is
+   taller than that, the photo keeps the people-scale height (people never larger than in the hero), sits where
+   --my puts it (0 top, 1 bottom) and fades on every edge. Static: nothing here changes while scrolling. */
+.bleed-people{--h:min(var(--bh),var(--span,100%));top:calc(var(--offset,0px) + (var(--span,100%) - var(--h)) * var(--my,.5));bottom:auto;height:var(--h)}
 .bleed-pic{opacity:0;transition:opacity .9s var(--ease-out)}
 .bleed-pic.is-on{opacity:1}
 .motion-ok .bleed[data-reveal] .bleed-layer{scale:1.06}
@@ -418,8 +431,8 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .pointer-fx :is(.promise,.bento-tools .tool):not([data-reveal]){transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px))}
 
 /* ---------- 7. Why edventure ---------- */
-.why{--bleed-w:calc(100vw - max(24px,(100vw - 1240px) / 2) - 460px);--solid:12%;--ft:14%;--fb:36%;padding-top:clamp(72px,9vw,128px)}
-.why-bleed{--pos:82% 30%;bottom:auto;height:min(var(--bh),100%);width:min(var(--bleed-w),calc(var(--ph) * var(--ar) - 36px))}
+.why{--bleed-w:calc(100vw - max(24px,(100vw - 1240px) / 2) - 460px);--solid:12%;--fs:56%;--ft:20%;--fb:34%;padding-top:clamp(72px,9vw,128px)}
+.why-bleed{--pos:82% 30%;--my:.45;width:min(var(--bleed-w),calc(var(--ph) * var(--ar) - 36px))}
 [data-theme=dark] .why-bleed{--pos:92% 40%}
 .why-copy{display:flex;flex-direction:column;justify-content:center;max-width:540px;min-height:clamp(320px,30vw,430px)}
 .why-copy h2{max-width:17ch}
@@ -450,8 +463,13 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .seg-tab[aria-selected=true]{color:var(--page)}
 [data-theme=dark] .seg-tab[aria-selected=true]{color:var(--slate)}
 .seg-tab:not([aria-selected=true]):hover{color:var(--accent-text)}
-.paths{position:relative}
-.paths-bleed{--bleed-w:64vw;--solid:6%;--ft:22%;--fb:18%;top:-36px;bottom:auto;height:min(var(--bh),calc(100% + 36px + var(--pad)));width:min(var(--bleed-w),calc(var(--ph) * var(--ar) - 36px));right:calc(50% - 50vw)}
+/* The photo spans the whole section (its containing block is the section), behind the heading's right side. */
+.paths{position:static}
+.paths-bleed{--bleed-w:64vw;--solid:6%;--fs:56%;--ft:38%;--fb:26%;--my:1;width:min(var(--bleed-w),calc(var(--ph) * var(--ar) - 36px))}
+@media (min-width:961px){
+  #paths .section-head.split{grid-template-columns:minmax(0,1fr);max-width:min(560px,44%)}
+  #paths .section-head.split .lede{margin-top:2px}
+}
 .paths-bleed .bleed-pic:nth-child(1){--pos:62% 35%}
 .paths-bleed .bleed-pic:nth-child(2){--pos:76% 40%}
 .paths-bleed .bleed-pic:nth-child(3){--pos:46% 32%}
@@ -631,7 +649,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 
 /* ---------- 12. For parents ---------- */
 .parents{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:stretch}
-.parents-bleed{--bleed-w:calc(50vw + clamp(24px,5vw,72px) / 2 + 40px);--solid:12%;--ft:12%;--fb:12%;--pos:50% 30%;--h:min(var(--bh),calc(100% + 2 * var(--pad)));top:calc(50% - var(--h) / 2);bottom:auto;height:var(--h);width:min(var(--bleed-w),calc(var(--ph) * var(--ar) - 36px));left:calc(50% - 50vw)}
+.parents-bleed{--bleed-w:calc(50vw + clamp(24px,5vw,72px) / 2 + 40px);--solid:12%;--fs:56%;--ft:26%;--fb:26%;--my:.5;--pos:50% 30%;--span:calc(100% + 2 * var(--pad));--offset:calc(-1 * var(--pad));width:min(var(--bleed-w),calc(var(--ph) * var(--ar) - 36px));left:calc(50% - 50vw)}
 [data-theme=dark] .parents-bleed{--pos:8% 40%}
 .parents-aside{display:flex;align-items:flex-end}
 .parents-chip{display:inline-flex;align-items:center;gap:10px;margin:0;padding:12px 18px;border-radius:var(--r-ctl);background:rgba(21,29,35,.84);color:#FAFAF6;font-weight:600;font-size:.95rem;box-shadow:0 14px 40px -14px rgba(0,0,0,.55)}
@@ -666,7 +684,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .stories-head{max-width:min(560px,44%)}
 .stories-head .lede{margin:14px 0 0}
 .stories{position:relative;z-index:1}
-.stories-bleed{--bleed-w:62vw;--solid:4%;--ft:14%;--fb:42%;--pos:60% 42%;bottom:auto;height:min(100%,calc(var(--pad) + clamp(360px,31vw,470px)))}
+.stories-bleed{--bleed-w:62vw;--solid:4%;--fs:56%;--ft:14%;--fb:32%;--pos:78% 40%}
 @media (min-width:961px){.story-sample-note{max-width:min(520px,44%)}}
 /* Sample stories (preview only): a plain note above the stage and a tag on each story say so. */
 .story-sample-note{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.86rem;font-weight:500;color:var(--muted)}
@@ -751,8 +769,8 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .book-section{--pad:clamp(132px,14vw,200px);overflow-x:clip}
 .book-bleed{--pos:50% 55%}
 .book-bleed::after{background:
-  linear-gradient(180deg,var(--b0),var(--b1) 3%,var(--b2) 7%,var(--b3) 11%,var(--b4) 15%,var(--b5) 19%),
-  linear-gradient(0deg,var(--b0),var(--b1) 3%,var(--b2) 7%,var(--b3) 11%,var(--b4) 15%,var(--b5) 19%),
+  linear-gradient(180deg,var(--k0) 0px,var(--k1) calc(0px + 20% * 0.125),var(--k2) calc(0px + 20% * 0.250),var(--k3) calc(0px + 20% * 0.375),var(--k4) calc(0px + 20% * 0.500),var(--k5) calc(0px + 20% * 0.625),var(--k6) calc(0px + 20% * 0.750),var(--k7) calc(0px + 20% * 0.875),var(--k8) calc(0px + 20% * 1.000)),
+  linear-gradient(0deg,var(--k0) 0px,var(--k1) calc(0px + 20% * 0.125),var(--k2) calc(0px + 20% * 0.250),var(--k3) calc(0px + 20% * 0.375),var(--k4) calc(0px + 20% * 0.500),var(--k5) calc(0px + 20% * 0.625),var(--k6) calc(0px + 20% * 0.750),var(--k7) calc(0px + 20% * 0.875),var(--k8) calc(0px + 20% * 1.000)),
   linear-gradient(90deg,rgba(21,29,35,.9) 0%,rgba(21,29,35,.8) 46%,rgba(21,29,35,.52) 100%)}
 .book{
   position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;
@@ -780,9 +798,9 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .book-form h3{margin:0 0 16px;font-size:1.2rem}
 /* Light theme: the daylight canal photo (book-light) under a light wash, with dark text on its pale, misty left side. */
 :root:not([data-theme=dark]) .book-bleed::after{background:
-  linear-gradient(180deg,var(--b0),var(--b1) 3%,var(--b2) 7%,var(--b3) 11%,var(--b4) 15%,var(--b5) 19%),
-  linear-gradient(0deg,var(--b0),var(--b1) 3%,var(--b2) 7%,var(--b3) 11%,var(--b4) 15%,var(--b5) 19%),
-  linear-gradient(90deg,rgba(250,250,246,.9) 0%,rgba(250,250,246,.86) 50%,rgba(250,250,246,.2) 64%,rgba(250,250,246,0) 76%)}
+  linear-gradient(180deg,var(--k0) 0px,var(--k1) calc(0px + 20% * 0.125),var(--k2) calc(0px + 20% * 0.250),var(--k3) calc(0px + 20% * 0.375),var(--k4) calc(0px + 20% * 0.500),var(--k5) calc(0px + 20% * 0.625),var(--k6) calc(0px + 20% * 0.750),var(--k7) calc(0px + 20% * 0.875),var(--k8) calc(0px + 20% * 1.000)),
+  linear-gradient(0deg,var(--k0) 0px,var(--k1) calc(0px + 20% * 0.125),var(--k2) calc(0px + 20% * 0.250),var(--k3) calc(0px + 20% * 0.375),var(--k4) calc(0px + 20% * 0.500),var(--k5) calc(0px + 20% * 0.625),var(--k6) calc(0px + 20% * 0.750),var(--k7) calc(0px + 20% * 0.875),var(--k8) calc(0px + 20% * 1.000)),
+  linear-gradient(90deg,rgba(250,250,246,.9) 0%,rgba(250,250,246,0.870) 50.0%,rgba(250,250,246,0.837) 54.0%,rgba(250,250,246,0.743) 58.0%,rgba(250,250,246,0.601) 62.0%,rgba(250,250,246,0.435) 66.0%,rgba(250,250,246,0.269) 70.0%,rgba(250,250,246,0.127) 74.0%,rgba(250,250,246,0.033) 78.0%,rgba(250,250,246,0.000) 82.0%)}
 :root:not([data-theme=dark]) .book{color:var(--ink)}
 :root:not([data-theme=dark]) .book .eyebrow{color:var(--ink)}
 :root:not([data-theme=dark]) .book .eyebrow::before{--n:var(--node)}
@@ -1030,8 +1048,8 @@ table a{text-decoration:underline;text-underline-offset:3px}
     height:var(--band);margin-inline:calc(50% - 50vw);
   }
   :is(.why-bleed,.paths-bleed,.parents-bleed,.stories-bleed)::after{background:
-    linear-gradient(180deg,var(--b0),var(--b2) calc(var(--ft) * .35),var(--b4) calc(var(--ft) * .7),var(--b5) var(--ft)),
-    linear-gradient(0deg,var(--b0),var(--b2) calc(var(--fb) * .35),var(--b4) calc(var(--fb) * .7),var(--b5) var(--fb))}
+    linear-gradient(180deg,var(--k0) 0px,var(--k1) calc(0px + var(--ft) * 0.125),var(--k2) calc(0px + var(--ft) * 0.250),var(--k3) calc(0px + var(--ft) * 0.375),var(--k4) calc(0px + var(--ft) * 0.500),var(--k5) calc(0px + var(--ft) * 0.625),var(--k6) calc(0px + var(--ft) * 0.750),var(--k7) calc(0px + var(--ft) * 0.875),var(--k8) calc(0px + var(--ft) * 1.000)),
+    linear-gradient(0deg,var(--k0) 0px,var(--k1) calc(0px + var(--fb) * 0.125),var(--k2) calc(0px + var(--fb) * 0.250),var(--k3) calc(0px + var(--fb) * 0.375),var(--k4) calc(0px + var(--fb) * 0.500),var(--k5) calc(0px + var(--fb) * 0.625),var(--k6) calc(0px + var(--fb) * 0.750),var(--k7) calc(0px + var(--fb) * 0.875),var(--k8) calc(0px + var(--fb) * 1.000))}
   .why-copy{min-height:0}
   #why,#paths,#parents{--band:max(170px,var(--bh))}
   .why-bleed{margin-top:4px;margin-bottom:calc(var(--band) * -.38)}
@@ -1040,7 +1058,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .stories-head{max-width:none}
   .stories-bleed{--pos:72% 55%;margin-top:4px;margin-bottom:calc(var(--band) * -.2)}
   .promises{z-index:1;margin-top:0}
-  .paths-bleed{margin-top:-4px;margin-bottom:calc(var(--band) * -.22)}
+  .paths-bleed{--my:.5;margin-top:-4px;margin-bottom:calc(var(--band) * -.22)}
   .path-panel{z-index:1;max-width:none}
   .parents{gap:20px}
   .parents-bleed{margin-top:calc(-1 * var(--pad));--ft:10%}
@@ -1087,12 +1105,12 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .plan-month{font-size:0}
   .plan-month::first-letter{font-size:.74rem}
   .book-bleed::after{background:
-    linear-gradient(180deg,var(--b0),var(--b1) 2%,var(--b2) 5%,var(--b3) 8%,var(--b4) 11%,var(--b5) 14%),
-    linear-gradient(0deg,var(--b0),var(--b1) 2%,var(--b2) 5%,var(--b3) 8%,var(--b4) 11%,var(--b5) 14%),
+    linear-gradient(180deg,var(--k0) 0px,var(--k1) calc(0px + 15% * 0.125),var(--k2) calc(0px + 15% * 0.250),var(--k3) calc(0px + 15% * 0.375),var(--k4) calc(0px + 15% * 0.500),var(--k5) calc(0px + 15% * 0.625),var(--k6) calc(0px + 15% * 0.750),var(--k7) calc(0px + 15% * 0.875),var(--k8) calc(0px + 15% * 1.000)),
+    linear-gradient(0deg,var(--k0) 0px,var(--k1) calc(0px + 15% * 0.125),var(--k2) calc(0px + 15% * 0.250),var(--k3) calc(0px + 15% * 0.375),var(--k4) calc(0px + 15% * 0.500),var(--k5) calc(0px + 15% * 0.625),var(--k6) calc(0px + 15% * 0.750),var(--k7) calc(0px + 15% * 0.875),var(--k8) calc(0px + 15% * 1.000)),
     linear-gradient(rgba(21,29,35,.84),rgba(21,29,35,.84))}
   :root:not([data-theme=dark]) .book-bleed::after{background:
-    linear-gradient(180deg,var(--b0),var(--b1) 2%,var(--b2) 5%,var(--b3) 8%,var(--b4) 11%,var(--b5) 14%),
-    linear-gradient(0deg,var(--b0),var(--b1) 2%,var(--b2) 5%,var(--b3) 8%,var(--b4) 11%,var(--b5) 14%),
+    linear-gradient(180deg,var(--k0) 0px,var(--k1) calc(0px + 15% * 0.125),var(--k2) calc(0px + 15% * 0.250),var(--k3) calc(0px + 15% * 0.375),var(--k4) calc(0px + 15% * 0.500),var(--k5) calc(0px + 15% * 0.625),var(--k6) calc(0px + 15% * 0.750),var(--k7) calc(0px + 15% * 0.875),var(--k8) calc(0px + 15% * 1.000)),
+    linear-gradient(0deg,var(--k0) 0px,var(--k1) calc(0px + 15% * 0.125),var(--k2) calc(0px + 15% * 0.250),var(--k3) calc(0px + 15% * 0.375),var(--k4) calc(0px + 15% * 0.500),var(--k5) calc(0px + 15% * 0.625),var(--k6) calc(0px + 15% * 0.750),var(--k7) calc(0px + 15% * 0.875),var(--k8) calc(0px + 15% * 1.000)),
     linear-gradient(rgba(250,250,246,.88),rgba(250,250,246,.88))}
   .sticky-cta{
     position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;
