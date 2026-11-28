@@ -1,0 +1,99 @@
+# edventure website: project context
+
+This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
+
+Current version: **1.4** (November 2026).
+
+## What this is
+
+edventure is a study-abroad consultancy for students and families in Sri Lanka. The website helps them decide where and how to study abroad, and book a free consultation. Destinations: United Kingdom, Australia, New Zealand, Canada and Europe.
+
+- Legal company name: **Edventure (PVT) Ltd**, used only in the footer ("Edventure (PVT) Ltd · Sri Lanka"). Everywhere else the brand is lowercase **edventure**.
+- Source of truth for the look: *edventure Brand Guidelines, Edition 2.0* (PDF, supplied by the owner). `CLAUDE.md` holds the rules in short form.
+- Code: the private GitHub repository `matheeshakaushal/Edventure`, branch `main`. It is a static site with no build step.
+- No public hosting has been set up yet.
+
+## Owner's requests and decisions, in order
+
+1. **Brand guide 2.0 governs everything.** Colours Crimson #E7474B, Lime #B8D856 and Slate #252B31. White text goes on Deep Red #C92F3C, never on Crimson, because white on Crimson fails contrast. Sora 600–700 for headings and DM Sans for body. Route-line motifs (lines and nodes). WCAG 2.2 AA.
+2. **v1.0 brief.**
+   - The hero must animate smoothly and have a scroll indicator.
+   - Improve the navigation bar.
+   - Light and dark mode get a matching toggle switch (sun and moon).
+   - Every other section should be creative and detailed, with animation and interaction, a unique and smooth experience, consistent design and on-brand.
+   - Write the copy as a senior content writer and education consultant would.
+3. **Feedback on v1.0.**
+   - Remove the horizontal scroll-progress bar from the navigation.
+   - Keep the hero scene indicator minimal and understated.
+   - Fix the lag when hero scenes switch.
+   - **Never mention AI-generated images anywhere**, on the site or in the docs.
+   - Organise the sections after the hero, reduce the large text sizes, and keep them compact but interactive.
+   - Images must follow the guide's photo styles.
+4. **Own repository.** The owner asked to build "the same way as the gallio portal": a regular Claude Code session on its own GitHub repository. That is why the repository above exists.
+5. **Legal name.** The footer says "Edventure (PVT) Ltd". The earlier "Eduventors (Pvt) Ltd" is wrong.
+6. **v1.2.** Restructure everything after the hero from a marketing point of view, more customer-oriented. Fix hero lag again. The cause was found and fixed, and the rules are under "Hero performance" in `CLAUDE.md`.
+7. **v1.3.**
+   - Photos must not sit in boxes. They go behind the content as full-bleed backgrounds that fade into the section colour.
+   - Make the page more responsive to the mouse, with parallax.
+   - Keep current parts that already match.
+   - The owner also asked for an on-brand prompt pack for ChatGPT and Nano Banana. It should give natural, photographic, highly detailed results: `docs/image-prompts.md`.
+8. **v1.4.**
+   - The owner supplied an image pack, "1. Eduventor images.zip", with all 34 slots.
+   - The pack was imported with `tools/import-images.py`, and every stand-in was replaced.
+   - The PNG originals are not in the repository. Keep that zip safe.
+
+## How the site is built
+
+- `index.html` contains the header (destinations mega menu, mobile sheet, theme switch), the hero, and the homepage sections in this order:
+  - `#why` Why edventure
+  - `#paths` Your starting point (tabs: school leavers, graduates, working professionals)
+  - `#how` How it works
+  - `#compare` Compare destinations
+  - `#costs` Costs and planning tools
+  - `#stories` Student stories (hidden)
+  - `#parents` For parents and guardians
+  - `#faq`
+  - `#book` Book a consultation
+  - footer
+- **Hero:** five scenes (uk, au, nz, ca, europe; Europe has a night landscape in dark theme). Each scene has three layers: landscape, title and student cut-out. One shared `.stage-shade` sits above them. A minimal rail on the side is the scene indicator. `parallax.js` runs it in compositor, script-fallback or static mode.
+- **Routes** (hash): `#country/<uk|au|nz|ca>` destination pages with a photo gallery, `#europe` the Europe guide.
+- **Planning tools** (dialogs, `toolInfo` in `app.js`): study path finder, fund estimator (rupees, uses only what the visitor enters), destination compare, intake planner, document checklist (saved on the device only) and readiness check.
+- **Section backgrounds:** `.bleed` components with static fades. They have scroll parallax and pointer depth, card tilt and magnetic buttons, all in the `sectionMotion` part of `app.js`. All of it is off with reduced motion or touch.
+- **Booking form:** `CONTACT = {endpoint, whatsapp, email}` in `app.js` is empty. Until one is set, the form shows a summary and says plainly that nothing was sent.
+- **Stories:** `const stories = []` in `app.js`. The section stays hidden until real, consented stories are added.
+
+## Images
+
+The full pack layout, file names and sizes are in `docs/image-prompts.md` §13 and `ARTWORK.md` (v1.4 section). Notes from the v1.4 review:
+
+- **Resolution:** the pack is smaller than the prompt targets. Backgrounds are 1536 px wide (target 2400) and the hero is 1672 px (allowed up to 2048). Nothing is enlarged, so photos are a little soft on large high-density screens. A larger re-export of any slot only needs `tools/import-images.py` run again and new srcset widths.
+- **Gallery:** several photos lead with a similar-looking woman in a lime jumper. The three New Zealand photos are all laptop-at-a-table scenes.
+- **Parents background:** the wide three-person photo puts one person partly in the fade on desktop.
+- **Compare stage:** the UK landmark (Big Ben) sits near the seam between the two landscapes.
+- **Cut-outs:** alpha values of 245 or more were made fully opaque so the figures are solid.
+- **Format:** WebP. AVIF would be about a third smaller, but iPhones on iOS 15 or older cannot show it, so it would need a WebP fallback for every picture. This is a possible next step.
+- **Brand guide captions:** some images in the brand guide PDF carry caption labels. Do not copy those labels into the site or docs. See rule 3 above.
+- **Prompt pack:** it aims for natural photographic results. Follow the image tool's terms and keep its records with the project files.
+
+## Open questions for the owner
+
+1. **Booking destination:** where should consultation requests go? A form-service URL, a WhatsApp number or an email address. Set it in `CONTACT` in `app.js`.
+2. **Student stories:** are there real stories, with consent, to show?
+3. **Logo:** no official logo master was supplied, so the name is set as text in Sora. Replace it if a logo file arrives.
+4. **Optional:** AVIF copies, and higher-resolution re-exports of the images.
+5. **Hosting and domain:** not decided.
+
+## How to check work
+
+- `node test-logic.js`: 11 logic tests.
+- Serve with `python3 -m http.server 8765` and check in a browser at desktop and phone widths, in light and dark themes, with reduced motion and with touch.
+- After any hero or animation change, test all three `parallax.js` modes. Measure smoothness at 2× pixel density with a 4× CPU slowdown, for example with Playwright and Chrome tracing. Count frames over 33 ms in one pass through all scenes, and compare against the previous version in alternating runs.
+- `TESTS.md` lists what was checked for each version.
+
+## Version history
+
+- v1.0: hero, navigation, theme switch, all sections and tools.
+- v1.1: cleanup after feedback, brand photo grades, moved to its own repository, legal name.
+- v1.2: customer-journey rebuild after the hero; hero smoothness fix (compositor scroll animations, three layers per scene).
+- v1.3: full-bleed photo backgrounds with fades, parallax and pointer effects, image prompt pack.
+- v1.4: the supplied image pack in every slot, responsive WebP sizes, and this context file.

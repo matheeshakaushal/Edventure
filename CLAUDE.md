@@ -2,6 +2,8 @@
 
 Static site, no build step: `index.html`, `styles.css`, `app.js` (sections, tools, routing), `parallax.js` (scroll-driven hero), `assets/`.
 
+Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open questions and image notes. Read it at the start of a session and update it when something is decided.
+
 ## Commands
 
 - Serve: `python3 -m http.server 8765`, then open http://localhost:8765

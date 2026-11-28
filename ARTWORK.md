@@ -1,5 +1,7 @@
 # edventure artwork
 
+The current images are described in the **v1.4 image pack** section below. The earlier sections are history and name files that no longer exist.
+
 Campus and student imagery is illustrative.
 
 - `art-arrival.jpg` is the 1672 × 941 homepage image.
