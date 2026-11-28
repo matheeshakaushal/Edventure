@@ -12,10 +12,16 @@
    Per scene there are three moving layers: the landscape (with its grade
    painted into the same layer), the title and the students. One shared shade
    sits above all scenes. Only the active scene and its neighbours are painted,
-   and accessibility state changes only when the active scene changes. */
+   and accessibility state changes only when the active scene changes.
+
+   Loading: the scenes are stacked in one frame, so the browser's lazy loading
+   would fetch all five at once and the first scene would wait for the others.
+   Instead the first scene loads alone, then the others one at a time, in
+   order. A scene's photos stay hidden (display:none, see .hero-js in the CSS)
+   until it is its turn, and each photo fades in once it has fully arrived. */
 (() => {
   const track = document.querySelector('.destination-scroll');
-  if (!track || !CSS.supports('position', 'sticky')) return;
+  if (!track || !CSS.supports('position', 'sticky')) { document.documentElement.classList.remove('hero-js'); return; }
   const stage = track.querySelector('.destination-stage');
   const scenes = [...track.querySelectorAll('.destination-scene')];
   const last = scenes.length - 1;
@@ -65,7 +71,7 @@
   rail.hidden = false;
   cue.hidden = false;
 
-  /* ---- Rail (slide indicator along the bottom of the hero) ---- */
+  /* ---- Rail (slide indicator: a vertical route at the right edge of the hero) ---- */
   rail.innerHTML = `<div class="rail-body"><div class="rail-line"><i></i></div>${layers.map((l, i) =>
       `<button class="rail-node" type="button" data-scene="${i}" aria-label="${l.title}"><span class="rail-label">${l.title}</span><span class="rail-dot"></span></button>`).join('')}</div>`;
   const railFill = rail.querySelector('.rail-line i');
@@ -132,16 +138,50 @@
       css += `${on} .scene-students{animation-name:hp${i}}`;
       css += `${on} .scene-masthead{animation-name:hmo${i},ht${i}}`;
     });
-    css += '@keyframes hrail{from{transform:scaleX(0)}to{transform:scaleX(1)}}.hero-css .rail-line i{animation-name:hrail}';
+    css += '@keyframes hrail{from{transform:scaleY(0)}to{transform:scaleY(1)}}.hero-css .rail-line i{animation-name:hrail}';
     sheet.textContent = css;
   }
 
-  /* ---- Helpers ---- */
+  /* ---- Loading ---- */
+  const ready = img => img.complete && img.naturalWidth > 0;
+  function markReady(img) {
+    if (ready(img)) { img.classList.add('is-ready'); return; }
+    img.addEventListener('load', () => img.classList.add('is-ready'), {once: true});
+  }
+  layers.forEach(l => l.images.forEach(markReady));
+  /* Resolves when every photo of a scene has arrived (or failed), or after a time limit. */
+  function arrived(index, limit = 12000) {
+    const waits = [...layers[index].images].filter(img => !ready(img)).map(img => new Promise(done => {
+      img.addEventListener('load', done, {once: true});
+      img.addEventListener('error', done, {once: true});
+    }));
+    return Promise.race([Promise.all(waits), new Promise(done => setTimeout(done, limit))]);
+  }
+  let firstReady = false;
   function load(index) {
     const l = layers[index];
-    if (!l) return;
+    if (!l || l.scene.dataset.load === 'true') return;
+    l.scene.dataset.load = 'true';
     for (const img of l.images) if (img.loading === 'lazy') img.loading = 'eager';
   }
+  /* Neighbours load early only once the first scene is on screen, unless the visitor is already moving. */
+  const loadNear = (index, moving) => { if (firstReady || moving || index === Math.max(0, current)) load(index); };
+  async function loadInOrder() {
+    const start = Math.max(0, current);
+    load(start);
+    await arrived(start, 6000);
+    firstReady = true;
+    const order = layers.map((_, i) => i).sort((a, b) => Math.abs(a - start) - Math.abs(b - start) || a - b);
+    for (const i of order) {
+      if (layers[i].scene.dataset.load === 'true' && i !== start) { await arrived(i, 8000); continue; }
+      load(i);
+      await arrived(i, 8000);
+      layers[i].images.forEach(img => img.decode?.().catch(() => {}));
+    }
+    document.dispatchEvent(new Event('hero-loaded'));
+  }
+
+  /* ---- Helpers ---- */
   function write(l, key, el, prop, value) {
     if (l.cache[key] === value) return;
     l.cache[key] = value;
@@ -178,7 +218,8 @@
     explore.setAttribute('href', scene.querySelector('.scene-primary').getAttribute('href'));
     explore.setAttribute('aria-label', `Explore destination: ${layers[index].title}`);
     studyPath.setAttribute('aria-label', `Find my study path: ${layers[index].title}`);
-    [index - 1, index, index + 1].forEach(load);
+    load(index);
+    [index - 1, index + 1].forEach(i => loadNear(i, moved));
     const destination = scene.dataset.destination;
     if (Object.hasOwn(D, destination)) active = destination;
     track.dataset.current = destination;
@@ -209,7 +250,7 @@
       l.cache.near = near;
       l.scene.dataset.near = String(near);
       l.scene.dataset.paint = String(near);
-      if (near) load(i);
+      if (near) loadNear(i, moved);
     });
   }
 
@@ -251,7 +292,7 @@
       write(l, 'people', l.people, 'transform', `translate3d(0,${(-slide * t.people).toFixed(1)}px,0)`);
       write(l, 'mast', l.mast, 'transform', `translate3d(0,${(slide * t.title).toFixed(1)}px,0)`);
     });
-    railFill.style.transform = `scaleX(${(position / last).toFixed(4)})`;
+    railFill.style.transform = `scaleY(${(position / last).toFixed(4)})`;
   }
 
   /* Pointer depth uses the separate translate property, so it combines with
@@ -335,9 +376,10 @@
     if (focus) focusHeading(scenes[index].querySelector('h2'));
   }
 
-  /* Settle into a complete scene when scrolling stops between two scenes. */
+  /* Settle into a complete scene when scrolling stops between two scenes.
+     While the page's smooth wheel scrolling is still gliding, wait for it to finish. */
   function settle() {
-    if (mode === 'static') return;
+    if (mode === 'static' || window.smoothScroll?.busy()) return;
     const {runway, start} = geometry();
     if (runway <= 0) return;
     const position = clamp((scrollY - start) / runway * last, -1, last + 1);
@@ -350,10 +392,12 @@
   }
   const hasScrollEnd = 'onscrollend' in window;
 
+  let moved = false;
   function onScroll() {
     const y = scrollY;
     const change = y - previousScroll;
     previousScroll = y;
+    if (change) moved = true;
     if (visible()) queue();
     if (mode === 'static' || !change) return;
     direction = Math.sign(change);
@@ -398,6 +442,7 @@
 
   addEventListener('scroll', onScroll, {passive: true});
   if (hasScrollEnd) addEventListener('scrollend', () => { if (visible()) settle(); });
+  document.addEventListener('smooth-scroll-end', () => { if (visible()) settle(); });
   addEventListener('resize', () => {
     for (const l of layers) l.cache = {near: l.cache.near};
     if (mode === 'css') buildKeyframes();
@@ -407,12 +452,6 @@
   document.addEventListener('destination-jump', e => go(indexFor.get(e.detail), {focus: true}));
   document.addEventListener('page-change', () => { for (const l of layers) l.cache = {near: l.cache.near}; queue(); });
 
-  /* Decode every hero image once the page is idle, smallest first. */
-  const decodeAll = () => layers.forEach((l, i) => { load(i); l.images.forEach(img => img.decode?.().catch(() => {})); });
-  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 600));
-  if (document.readyState === 'complete') idle(decodeAll);
-  else addEventListener('load', () => idle(decodeAll), {once: true});
-
   /* ---- Start ---- */
   if (location.hash.startsWith('#destination-')) {
     const i = indexFor.get(location.hash.slice('#destination-'.length));
@@ -420,11 +459,14 @@
   }
   setMode(true);
   painted = target = scrollPosition();
-  setNear(Math.round(painted), true);
+  const startScene = clamp(Math.round(painted), 0, last);
+  load(startScene);
+  setNear(startScene, true);
   if (mode === 'css') state(painted); else paint(mode === 'static' ? Math.max(0, current) : painted);
+  loadInOrder();
   if (mode !== 'static' && scrollY < 40 && !introDone) {
     introDone = true;
     document.body.classList.add('hero-intro');
-    setTimeout(() => document.body.classList.remove('hero-intro'), 2200);
+    setTimeout(() => document.body.classList.remove('hero-intro'), 3200);
   }
 })();

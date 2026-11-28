@@ -1,5 +1,5 @@
 /* =========================================================
-   edventure website · v1.8
+   edventure website · v1.9
    Brand: edventure Brand Guidelines 2.0
    Crimson #E7474B · Lime #B8D856 · Slate #252B31
    Sora (headings) · DM Sans (body)
@@ -223,7 +223,20 @@ p{margin:0 0 1rem;text-wrap:pretty}
 }
 .destination-scene:is([data-destination=uk],[data-destination=ca]){--scene-accent:#FFB6BF}
 .scene-landscape,.scene-students,.scene-shade,.stage-shade{position:absolute;pointer-events:none}
-.scene-landscape{--land-pad:100px;display:block;inset:calc(-1 * var(--land-pad)) 0;z-index:-5;overflow:hidden}
+.scene-landscape{--land-pad:100px;display:block;inset:calc(-1 * var(--land-pad)) 0;z-index:-5;overflow:hidden;background:var(--scene-ph,var(--midnight))}
+/* Loading. Placeholder: each landscape's own colours (sampled from the photo), painted in the landscape layer
+   itself, so a scene never shows an empty frame. parallax.js loads the first scene alone, then the others in
+   order: until a scene's turn its photos are not displayed (lazy images stacked in one frame would otherwise all
+   load at once). Each photo fades in once it has fully arrived, so it never draws in half-loaded. */
+.destination-scene[data-destination=uk]{--scene-ph:linear-gradient(180deg,#43292a,#834133 25%,#4d3425 50%,#673c2b 75%,#4f2e26)}
+.destination-scene[data-destination=au]{--scene-ph:linear-gradient(180deg,#54717f,#8297a8 25%,#697277 50%,#466574 75%,#3c4e50)}
+.destination-scene[data-destination=nz]{--scene-ph:linear-gradient(180deg,#7d8c93,#acb5b9 25%,#8a8a88 50%,#727e75 75%,#5c5d23)}
+.destination-scene[data-destination=ca]{--scene-ph:linear-gradient(180deg,#755d72,#9c8c93 25%,#786562 50%,#6b636c 75%,#4f4953)}
+.destination-scene[data-destination=europe]{--scene-ph:linear-gradient(180deg,#8e8385,#9b9595 25%,#786857 50%,#514944 75%,#675f67)}
+[data-theme=dark] .destination-scene[data-destination=europe]{--scene-ph:linear-gradient(180deg,#6180a1,#6c809c 25%,#6c6460 50%,#504b49 75%,#666370)}
+.hero-js .destination-scene:not([data-load=true]) :is(.scene-landscape,.scene-students) img{display:none}
+.hero-js :is(.scene-landscape,.scene-students) img{opacity:0;transition:opacity .6s var(--ease-out)}
+.hero-js :is(.scene-landscape,.scene-students) img.is-ready{opacity:1}
 /* The grade is painted inside the landscape layer, so a scene needs no extra full-screen layer for it. */
 .scene-landscape::after{
   --h:(100% - 2 * var(--land-pad));
@@ -273,7 +286,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .destination-enhanced .destination-scene .scene-copy{display:none}
 .destination-enhanced .destination-scene .scene-shade{display:none}
 .destination-enhanced .stage-shade{display:block;z-index:5}
-.destination-enhanced .hero-actions{position:absolute;z-index:6;inset-inline:0;bottom:0;pointer-events:none;padding-bottom:max(clamp(32px,6vh,64px),calc(clamp(8px,1.8vh,18px) + 36px))}
+.destination-enhanced .hero-actions{position:absolute;z-index:6;inset-inline:0;bottom:0;pointer-events:none}
 .destination-enhanced .hero-actions .button{pointer-events:auto}
 .destination-scene[data-near=true],
 .destination-scene[data-near=true] :is(.scene-landscape,.scene-students,.scene-masthead){will-change:transform,opacity}
@@ -286,8 +299,9 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .hero-actions[hidden],.hero-rail[hidden],.hero-cue[hidden]{display:none!important}
 
 /* Entrance: plays once on load, on inner elements so it never fights the scroll transforms */
-.hero-intro .destination-scene[data-destination=uk] .scene-landscape img{animation:hero-land 1.6s var(--ease-out) both}
-.hero-intro .destination-scene[data-destination=uk] .scene-students img{animation:hero-people 1.4s .25s var(--ease-out) both}
+/* A photo that arrives during the entrance joins it then; one that arrives later simply fades in. */
+.hero-intro .destination-scene[data-destination=uk] .scene-landscape img.is-ready{animation:hero-land 1.6s var(--ease-out) both}
+.hero-intro .destination-scene[data-destination=uk] .scene-students img.is-ready{animation:hero-people 1.4s .25s var(--ease-out) both}
 .hero-intro .destination-scene[data-destination=uk] .scene-masthead > *{animation:hero-copy 1s var(--ease-out) both}
 .hero-intro .destination-scene[data-destination=uk] .scene-masthead > :nth-child(1){animation-delay:.15s}
 .hero-intro .destination-scene[data-destination=uk] .scene-masthead > :nth-child(2){animation-delay:.3s}
@@ -297,18 +311,20 @@ p{margin:0 0 1rem;text-wrap:pretty}
 @keyframes hero-people{from{opacity:0;transform:translateY(60px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes hero-copy{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
-/* Scroll indicator: a quiet line of dots, one per destination */
-/* Slide indicator: five nodes on a hairline route along the bottom of the hero. The fill follows the
-   scroll (transform only) and the current scene's node turns lime. Each node is a button named for its scene. */
-.hero-rail{position:absolute;z-index:7;left:0;right:0;bottom:clamp(8px,1.8vh,18px);width:max-content;margin-inline:auto;color:#fff}
-.rail-body{position:relative;display:flex;align-items:center}
-.rail-line{position:absolute;left:14px;right:14px;top:50%;height:1px;margin-top:-.5px;background:rgba(255,255,255,.3)}
-.rail-line i{position:absolute;inset:0;background:rgba(228,246,138,.85);transform-origin:left center;transform:scaleX(0)}
-.rail-node{position:relative;display:grid;place-items:center;min-width:28px;min-height:24px;padding:0;color:#fff;font:500 .78rem/1 var(--font-body)}
+/* Slide indicator (v1.9): five nodes on a vertical hairline route at the right edge of the hero, centred
+   in the screen. The fill runs down the route with the scroll (transform only) and the current scene's node
+   turns lime. Each node is a button named for its scene; there are no visible labels. A dark ring around
+   every dot keeps the nodes visible over bright skies without a filter or an extra layer. */
+.hero-rail{position:absolute;z-index:7;right:clamp(6px,1.6vw,28px);top:0;bottom:0;height:max-content;margin-block:auto;color:#fff}
+.rail-body{position:relative;display:flex;flex-direction:column;align-items:center}
+.rail-line{position:absolute;top:16px;bottom:16px;left:50%;width:1px;margin-left:-.5px;background:rgba(255,255,255,.4);box-shadow:0 0 0 .5px rgba(21,29,35,.25)}
+.rail-line i{position:absolute;inset:0;background:#E4F68A;transform-origin:center top;transform:scaleY(0)}
+.rail-node{position:relative;display:grid;place-items:center;min-width:32px;min-height:32px;padding:0;color:#fff}
 .rail-node .rail-label{display:none}
-.rail-node .rail-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);transition:transform .35s var(--ease-out),background .25s}
-.rail-node[aria-current=step] .rail-dot{background:#E4F68A;transform:scale(1.6)}
-.rail-node:not([aria-current]):hover .rail-dot{background:#fff;transform:scale(1.3)}
+.rail-node .rail-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 0 0 1.5px rgba(21,29,35,.55);transition:transform .35s var(--ease-out),background .25s}
+.rail-node.passed .rail-dot{background:#fff}
+.rail-node[aria-current=step] .rail-dot{background:#E4F68A;transform:scale(1.6);box-shadow:0 0 0 1px rgba(21,29,35,.6),0 0 0 4px rgba(228,246,138,.24)}
+.rail-node:not([aria-current]):hover .rail-dot{background:#fff;transform:scale(1.35)}
 
 .hero-cue{
   position:absolute;z-index:7;left:0;right:0;margin-inline:auto;width:44px;bottom:clamp(96px,14vh,128px);
@@ -386,6 +402,9 @@ p{margin:0 0 1rem;text-wrap:pretty}
   linear-gradient(180deg,var(--b0),var(--b2) calc(var(--ft,16%) * .35),var(--b4) calc(var(--ft,16%) * .7),var(--b5) var(--ft,16%)),
   linear-gradient(0deg,var(--b0),var(--b2) calc(var(--fb,20%) * .35),var(--b4) calc(var(--fb,20%) * .7),var(--b5) var(--fb,20%)),
   linear-gradient(270deg,var(--b0) var(--solid,8%),var(--b1) calc(var(--solid,8%) + 7%),var(--b2) calc(var(--solid,8%) + 15%),var(--b3) calc(var(--solid,8%) + 24%),var(--b4) calc(var(--solid,8%) + 34%),var(--b5) calc(var(--solid,8%) + 46%))}
+/* A photo fades in once it has fully arrived (app.js marks it .is-ready), so it is never drawn half-loaded. */
+.img-fade .bleed img{opacity:0;transition:opacity .7s var(--ease-out)}
+.img-fade .bleed img.is-ready{opacity:1}
 .bleed-pic{opacity:0;transition:opacity .9s var(--ease-out)}
 .bleed-pic.is-on{opacity:1}
 .motion-ok .bleed[data-reveal] .bleed-layer{scale:1.06}
@@ -504,7 +523,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .route-stop[data-slot="1"] .route-node{background:var(--lime);box-shadow:inset 0 0 0 2px var(--slate),0 0 0 5px color-mix(in srgb,var(--lime) 34%,transparent);transform:scale(1.15)}
 [data-theme=dark] .route-stop[data-slot="1"] .route-node{box-shadow:0 0 0 5px color-mix(in srgb,var(--lime) 24%,transparent)}
 .route-name{max-width:13ch;transition:color .25s}
-.route-side{min-height:1.1em;font:600 .7rem/1.1 var(--font-body);color:var(--muted)}
+.route-side{min-height:1.1em;font:600 .75rem/1.1 var(--font-body);color:var(--muted)}
 .route-hint{margin:2px 0 0;font-size:.8rem;color:var(--muted)}
 .cmp-tools-side{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 12px}
 .cmp-level-pills{display:flex;flex-wrap:wrap;gap:8px}
@@ -617,15 +636,75 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .concern-a p{margin:0 0 6px;color:var(--muted)}
 
 /* ---------- 13. Student stories (shown when stories exist) ---------- */
-.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.story{margin:0;padding:24px;border-radius:var(--r-panel);background:var(--panel);border:1px solid var(--line)}
-.story blockquote{margin:0 0 16px;font:500 1.02rem/1.5 var(--font-body)}
-.story blockquote p{margin:0}
-.story figcaption{display:grid;gap:2px;font-size:.88rem;color:var(--muted)}
-.story strong{color:var(--ink)}
+/* Student stories (v1.9). Real stories only (app.js). A route of stories on the left, the open story on the
+   right; on phones the route becomes a strip above it. Each story opens with its journey, home to campus, as a
+   route line. Colour sits in nodes and the journey line, never on a card edge. */
+.story-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.story-filter .pill{padding-inline:16px 10px}
+.story-count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:var(--r-ctl);background:var(--inset);font-size:.76rem;font-weight:700;color:var(--muted)}
+.pill[aria-pressed=true] .story-count{background:color-mix(in srgb,var(--page) 20%,transparent);color:var(--page)}
+.story-stage{display:grid;grid-template-columns:minmax(220px,290px) minmax(0,1fr);gap:clamp(14px,2.4vw,28px);align-items:start}
+.story-route{display:grid;max-height:456px;overflow-y:auto;overscroll-behavior:contain;padding:4px;scrollbar-width:thin}
+.story-tab{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:10px;min-height:60px;padding:8px 12px 8px 6px;border-radius:16px;text-align:left;color:var(--ink);transition:background-color .25s,box-shadow .25s}
+/* The route: a dashed line through every node, drawn per tab so it scrolls with the list. */
+.story-tab::before{content:"";position:absolute;left:19px;top:0;bottom:0;border-left:2px dashed color-mix(in srgb,var(--node) 40%,transparent)}
+.story-tab:first-child::before{top:50%}
+.story-tab:last-child::before{bottom:50%}
+.story-tab:only-child::before{display:none}
+.story-tab:hover{background:color-mix(in srgb,var(--panel) 65%,transparent)}
+.story-tab[aria-selected=true]{background:var(--panel);box-shadow:var(--shadow-sm)}
+.story-node{position:relative;justify-self:center;width:16px;height:16px;border-radius:50%;background:var(--inset);box-shadow:inset 0 0 0 2px var(--line-strong);transition:transform .35s var(--ease-out),background-color .3s,box-shadow .3s}
+.story-tab:not([aria-selected=true]):hover .story-node{transform:scale(1.15);box-shadow:inset 0 0 0 2px var(--ink)}
+.story-tab[aria-selected=true] .story-node{background:var(--crimson);box-shadow:0 0 0 5px color-mix(in srgb,var(--crimson) 22%,transparent);transform:scale(1.1)}
+.story-who{display:grid;gap:2px;min-width:0}
+.story-who strong{font:600 .95rem/1.25 var(--font-body)}
+.story-who small{overflow:hidden;font-size:.8rem;color:var(--muted);white-space:nowrap;text-overflow:ellipsis}
+.story-panel{display:grid;gap:18px;padding:clamp(20px,3vw,36px);border-radius:var(--r-panel);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.story-panel:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.story-panel.swap > *{animation:panel-in .55s var(--ease-out) both}
+.story-panel.swap > :nth-child(2){animation-delay:.06s}
+.story-panel.swap > :nth-child(3){animation-delay:.12s}
+/* Journey: home node (crimson), a dashed route with a crimson-to-lime run, destination node (lime). */
+.story-journey{display:flex;align-items:center;gap:10px;margin:0;font:600 .84rem/1.25 var(--font-body);color:var(--muted)}
+.sj-end{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.sj-from::before,.sj-to::after{content:"";flex:none;width:10px;height:10px;border-radius:50%}
+.sj-from::before{background:var(--crimson)}
+.sj-to::after{background:var(--lime);box-shadow:inset 0 0 0 2px var(--slate)}
+[data-theme=dark] .sj-to::after{box-shadow:none}
+.sj-line{position:relative;flex:1 1 auto;min-width:24px;height:2px;background:repeating-linear-gradient(90deg,var(--line-strong) 0 5px,transparent 5px 11px)}
+.sj-line i{position:absolute;inset:-1px 0;border-radius:2px;background:linear-gradient(90deg,var(--crimson),var(--lime));transform-origin:left center}
+/* Stories still to come: the route is part-travelled and the destination node is open. */
+.story-journey.is-pending .sj-line i{background:linear-gradient(90deg,var(--crimson),color-mix(in srgb,var(--crimson) 25%,transparent));transform:scaleX(.5)}
+.story-journey.is-pending .sj-to::after{background:var(--panel);box-shadow:inset 0 0 0 2px var(--line-strong)}
+.motion-ok :is(.story-panel.swap,.story-empty.is-in) .sj-line i{animation:sj-draw 1.2s var(--ease-out) .2s both}
+@keyframes sj-draw{from{transform:scaleX(0)}}
+.story-figure{display:grid;gap:18px;margin:0}
+.story-quote{margin:0}
+.story-quote::before{content:"\201C";display:block;height:.5em;margin-bottom:8px;font:700 3.2rem/1 var(--font-head);color:var(--accent-text)}
+.story-quote p{margin:0;max-width:62ch;font:500 clamp(1.06rem,1.45vw,1.25rem)/1.55 var(--font-body);color:var(--ink);text-wrap:pretty}
+.story-meta{display:flex;align-items:center;gap:12px}
+.story-meta > span{display:grid;gap:2px;font-size:.86rem;color:var(--muted)}
+.story-meta strong{font-size:.95rem;color:var(--ink)}
+.story-photo,.story-initial{flex:none;width:52px;height:52px;border-radius:50%}
+.story-photo{object-fit:cover}
+.story-initial{display:grid;place-items:center;background:var(--inset);box-shadow:inset 0 0 0 2px var(--node);font:700 1.1rem/1 var(--font-head);color:var(--accent-text)}
+.story-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:14px;border-top:1px solid var(--line)}
+.story-steps{display:flex;align-items:center;gap:6px}
+.story-step{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:border-color .2s,transform .3s var(--ease-out)}
+.story-step:hover{border-color:var(--line-strong)}
+.story-step[data-step="1"]:hover{transform:translateX(2px)}
+.story-step[data-step="-1"]:hover{transform:translateX(-2px)}
+.story-pos{min-width:4.6em;text-align:center;font:600 .85rem/1 var(--font-body);color:var(--muted);font-variant-numeric:tabular-nums}
+/* Before the first story: one calm panel that says so plainly. */
+.story-empty{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px clamp(24px,4vw,56px);padding:clamp(22px,3.4vw,40px);border-radius:var(--r-panel);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.story-empty .story-journey{grid-column:1/-1;max-width:560px}
+.story-empty h3{margin:0 0 8px;font:600 clamp(1.2rem,1.8vw,1.45rem)/1.25 var(--font-head);letter-spacing:-.02em}
+.story-empty-copy p{margin:0;max-width:52ch;color:var(--muted);line-height:1.6}
+.story-empty-side .chips{margin-bottom:18px}
+.story-empty-side .actions{margin:0}
 
 /* ---------- 14. Book a consultation ---------- */
-.book-section{--pad:clamp(132px,14vw,200px)}
+.book-section{--pad:clamp(132px,14vw,200px);overflow-x:clip}
 .book-bleed{--pos:50% 55%}
 .book-bleed::after{background:
   linear-gradient(180deg,var(--b0),var(--b1) 3%,var(--b2) 7%,var(--b3) 11%,var(--b4) 15%,var(--b5) 19%),
@@ -673,7 +752,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .field input[aria-invalid=true]{border-color:var(--deep-red);box-shadow:0 0 0 3px color-mix(in srgb,var(--deep-red) 20%,transparent)}
 [data-theme=dark] .field input[aria-invalid=true]{border-color:var(--rose)}
 .check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.93rem;cursor:pointer}
-.check input{width:20px;height:20px;flex:none;accent-color:var(--fusion)}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--fusion)}
 .form-error{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--deep-red) 10%,var(--panel));color:var(--accent-text);font-size:.9rem;font-weight:500}
 .book-form .button-block{margin-top:16px}
 .form-note{margin:10px 0 0;font-size:.8rem;color:var(--muted);text-align:center}
@@ -928,6 +1007,11 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .facts{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){
+  .story-stage,.story-empty{grid-template-columns:minmax(0,1fr)}
+  .story-route{display:flex;gap:6px;max-height:none;overflow-x:auto;overflow-y:hidden;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:none}
+  .story-route::-webkit-scrollbar{display:none}
+  .story-tab{flex:0 0 auto;max-width:230px;min-height:56px;padding:8px 14px 8px 4px;scroll-snap-align:start;background:color-mix(in srgb,var(--panel) 55%,transparent)}
+  .story-tab::before{display:none}
   .cmp-tools{flex-direction:column;align-items:stretch}
   .route-pick{flex-basis:auto;max-width:none}
   .route-stop{padding-inline:2px;font-size:.8rem}
@@ -988,6 +1072,11 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .scene-copy{padding-bottom:56px}
   .scene-copy .button{min-height:46px;padding-inline:18px;font-size:.9rem}
   .hero-cue{display:none!important}
+  /* The rail stays centred, but never higher than just below the scene's title and copy (narrow phones). */
+  .hero-rail{top:max(calc(50% - 80px),calc(clamp(110px,20svh,180px) + 10vw + 116px));bottom:auto;margin:0}
+}
+@media (max-width:680px) and (max-height:700px){
+  .rail-node{min-height:26px}
   .promises{grid-template-columns:minmax(0,1fr)}
   .promise{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px}
   .promise h3{margin:2px 0 4px}
@@ -1029,7 +1118,12 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .scene-masthead{top:calc(var(--nav-gap) + var(--nav-shell-height) + 8px);gap:4px}
   .scene-title{font-size:clamp(1.8rem,8.5svh,4.2rem)}
   .scene-summary{font-size:.8rem;line-height:1.25}
-  .hero-rail{display:none!important}
+  /* Phones held sideways: the stage is exactly one screen tall, so the buttons are never below the fold. */
+  .destination-enhanced .destination-stage{min-height:0}
+  .destination-enhanced .destination-scene .scene-students{bottom:-20%}
+  .hero-cue{display:none!important}
+  .hero-rail{top:0;bottom:0;margin-block:auto}
+  .rail-node{min-height:24px}
   .scene-copy,.destination-enhanced .hero-actions{padding-bottom:12px}
 }
 

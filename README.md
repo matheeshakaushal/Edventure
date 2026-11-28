@@ -1,4 +1,4 @@
-# edventure website v1.8
+# edventure website v1.9
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -23,17 +23,34 @@ The consultation form works without a server. Until it is connected, it prepares
 
 The homepage follows the order families usually need when deciding: why trust us, what applies to me, how it works, where to go, what it costs, what parents need, remaining questions, then booking.
 
-1. **Hero:** the scroll-driven destinations, with a minimal slide indicator along the bottom.
+1. **Hero:** the scroll-driven destinations, with a minimal vertical slide indicator at the right edge.
 2. **Why edventure:** the value proposition, four promises and the main call to action, over a full-bleed photo.
 3. **Your starting point:** tabs for school leavers, graduates and working professionals, each with the decisions that matter, routes to explore and the right tools.
 4. **How it works:** four steps, each stating what the family leaves with.
 5. **Compare destinations:** pick any two on a route line and a study level, then compare course length, start dates (with a start-month planner), currency, cities, the question to ask and official links.
 6. **Costs:** the live first-year estimate in rupees plus six planning tools.
-7. **Student stories:** hidden until real, consented stories are added to `stories` in `app.js`.
+7. **Student stories:** real stories only, each shared with the student's permission. A list of stories on a route line, the open story with its journey from home to campus, a destination filter and previous/next buttons. Until the first story is added to `stories` in `app.js`, the section says plainly that stories are on their way.
 8. **For parents and guardians:** the four questions parents ask first.
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.9 changes
+
+**Vertical slide indicator.** The hero's five nodes now sit on a vertical hairline at the right edge, centred in the screen (below the title and copy on narrow phones). The fill runs down the route as you scroll, the current scene's node is lime, and each node is a button to its scene. A thin dark ring keeps the nodes visible over bright skies.
+
+**Faster images.**
+
+- The hero's five scenes used to download all at once (lazy loading cannot tell stacked scenes apart), so the first scene waited for the other four. Now the first scene loads alone and the others follow one at a time, in order. On a 10 Mbps connection the first scene shows in 0.8 s instead of 1.3 s; on a 4 Mbps connection in 2.0 s instead of 3.6 s.
+- Each landscape shows a soft placeholder in its own colours until its photo arrives, and every hero and section photo fades in once it has fully arrived, instead of drawing in half-loaded.
+- Section photos start loading two screens ahead, and once the hero has loaded the rest load quietly in page order (skipped with Save-Data or on 2G).
+- Pointing at the theme switch fetches the other theme's photos for the part of the page on screen, and the switch waits a moment for them (on a 4 Mbps connection the new photo shows after 0.1 s instead of 2.4 s). The destinations menu and destination-page photos are fetched when a visitor points at or focuses their links.
+
+**Smooth scrolling.** Mouse-wheel and trackpad scrolling glide instead of stepping, so the hero scenes and section photos move in one continuous motion. Back to top glides too. Touch, keys, the scrollbar and links keep the browser's own scrolling; the glide is off with reduced motion, while a dialog is open and inside menus and lists that scroll on their own.
+
+**Student stories.** The section is back on the page as an interactive design for real stories: a list on a route line, the open story with its journey line (home town to study city), the student's words, course, university and intake, a destination filter with counts, previous/next buttons and arrow-key navigation. A story needs a `consent` date to show. There are no stories yet, so the section says so honestly and invites a consultation.
+
+**Every screen size.** Checked from 320 px phones to 2560 px screens, tablets and phones held sideways. Fixed: the page could be nudged sideways by up to 25 px between 600 and 1280 px wide (the Book a consultation route lines); on phones held sideways the hero buttons sat below the fold; the parent checkbox is now 24 px; the small Compare labels are now 12 px.
 
 ## v1.8 changes
 

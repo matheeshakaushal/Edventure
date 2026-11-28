@@ -24,14 +24,24 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 - Compare destinations uses no destination photos or faded image backgrounds.
 - Cards never get a one-sided coloured edge line (a stripe on one edge). Put colour in dots, nodes and marks.
 - People scale (owner decision, v1.6): the hero cut-outs are the standard (`--head-k`, a head as a share of the cut-out's width: .167 for the v1.7 cut-outs). No photo shows people larger than the hero does. A section photo with people sets `--head` (head height as a share of the photo's height, per theme) on its section; gallery photos set theirs in `photoHead` in `app.js`, which also picks each destination's lead photo. Measure again whenever a photo or cut-out is replaced.
-- Keep the hero slide indicator minimal: five nodes on a hairline route along the bottom of the hero (`#hero-rail`). No second indicator, no labels, no progress bar in the nav.
+- Keep the hero slide indicator minimal: five nodes on a vertical hairline route at the right edge of the hero (`#hero-rail`, owner decision v1.9). No second indicator, no labels, no progress bar in the nav.
 - Make no claims about admissions, scholarships, partners, results or fees that are not verified. Visa and work-rights content links to official government pages.
 - Do not label or describe any image as AI-generated, in the site or in the docs.
-- Never invent testimonials, statistics or ratings. The stories section in `app.js` stays empty until real, consented stories are supplied.
+- Never invent testimonials, statistics or ratings. `stories` in `app.js` holds only real stories the student agreed to share, in their own words, each with its `consent` date (a story without one is not shown). Until the first one arrives, the Student stories section says plainly that stories are on their way. Never put generated faces or sample quotes on the live site; a story's photo is the student's own, used with permission.
 
 ## Booking form
 
 The consultation form posts nowhere until `CONTACT` in `app.js` has an `endpoint`, `whatsapp` number or `email`. Until then it shows a summary and says nothing was sent. Keep that honesty if you change it.
+
+## Smooth scrolling
+
+`smoothScroll` in `app.js` glides mouse-wheel and trackpad scrolling. It must stay off with reduced motion, leave touch, keys, the scrollbar and links to the browser, step aside when anything else moves the page, and leave nested scrollers and open dialogs alone. `parallax.js` settles the hero only once the glide has ended (`smoothScroll.busy()`, `smooth-scroll-end`).
+
+## Image loading
+
+- The hero loads its first scene alone, then the others one at a time, in order (`loadInOrder` in `parallax.js`). Scenes are stacked in one frame, so never rely on `loading="lazy"` there: a scene's photos stay `display:none` (`.hero-js`) until it has `data-load`.
+- Every hero landscape has a colour placeholder sampled from its photo (`--scene-ph`), and hero and section photos fade in only once fully loaded (`.is-ready`). Re-sample the placeholder if a landscape ever changes.
+- Section photos start loading two screens ahead, and the rest load in page order after the hero (not with Save-Data or on 2G). Theme, menu and destination-page photos are fetched when a visitor points at or focuses the control that shows them.
 
 ## Hero performance
 

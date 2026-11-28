@@ -69,6 +69,11 @@ Content images were colour graded to match the two photography styles in the edv
 - Crimson × Midnight (`cm-*.webp`): evening and focused-study scenes. Midnight Slate shadows, cooled mid-tones, directional light from the upper left and a soft vignette, with crimson details kept at full colour. Used in the application journey and evening campus moments.
 - Hero landscapes also have 1600 px versions (`scene-*-1600w.webp`) for faster decoding.
 
+## v1.9 loading placeholders and the stories slots
+
+- No image files changed. Each hero landscape now has a colour placeholder (`--scene-ph` in `styles.css`): a five-stop vertical gradient of the photo's own colours, sampled from the 1600 px file (Europe has a second one for the night landscape). It shows only until the photo has arrived. Re-sample it if a landscape is ever replaced.
+- Two new background slots are planned for Student stories, `stories-light` (Lime Fusion) and `stories-dark` (Crimson × Midnight), 16:9, no people (`docs/image-prompts.md` §6). Not supplied yet.
+
 ## v1.8 light-theme photos
 
 | Slot | Supplied | Web files |

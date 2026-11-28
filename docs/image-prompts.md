@@ -253,6 +253,8 @@ Leave clear headroom: the top 15% of the frame fades away.
 | `parents-dark` | For parents | CM | 4:3 | 14-16% | left-centre | right half, `#1B2025` |
 | `book-light` | Book a consultation (light theme) | LF | 16:9 | no people | right half | left half, `#FAFAF6` |
 | `book` | Book a consultation (dark theme) | CM | 16:9 | no people | right half | left half, deep blue-slate |
+| `stories-light` | Student stories (light theme) | LF | 16:9 | no people | right half | left half, `#EFF2ED` |
+| `stories-dark` | Student stories (dark theme) | CM | 16:9 | no people | right half | left half, `#1B2025` |
 
 On phones these images become full-width bands that fade at the top and bottom. Keep faces between 25% and 60% of the frame height, so they survive both crops.
 
@@ -427,6 +429,44 @@ trees on the opposite bank only as pale, hazy shapes. The top and bottom fifth o
 frame stay soft and low in detail. No hard shadows across the left half.
 ```
 Detail pass for a scene without people: *"Keep the composition, light and colours exactly the same. Re-render at the highest level of photographic detail: stone grain and mortar lines, brick texture, slate roof tiles, leaded window panes, ironwork, moss, individual cobbles, water ripples and leaf veins. Natural and crisp, not sharpened: no halos, nothing new. Keep the left half soft and pale."*
+
+**stories-light** (LF, 16:9). Added v1.9. Student stories sits behind real students' own words, so this photo has **no people and no hands**: a face here would read as one of the students. The journey is told with objects instead: a map with a crimson thread between pins. Use the full Lime Fusion prompt with this scene; the skin and hair lines in MICRO-DETAIL do not apply, so replace that paragraph with the one below.
+```text
+SCENE: A quiet still life on a pale oak table beside a tall window in a bright Colombo
+home, late morning. Everything of interest sits in the right half of the frame: a folded
+paper map with no printed words at all, only soft coastline shapes and faint terrain
+shading; three small brass map pins on it, joined by one fine crimson thread (#E7474B)
+that traces a gentle curved route; an open notebook with blank cream pages and a pencil
+resting across it; a sage-green notebook cover (#B8D856) under it; a plain luggage tag
+with no writing on a cotton string; a white ceramic cup of Ceylon tea with a faint curl of
+steam; a small sprig of fresh curry leaves. Soft daylight from a window on the left falls
+across the table, with gentle contact shadows to the right. The left half of the frame is
+calm and low in detail: a softly out-of-focus cream wall and plain linen, close to
+#EFF2ED, so text can sit on it. The top 15% of the frame is plain soft wall. Camera
+slightly above the table at about 35 degrees, 50 mm lens, f/2.8, focus on the pins and the
+thread. No people and no hands anywhere in the frame.
+
+MICRO-DETAIL: Paper grain and fibres, soft folds and worn corners on the map, the twist
+of the thread, brushed brass on the pins, graphite sheen on the pencil, cotton weave on
+the string and linen, oak grain and pores in the table, ceramic glaze with a true window
+reflection, leaf veins on the curry leaves, fine steam.
+```
+Add to RULES: *"No readable text, letters, numbers or place names anywhere, including on the map, the tag and the notebook."* Add to AVOID: *"fake map labels, people, hands, faces."*
+
+**stories-dark** (CM, 16:9). Dark-theme partner of `stories-light`. Edit the approved light image in the same chat, so both themes share one viewpoint:
+```text
+Edit the attached photograph. Keep the table, every object, their positions, the camera
+viewpoint, lens and framing exactly the same. Change only the time and light: blue hour,
+the window behind now deep blue-slate, and one warm brass desk lamp just out of frame on
+the left as the key light, with ambient fill one to two stops lower. Cool midnight-slate
+shadows (#151D23, #1B2025) that keep their detail. The sage notebook becomes charcoal
+slate; the crimson thread (#E7474B) is now the only saturated colour. The tea steam
+catches the lamplight. The left half of the frame stays calm and low in detail, a soft
+dark slate close to #1B2025. Fine real low-light grain like ISO 800-1600, detail kept in
+the lamp-lit paper. No readable text, letters, people or hands anywhere. Photorealistic,
+highest resolution, 16:9, no borders.
+```
+Check at 100%: no letters anywhere (the map, the tag, the notebook), the thread is one clean line, the left half is calm. Save as `backgrounds/stories-light.png` and `backgrounds/stories-dark.png`.
 
 ---
 

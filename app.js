@@ -1,4 +1,4 @@
-/* edventure website · v1.8
+/* edventure website · v1.9
    Destination data, planning tools, navigation and section interactions. */
 
 const D = {
@@ -181,7 +181,8 @@ function route() {
   if (wasSub) document.dispatchEvent(new Event('page-change'));
   if (hash === 'home') {
     if (location.hash) focusHeading($('destinations-title'));
-    window.scrollTo({top:0,behavior:'instant'});
+    // "Back to top" and the wordmark glide up; arriving from a destination page or a fresh load jumps.
+    window.scrollTo({top:0,behavior: routed && !wasSub && !motionIsReduced() ? 'smooth' : 'instant'});
     return;
   }
   requestAnimationFrame(() => {
@@ -715,13 +716,102 @@ const concerns = [
 })();
 
 /* ---------- Student stories ----------
-   Add real, consented stories here and the section appears on its own:
-   {quote:'…', name:'First name', detail:'Course, university and intake'} */
+   Real stories only. Add a story only when the student has agreed to share it, keep their own words unedited,
+   and record the date they agreed in `consent`: a story without it is not shown. Never invent, combine or polish
+   a story, and never add star ratings or scores. Until the first story is added the section explains, honestly,
+   that stories are on their way.
+   {name:'First name', from:'Home town', city:'Study city', country:'uk|au|nz|ca|europe', place:'Country (Europe only)',
+    course:'Course', university:'University', intake:'Month Year', quote:'Their own words', consent:'YYYY-MM-DD',
+    photo:'assets/stories/<file>.webp' (optional: the student's own photo, used with their permission)} */
 const stories = [];
-if (stories.length) {
-  $('story-list').innerHTML = stories.map(s => `<figure class="story"><blockquote><p>${esc(s.quote)}</p></blockquote><figcaption><strong>${esc(s.name)}</strong><span>${esc(s.detail)}</span></figcaption></figure>`).join('');
-  $('stories').hidden = false;
-}
+(function studentStories() {
+  const box = $('stories-ui'), status = $('story-status');
+  const list = stories.filter(s => s && s.consent && s.name && s.quote);
+  const where = s => s.country === 'europe' ? (s.place || 'Europe') : (D[s.country]?.name || '');
+  const destLabel = k => k === 'europe' ? 'Europe' : D[k]?.name || k;
+  const shortPlace = s => s.country === 'europe' ? (s.place || 'Europe') : (D[s.country]?.short || '');
+  const journey = (from, to, pending) => `<p class="story-journey${pending ? ' is-pending' : ''}"><span class="sj-end sj-from">${esc(from)}</span><span class="sj-line" aria-hidden="true"><i></i></span><span class="sr-only"> to </span><span class="sj-end sj-to">${esc(to)}</span></p>`;
+
+  if (!list.length) {
+    box.innerHTML = `<div class="story-empty">
+      ${journey('Sri Lanka', 'Your university', true)}
+      <div class="story-empty-copy">
+        <h3>Real stories, coming soon.</h3>
+        <p>Stories from students we’ve advised will appear here. Each one is shared with the student’s permission, in their own words, with nothing added. You won’t find star ratings or made-up quotes on this page.</p>
+      </div>
+      <div class="story-empty-side">
+        <p class="path-label">Each story will tell you</p>
+        <ul class="chips" role="list"><li class="chip">Where they studied, and what</li><li class="chip">What helped them decide</li><li class="chip">What they’d tell you now</li></ul>
+        <div class="actions"><a class="button" href="#book">Book a consultation</a><button class="button button-quiet" type="button" data-tool="path">Find my study path</button></div>
+      </div>
+    </div>`;
+    return;
+  }
+
+  $('stories-lede').textContent = 'Students we’ve advised, on what helped them decide and what they’d tell you now. Each story is shared with permission, in the student’s own words.';
+  const dests = [...new Set(list.map(s => s.country))];
+  const count = n => `<span class="story-count" aria-hidden="true">${n}</span><span class="sr-only"> (${n} ${n === 1 ? 'story' : 'stories'})</span>`;
+  box.innerHTML = `${dests.length > 1 ? `<div class="story-filter" role="group" aria-label="Show stories from">${[['all', 'All destinations', list.length], ...dests.map(k => [k, destLabel(k), list.filter(s => s.country === k).length])].map(([k, label, n]) => `<button class="pill" type="button" data-filter="${esc(k)}" aria-pressed="${k === 'all'}">${esc(label)}${count(n)}</button>`).join('')}</div>` : ''}
+    <div class="story-stage"><div class="story-route" role="tablist" aria-label="Student stories" id="story-tabs"></div><div class="story-panel" id="story-panel" role="tabpanel" tabindex="0"></div></div>`;
+  const tabs = $('story-tabs'), panel = $('story-panel');
+  let shown = list, index = 0;
+
+  function renderTabs() {
+    tabs.innerHTML = shown.map((s, i) => `<button class="story-tab" type="button" role="tab" id="story-tab-${i}" aria-controls="story-panel" aria-selected="false" tabindex="-1"><span class="story-node" aria-hidden="true"></span><span class="story-who"><strong>${esc(s.name)}</strong><small>${esc([where(s), s.intake].filter(Boolean).join(' · '))}</small></span></button>`).join('');
+  }
+  const arrow = d => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="${d > 0 ? 'M5 12h13m-5-5 5 5-5 5' : 'M19 12H6m5-5-5 5 5 5'}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  function show(i, focusTab, focusStep) {
+    index = (i + shown.length) % shown.length;
+    const s = shown[index];
+    [...tabs.children].forEach((t, n) => { t.setAttribute('aria-selected', String(n === index)); t.tabIndex = n === index ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', `story-tab-${index}`);
+    const href = s.country === 'europe' ? '#europe' : Object.hasOwn(D, s.country) ? `#country/${s.country}` : '';
+    const explore = s.country === 'europe' ? 'Explore Europe' : `Explore ${s.country === 'uk' ? 'the ' : ''}${where(s)}`;
+    panel.innerHTML = `${journey(s.from || 'Sri Lanka', [s.city, shortPlace(s)].filter(Boolean).join(', '))}
+      <figure class="story-figure">
+        <blockquote class="story-quote"><p>${esc(s.quote)}</p></blockquote>
+        <figcaption class="story-meta">${s.photo ? `<img class="story-photo" src="${esc(s.photo)}" alt="" width="52" height="52" loading="lazy" decoding="async">` : `<span class="story-initial" aria-hidden="true">${esc(s.name.trim().charAt(0))}</span>`}<span><strong>${esc(s.name)}</strong>${s.course || s.university ? `<span>${esc([s.course, s.university].filter(Boolean).join(', '))}</span>` : ''}${s.intake ? `<span>Started ${esc(s.intake)}</span>` : ''}</span></figcaption>
+      </figure>
+      <div class="story-foot">${shown.length > 1 ? `<div class="story-steps"><button class="story-step" type="button" data-step="-1" aria-label="Previous story">${arrow(-1)}</button><span class="story-pos">${index + 1} of ${shown.length}</span><button class="story-step" type="button" data-step="1" aria-label="Next story">${arrow(1)}</button></div>` : '<span></span>'}${href ? `<a class="text-link" href="${href}">${esc(explore)} <span aria-hidden="true">→</span></a>` : ''}</div>`;
+    if (!motionIsReduced()) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
+    // Keep the chosen story in view inside the list, without moving the page.
+    const tab = tabs.children[index];
+    if (tabs.scrollHeight > tabs.clientHeight + 1 || tabs.scrollWidth > tabs.clientWidth + 1) tabs.scrollTo({top: tab.offsetTop - tabs.clientHeight / 2 + tab.offsetHeight / 2, left: tab.offsetLeft - 16, behavior: motionIsReduced() ? 'instant' : 'smooth'});
+    if (focusTab) tab.focus();
+    if (focusStep) panel.querySelector(`[data-step="${focusStep}"]`)?.focus();
+  }
+  box.addEventListener('click', e => {
+    const f = e.target.closest('[data-filter]');
+    if (f) {
+      const k = f.dataset.filter;
+      box.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === f)));
+      shown = k === 'all' ? list : list.filter(s => s.country === k);
+      renderTabs();
+      show(0);
+      status.textContent = `Showing ${shown.length} ${shown.length === 1 ? 'story' : 'stories'}${k === 'all' ? '' : ` from ${k === 'uk' ? 'the ' : ''}${destLabel(k)}`}.`;
+      return;
+    }
+    const tab = e.target.closest('.story-tab');
+    if (tab) { show([...tabs.children].indexOf(tab)); return; }
+    const step = e.target.closest('[data-step]');
+    if (step) {
+      show(index + +step.dataset.step, false, step.dataset.step);
+      status.textContent = `Story ${index + 1} of ${shown.length}: ${shown[index].name}.`;
+    }
+  });
+  tabs.addEventListener('keydown', e => {
+    const moves = {ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1};
+    let next;
+    if (e.key in moves) next = index + moves[e.key];
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = shown.length - 1;
+    else return;
+    e.preventDefault();
+    show(next, true);
+  });
+  renderTabs();
+  show(0);
+})();
 
 /* ---------- Book a consultation ----------
    Set one of these to receive requests. Until then, the form prepares a
@@ -913,7 +1003,7 @@ document.addEventListener('pointermove', e => {
         early.unobserve(e.target);
         e.target.querySelectorAll('.bleed img').forEach(img => { img.loading = 'eager'; img.decode?.().catch(() => {}); });
       }
-    }, {rootMargin:'90% 0px'});
+    }, {rootMargin:'200% 0px'});
     sections.forEach(sec => early.observe(sec));
   } else sections.forEach(sec => { visible.add(sec); sec.classList.add('is-near'); });
 
@@ -1001,6 +1091,143 @@ document.addEventListener('pointermove', e => {
   fine.addEventListener('change', sync);
   document.addEventListener('destination-motion-change', sync);
   sync();
+})();
+
+/* ---------- Image loading ----------
+   Section photos fade in only once they have fully arrived, so they are never drawn half-loaded. They start
+   loading two screens before they come into view, and once the hero's scenes have all arrived the rest load
+   quietly in page order (not with Save-Data or on 2G). Photos for the other theme, the destinations menu and
+   the destination pages are fetched as soon as a visitor points at, focuses or touches the control that shows
+   them, so they are usually ready by the click. */
+const imageLoading = (() => {
+  const root = document.documentElement;
+  root.classList.add('img-fade');
+  const ready = img => img.complete && img.naturalWidth > 0;
+  const arrived = (img, limit = 10000) => ready(img) ? Promise.resolve() : new Promise(done => {
+    img.addEventListener('load', done, {once:true});
+    img.addEventListener('error', done, {once:true});
+    setTimeout(done, limit);
+  });
+  // A theme switch loads the other photo; the browser keeps showing the current one until it has arrived.
+  document.querySelectorAll('.bleed img').forEach(img => {
+    if (ready(img)) img.classList.add('is-ready');
+    img.addEventListener('load', () => img.classList.add('is-ready'));
+  });
+
+  const conn = navigator.connection;
+  const frugal = () => !!conn && (conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || ''));
+  let started = false;
+  async function loadRest() {
+    if (started || frugal()) return;
+    started = true;
+    for (const img of document.querySelectorAll('#homepage .bleed img')) {
+      if (img.loading === 'lazy') img.loading = 'eager';
+      await arrived(img);
+    }
+  }
+  const idle = fn => (window.requestIdleCallback ? requestIdleCallback(fn, {timeout:3000}) : setTimeout(fn, 300));
+  document.addEventListener('hero-loaded', () => idle(loadRest), {once:true});
+  addEventListener('load', () => setTimeout(() => idle(loadRest), 9000), {once:true});
+
+  /* Fetch a picture ahead of time. The browser picks the same file it would pick for the page. */
+  const warmed = new Set();
+  function warm(srcset, sizes, src) {
+    const key = srcset || src;
+    if (!key || warmed.has(key)) return;
+    warmed.add(key);
+    const img = new Image();
+    img.decoding = 'async';
+    if (sizes) img.sizes = sizes;
+    if (srcset) img.srcset = srcset; else img.src = src;
+  }
+  const near = (el, margin) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > -innerHeight * margin && r.top < innerHeight * (1 + margin); };
+  const themePictures = margin => [...document.querySelectorAll('picture')].filter(p => p.querySelector('source[data-dark]') && near(p, margin));
+  function warmTheme() {
+    const toDark = root.dataset.theme !== 'dark';
+    for (const pic of themePictures(1)) {
+      const source = pic.querySelector('source[data-dark]'), img = pic.querySelector('img');
+      if (toDark) warm(source.srcset, source.sizes); else warm(img.getAttribute('srcset'), img.sizes, img.getAttribute('src'));
+    }
+  }
+  /* After a theme switch, wait briefly for the photos on screen, so the reveal shows the new photo. */
+  async function themeSettled(limit = 450) {
+    const imgs = themePictures(0).map(p => p.querySelector('img'));
+    if (!imgs.length) return;
+    await Promise.race([Promise.all(imgs.map(img => new Promise(done => { img.addEventListener('load', done, {once:true}); img.addEventListener('error', done, {once:true}); }))), new Promise(done => setTimeout(done, limit))]);
+  }
+  const themeButton = $('theme');
+  for (const type of ['pointerenter', 'pointerdown', 'focus']) themeButton.addEventListener(type, warmTheme, {passive:true});
+
+  const eager = selector => document.querySelectorAll(selector).forEach(img => { if (img.loading === 'lazy') img.loading = 'eager'; });
+  const destItem = $('dest-trigger').parentElement;
+  for (const type of ['pointerenter', 'focusin']) destItem.addEventListener(type, () => eager('#mega-grid img'), {once:true, passive:true});
+  for (const type of ['pointerenter', 'pointerdown', 'focus']) $('menu').addEventListener(type, () => eager('#sheet-dests img'), {once:true, passive:true});
+
+  function intent(e) {
+    const link = e.target.closest?.('a[href^="#country/"]');
+    const k = link?.getAttribute('href').slice('#country/'.length);
+    if (k && Object.hasOwn(D, k)) warm(photoSrcset(k, leadPhoto(k)), '(max-width:1240px) 100vw, 1240px');
+  }
+  document.addEventListener('pointerover', intent, {passive:true});
+  document.addEventListener('focusin', intent);
+  document.addEventListener('touchstart', intent, {passive:true});
+  return {themeSettled};
+})();
+
+/* ---------- Smooth scrolling ----------
+   A mouse wheel or trackpad glides the page toward where the scroll is heading instead of stepping, so the hero
+   scenes and section backgrounds move in one continuous motion. The browser's own scrolling stays in charge of
+   touch, keys, the scrollbar, find-in-page and links: the glide steps aside the moment anything else moves the
+   page. It is off with reduced motion, for zoom (Ctrl or ⌘ with the wheel) and sideways scrolling, while a dialog
+   is open, and inside anything that scrolls on its own (menus, the stories list, the start-month planner).
+   parallax.js waits for the glide to end (busy, smooth-scroll-end) before it settles the hero on a scene. */
+window.smoothScroll = (() => {
+  const doc = document.documentElement;
+  const TAU = 110; // ms; the glide covers 95% of the distance in about a third of a second
+  let target = 0, y = 0, frame = 0, last = 0, written = null, gliding = false, max = 0;
+  const clampY = v => Math.max(0, Math.min(max, v));
+  function scrollsItself(el, dy) {
+    for (; el && el !== document.body && el !== doc; el = el.parentElement) {
+      if (el.scrollHeight <= el.clientHeight + 1) continue;
+      const style = getComputedStyle(el);
+      if (!/(auto|scroll)/.test(style.overflowY)) continue;
+      if (style.overscrollBehaviorY !== 'auto') return true;
+      if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+    }
+    return false;
+  }
+  function stop() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0; last = 0; written = null;
+    if (!gliding) return;
+    gliding = false;
+    document.dispatchEvent(new Event('smooth-scroll-end'));
+  }
+  function step(now) {
+    frame = 0;
+    // Something else moved the page (keys, scrollbar, a link): hand over to it.
+    if (written !== null && Math.abs(scrollY - written) > 2) { stop(); return; }
+    const dt = Math.min(64, last ? now - last : 16);
+    last = now;
+    y += (target - y) * (1 - Math.exp(-dt / TAU));
+    if (Math.abs(target - y) < .5) y = target;
+    window.scrollTo({top: y, behavior: 'instant'});
+    written = scrollY;
+    if (y === target) stop(); else frame = requestAnimationFrame(step);
+  }
+  addEventListener('wheel', e => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || motionIsReduced()) return;
+    if (!e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (document.querySelector('dialog[open]')) return;
+    const dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight * .9 : 1);
+    if (scrollsItself(e.target, dy)) return;
+    e.preventDefault();
+    if (!gliding) { y = target = scrollY; gliding = true; }
+    max = doc.scrollHeight - innerHeight; // measured once per wheel movement, not every frame
+    target = clampY(target + dy);
+    if (!frame) frame = requestAnimationFrame(step);
+  }, {passive:false});
+  return {busy: () => gliding, stop};
 })();
 
 /* ---------- Navigation ---------- */
@@ -1136,7 +1363,7 @@ $('theme').addEventListener('click', () => {
   root.setProperty('--tx', `${x}px`);
   root.setProperty('--ty', `${y}px`);
   root.setProperty('--tr', `${radius}px`);
-  document.startViewTransition(() => setTheme(dark));
+  document.startViewTransition(async () => { setTheme(dark); await imageLoading.themeSettled(); });
 });
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 setTheme((storage.get('evtheme') || (systemTheme.matches ? 'dark' : 'light')) === 'dark');
@@ -1180,6 +1407,7 @@ function markReveals() {
   const groups = [
     ['.section-head', null], ['.why-copy', null], ['.promise', null], ['.seg', null], ['.path-panel', 'scale'],
     ['.how', null], ['.how-foot', null], ['.cmp-tools', null], ['.cmp-board', 'scale'], ['.bento-feature', 'scale'], ['.tools-side', null],
+    ['.story-filter', null], ['.story-stage', 'scale'], ['.story-empty', 'scale'],
     ['.bleed', 'fade'], ['.parents-chip', null], ['.parents-copy', null], ['.faq-intro', null], ['.book', 'scale'],
     ['.facts > div', null], ['.visa-guide', null], ['.country-cta', 'scale']
   ];
@@ -1191,8 +1419,10 @@ function markReveals() {
 }
 
 /* ---------- Start ---------- */
+let routed = false;
 function renderLocation() {
   route();
+  routed = true;
   markReveals();
   updateHeader(true);
 }

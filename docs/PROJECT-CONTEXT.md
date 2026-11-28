@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.8** (November 2026).
+Current version: **1.9** (November 2026).
 
 ## What this is
 
@@ -59,6 +59,12 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 12. **v1.8.**
    - **Light-theme photos must match the light theme.** Book a consultation used the blue-hour photo under a dark wash in both themes, so in light mode it read as a dark band. It now has its own Lime Fusion daylight photo (`book-light`, the same canal view by day, made from the owner's prompt), with dark text on a light wash in light mode. Dark mode is unchanged.
    - **For parents, light theme** has a new photo: the daytime twin of the dark-theme family (same family, same table).
+13. **v1.9.**
+   - **Vertical slide indicator on the right.** The owner did not like the bottom indicator and asked for a vertical one on the right side. It keeps the v1.6 rules: five nodes, no labels, the only indicator, no progress bar in the nav.
+   - **Image load delays fixed.** The cause: the five hero scenes are stacked in one frame, so lazy loading fetched all of them at once and the first scene waited for the others. The first scene now loads alone and the rest follow in order, with colour placeholders and a fade-in once each photo has arrived. Section, theme, menu and destination-page photos are fetched ahead.
+   - **Smooth scrolling.** Mouse-wheel and trackpad scrolling glide; touch, keys and links keep the browser's own scrolling; off with reduced motion.
+   - **Responsive across all devices.** Checked from 320 px to 2560 px, tablets and phones held sideways; three layout faults fixed (sideways nudge on tablets and small laptops, hero buttons below the fold on phones held sideways, small checkbox and labels).
+   - **Student review section.** The owner asked for a student review section in the interactive style. It is built for real stories only (route-line list, journey line, filter, previous/next), and shows an honest "coming soon" panel until real stories arrive. The owner offered to generate sample images for it. Generated faces or sample reviews were not used, because visitors would read them as real students (see the testimonial rule). Instead the owner was given prompts for a section background with no people: `stories-light` (Lime Fusion) and `stories-dark` (Crimson × Midnight), a map with a crimson thread between pins, a notebook and a cup of tea (`docs/image-prompts.md` §6). Not installed yet.
 
 ## How the site is built
 
@@ -68,19 +74,21 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
   - `#how` How it works
   - `#compare` Compare destinations (no background photos)
   - `#costs` Costs and planning tools
-  - `#stories` Student stories (hidden)
+  - `#stories` Student stories (real stories only; an honest "coming soon" panel until the first one)
   - `#parents` For parents and guardians
   - `#faq`
   - `#book` Book a consultation
   - footer
-- **Hero:** five scenes (uk, au, nz, ca, europe; Europe has a night landscape in dark theme). Each scene has three layers: landscape, title and student cut-out. One shared `.stage-shade` sits above them. A minimal slide indicator (five nodes on a hairline route, `#hero-rail`) sits along the bottom; each node is a button that travels to its scene. `parallax.js` runs it in compositor, script-fallback or static mode.
+- **Hero:** five scenes (uk, au, nz, ca, europe; Europe has a night landscape in dark theme). Each scene has three layers: landscape, title and student cut-out. One shared `.stage-shade` sits above them. A minimal slide indicator (five nodes on a vertical hairline route, `#hero-rail`) sits at the right edge; each node is a button that travels to its scene. `parallax.js` runs it in compositor, script-fallback or static mode, and loads the scenes in order (first scene alone, then the rest one at a time).
+- **Smooth scrolling:** `smoothScroll` in `app.js` glides wheel and trackpad scrolling; `parallax.js` settles the hero once the glide ends.
+- **Image loading:** `imageLoading` in `app.js` fades section photos in once loaded, loads the rest in page order after the hero, and fetches theme, menu and destination-page photos when a visitor points at their controls.
 - **Routes** (hash): `#country/<uk|au|nz|ca>` destination pages with a photo gallery, `#europe` the Europe guide.
 - **Planning tools** (dialogs, `toolInfo` in `app.js`): study path finder, fund estimator (rupees, uses only what the visitor enters), destination compare, intake planner, document checklist (saved on the device only) and readiness check.
 - **Compare destinations** (`compareDestinations` in `app.js`): a route-line picker for two destinations, a Bachelor's or Master's switch, a swap button, and one compact comparison table. The header carries each destination's name, its page link and its official guidance link. The rows are course length, start dates (with a slim start-month planner), currency and cities, and the question to ask. The planner shows the next typical intake after the month a student picks. The data is in `destFacts` and is labelled as typical patterns.
 - **People scale:** `--people-w` (the hero cut-out width) and `--head-k` (a head is 16.4% of it) on `:root`. `#why`, `#paths` and `#parents` set `--head` per theme, which gives each photo its drawn height `--ph` and box height `--bh`. On phones and tablets the photo bands take their height from it too.
 - **Section backgrounds:** `.bleed` components with static fades. They have scroll parallax and pointer depth, card tilt and magnetic buttons, all in the `sectionMotion` part of `app.js`. All of it is off with reduced motion or touch.
 - **Booking form:** `CONTACT = {endpoint, whatsapp, email}` in `app.js` is empty. Until one is set, the form shows a summary and says plainly that nothing was sent.
-- **Stories:** `const stories = []` in `app.js`. The section stays hidden until real, consented stories are added.
+- **Stories:** `const stories = []` in `app.js`, format in the comment above it. Each story needs the student's agreement and a `consent` date, or it is not shown. With no stories the section shows an honest "coming soon" panel.
 
 ## Images
 
@@ -100,7 +108,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 ## Open questions for the owner
 
 1. **Booking destination:** where should consultation requests go? A form-service URL, a WhatsApp number or an email address. Set it in `CONTACT` in `app.js`.
-2. **Student stories:** are there real stories, with consent, to show?
+2. **Student stories:** are there real stories, with consent, to show? For each: first name, home town, study city, destination, course, university, intake, their words, the date they agreed, and optionally their own photo. Also: the section background (`stories-light`, `stories-dark`) is waiting for the owner's images.
 3. **Logo:** no official logo master was supplied, so the name is set as text in Sora. Replace it if a logo file arrives.
 4. **Optional:** AVIF copies, and higher-resolution images (the v1.7 set is 1,448 to 1,672 px wide).
 6. **Regenerate?** `lf-uk-2` (corner mark), `lf-nz-1` (red eye) and, optionally, the gallery at the brief's wider framing.
@@ -124,3 +132,4 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.6: Compare made compact; people in every photo sized to the hero standard; minimal hero slide indicator along the bottom.
 - v1.7: the owner's new image set (backgrounds, gallery, hero cut-outs); people scale re-measured; gallery views sized per photo.
 - v1.8: light-theme photos for Book a consultation (new `book-light` slot, light look in light mode) and For parents.
+- v1.9: vertical slide indicator on the right; hero scenes load in order with placeholders and fade-in; smooth wheel scrolling; responsive fixes; interactive Student stories section for real stories.

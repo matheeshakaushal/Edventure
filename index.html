@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="edventure-version" content="1.8.0">
+<meta name="edventure-version" content="1.9.0">
 <meta name="theme-color" content="#151D23">
 <meta name="description" content="Honest study abroad advice for students and families in Sri Lanka. Compare the UK, Australia, New Zealand, Canada and Europe, see the full first-year cost in rupees and book a consultation.">
 <title>edventure | Plan your study abroad journey from Sri Lanka</title>
@@ -15,6 +15,9 @@
 <script>
   // Apply the saved theme before first paint so the page never flashes.
   (function(){try{var t=localStorage.getItem('evtheme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();
+  // The hero loads its scenes in order (parallax.js). If that script never runs, show every photo after a few seconds.
+  document.documentElement.classList.add('hero-js');
+  setTimeout(function(){if(!document.body||!document.body.classList.contains('destination-enhanced'))document.documentElement.classList.remove('hero-js');},4000);
 </script>
 </head>
 <body>
@@ -88,7 +91,7 @@
   <div class="destination-scroll">
     <div class="destination-stage">
       <div class="destination-viewport">
-        <article class="destination-scene" id="scene-panel-uk" data-destination="uk" aria-labelledby="scene-uk">
+        <article class="destination-scene" id="scene-panel-uk" data-destination="uk" data-load="true" aria-labelledby="scene-uk">
           <div class="scene-landscape"><img src="assets/scene-uk-1600w.webp" srcset="assets/scene-uk-1600w.webp 1600w, assets/scene-uk-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="Westminster and the Houses of Parliament overlooking the Thames at sunset" fetchpriority="high" decoding="async"></div>
           <div class="scene-masthead">
             <h2 class="scene-title" id="scene-uk">United Kingdom</h2>
@@ -355,17 +358,18 @@
   </div>
 </section>
 
-<!-- ============ Student stories (shown only when real stories are added in app.js) ============ -->
-<section class="section section-inset" id="stories" aria-labelledby="stories-title" hidden>
+<!-- ============ Student stories: real stories only, shared with the student's permission (see `stories` in app.js) ============ -->
+<section class="section section-inset" id="stories" aria-labelledby="stories-title">
   <div class="wrap">
     <div class="section-head split">
       <div>
         <p class="eyebrow">Student stories</p>
         <h2 id="stories-title">In their <span class="accent">own words.</span></h2>
       </div>
-      <p class="lede">Students and families we’ve worked with, sharing what helped.</p>
+      <p class="lede" id="stories-lede">This is where students we’ve advised will share their experience: only with their permission, and only in their own words.</p>
     </div>
-    <div class="stories" id="story-list"></div>
+    <div class="stories" id="stories-ui"></div>
+    <p class="sr-only" id="story-status" aria-live="polite"></p>
   </div>
 </section>
 
