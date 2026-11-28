@@ -1,5 +1,5 @@
 /* =========================================================
-   edventure website · v1.9
+   edventure website · v1.10
    Brand: edventure Brand Guidelines 2.0
    Crimson #E7474B · Lime #B8D856 · Slate #252B31
    Sora (headings) · DM Sans (body)
@@ -463,12 +463,21 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .path-main{padding:clamp(20px,3vw,36px)}
 .path-main h3{font-size:clamp(1.3rem,2vw,1.6rem)}
 .path-lead{margin:10px 0 26px;color:var(--muted);max-width:62ch}
+/* Decisions: the same route as How it works. Numbered nodes on a curved dashed line that draws itself in when
+   the tab opens; pointing at a decision fills its node. The line runs from the first node's centre to the third's. */
+.path-route{position:relative}
+.path-line{position:absolute;left:22px;top:2px;width:calc(66.667% + 16px);height:40px;overflow:visible;pointer-events:none}
+.path-line path{fill:none;stroke:color-mix(in srgb,var(--node) 55%,transparent);stroke-width:2;stroke-dasharray:4 8;vector-effect:non-scaling-stroke}
+.motion-ok .path-panel.swap .path-line{animation:route-draw 1.4s var(--ease-io) .15s both}
+@keyframes route-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .path-decisions{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
-.path-decisions::before{content:"";position:absolute;left:9px;right:0;top:8px;border-top:2px dashed color-mix(in srgb,var(--node) 45%,transparent)}
 .path-decisions li{position:relative}
-.pd-node{display:block;width:18px;height:18px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 5px var(--node);margin-bottom:14px}
-.path-decisions strong{display:block;font:600 1rem/1.3 var(--font-head)}
-.path-decisions span{display:block;margin-top:6px;color:var(--muted);font-size:.92rem}
+.pd-node{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 2px var(--node);font:700 .85rem/1 var(--font-head);color:var(--accent-text);transition:background .3s,color .3s,transform .45s var(--ease-out)}
+.path-decisions li:hover .pd-node{background:var(--deep-red);color:#fff;transform:scale(1.08)}
+[data-theme=dark] .path-decisions li:hover .pd-node{background:var(--rose);color:var(--slate)}
+.path-decisions strong{display:block;margin-top:16px;font:600 1rem/1.3 var(--font-head);transition:color .25s}
+.path-decisions li:hover strong{color:var(--accent-text)}
+.path-decisions span:not(.pd-node){display:block;margin-top:6px;color:var(--muted);font-size:.92rem}
 .path-foot{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 28px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
 .path-foot .button{margin-left:auto}
 .path-label{margin:0 0 8px;font:600 .8rem/1.3 var(--font-body);color:var(--muted)}
@@ -498,6 +507,14 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .how-step > p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
 .how-step > .how-get{display:grid;gap:4px;width:100%;margin:auto 0 10px;padding:12px 14px;border-radius:14px;background:var(--inset);border:1px solid var(--line);font-weight:600;font-size:.9rem;line-height:1.35}
 .how-get span{font-weight:500;font-size:.78rem;color:var(--muted)}
+/* "You leave with" boxes are all one size: every box gets the same height (room for two lines) and, where the
+   browser supports subgrid, each step's rows line up with its neighbours', so the boxes also start level. */
+.how-step > .how-get{min-height:calc(.78rem * 1.35 + 4px + .9rem * 1.35 * 2 + 26px)}
+@supports (grid-template-rows:subgrid){
+  .how-step{display:grid;grid-template-rows:subgrid;grid-row:span 5;align-items:start;row-gap:0}
+  .how-step > .how-get{align-self:stretch;margin:0 0 10px}
+  .how-step > .text-link{align-self:start}
+}
 .motion-ok .how[data-reveal] .how-step{opacity:0;transform:translateY(16px)}
 .motion-ok .how.is-in .how-step{opacity:1;transform:none;transition:opacity .7s var(--ease-out),transform .8s var(--ease-out);transition-delay:calc(.25s + var(--i) * 140ms)}
 .how-foot{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;margin-top:28px;padding:16px 16px 16px 22px;border-radius:var(--r-panel);background:var(--inset);border:1px solid var(--line)}
@@ -638,10 +655,15 @@ p{margin:0 0 1rem;text-wrap:pretty}
 /* Student stories (v1.9). Real stories only (app.js). A route of stories on the left, the open story on the
    right; on phones the route becomes a strip above it. Each story opens with its journey, home to campus, as a
    route line. Colour sits in nodes and the journey line, never on a card edge. */
-.story-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+/* position:relative keeps the screen-reader count text inside the strip when it scrolls sideways on phones. */
+.story-filter{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .story-filter .pill{padding-inline:16px 10px}
 .story-count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:var(--r-ctl);background:var(--inset);font-size:.76rem;font-weight:700;color:var(--muted)}
 .pill[aria-pressed=true] .story-count{background:color-mix(in srgb,var(--page) 20%,transparent);color:var(--page)}
+/* Sample stories (preview only): a plain note above the stage and a tag on each story say so. */
+.story-sample-note{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.86rem;font-weight:500;color:var(--muted)}
+.story-sample-note span{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-strong)}
+.story-sample-tag{justify-self:start;margin:0 0 -6px;padding:3px 10px;border-radius:var(--r-ctl);background:var(--inset);border:1px dashed var(--line-strong);font:600 .75rem/1.3 var(--font-body);color:var(--muted)}
 .story-stage{display:grid;grid-template-columns:minmax(220px,290px) minmax(0,1fr);gap:clamp(14px,2.4vw,28px);align-items:start}
 .story-route{display:grid;max-height:456px;overflow-y:auto;overscroll-behavior:contain;padding:4px;scrollbar-width:thin}
 .story-tab{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:10px;min-height:60px;padding:8px 12px 8px 6px;border-radius:16px;text-align:left;color:var(--ink);transition:background-color .25s,box-shadow .25s}
@@ -677,6 +699,20 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .story-journey.is-pending .sj-to::after{background:var(--panel);box-shadow:inset 0 0 0 2px var(--line-strong)}
 .motion-ok :is(.story-panel.swap,.story-empty.is-in) .sj-line i{animation:sj-draw 1.2s var(--ease-out) .2s both}
 @keyframes sj-draw{from{transform:scaleX(0)}}
+/* Portrait: the student's own cut-out photo standing on a route node, like the hero cut-outs but far smaller
+   (head-and-shoulders, so a head is well under the hero's people scale). Samples show an outline instead. */
+.story-panel.has-portrait{grid-template-columns:minmax(0,1fr) clamp(150px,16vw,210px);column-gap:clamp(16px,3vw,40px)}
+.story-panel.has-portrait > :not(.story-portrait){grid-column:1}
+.story-panel.has-portrait > .story-foot{grid-column:1/-1}
+.story-portrait{position:relative;isolation:isolate;grid-column:2;grid-row:1/3;align-self:end;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;max-height:260px;aspect-ratio:4/5}
+/* The backdrop is an arch (a route node drawn tall), so head and shoulders sit inside it. */
+.story-portrait::before{content:"";position:absolute;z-index:-1;left:4%;right:4%;top:12%;bottom:0;border-radius:999px 999px 22px 22px;background:var(--inset);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--node) 28%,transparent)}
+.story-portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.story-portrait.is-placeholder::before{bottom:30px}
+.story-portrait.is-placeholder svg{width:80%;height:auto;margin-bottom:6px;fill:none;stroke:var(--line-strong);stroke-width:2;stroke-dasharray:5 6;stroke-linecap:round}
+.story-portrait.is-placeholder span{display:block;padding-top:4px;font:600 .75rem/1.3 var(--font-body);color:var(--muted);white-space:nowrap}
+/* With the large portrait beside the story, the small avatar is not repeated. */
+.story-panel.has-portrait .story-meta > :is(.story-photo,.story-initial){display:none}
 .story-figure{display:grid;gap:18px;margin:0}
 .story-quote{margin:0}
 .story-quote::before{content:"\201C";display:block;height:.5em;margin-bottom:8px;font:700 3.2rem/1 var(--font-head);color:var(--accent-text)}
@@ -685,7 +721,8 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .story-meta > span{display:grid;gap:2px;font-size:.86rem;color:var(--muted)}
 .story-meta strong{font-size:.95rem;color:var(--ink)}
 .story-photo,.story-initial{flex:none;width:52px;height:52px;border-radius:50%}
-.story-photo{object-fit:cover}
+.story-photo{overflow:hidden;background:var(--inset);box-shadow:inset 0 0 0 2px var(--node)}
+.story-photo img{display:block;width:100%;height:auto;margin-top:4%;transform:scale(1.5);transform-origin:center top}
 .story-initial{display:grid;place-items:center;background:var(--inset);box-shadow:inset 0 0 0 2px var(--node);font:700 1.1rem/1 var(--font-head);color:var(--accent-text)}
 .story-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:14px;border-top:1px solid var(--line)}
 .story-steps{display:flex;align-items:center;gap:6px}
@@ -1007,6 +1044,13 @@ table a{text-decoration:underline;text-underline-offset:3px}
 }
 @media (max-width:760px){
   .story-stage,.story-empty{grid-template-columns:minmax(0,1fr)}
+  .story-filter{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 4px;scrollbar-width:none}
+  .story-filter::-webkit-scrollbar{display:none}
+  .story-filter .pill{flex:none}
+  /* Phones: no large portrait; the student's photo (or initial) sits in the small avatar instead. */
+  .story-panel.has-portrait{grid-template-columns:minmax(0,1fr)}
+  .story-portrait{display:none}
+  .story-panel.has-portrait .story-meta > :is(.story-photo,.story-initial){display:grid}
   .story-route{display:flex;gap:6px;max-height:none;overflow-x:auto;overflow-y:hidden;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:none}
   .story-route::-webkit-scrollbar{display:none}
   .story-tab{flex:0 0 auto;max-width:230px;min-height:56px;padding:8px 14px 8px 4px;scroll-snap-align:start;background:color-mix(in srgb,var(--panel) 55%,transparent)}
@@ -1081,14 +1125,19 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .seg-ink{border-radius:14px}
   .seg-tab{min-height:52px;padding:6px 8px;border-radius:14px;white-space:normal;font-size:.82rem;line-height:1.25}
   .path-main{padding:18px}
-  .path-decisions{grid-template-columns:minmax(0,1fr);gap:16px}
-  .path-decisions::before{left:8px;right:auto;top:12px;bottom:12px;border-top:0;border-left:2px dashed color-mix(in srgb,var(--node) 45%,transparent)}
-  .path-decisions li{display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:14px}
-  .pd-node{grid-row:1/3;margin:2px 0 0}
+  /* Phones: the route turns vertical, as in How it works. */
+  .path-line{display:none}
+  .path-decisions{grid-template-columns:minmax(0,1fr);gap:18px}
+  /* Each step draws the dashed segment down to the next node, so the line ends at the last node. */
+  .path-decisions li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px}
+  .path-decisions li:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:-18px;border-left:2px dashed color-mix(in srgb,var(--node) 50%,transparent)}
+  .pd-node{grid-row:1/3}
+  .path-decisions strong{margin-top:10px}
   .path-foot .button{margin-left:0;width:100%}
   .how-steps{grid-template-columns:minmax(0,1fr);gap:20px}
-  .how-steps::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;border-left:2px dashed color-mix(in srgb,var(--node) 50%,transparent)}
-  .how-step{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px}
+  .how-step{position:relative}
+  .how-step:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:-20px;border-left:2px dashed color-mix(in srgb,var(--node) 50%,transparent)}
+  .how-step{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:none;grid-row:auto;column-gap:16px}
   .how-step > :not(.how-node){grid-column:2}
   .how-node{grid-row:1/6}
   .how-step h3{margin-top:10px}

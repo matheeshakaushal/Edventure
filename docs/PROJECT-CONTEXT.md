@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.9** (November 2026).
+Current version: **1.10** (November 2026).
 
 ## What this is
 
@@ -65,6 +65,12 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
    - **Smooth scrolling.** Mouse-wheel and trackpad scrolling glide; touch, keys and links keep the browser's own scrolling; off with reduced motion.
    - **Responsive across all devices.** Checked from 320 px to 2560 px, tablets and phones held sideways; three layout faults fixed (sideways nudge on tablets and small laptops, hero buttons below the fold on phones held sideways, small checkbox and labels).
    - **Student review section.** The owner asked for a student review section in the interactive style. It is built for real stories only (route-line list, journey line, filter, previous/next), and shows an honest "coming soon" panel until real stories arrive. The owner offered to generate sample images for it. Generated faces or sample reviews were not used, because visitors would read them as real students (see the testimonial rule). Instead the owner was given prompts for a section background with no people: `stories-light` (Lime Fusion) and `stories-dark` (Crimson × Midnight), a map with a crimson thread between pins, a notebook and a cup of tea (`docs/image-prompts.md` §6). Not installed yet.
+14. **v1.10.**
+   - **Sample stories.** The owner asked for sample stories in the review section, then for real-looking names, first and last names, university names and generated student cut-out photos. Done: five sample stories labelled as samples on the page (note, tag, "Sample" in the list), with common first names only, initials instead of photos, "University name" instead of a real university, and no outcome claimed. They disappear when the first real story is added. Not done, and why: full names, real university names and generated faces would make the samples look like real reviews from real people (and could match real people), which breaks rule 1's honesty and the no-invented-testimonials rule, and is treated as misleading advertising in many countries. Real stories can use full names, the real university and the student's own photo, with their permission.
+   - **Student photo slot.** Each story can show the student's own cut-out photo in an arch beside their words (phones: in the round avatar). Photo brief and background-removal prompt: `docs/image-prompts.md` §7b.
+   - **Starting point matches How it works.** The owner asked for the decision line in "Advice that starts where you are" to use the How it works route design and interaction: numbered 44 px nodes on the curved dashed route, the node fills on hover, the route draws in on each tab. On phones both routes run vertically and stop at the last node.
+   - **Equal "You leave with" boxes.** The owner asked for the four boxes in How it works to match in size. They share one height and start level (subgrid, with a minimum height as the fallback and on phones).
+   - **Before launch:** set `SHOW_SAMPLE_STORIES = false` in `app.js` (or add real stories, which replaces the samples).
 
 ## How the site is built
 
@@ -108,7 +114,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 ## Open questions for the owner
 
 1. **Booking destination:** where should consultation requests go? A form-service URL, a WhatsApp number or an email address. Set it in `CONTACT` in `app.js`.
-2. **Student stories:** are there real stories, with consent, to show? For each: first name, home town, study city, destination, course, university, intake, their words, the date they agreed, and optionally their own photo. Also: the section background (`stories-light`, `stories-dark`) is waiting for the owner's images.
+2. **Student stories:** sample stories are showing until real ones arrive; turn them off before launch (`SHOW_SAMPLE_STORIES`). Are there real stories, with consent, to show? For each: first name, home town, study city, destination, course, university, intake, their words, the date they agreed, and optionally their own photo. Also: the section background (`stories-light`, `stories-dark`) is waiting for the owner's images.
 3. **Logo:** no official logo master was supplied, so the name is set as text in Sora. Replace it if a logo file arrives.
 4. **Optional:** AVIF copies, and higher-resolution images (the v1.7 set is 1,448 to 1,672 px wide).
 6. **Regenerate?** `lf-uk-2` (corner mark), `lf-nz-1` (red eye) and, optionally, the gallery at the brief's wider framing.
@@ -133,3 +139,4 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.7: the owner's new image set (backgrounds, gallery, hero cut-outs); people scale re-measured; gallery views sized per photo.
 - v1.8: light-theme photos for Book a consultation (new `book-light` slot, light look in light mode) and For parents.
 - v1.9: vertical slide indicator on the right; hero scenes load in order with placeholders and fade-in; smooth wheel scrolling; responsive fixes; interactive Student stories section for real stories.
+- v1.10: labelled sample stories (first names only), a photo slot for each student's own cut-out photo, a one-row filter on phones.

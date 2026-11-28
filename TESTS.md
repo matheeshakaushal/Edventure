@@ -1,3 +1,15 @@
+# edventure v1.10 verification
+
+Checked in headless Chrome at 1440 × 900 and 390 × 844 (light and dark), plus the 23-size sweep.
+
+- Sample stories show by default with the note, the "Sample story" tag and "Sample" in every list entry; the list is named "Sample student stories" for screen readers. Filter (six pills, one swipeable row on phones), previous/next and the Europe filter ("Showing 1 story from Europe.", journey "Kurunegala to Berlin, Germany", link "Explore Europe") work.
+- One real story with a `consent` date replaces all samples (no note, no tag, no filter for one destination, the real lede). `SHOW_SAMPLE_STORIES = false` brings back the "coming soon" panel. No console errors in any case.
+- Photo slot, checked with a stand-in image in the test browser only: on desktop the cut-out stands in the arch beside the words and the small avatar is not repeated; on phones the arch is hidden and the photo fills the round avatar. Samples show the dashed outline.
+- How it works: the four "You leave with" boxes measure 86 px tall and share one width and top at 1440 and 1024 px (four and two columns); on a 390 px phone all four are 86 × 298 px. The route still runs through the four node centres.
+- Starting point: the curved route runs exactly from the first node's centre to the third's (1440 px: 159 to 659 px, nodes at 159, 409 and 659 px, all on one line) and draws in on each tab switch; pointing at a decision fills its node in both themes. On phones the route runs down the left and stops at the last node (How it works too).
+- 23-size sweep: no sideways scrolling at any size (the filter pills scroll inside their own strip), no clipped text, no control under 24 px, no text under 12 px.
+- Hero compositor, script-fallback and static modes pass; whole page, a country page, the Europe guide and all six tools on desktop, phone and dark show no console errors; `node test-logic.js` passes all 11 logic tests; the preview builds.
+
 # edventure v1.9 verification
 
 Checked in headless Chrome at 23 screen sizes (320 × 568 to 2560 × 1440, tablets portrait and landscape, phones held sideways), light and dark themes, with reduced motion, touch emulation and throttled networks.

@@ -505,6 +505,37 @@ Framing tip from v1.7: the gallery photos supplied in v1.7 were close-ups (talle
 
 ---
 
+## 7b. Student story photos (real students only)
+
+Student stories (`#stories`) shows each student's own photo beside their words. **Only real photos of real students, used with their permission.** Do not generate faces for this section, and do not use a generated person as a sample: visitors would read it as one of your students. The section's sample stories use initials and an outline until real photos arrive.
+
+**Ask each student for a photo** (send them this):
+
+```text
+Could you send us a photo of yourself for your edventure story?
+- Head and shoulders, facing the camera or slightly turned, a natural smile.
+- Daylight from a window or outdoors in shade, no flash, no harsh sun on your face.
+- A plain, uncluttered background (we will remove it).
+- Portrait orientation, the phone at eye level, at least 1500 px tall,
+  the original file (not a screenshot or a WhatsApp-compressed copy).
+- No sunglasses, hats or filters. A university hoodie or scarf is welcome.
+By sending it you agree that edventure may show it next to your story on its website.
+```
+
+**Remove the background** (Gemini or ChatGPT; attach the student's photo):
+
+```text
+Remove the background from the attached photo and return a PNG with a fully
+transparent background. Keep the person exactly as they are: the same face, skin,
+hair, expression, clothes and proportions. Do not retouch, smooth, reshape, relight
+or regenerate anything. Keep clean, natural edges around the hair, including fine
+strands, with no halo or leftover background colour. Crop to head and shoulders,
+portrait 4:5, with the shoulders reaching the bottom edge and a little space above
+the head. Highest resolution available.
+```
+
+Check the edge of the hair at 100%, then save it as `assets/stories/<first-name>-<last-name>.webp` (transparent WebP, about 800 × 1000 px) and add `photo:` to that student's story in `app.js`.
+
 ## 8. Quality workflow
 
 Send these as follow-up messages in the same chat (ChatGPT) or as edits on the image (Gemini). Change one thing per message, and keep the approved version before each step.

@@ -1,4 +1,4 @@
-# edventure website v1.9
+# edventure website v1.10
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -34,6 +34,18 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.10 changes
+
+**Sample stories.** Student stories now shows five sample stories (UK, Australia, Canada, New Zealand, Europe) so the section can be seen working. They are labelled on the page: a note above the list says they are samples and not real reviews, each story carries a "Sample story" tag, and each list entry says "Sample". They use common first names only, name no real university and claim no result. They show only while `stories` in `app.js` has no real story; the first real story replaces them all. Set `SHOW_SAMPLE_STORIES = false` in `app.js` before the site goes public.
+
+**Student photos.** Each story has a place for the student's own photo: a head-and-shoulders cut-out with the background removed, standing in an arch (a tall route node) beside their words. On phones the photo shows in the small round avatar instead. Samples show a dashed outline where a real photo will go. Add a photo as `photo:'assets/stories/<file>.webp'` (about 800 × 1000 px, transparent WebP), only with the student's permission. The photo brief and a background-removal prompt are in `docs/image-prompts.md` §7b.
+
+**Phones.** The destination filter is one swipeable row.
+
+**Starting point uses the How it works route.** The three decisions in each tab now sit on the same curved dashed route as How it works, with numbered nodes (01, 02, 03) that fill when you point at a decision, and the route draws itself in each time you switch tab. On phones the route runs down the left, as in How it works, and both routes now stop at the last node.
+
+**How it works boxes.** The four "You leave with" boxes are now exactly the same size and start level with each other, at every screen size.
 
 ## v1.9 changes
 

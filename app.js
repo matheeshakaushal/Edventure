@@ -1,4 +1,4 @@
-/* edventure website · v1.9
+/* edventure website · v1.10
    Destination data, planning tools, navigation and section interactions. */
 
 const D = {
@@ -504,7 +504,10 @@ const darkMedia = () => document.documentElement.dataset.theme === 'dark' ? 'all
     panel.innerHTML = `<div class="path-main">
         <h3>${p.title}</h3>
         <p class="path-lead">${p.lead}</p>
-        <ol class="path-decisions" role="list">${p.decisions.map(([q, a], n) => `<li style="--i:${n}"><span class="pd-node" aria-hidden="true"></span><strong>${q}</strong><span>${a}</span></li>`).join('')}</ol>
+        <div class="path-route">
+          <svg class="path-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 20 C 170 4, 330 36, 500 20 S 830 4, 1000 20"/></svg>
+          <ol class="path-decisions" role="list">${p.decisions.map(([q, a], n) => `<li style="--i:${n}"><span class="pd-node" aria-hidden="true">${String(n + 1).padStart(2, '0')}</span><strong>${q}</strong><span>${a}</span></li>`).join('')}</ol>
+        </div>
         <div class="path-foot">
           <div><p class="path-label">Routes to explore</p><ul class="chips" role="list">${p.routes.map(r => `<li class="chip">${r}</li>`).join('')}</ul></div>
           <div><p class="path-label">Try first</p><div class="path-tools">${p.tools.map(t => `<button class="path-tool" type="button" data-tool="${t}"><span class="symbol">${toolIcon(t, 18)}</span>${toolName[t]}</button>`).join('')}</div></div>
@@ -722,11 +725,28 @@ const concerns = [
    that stories are on their way.
    {name:'First name', from:'Home town', city:'Study city', country:'uk|au|nz|ca|europe', place:'Country (Europe only)',
     course:'Course', university:'University', intake:'Month Year', quote:'Their own words', consent:'YYYY-MM-DD',
-    photo:'assets/stories/<file>.webp' (optional: the student's own photo, used with their permission)} */
+    photo:'assets/stories/<file>.webp' (optional: the student's own head-and-shoulders photo with the background
+    removed, used with their permission; about 800 × 1000 px, transparent WebP)}
+   The name is whatever the student agreed to show (first name, or first and last name). */
 const stories = [];
+/* Sample stories (owner request, v1.10): they preview the layout and are labelled as samples on the page, never
+   presented as real reviews. They show only while `stories` has no real story and SHOW_SAMPLE_STORIES is true; the
+   first real story replaces all of them. Turn them off before the site goes public. Names are common first names
+   only (owner decision), never a real person's full name; no real university is named and no result, scholarship
+   or visa outcome is claimed. Samples show initials, never a photo, and every one is tagged "Sample". */
+const SHOW_SAMPLE_STORIES = true;
+const sampleStories = [
+  {name:'Nethmi', from:'Kandy', city:'Manchester', country:'uk', course:'BSc Computer Science', university:'University name', intake:'September 2025', quote:'I came in set on London. Once we put rent and travel next to the course modules, Manchester made more sense for me and for my family’s budget. Seeing the whole first year in rupees made the conversation at home much easier.'},
+  {name:'Kavindu', from:'Colombo', city:'Melbourne', country:'au', course:'Master of Data Science', university:'University name', intake:'February 2026', quote:'I wanted to know what an ordinary week would look like, not just the course title. Asking where placements happen and who arranges them changed my shortlist.'},
+  {name:'Tharushi', from:'Galle', city:'Toronto', country:'ca', course:'Diploma in Business', university:'College name', intake:'January 2026', quote:'Co-op was the reason I looked at Canada. The most useful question I learned to ask was how students qualify for it, and whether it adds to the cost.'},
+  {name:'Arun', from:'Jaffna', city:'Auckland', country:'nz', course:'Graduate Diploma in Engineering', university:'University name', intake:'July 2025', quote:'My parents had a lot of questions. We went through the official visa page and the costs line by line together, so everyone knew what came next.'},
+  {name:'Aisha', from:'Kurunegala', city:'Berlin', country:'europe', place:'Germany', course:'MSc Renewable Energy', university:'University name', intake:'October 2025', quote:'I hadn’t realised I could compare courses across Europe by teaching language first. Putting fees, rent and the language side by side for three cities helped me choose.'}
+];
 (function studentStories() {
   const box = $('stories-ui'), status = $('story-status');
-  const list = stories.filter(s => s && s.consent && s.name && s.quote);
+  const real = stories.filter(s => s && s.consent && s.name && s.quote);
+  const samples = !real.length && SHOW_SAMPLE_STORIES;
+  const list = real.length ? real : samples ? sampleStories : [];
   const where = s => s.country === 'europe' ? (s.place || 'Europe') : (D[s.country]?.name || '');
   const destLabel = k => k === 'europe' ? 'Europe' : D[k]?.name || k;
   const shortPlace = s => s.country === 'europe' ? (s.place || 'Europe') : (D[s.country]?.short || '');
@@ -748,16 +768,19 @@ const stories = [];
     return;
   }
 
-  $('stories-lede').textContent = 'Students we’ve advised, on what helped them decide and what they’d tell you now. Each story is shared with permission, in the student’s own words.';
+  $('stories-lede').textContent = samples
+    ? 'Each story will show a student’s journey, their course and their own words, shared with their permission. Until the first ones arrive, the stories below are samples.'
+    : 'Students we’ve advised, on what helped them decide and what they’d tell you now. Each story is shared with permission, in the student’s own words.';
   const dests = [...new Set(list.map(s => s.country))];
   const count = n => `<span class="story-count" aria-hidden="true">${n}</span><span class="sr-only"> (${n} ${n === 1 ? 'story' : 'stories'})</span>`;
   box.innerHTML = `${dests.length > 1 ? `<div class="story-filter" role="group" aria-label="Show stories from">${[['all', 'All destinations', list.length], ...dests.map(k => [k, destLabel(k), list.filter(s => s.country === k).length])].map(([k, label, n]) => `<button class="pill" type="button" data-filter="${esc(k)}" aria-pressed="${k === 'all'}">${esc(label)}${count(n)}</button>`).join('')}</div>` : ''}
-    <div class="story-stage"><div class="story-route" role="tablist" aria-label="Student stories" id="story-tabs"></div><div class="story-panel" id="story-panel" role="tabpanel" tabindex="0"></div></div>`;
+    ${samples ? '<p class="story-sample-note"><span aria-hidden="true"></span>Sample stories, shown to preview this section. They are not real reviews and will be replaced by real students’ own words.</p>' : ''}
+    <div class="story-stage"><div class="story-route" role="tablist" aria-label="${samples ? 'Sample student stories' : 'Student stories'}" id="story-tabs"></div><div class="story-panel" id="story-panel" role="tabpanel" tabindex="0"></div></div>`;
   const tabs = $('story-tabs'), panel = $('story-panel');
   let shown = list, index = 0;
 
   function renderTabs() {
-    tabs.innerHTML = shown.map((s, i) => `<button class="story-tab" type="button" role="tab" id="story-tab-${i}" aria-controls="story-panel" aria-selected="false" tabindex="-1"><span class="story-node" aria-hidden="true"></span><span class="story-who"><strong>${esc(s.name)}</strong><small>${esc([where(s), s.intake].filter(Boolean).join(' · '))}</small></span></button>`).join('');
+    tabs.innerHTML = shown.map((s, i) => `<button class="story-tab" type="button" role="tab" id="story-tab-${i}" aria-controls="story-panel" aria-selected="false" tabindex="-1"><span class="story-node" aria-hidden="true"></span><span class="story-who"><strong>${esc(s.name)}</strong><small>${esc([samples ? 'Sample' : '', where(s), s.intake].filter(Boolean).join(' · '))}</small></span></button>`).join('');
   }
   const arrow = d => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="${d > 0 ? 'M5 12h13m-5-5 5 5-5 5' : 'M19 12H6m5-5-5 5 5 5'}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   function show(i, focusTab, focusStep) {
@@ -767,10 +790,14 @@ const stories = [];
     panel.setAttribute('aria-labelledby', `story-tab-${index}`);
     const href = s.country === 'europe' ? '#europe' : Object.hasOwn(D, s.country) ? `#country/${s.country}` : '';
     const explore = s.country === 'europe' ? 'Explore Europe' : `Explore ${s.country === 'uk' ? 'the ' : ''}${where(s)}`;
-    panel.innerHTML = `${journey(s.from || 'Sri Lanka', [s.city, shortPlace(s)].filter(Boolean).join(', '))}
+    // The student's own cut-out photo on a route node; samples show an outline where a real photo would go.
+    const portrait = s.photo ? `<div class="story-portrait"><img src="${esc(s.photo)}" alt="" width="800" height="1000" loading="lazy" decoding="async"></div>`
+      : samples ? `<div class="story-portrait is-placeholder" aria-hidden="true"><svg viewBox="0 0 160 170" focusable="false"><circle cx="80" cy="66" r="25"/><path d="M30 168c3-38 24-58 50-58s47 20 50 58"/></svg><span>Student’s own photo</span></div>` : '';
+    panel.classList.toggle('has-portrait', !!portrait);
+    panel.innerHTML = `${portrait}${journey(s.from || 'Sri Lanka', [s.city, shortPlace(s)].filter(Boolean).join(', '))}
       <figure class="story-figure">
-        <blockquote class="story-quote"><p>${esc(s.quote)}</p></blockquote>
-        <figcaption class="story-meta">${s.photo ? `<img class="story-photo" src="${esc(s.photo)}" alt="" width="52" height="52" loading="lazy" decoding="async">` : `<span class="story-initial" aria-hidden="true">${esc(s.name.trim().charAt(0))}</span>`}<span><strong>${esc(s.name)}</strong>${s.course || s.university ? `<span>${esc([s.course, s.university].filter(Boolean).join(', '))}</span>` : ''}${s.intake ? `<span>Started ${esc(s.intake)}</span>` : ''}</span></figcaption>
+        ${samples ? '<p class="story-sample-tag">Sample story</p>' : ''}<blockquote class="story-quote"><p>${esc(s.quote)}</p></blockquote>
+        <figcaption class="story-meta">${s.photo ? `<span class="story-photo" aria-hidden="true"><img src="${esc(s.photo)}" alt="" width="52" height="52" loading="lazy" decoding="async"></span>` : `<span class="story-initial" aria-hidden="true">${esc(s.name.trim().charAt(0))}</span>`}<span><strong>${esc(s.name)}</strong>${s.course || s.university ? `<span>${esc([s.course, s.university].filter(Boolean).join(', '))}</span>` : ''}${s.intake ? `<span>Started ${esc(s.intake)}</span>` : ''}</span></figcaption>
       </figure>
       <div class="story-foot">${shown.length > 1 ? `<div class="story-steps"><button class="story-step" type="button" data-step="-1" aria-label="Previous story">${arrow(-1)}</button><span class="story-pos">${index + 1} of ${shown.length}</span><button class="story-step" type="button" data-step="1" aria-label="Next story">${arrow(1)}</button></div>` : '<span></span>'}${href ? `<a class="text-link" href="${href}">${esc(explore)} <span aria-hidden="true">→</span></a>` : ''}</div>`;
     if (!motionIsReduced()) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
