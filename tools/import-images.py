@@ -4,8 +4,8 @@ The pack follows docs/image-prompts.md:
   <pack>/backgrounds/<slot>.png   section backgrounds  -> assets/bg/<slot>.webp and <slot>-960w.webp
   <pack>/gallery/lf-<x>-<n>.png   destination gallery  -> assets/lf-<x>-<n>.webp (828 w) and lf-<x>-<n>-<w>w.webp
 
-Hero images are fixed (owner decision, v1.5): the hero keeps its v1.3 landscapes and cut-outs.
-This script never writes scene-* or students-* files, and skips a pack's hero/ and students/ folders.
+Hero images change only when the owner asks (see CLAUDE.md), so this script never writes scene-* or
+students-* files and skips a pack's hero/ and students/ folders.
 
 Nothing is enlarged. Smaller copies are made for phones and thumbnails.
 If an image's width changes, update the srcset widths in index.html.
@@ -36,7 +36,7 @@ def main(pack):
         save(im, A / 'bg' / f'{f.stem}-960w.webp', 960, 78)
     for fixed in ('hero', 'students'):
         if any((pack / fixed).glob('*.png')):
-            print(f'Skipped {fixed}/: hero images are fixed and are never replaced (see docs/PROJECT-CONTEXT.md).')
+            print(f'Skipped {fixed}/: hero images change only when the owner asks (see CLAUDE.md).')
     for f in sorted((pack / 'gallery').glob('lf-*.png')):
         im = Image.open(f).convert('RGB')
         save(im, A / f'{f.stem}-{im.width}w.webp')

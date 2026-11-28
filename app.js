@@ -1,4 +1,4 @@
-/* edventure website · v1.6
+/* edventure website · v1.7
    Destination data, planning tools, navigation and section interactions. */
 
 const D = {
@@ -95,6 +95,15 @@ const photoAlt = {
   'ca-3': 'Student holding a coffee cup smiles up at red autumn leaves on campus'
 };
 // Gallery photos come in two widths: 828 px for cards and thumbnails, 1672 px for large views.
+// People scale (v1.7): the tallest head in each gallery photo as a share of the photo's height
+// (top of hair to chin, measured). Large views draw a photo no taller than the hero's head size
+// allows, so people are never shown larger than in the hero. Measure again when a photo changes.
+const photoHead = {
+  'uk-1': .31, 'uk-2': .24, 'uk-3': .26, 'au-1': .48, 'au-2': .34, 'au-3': .30,
+  'nz-1': .32, 'nz-2': .40, 'nz-3': .50, 'ca-1': .35, 'ca-2': .40, 'ca-3': .33
+};
+// Each destination leads (page header, destinations menu) with its widest-framed photo.
+const leadPhoto = k => [1, 2, 3].reduce((best, n) => photoHead[`${k}-${n}`] < photoHead[`${k}-${best}`] ? n : best, 1);
 function photoSource(country, number, large) {
   return `assets/lf-${country}-${number}${large ? '-1672w' : ''}.webp`;
 }
@@ -107,11 +116,11 @@ function photo(x, i, index = 0) {
 }
 /* ---------- Destination pages ---------- */
 function renderCountry(k) {
-  const d = D[k];
+  const d = D[k], lead = leadPhoto(k);
   active = k;
   $('countrycontent').innerHTML = `
   <section class="subhero" data-country="${k}">
-    <img fetchpriority="high" width="1672" height="941" src="${photoSource(k,1,true)}" srcset="${photoSrcset(k,1)}" sizes="(max-width:1240px) 100vw, 1240px" alt="${esc(photoAlt[k + '-1'])}">
+    <img fetchpriority="high" width="1672" height="941" src="${photoSource(k,lead,true)}" srcset="${photoSrcset(k,lead)}" sizes="(max-width:1240px) 100vw, 1240px" style="--head:${photoHead[`${k}-${lead}`]}" alt="${esc(photoAlt[`${k}-${lead}`])}">
     <div>
       <p class="eyebrow">${d.name}</p>
       <h1>Study in ${k === 'uk' ? 'the ' : ''}${d.name}.</h1>
@@ -362,6 +371,7 @@ function showPhoto(index) {
   void full.offsetWidth;
   full.classList.add('swap');
   full.src = photoSource(country, number, true);
+  full.style.setProperty('--head', photoHead[id]);
   full.alt = photoAlt[id];
   $('photo-title').textContent = D[country].name;
   $('photo-caption').textContent = `${photoIndex + 1} of ${photoSet.length} · ${photoAlt[id]}`;
@@ -437,7 +447,7 @@ $('faq-list').addEventListener('click', e => {
 
 /* ---------- Destination menus ---------- */
 const destRows = [
-  ...keys.map(k => ({key:k, href:`#country/${k}`, name:D[k].name, q:D[k].desc, img:photoSource(k, 1)})),
+  ...keys.map(k => ({key:k, href:`#country/${k}`, name:D[k].name, q:D[k].desc, img:photoSource(k, leadPhoto(k))})),
   {key:'europe', href:'#europe', name:'Europe', q:'Which language will you study in?', img:'assets/scene-europe-1600w.webp'}
 ];
 $('mega-grid').innerHTML = destRows.map(r => `<a class="mega-card" href="${r.href}"><span class="thumb"><img src="${r.img}" alt="" loading="lazy" width="828" height="466"></span><b>${r.name}</b><small>${r.q}</small></a>`).join('');

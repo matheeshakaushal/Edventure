@@ -1,4 +1,4 @@
-# edventure website v1.6
+# edventure website v1.7
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -34,6 +34,16 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.7 changes
+
+**New photography.** The owner's new image set is in every slot it covers: all 11 section backgrounds (both themes and Book a consultation), the 12 destination gallery photos and the 5 hero student cut-outs. The hero landscapes stay the v1.3 set. The new cut-outs were made fully opaque (they arrived 96 to 99% opaque, which let the landscape show faintly through the figures).
+
+**People scale kept with the new pictures.**
+
+- The hero standard was re-measured for the new cut-outs (a head is 16.7% of the cut-out's width) and every section photo was measured again. People in Why edventure, Starting point and For parents come out at the hero's size or slightly smaller in both themes, on desktop, tablet and phone.
+- The new gallery photos are close-ups. The destination page header now draws its photo at people scale, right-aligned and fading into the card, and leads with each destination's widest-framed photo (UK 2, Australia 3, New Zealand 1, Canada 3). The photo viewer caps each photo at people scale. On phones the gallery uses two columns.
+- Starting point: one photo position was retuned so the "after a degree" group sits clear of the panel, and on phones the panel overlaps less of the photo band so faces stay visible.
 
 ## v1.6 changes
 

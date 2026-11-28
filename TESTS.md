@@ -1,3 +1,13 @@
+# edventure v1.7 verification
+
+Checked in headless Chrome at 1440 × 900, 1280 × 800, 1920 × 1080, 1024 × 800, 820 × 1180, 390 × 844, 360 and 320 px wide, light and dark themes, with reduced motion and touch emulation.
+
+- Images: every slot loads its new file in both themes with no missing files or console errors (11 section backgrounds and their phone copies, 12 gallery photos in both sizes, 5 cut-outs at 1296 and 1536 px). Corners and hands checked at 100%; two photos noted in `docs/PROJECT-CONTEXT.md` for regeneration.
+- Hero: each scene shows its new cut-out over the v1.3 landscape (Europe at night in dark theme). Compositor, script-fallback and static modes work (script mode reaches all five scenes; rail clicks travel to Europe and, in static mode, switch to New Zealand). Smoothness (2× pixel density, 4× CPU slowdown, three alternating runs): frames over 33 ms v1.6 9, 12 and 12, v1.7 8, 12 and 8.
+- People scale against the hero (162 px at 1440 × 900, 137 px at 820 px, 65 px at 390 px): Why edventure 159, Starting point 154 (light) and 162 (dark), For parents 146 and 151 px on desktop; equal to the hero on tablet and phone. Destination headers draw heads at about the hero's size; the photo viewer shows New Zealand 3 (the tightest close-up) at 577 × 325 on desktop and 231 × 130 on a phone.
+- Starting point on phones: faces in all three tabs, both themes, sit above the panel.
+- Whole page, a country page, the Europe guide and all six tools on desktop, phone and dark: no console errors. Compare keyboard and live-region checks pass. `node test-logic.js` passes all 11 logic tests. `node build-preview.js` builds the preview.
+
 # edventure v1.6 verification
 
 Checked in headless Chrome at 1440 × 900, 1280 × 640, 1024 × 800, 820 × 1180, 390 × 844, 360 and 320 px wide, light and dark themes, with reduced motion and with touch emulation.

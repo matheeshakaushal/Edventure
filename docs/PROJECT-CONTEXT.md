@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.6** (November 2026).
+Current version: **1.7** (November 2026).
 
 ## What this is
 
@@ -52,6 +52,10 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
    - **People must never look bigger than in the hero.** The hero portraits are the standard for people size across the website, for consistency. Section photos are sized so a head matches a head in the hero cut-outs, at every screen size. The destination page's top photo does the same on phones.
    - **Ultra-quality prompt pack.** The owner asked for prompts that give ultra-clear images matching each section and the design language, with micro-detail at the highest quality. `docs/image-prompts.md` Edition 2 has one complete prompt per photo style, a scene per slot with people-scale framing, tool settings (Gemini Pro image at 4K for finals), a quality workflow (detail pass, fixes, 4K pass) and a 100%/200% review checklist.
    - **A minimalistic hero slide indicator.** The side rail became five small nodes on a hairline route along the bottom of the hero. The fill follows the scroll, and the current scene's node is lime. It is the only scene indicator; it shows no labels.
+11. **v1.7.**
+   - **New image set.** The owner supplied a new image set and asked to "change all": the 11 section backgrounds, the 12 gallery photos and the 5 hero student cut-outs.
+   - **Hero cut-outs replaced.** This reverses the v1.5 "never change the hero" rule for the cut-outs only. The owner said they will ask if they want the old ones back; the v1.3 cut-outs are in git history (commit `752774f`). The hero landscapes stay the v1.3 set (no new landscapes were supplied).
+   - **People scale kept.** People in every photo are still never larger than in the hero. The hero standard was re-measured for the new cut-outs (`--head-k` .167), and every section photo was measured again. The new gallery photos are close-ups (tallest head 24% to 50% of the photo height), so the destination page header and the photo viewer draw them smaller, each destination leads with its widest-framed photo, and the phone gallery uses two columns.
 
 ## How the site is built
 
@@ -81,9 +85,10 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 
 - **Hero (v1.5):** the hero uses the v1.3 files again: landscapes at 1600 and 2048 px, and cut-outs at 1296 and 2048 px. The hero and student PNGs in the v1.4 handoff package (`images-originals/hero`, `images-originals/students`) are the v1.4 pack images. The site does not use them; keep them only as a record.
 - **Resolution:** the pack is smaller than the prompt targets. Backgrounds are 1536 px wide (target 2400). Nothing is enlarged, so photos are a little soft on large high-density screens. A larger re-export of any slot only needs `tools/import-images.py` run again and new srcset widths.
-- **Gallery:** several photos lead with a similar-looking woman in a lime jumper. The three New Zealand photos are all laptop-at-a-table scenes.
-- **People scale (v1.6):** head shares used: Why light 20%, dark 13%; Starting point 18%; For parents light 18%, dark 13%; gallery photos about 20%. In dark theme the Why and For parents photos are capped by their section height, so their people are slightly smaller than the hero (never larger).
-- **Parents background:** the wide three-person photo puts one person partly in the fade on desktop.
+- **Gallery (v1.4 review, still true in v1.7):** most photos lead with a Sri Lankan woman in a lime or sage jumper. The three New Zealand photos are all laptop-at-a-table scenes.
+- **People scale (v1.7):** hero cut-outs: a head is 16.7% of the cut-out's width (`--head-k`). Section head shares (tallest head, top of hair to chin, as a share of photo height): Why edventure 14% (both themes); Starting point light 16%, dark 19% (one frame for three tabs, so the largest head per theme; the other tabs show people slightly smaller); For parents light 14%, dark 14.5%. Gallery (`photoHead` in `app.js`): uk 31/24/26%, au 48/34/30%, nz 32/40/50%, ca 35/40/33%. Lead photos: UK 2, Australia 3, New Zealand 1, Canada 3.
+- **v1.7 image notes:** `lf-uk-2` has a small visible mark in its bottom-right corner (it looks like the image tool's stamp; it was left as supplied, not edited out). In `lf-nz-1` the man in the red hoodie has a reddened right eye (colour from his hoodie). Both are worth regenerating. The supplied cut-outs were 96 to 99% opaque inside the figures; they were made fully opaque so the landscape does not show through.
+- **Gallery framing:** the v1.7 gallery photos are much closer than the prompt pack's 17% target, so they show smaller than they could in the header and viewer. Regenerating them at the brief's framing would let them show larger.
 - **Cut-outs:** alpha values of 245 or more were made fully opaque so the figures are solid.
 - **Format:** WebP. AVIF would be about a third smaller, but iPhones on iOS 15 or older cannot show it, so it would need a WebP fallback for every picture. This is a possible next step.
 - **Brand guide captions:** some images in the brand guide PDF carry caption labels. Do not copy those labels into the site or docs. See rule 3 above.
@@ -94,7 +99,8 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 1. **Booking destination:** where should consultation requests go? A form-service URL, a WhatsApp number or an email address. Set it in `CONTACT` in `app.js`.
 2. **Student stories:** are there real stories, with consent, to show?
 3. **Logo:** no official logo master was supplied, so the name is set as text in Sora. Replace it if a logo file arrives.
-4. **Optional:** AVIF copies, and higher-resolution re-exports of the images.
+4. **Optional:** AVIF copies, and higher-resolution images (the v1.7 set is 1,448 to 1,672 px wide).
+6. **Regenerate?** `lf-uk-2` (corner mark), `lf-nz-1` (red eye) and, optionally, the gallery at the brief's wider framing.
 5. **Hosting and domain:** not decided.
 
 ## How to check work
@@ -113,3 +119,4 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.4: the supplied image pack in every slot, responsive WebP sizes, and this context file.
 - v1.5: v1.3 hero images restored and fixed; Compare destinations redesigned as an interactive, student-focused table with no background photos.
 - v1.6: Compare made compact; people in every photo sized to the hero standard; minimal hero slide indicator along the bottom.
+- v1.7: the owner's new image set (backgrounds, gallery, hero cut-outs); people scale re-measured; gallery views sized per photo.

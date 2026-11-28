@@ -9,7 +9,7 @@ Copy-ready prompts for every photograph the website can replace, for **Gemini** 
 - A quality workflow with ready follow-up prompts: detail pass, fixes, 4K pass ([§8](#8-quality-workflow)).
 - Tool settings that actually raise resolution, and what prompt words can and cannot do ([§2](#2-tool-settings-for-top-quality)).
 
-The hero landscapes and student cut-outs are **fixed** (owner decision, v1.5) and are not in this pack. Their old briefs are kept as a record in the appendix.
+The hero images change only when the owner asks (v1.7 replaced the student cut-outs) and are not in this pack. Their old briefs are kept as a record in the appendix.
 
 ---
 
@@ -407,7 +407,7 @@ campus life softly out of focus behind them.
 | `lf-ca-2` | Students walking together between modern campus buildings and autumn maples. |
 | `lf-ca-3` | A student holding a coffee cup smiles up at red autumn leaves on campus. |
 
-Variety tip from the v1.4 review: several gallery photos led with a similar woman in a lime jumper, and all three New Zealand photos were laptop scenes. Vary the lead person, the accent garment and the activity across each destination's three photos.
+Framing tip from v1.7: the gallery photos supplied in v1.7 were close-ups (tallest head 24% to 50% of the frame), so the site has to draw them small in the destination header and photo viewer. Keep heads near 17%. Variety tip from the v1.4 review: several gallery photos led with a similar woman in a lime jumper, and all three New Zealand photos were laptop scenes. Vary the lead person, the accent garment and the activity across each destination's three photos.
 
 ---
 
@@ -552,7 +552,7 @@ Notes:
 
 ## 13. Appendix: hero briefs (record only)
 
-> **Fixed (owner decision, v1.5).** The hero keeps its v1.3 images. Do not create, import or replace hero landscapes or student cut-outs. This record shows how the current hero images were briefed.
+> **Owner-controlled.** Hero images change only when the owner asks. The landscapes are the v1.3 set; the student cut-outs were replaced in v1.7 with a new set following the same brief. This record shows how they were briefed.
 
 **Landscapes** (16:9, 2752 × 1536 masters, no people): a framing branch or foliage in the top-left corner, the landmark in the middle distance right of centre, water or open ground in the lower half, calm sky in the upper centre. Shot from a riverside or harbourside viewpoint at eye level, 24-70 mm at about 35 mm, f/8, tripod.
 

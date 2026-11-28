@@ -19,11 +19,11 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 - Meet WCAG 2.2 AA contrast and keyboard access. Respect `prefers-reduced-motion`.
 - Use route-line motifs (lines and nodes) for decoration.
 - Photos use the two brand styles: Lime Fusion (daylight, light theme and the destination gallery `assets/lf-*`) and Crimson × Midnight (evening, dark theme).
-- Hero images are fixed (owner decision, v1.5): keep the v1.3 landscapes and cut-outs (`assets/scene-*`, `assets/students-*`). Never change, regrade, re-export or replace them.
+- Hero images change only when the owner asks. Landscapes (`assets/scene-*`) are the v1.3 set. Student cut-outs (`assets/students-*`) were replaced in v1.7 at the owner's request; the v1.3 cut-outs are in git history (commit `752774f`) if the owner asks to revert. Otherwise never change, regrade, re-export or replace hero images.
 - Section backgrounds (`assets/bg/`, each with a `-960w` copy for phones) are full-bleed photos that fade into the section colour (`--bg`). Light theme slots use Lime Fusion, dark theme slots and `book` use Crimson × Midnight. Theme-specific pictures use `<source data-dark media="not all">`, switched in `setTheme`. Keep text on the solid part of a fade or on a card. Prompts for every slot are in `docs/image-prompts.md`.
 - Compare destinations uses no destination photos or faded image backgrounds.
 - Cards never get a one-sided coloured edge line (a stripe on one edge). Put colour in dots, nodes and marks.
-- People scale (owner decision, v1.6): the hero cut-outs are the standard. No photo shows people larger than the hero does. A section photo with people sets `--head` (head height as a share of the photo's height, per theme) on its section, and `styles.css` sizes it from `--people-w` and `--head-k`. Measure `--head` again whenever a photo is replaced.
+- People scale (owner decision, v1.6): the hero cut-outs are the standard (`--head-k`, a head as a share of the cut-out's width: .167 for the v1.7 cut-outs). No photo shows people larger than the hero does. A section photo with people sets `--head` (head height as a share of the photo's height, per theme) on its section; gallery photos set theirs in `photoHead` in `app.js`, which also picks each destination's lead photo. Measure again whenever a photo or cut-out is replaced.
 - Keep the hero slide indicator minimal: five nodes on a hairline route along the bottom of the hero (`#hero-rail`). No second indicator, no labels, no progress bar in the nav.
 - Make no claims about admissions, scholarships, partners, results or fees that are not verified. Visa and work-rights content links to official government pages.
 - Do not label or describe any image as AI-generated, in the site or in the docs.

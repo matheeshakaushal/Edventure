@@ -1,6 +1,6 @@
 # edventure artwork
 
-The current images are described in the **v1.5 hero** and **v1.4 image pack** sections below. The earlier sections are history and name files that no longer exist.
+The current images are described in the **v1.7 image set** section below (hero landscapes: **v1.5 hero**). The earlier sections are history and name files that no longer exist.
 
 Campus and student imagery is illustrative.
 
@@ -68,6 +68,19 @@ Content images were colour graded to match the two photography styles in the edv
 - Lime Fusion (`lf-*.webp`): daylight campus scenes with a soft Lime Fusion gradient map and a gentle lift. Used in the gallery, destination cards, destination pages and daytime campus moments.
 - Crimson × Midnight (`cm-*.webp`): evening and focused-study scenes. Midnight Slate shadows, cooled mid-tones, directional light from the upper left and a soft vignette, with crimson details kept at full colour. Used in the application journey and evening campus moments.
 - Hero landscapes also have 1600 px versions (`scene-*-1600w.webp`) for faster decoding.
+
+## v1.7 image set
+
+The owner supplied new photographs for every slot except the hero landscapes. Sizes are unchanged except the cut-outs.
+
+| Set | Supplied | Web files |
+|---|---|---|
+| Section backgrounds (`assets/bg/`) | 1536 × 1024 (parents 1448 × 1086, book 1672 × 941), WebP | `<slot>.webp` as supplied (not re-encoded), `<slot>-960w.webp` |
+| Destination gallery | 1672 × 941, WebP | `lf-<x>-<n>-1672w.webp` as supplied, `lf-<x>-<n>.webp` (828 w) |
+| Hero cut-outs (transparent) | 1536 × 1024, WebP | `students-<x>-1536w.webp` and `students-<x>.webp` (1296 w), figures made fully opaque |
+
+- The v1.3 cut-outs (`students-<x>-2048w.webp`) were removed; they remain in git history (commit `752774f`).
+- Head shares for the people scale are recorded in `docs/PROJECT-CONTEXT.md` (Images) and in `styles.css` and `app.js`.
 
 ## v1.6 people scale
 

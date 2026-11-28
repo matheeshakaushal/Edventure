@@ -1,5 +1,5 @@
 /* =========================================================
-   edventure website · v1.6
+   edventure website · v1.7
    Brand: edventure Brand Guidelines 2.0
    Crimson #E7474B · Lime #B8D856 · Slate #252B31
    Sora (headings) · DM Sans (body)
@@ -348,17 +348,18 @@ p{margin:0 0 1rem;text-wrap:pretty}
    Only transform, translate and opacity change. No filter or backdrop-filter. */
 .has-bleed{isolation:isolate}
 /* People scale. The hero cut-outs are the standard: a head there is about 16.4% of the cut-out's
-   width (--people-w, the same sizes the hero uses). A section photo with people declares --head,
+   width (--people-w, the same sizes the hero uses); 16.7% for the v1.7 cut-outs. A section photo with people declares --head,
    the head height as a share of the photo's height, and --ar, its width ÷ height. The photo is then
    drawn --ph tall, so its people match the hero at every screen size. --bh is the box height that
    gives that, allowing for the parallax overscan (.bleed-media 118%, .bleed-layer + 36px). */
-:root{--people-w:min(103.5vw,108.1svh,1012px,100vw);--head-k:.164}
+:root{--people-w:min(103.5vw,108.1svh,1012px,100vw);--head-k:.167}
 #why,#paths,#parents{--ph:calc(var(--head-k) * var(--people-w) / var(--head));--bh:calc((var(--ph) - 36px) / 1.18)}
-#why{--head:.2;--ar:1.5}
-[data-theme=dark] #why{--head:.13}
-#paths{--head:.18;--ar:1.5}
-#parents{--head:.18;--ar:1.333}
-[data-theme=dark] #parents{--head:.13}
+#why{--head:.14;--ar:1.5}
+/* Starting point: the three tabs share one frame, so each theme takes its largest head (light: working 16%; dark: working 19%). */
+#paths{--head:.16;--ar:1.5}
+[data-theme=dark] #paths{--head:.19}
+#parents{--head:.14;--ar:1.333}
+[data-theme=dark] #parents{--head:.145}
 .bleed{
   --b0:var(--bg);
   --b1:color-mix(in srgb,var(--bg) 88%,transparent);
@@ -434,7 +435,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .paths{position:relative}
 .paths-bleed{--bleed-w:64vw;--solid:6%;--ft:22%;--fb:18%;top:-36px;bottom:auto;height:min(var(--bh),calc(100% + 36px + var(--pad)));width:min(var(--bleed-w),calc(var(--ph) * var(--ar) - 36px));right:calc(50% - 50vw)}
 .paths-bleed .bleed-pic:nth-child(1){--pos:62% 35%}
-.paths-bleed .bleed-pic:nth-child(2){--pos:58% 40%}
+.paths-bleed .bleed-pic:nth-child(2){--pos:76% 40%}
 .paths-bleed .bleed-pic:nth-child(3){--pos:46% 32%}
 [data-theme=dark] .paths-bleed .bleed-pic:nth-child(1){--pos:74% 40%}
 [data-theme=dark] .paths-bleed .bleed-pic:nth-child(2){--pos:72% 40%}
@@ -789,7 +790,9 @@ p{margin:0 0 1rem;text-wrap:pretty}
 /* ---------- 16. Destination pages ---------- */
 #countrypage{padding-top:calc(var(--nav-gap) + var(--nav-shell-height) + 16px)}
 .subhero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(380px,42vw,520px);padding:clamp(24px,4vw,48px);border-radius:var(--r-panel);background:var(--midnight);color:#fff;margin-top:8px}
-.subhero img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;animation:sub-zoom 1.8s var(--ease-out) both}
+/* People scale: the photo is drawn no taller than --ph (its people match the hero, --head from app.js),
+   right-aligned and fading into the card on its left. */
+.subhero img{--ph:calc(var(--head-k) * var(--people-w) / var(--head,.2));position:absolute;inset:0 0 auto auto;z-index:-2;width:min(100%,calc(var(--ph) * 16 / 9));height:min(100%,var(--ph));object-fit:cover;object-position:center 30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);animation:sub-zoom 1.8s var(--ease-out) both}
 @keyframes sub-zoom{from{transform:scale(1.1)}}
 .subhero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(21,29,35,.97) 0%,rgba(21,29,35,.88) 30%,rgba(21,29,35,.4) 68%,rgba(21,29,35,.1)),linear-gradient(0deg,rgba(21,29,35,.7),transparent 60%)}
 .subhero > div > *{animation:hero-copy .9s var(--ease-out) both}
@@ -859,7 +862,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
 .chart-0{background:var(--deep-red)}.chart-1{background:#78A730}.chart-2{background:var(--slate-light)}
 .past{display:inline-block;padding:1px 6px;margin-inline-start:4px;border-radius:4px;background:var(--panel);color:var(--ink);font-size:.75rem}
 .photo-dialog{width:min(980px,calc(100% - 24px))}
-.photo-full{display:block;width:100%;height:auto;max-height:68dvh;object-fit:contain;border-radius:12px;background:var(--midnight);touch-action:pan-y pinch-zoom}
+.photo-full{display:block;width:auto;max-width:100%;height:auto;max-height:min(68dvh,calc(var(--head-k) * var(--people-w) / var(--head,.2)));margin-inline:auto;object-fit:contain;border-radius:12px;background:var(--midnight);touch-action:pan-y pinch-zoom}
 .photo-full.swap{animation:panel-in .45s var(--ease-out) both}
 .photo-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
 .photo-controls .note{margin:0;text-align:center}
@@ -896,7 +899,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
   #why,#paths,#parents{--band:max(170px,var(--bh))}
   .why-bleed{margin-top:4px;margin-bottom:calc(var(--band) * -.38)}
   .promises{z-index:1;margin-top:0}
-  .paths-bleed{margin-top:-4px;margin-bottom:calc(var(--band) * -.48)}
+  .paths-bleed{margin-top:-4px;margin-bottom:calc(var(--band) * -.22)}
   .path-panel{z-index:1;max-width:none}
   .parents{gap:20px}
   .parents-bleed{margin-top:calc(-1 * var(--pad));--ft:10%}
@@ -999,7 +1002,10 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .subpage-gallery{grid-template-columns:minmax(0,1fr)}
   .subhero::after{background:linear-gradient(0deg,rgba(21,29,35,.97),rgba(21,29,35,.85) 45%,rgba(21,29,35,.2) 90%)}
   /* People scale on phones: the card is tall, so the photo keeps the hero scale at the top and fades into the card. */
-  .subhero img{height:min(100%,calc(var(--head-k) * var(--people-w) / .2));bottom:auto;object-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+  .subhero img{object-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+  /* Two columns keep the close-up gallery photos at or below the hero's people size. */
+  .subpage-gallery.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .subpage-gallery .gallery-cap span{display:none}
 }
 @media (max-height:520px) and (orientation:landscape){
   .scene-masthead{top:calc(var(--nav-gap) + var(--nav-shell-height) + 8px);gap:4px}
