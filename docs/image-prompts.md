@@ -317,6 +317,8 @@ white text can sit over it. Landscape 16:9.
 
 ## 8. Hero landscapes
 
+> **Fixed (owner decision, v1.5).** The hero keeps its v1.3 images. Do not create, import or replace hero landscapes or student cut-outs. This section is kept only as a record of how the current hero images were briefed.
+
 The hero keeps its current layout, so new landscapes must match the existing composition: a framing branch or foliage in the top-left corner, the landmark in the middle distance right of centre, water or open ground in the lower half where the student pair stands, and calm sky in the upper centre where the destination title sits. **No people** (the students are a separate layer).
 
 | File (master) | Ratio and size | Light |
@@ -351,6 +353,8 @@ Per destination (add after the shared text):
 ---
 
 ## 9. Hero student cut-outs
+
+> **Fixed (owner decision, v1.5).** The hero keeps its v1.3 images. Do not create, import or replace hero landscapes or student cut-outs. This section is kept only as a record of how the current hero images were briefed.
 
 One pair of students per destination, walking and talking to each other, shown thigh-up. Each cut-out sits over its landscape, so the light must match that scene.
 
@@ -464,8 +468,6 @@ Save the generated images as PNG in one pack folder, named by slot:
 
 ```
 <pack>/backgrounds/<slot>.png        e.g. why-light.png, path-school-dark.png, book.png
-<pack>/hero/scene-<x>.png            uk, au, nz, ca, europe, europe-night
-<pack>/students/students-<x>.png     transparent background
 <pack>/gallery/lf-<x>-<n>.png        e.g. lf-uk-1.png
 ```
 
@@ -474,14 +476,13 @@ Then run `python3 -I tools/import-images.py <pack>`. It writes these WebP files 
 | Set | Files written |
 |---|---|
 | Section backgrounds | `bg/<slot>.webp` (quality 80) and `bg/<slot>-960w.webp` for phones |
-| Hero landscapes | `scene-<x>-<w>w.webp` (quality 82) and `scene-<x>-1200w.webp` |
-| Hero cut-outs | `students-<x>-<w>w.webp` and `students-<x>.webp` (1296 w), with transparency, quality 85 |
 | Gallery | `lf-<x>-<n>-<w>w.webp` for large views and `lf-<x>-<n>.webp` (828 w) for cards |
 
 Notes:
 
-- Hero files are capped at **2,048 px wide**. This is a hero performance rule. Nothing is ever enlarged, so a smaller image is served at its own size.
-- If an image's width differs from the current one (1536 px for backgrounds and cut-outs, 1672 px for the hero and gallery), update the matching srcset widths in `index.html` and the gallery file name in `app.js`.
+- Hero images are fixed at the v1.3 set. The script skips a pack's `hero/` and `students/` folders and never writes `scene-*` or `students-*` files.
+- Nothing is ever enlarged, so a smaller image is served at its own size.
+- If an image's width differs from the current one (1536 px for most backgrounds, 1672 px for the gallery), update the matching srcset widths in `index.html` and the gallery file name in `app.js`.
 - Keep the same aspect ratio as the slot. The page crops with `object-fit: cover`, so a different ratio still works but may cut off a face.
 - After replacing images, open the site in both light and dark themes and on a phone, and check that each fade is invisible.
 

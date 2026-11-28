@@ -383,7 +383,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .pointer-fx [data-depth]{will-change:translate}
 
 /* Pointer tilt for cards (fine pointers with motion allowed; script writes --rx and --ry) */
-.pointer-fx :is(.promise,.cmp-card,.bento-tools .tool):not([data-reveal]){transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px))}
+.pointer-fx :is(.promise,.bento-tools .tool):not([data-reveal]){transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px))}
 
 /* ---------- 7. Why edventure ---------- */
 .why{--bleed-w:calc(100vw - max(24px,(100vw - 1240px) / 2) - 460px);--solid:12%;--ft:14%;--fb:36%;padding-top:clamp(72px,9vw,128px)}
@@ -472,58 +472,104 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .how-foot p{margin:0;max-width:60ch;color:var(--ink);font-weight:500}
 
 /* ---------- 10. Compare destinations ---------- */
-.cmp-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px}
-.cmp-chip{gap:10px}
-.cmp-dot{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-strong);transition:background .3s,box-shadow .3s}
-.cmp-chip[aria-pressed=true]{background:var(--panel);border-color:var(--ink);color:var(--ink)}
-[data-theme=dark] .cmp-chip[aria-pressed=true]{background:var(--panel);border-color:var(--lime);color:var(--ink)}
-.cmp-chip[data-slot="0"] .cmp-dot{background:var(--crimson);box-shadow:none}
-.cmp-chip[data-slot="1"] .cmp-dot{background:var(--lime);box-shadow:none}
-.cmp-hint{margin-left:6px;font-size:.85rem;color:var(--muted)}
-/* Stage: the two chosen destinations as full-bleed landscapes that meet in the middle */
-.cmp-stage{
-  --b0:var(--bg);--b2:color-mix(in srgb,var(--bg) 64%,transparent);--b4:color-mix(in srgb,var(--bg) 13%,transparent);--b5:color-mix(in srgb,var(--bg) 0%,transparent);
-  position:relative;isolation:isolate;overflow:hidden;height:clamp(260px,30vw,430px);
-  margin:4px calc(50% - 50vw) calc(-1 * clamp(120px,13vw,190px));
-}
-.cmp-stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:
-  linear-gradient(180deg,var(--b0),var(--b2) 9%,var(--b4) 19%,var(--b5) 28%),
-  linear-gradient(0deg,var(--b0),var(--b0) 12%,var(--b2) 26%,var(--b4) 40%,var(--b5) 52%)}
-/* The left landscape fills the stage; the right one sits on top and dissolves into it (one mask only). */
-.cmp-half{position:absolute;top:0;bottom:0;overflow:hidden;transition:opacity .6s var(--ease-out)}
-.cmp-half[data-slot="0"]{left:0;width:68%}
-.cmp-half[data-slot="1"]{right:0;width:56%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
-.cmp-half .bleed-layer{transition:scale 1.2s var(--ease-out)}
-.cmp-stage[data-hot="0"] [data-slot="0"] .bleed-layer,.cmp-stage[data-hot="1"] [data-slot="1"] .bleed-layer{scale:1.05}
-.cmp-stage[data-hot="0"] [data-slot="1"],.cmp-stage[data-hot="1"] [data-slot="0"]{opacity:.55}
-.cmp-tag{position:absolute;z-index:3;top:30%;display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:var(--r-ctl);background:rgba(21,29,35,.82);color:#FAFAF6;font:600 .95rem/1.2 var(--font-head);box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transition:transform .5s var(--ease-out)}
-.cmp-half[data-slot="0"] .cmp-tag{left:max(24px,calc(50vw - 620px))}
-.cmp-half[data-slot="1"] .cmp-tag{right:max(24px,calc(50vw - 620px))}
-.cmp-tag .cmp-dot{box-shadow:none}
-.cmp-half[data-slot="0"] .cmp-dot{background:var(--crimson)}
-.cmp-half[data-slot="1"] .cmp-dot{background:var(--lime)}
-.cmp-stage[data-hot="0"] [data-slot="0"] .cmp-tag,.cmp-stage[data-hot="1"] [data-slot="1"] .cmp-tag{transform:translateY(-4px) scale(1.04)}
-.cmp{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch}
-.cmp-vs{align-self:center;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--slate);color:#FAFAF6;font:600 .8rem/1 var(--font-head)}
-[data-theme=dark] .cmp-vs{background:var(--lime);color:var(--slate)}
-.cmp-card{display:flex;flex-direction:column;border-radius:var(--r-panel);background:var(--panel);border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow-lg);transition:transform .6s var(--ease-out),border-color .3s}
-.cmp-card[data-slot="0"]{border-top:4px solid var(--crimson)}
-.cmp-card[data-slot="1"]{border-top:4px solid var(--lime)}
-.cmp-head{display:flex;align-items:center;gap:12px;padding:20px 20px 6px}
-.cmp-head h3{font-size:clamp(1.25rem,2vw,1.6rem)}
-.cmp-head .cmp-dot{flex:none;width:12px;height:12px;box-shadow:none}
-.cmp-card[data-slot="0"] .cmp-head .cmp-dot{background:var(--crimson)}
-.cmp-card[data-slot="1"] .cmp-head .cmp-dot{background:var(--lime)}
-.cmp-facts{margin:0;padding:6px 20px 0}
-.cmp-facts > div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
-.cmp-facts > div:last-child{border-bottom:0}
-.cmp-facts dt{font-size:.84rem;font-weight:600;color:var(--muted)}
-.cmp-facts dd{margin:0;font-size:.93rem}
-.cmp-ask dd{font-weight:500;color:var(--ink)}
-.cmp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:auto;padding:12px 20px 20px}
-.cmp-card.swap{animation:card-in .6s var(--ease-out) both}
-@keyframes card-in{from{opacity:0;transform:translateY(14px) scale(.985)}}
-.cmp-note{margin:16px 0 0}
+/* Controls: pick two destinations on a route line, the course level, and swap sides. */
+.cmp-tools{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+.cmp-step{margin:0 0 4px;font:600 .82rem/1.3 var(--font-body);color:var(--muted)}
+.route-pick{flex:1 1 560px;max-width:780px}
+.route{--n:5;position:relative}
+.route-track{position:absolute;top:21px;left:calc(50% / var(--n));right:calc(50% / var(--n));height:2px;background:repeating-linear-gradient(90deg,var(--line-strong) 0 5px,transparent 5px 11px)}
+.route-run{position:absolute;inset:-1px 0;border-radius:2px;background:linear-gradient(90deg,var(--crimson),var(--lime));transform-origin:left center;transform:scaleX(0);transition:transform .7s var(--ease-out)}
+.route-run.is-reversed{background:linear-gradient(90deg,var(--lime),var(--crimson))}
+.route-stops{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.route-stop{display:flex;flex-direction:column;align-items:center;gap:7px;min-height:44px;padding:12px 4px 4px;border-radius:14px;color:var(--ink);font:600 .9rem/1.25 var(--font-body);text-align:center}
+.route-node{flex:none;width:20px;height:20px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 2px var(--line-strong);transition:transform .35s var(--ease-out),background-color .3s,box-shadow .3s}
+.route-stop:not([aria-pressed=true]):hover .route-node{transform:scale(1.2);box-shadow:inset 0 0 0 2px var(--ink)}
+.route-stop:not([aria-pressed=true]):hover .route-name{color:var(--accent-text)}
+.route-stop[aria-pressed=true]{cursor:default}
+.route-stop[data-slot="0"] .route-node{background:var(--crimson);box-shadow:0 0 0 5px color-mix(in srgb,var(--crimson) 22%,transparent);transform:scale(1.15)}
+.route-stop[data-slot="1"] .route-node{background:var(--lime);box-shadow:inset 0 0 0 2px var(--slate),0 0 0 5px color-mix(in srgb,var(--lime) 34%,transparent);transform:scale(1.15)}
+[data-theme=dark] .route-stop[data-slot="1"] .route-node{box-shadow:0 0 0 5px color-mix(in srgb,var(--lime) 24%,transparent)}
+.route-name{max-width:13ch;transition:color .25s}
+.route-side{min-height:1.2em;font:600 .74rem/1.2 var(--font-body);color:var(--muted)}
+.route-hint{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+.cmp-tools-side{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 12px}
+.cmp-level-pills{display:flex;flex-wrap:wrap;gap:8px}
+.route-swap{white-space:nowrap}
+.route-swap svg{flex:none;transition:transform .5s var(--ease-out)}
+.route-swap:hover svg{transform:rotate(180deg)}
+/* Board: one panel, label column on a route line, then the two destinations. Slot 0 is crimson;
+   slot 1 is lime with a slate ring so it holds up on white. Colour sits only in dots and marks. */
+.cmp-board{position:relative;z-index:1;margin-top:28px;border-radius:var(--r-panel);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-lg);overflow:hidden}
+.cmp-board [data-slot="0"]{--c:var(--crimson);--r:var(--crimson);--dx:-14px}
+.cmp-board [data-slot="1"]{--c:var(--lime);--r:var(--slate);--dx:14px}
+[data-theme=dark] .cmp-board [data-slot="1"]{--r:var(--lime)}
+.cmp-row{--px:clamp(18px,3vw,32px);--hot:color-mix(in srgb,var(--inset) 72%,var(--panel));position:relative;display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"label a b";align-items:start;column-gap:clamp(16px,3vw,40px);padding:20px var(--px);border-top:1px solid var(--line);transition:background-color .25s}
+.cmp-row::before{content:"";position:absolute;left:calc(var(--px) + 6px);top:0;bottom:0;border-left:2px dashed color-mix(in srgb,var(--node) 38%,transparent);pointer-events:none}
+.cmp-top{align-items:center;border-top:0;padding-block:22px}
+.cmp-top::before{top:50%}
+.cmp-row:last-child::before{bottom:calc(100% - 30px)}
+.cmp-row > [data-slot="0"]{grid-area:a}
+.cmp-row > [data-slot="1"]{grid-area:b}
+.cmp-row:not(.cmp-top):hover{background:var(--hot)}
+.cmp-label{grid-area:label;position:relative;display:flex;align-items:flex-start;gap:12px;font:600 .92rem/1.35 var(--font-body);color:var(--ink)}
+.cmp-label small{display:block;margin-top:2px;font-weight:500;font-size:.8rem;color:var(--muted)}
+.cmp-top .cmp-label{align-items:center;font-size:.82rem;color:var(--muted)}
+.cmp-node{flex:none;width:14px;height:14px;margin-top:3px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 2px var(--node);transition:transform .3s var(--ease-out),background-color .3s}
+.cmp-top .cmp-node{margin-top:0}
+.cmp-row:not(.cmp-top):hover .cmp-node{transform:scale(1.3);background:var(--node)}
+.cmp-dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px var(--r)}
+.cmp-side h3{display:flex;align-items:center;gap:10px;margin:0;font-size:clamp(1.3rem,2.2vw,1.7rem)}
+.cmp-side p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.cmp-cell{min-width:0}
+.cmp-cell p{margin:0}
+.cmp-big{font:600 1.15rem/1.35 var(--font-head)}
+.cmp-detail{margin-top:6px!important;color:var(--muted);font-size:.9rem}
+.cmp-flag{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:var(--r-ctl);background:var(--chip);color:var(--chip-ink);font:600 .74rem/1.6 var(--font-body);vertical-align:middle}
+/* Year bars: one per year, filled for the usual length, outlined where some courses run longer. */
+.cmp-years{display:flex;gap:4px;margin-top:10px}
+.cmp-years i{width:calc(var(--w) * 30px);height:10px;border-radius:5px;box-shadow:inset 0 0 0 1.5px var(--r);background:linear-gradient(90deg,var(--c) calc(var(--f) * 100%),transparent 0)}
+.cmp-months{display:flex;flex-wrap:wrap;gap:6px}
+.cmp-month{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:var(--r-ctl);background:var(--inset);border:1px solid var(--line);font-weight:600;font-size:.86rem}
+.cmp-month::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--r)}
+.cmp-month.is-some{color:var(--muted);font-weight:500}
+.cmp-month.is-some::before{background:none}
+.cmp-result{margin-top:10px!important;padding:10px 12px;border-radius:12px;background:var(--inset);font-weight:600;font-size:.9rem}
+.cmp-cities{display:flex;flex-wrap:wrap;gap:6px}
+.cmp-city{padding:4px 11px;border-radius:var(--r-ctl);background:var(--inset);border:1px solid var(--line);font-size:.85rem;font-weight:500}
+.cmp-ask{padding:12px 14px;border-radius:14px;background:var(--inset);font-weight:500;color:var(--ink)}
+.cmp-go{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+/* Start planner: pick a month; each destination's intakes sit above and below the month row. */
+.cmp-plan-row{border-top:0;padding-top:0}
+.cmp-plan-row:hover{background:none!important}
+.cmp-plan{grid-column:2/-1;padding:14px 16px 12px;border-radius:16px;background:var(--inset);border:1px solid var(--line)}
+.plan-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-bottom:8px}
+.plan-head p{margin:0}
+.plan-head > p:first-child{font-weight:600}
+.plan-legend{display:flex;gap:16px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.plan-legend > span{display:inline-flex;align-items:center;gap:7px}
+.plan-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:18px auto 18px;row-gap:6px;align-items:center}
+.plan-band{grid-row:1/-1;grid-column:var(--col);align-self:stretch;margin:-4px 2px;border-radius:12px;background:color-mix(in srgb,var(--lime) 30%,transparent);opacity:0;transition:opacity .3s}
+.plan-grid.has-pick .plan-band{opacity:1}
+.plan-lane,.plan-months{display:contents}
+.plan-dot{grid-row:1;justify-self:center;width:14px;height:14px;border-radius:50%;transition:transform .35s var(--ease-out)}
+.plan-dot[data-slot="1"]{grid-row:3}
+.plan-dot.is-main{background:var(--c);box-shadow:inset 0 0 0 2px var(--r)}
+.plan-dot.is-some{box-shadow:inset 0 0 0 2px var(--r)}
+.plan-dot.is-next{transform:scale(1.45)}
+.plan-month{grid-row:2;min-width:24px;min-height:40px;padding:0;border-radius:10px;border:1px solid transparent;font:600 .78rem/1 var(--font-body);color:var(--muted);transition:background-color .2s,color .2s,border-color .2s}
+.plan-month:hover{color:var(--ink);border-color:var(--line-strong)}
+.plan-month[aria-pressed=true]{background:var(--slate);color:var(--page)}
+[data-theme=dark] .plan-month[aria-pressed=true]{background:var(--lime);color:var(--slate)}
+.plan-hint{margin:8px 0 0;font-size:.84rem;color:var(--muted)}
+/* A changed column slides in from its own side; marks and answers pop in. */
+.cmp-board .swap:is(.cmp-side,.cmp-cell,.cmp-result){animation:cmp-in .5s var(--ease-out) both}
+.cmp-board .plan-dot.swap{animation:dot-in .5s var(--ease-out) both}
+.cmp-board .plan-dot.is-next.swap{animation:dot-next .5s var(--ease-out) both}
+@keyframes cmp-in{from{opacity:0;transform:translateX(var(--dx,0))}}
+@keyframes dot-in{from{transform:scale(0)}}
+@keyframes dot-next{from{transform:scale(.4)}to{transform:scale(1.45)}}
+.cmp-note{margin:16px 0 0;max-width:80ch}
+@media (min-width:761px) and (max-width:1100px){.cmp-row{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr)}.cmp-go{flex-direction:column;align-items:flex-start}}
 
 /* ---------- 11. Costs ---------- */
 .tools-side{display:flex;flex-direction:column;gap:12px}
@@ -849,16 +895,32 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .facts{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){
-  .cmp{grid-template-columns:minmax(0,1fr)}
-  .cmp-stage{height:clamp(230px,64vw,330px);margin-bottom:-64px}
-  .cmp-tag{top:24%;padding:7px 12px;font-size:.85rem}
-  .cmp-half[data-slot="0"] .cmp-tag{left:16px}
-  .cmp-half[data-slot="1"] .cmp-tag{right:16px}
+  .cmp-tools{flex-direction:column;align-items:stretch}
+  .route-pick{flex-basis:auto;max-width:none}
+  .route-stop{padding-inline:2px;font-size:.8rem}
+  .cmp-tools-side{justify-content:space-between}
+  .cmp-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"label label" "a b";column-gap:14px;row-gap:12px;padding:16px}
+  .cmp-row::before{display:none}
+  .cmp-top{grid-template-areas:"a b";align-items:start}
+  .cmp-top .cmp-label{display:none}
+  .cmp-side h3{font-size:1.2rem}
+  .cmp-side p{font-size:.85rem}
+  .cmp-big{font-size:1.02rem}
+  .cmp-flag{margin:6px 0 0}
+  .cmp-years i{width:calc(var(--w) * 22px)}
+  .cmp-city{font-size:.8rem;padding:3px 9px}
+  .cmp-ask{padding:10px 12px;font-size:.9rem}
+  .cmp-go{flex-direction:column;align-items:flex-start}
+  .cmp-go .text-link{display:block;padding-top:10px;font-size:.9rem;line-height:1.3}
+  .cmp-plan-row{grid-template-areas:none}
+  .cmp-plan{grid-column:1/-1;padding:12px 10px 10px;overflow-x:auto;overscroll-behavior-x:contain}
+  .plan-grid{min-width:288px}
+  .plan-month{font-size:0}
+  .plan-month::first-letter{font-size:.74rem}
   .book-bleed::after{background:
     linear-gradient(180deg,var(--b0),var(--b1) 2%,var(--b2) 5%,var(--b3) 8%,var(--b4) 11%,var(--b5) 14%),
     linear-gradient(0deg,var(--b0),var(--b1) 2%,var(--b2) 5%,var(--b3) 8%,var(--b4) 11%,var(--b5) 14%),
     linear-gradient(rgba(21,29,35,.84),rgba(21,29,35,.84))}
-  .cmp-vs{justify-self:center;width:40px;height:40px;margin:-6px 0}
   .sticky-cta{
     position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;
     padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);
@@ -915,7 +977,6 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .how-node{grid-row:1/6}
   .how-step h3{margin-top:10px}
   .how-foot{padding:16px}
-  .cmp-facts > div{grid-template-columns:minmax(0,1fr);gap:2px}
   .bento-tools,.quick{grid-template-columns:minmax(0,1fr)}
   .quick-out{grid-template-columns:minmax(0,1fr)}
   .tool{min-height:0}
@@ -937,6 +998,9 @@ table a{text-decoration:underline;text-underline-offset:3px}
 }
 
 /* ---------- 19. Reduced motion ---------- */
+/* Narrow phones: a little less padding so twelve 24 px month buttons fit from 360 px up. */
+@media (max-width:400px){.cmp-row{padding-inline:12px}.cmp-plan{padding-inline:6px}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .motion-ok [data-reveal]{opacity:1;transform:none}

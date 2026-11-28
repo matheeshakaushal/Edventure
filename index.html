@@ -272,13 +272,31 @@
         <p class="eyebrow">Destinations</p>
         <h2 id="compare-title">Compare destinations <span class="accent">side by side.</span></h2>
       </div>
-      <p class="lede">Pick any two. See how course length, intakes and cities differ, then open the official visa guidance for each.</p>
+      <p class="lede">Pick any two and your study level. See how course length, start dates and cities differ, then open the official visa guidance for each.</p>
     </div>
-    <div class="cmp-pick" id="cmp-pick" role="group" aria-label="Choose two destinations to compare"></div>
+    <div class="cmp-tools">
+      <div class="route-pick" id="cmp-pick" role="group" aria-labelledby="cmp-pick-label">
+        <p class="cmp-step" id="cmp-pick-label">Choose two destinations</p>
+        <div class="route">
+          <div class="route-track" aria-hidden="true"><span class="route-run" id="cmp-run"></span></div>
+          <div class="route-stops" id="cmp-stops"></div>
+        </div>
+        <p class="route-hint">A new choice replaces the one you picked first.</p>
+      </div>
+      <div class="cmp-tools-side">
+        <div class="cmp-level" role="group" aria-labelledby="cmp-level-label">
+          <p class="cmp-step" id="cmp-level-label">Studying for</p>
+          <div class="cmp-level-pills">
+            <button class="pill" type="button" data-level="ug" aria-pressed="true">Bachelor’s degree</button>
+            <button class="pill" type="button" data-level="pg" aria-pressed="false">Master’s degree</button>
+          </div>
+        </div>
+        <button class="pill route-swap" id="cmp-swap" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7h11m0 0-3.5-3.5M18 7l-3.5 3.5M17 17H6m0 0 3.5-3.5M6 17l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Swap sides</button>
+      </div>
+    </div>
     <p class="sr-only" id="cmp-status" aria-live="polite"></p>
-    <div class="cmp-stage" id="cmp-stage" aria-hidden="true"></div>
-    <div class="cmp" id="cmp"></div>
-    <p class="note cmp-note">Typical patterns only. Each course sets its own length, intake dates and entry criteria, so confirm them with the provider.</p>
+    <div class="cmp-board" id="cmp" role="table"></div>
+    <p class="note cmp-note">Typical patterns only. Filled marks show the usual length or intake, outlined marks what some courses or countries offer. Each course sets its own length, intake dates and entry criteria, so confirm them with the provider.</p>
   </div>
 </section>
 

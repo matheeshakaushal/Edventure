@@ -1,3 +1,14 @@
+# edventure v1.5 verification
+
+Checked in headless Chrome at 1440 × 900, 1024 × 800, 390 × 844, 375, 360 and 320 px wide, light and dark themes, with reduced motion and with touch emulation.
+
+- Hero: every scene shows its v1.3 landscape and cut-out (Europe at night in dark theme), on desktop and phone. The scene markup and phone crops match v1.3 line for line. Compositor mode, script fallback (scroll timelines reported unsupported: uk, au, nz, ca and europe in turn, rail click to Europe) and static mode (reduced motion, rail click switches in place) all work, with no console errors and no missing files.
+- Hero performance (2× pixel density, 4× CPU slowdown, one wheel pass through all scenes, six alternating runs of v1.4 and v1.5): the same within run-to-run noise. Frames over 33 ms: v1.4 7 to 14, v1.5 7 to 20 (the 20 was a first run; the rest 7 to 12). Layout 3 to 17 ms in both.
+- Image import tool, run on a copy with the v1.4 originals: it skips `hero/` and `students/`, writes the background and gallery files, and leaves every `scene-*` and `students-*` file unchanged.
+- Compare: the route picker replaces the older pick on its own side; Swap sides flips the columns; the Bachelor's/Master's switch changes the course length row; picking a start month shows the next typical intake. For example, March gives Canada September (some courses May) and Australia July; October gives the UK September (some courses January) and Australia February. No photos and no one-sided coloured edges in either theme.
+- Compare accessibility: table with row and column headers, picker and month buttons with pressed states, focus stays on the chosen month after the table updates, the live region announces each change, visible focus rings, no animation with reduced motion. Month buttons are at least 24 px wide from 360 px up; at 320 px the month row scrolls inside its box and the page does not scroll sideways.
+- Whole page, a country page, the Europe guide and all six tools on desktop, phone and dark: no console errors or warnings and no missing files. `node test-logic.js` passes all 11 logic tests. `node build-preview.js` builds the single-file preview.
+
 # edventure v1.4 verification
 
 Checked in headless Chrome at 1440 × 900 and 390 × 844, light and dark themes, after importing the image pack.

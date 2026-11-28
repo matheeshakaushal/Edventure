@@ -1,4 +1,4 @@
-# edventure website v1.4
+# edventure website v1.5
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -8,7 +8,7 @@ Open `index.html` in a desktop browser, or serve the folder as a static site (fo
 
 - `node test-logic.js` runs the planning-tool logic checks.
 - `node build-preview.js <output.html>` builds a single self-contained preview file with every image embedded. The output is ignored by git.
-- `python3 -I tools/import-images.py <pack folder>` turns an image pack (PNG files named by slot) into the WebP files the site uses, with smaller copies for phones (needs numpy and Pillow). The pack layout is in `docs/image-prompts.md` §13.
+- `python3 -I tools/import-images.py <pack folder>` turns an image pack (PNG files named by slot) into the WebP files the site uses, with smaller copies for phones (needs Pillow). It skips hero images, which are fixed. The pack layout is in `docs/image-prompts.md` §13.
 - `docs/image-prompts.md` holds the prompts for creating new photography for every image slot, with sizes, file names and a review checklist.
 
 ## Make the booking form live
@@ -27,13 +27,26 @@ The homepage follows the order families usually need when deciding: why trust us
 2. **Why edventure:** the value proposition, four promises and the main call to action, over a full-bleed photo.
 3. **Your starting point:** tabs for school leavers, graduates and working professionals, each with the decisions that matter, routes to explore and the right tools.
 4. **How it works:** four steps, each stating what the family leaves with.
-5. **Compare destinations:** any two side by side (course length, intakes, currency, cities, the question to ask, official links).
+5. **Compare destinations:** pick any two on a route line and a study level, then compare course length, start dates (with a start-month planner), currency, cities, the question to ask and official links.
 6. **Costs:** the live first-year estimate in rupees plus six planning tools.
 7. **Student stories:** hidden until real, consented stories are added to `stories` in `app.js`.
 8. **For parents and guardians:** the four questions parents ask first.
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.5 changes
+
+**Hero images back to v1.3, and fixed.** The hero uses its v1.3 landscapes and student cut-outs again, with their v1.3 sizes and phone crops. Every other v1.4 change stays. Hero images will not be changed again. The image import tool now skips hero and student images, so a future image pack cannot replace them.
+
+**Compare destinations, redesigned for students.** The section has no background photos and no coloured edge lines on its cards.
+
+- *Choose two destinations* on a route line. The two picks light up (crimson for the left column, lime for the right), and the stretch of route between them glows. A new pick replaces the one picked first. *Swap sides* flips the columns.
+- *Studying for*: a Bachelor's or Master's switch, so the table shows only the course length that matters. Year bars show the usual length (filled) and where some courses run longer (outlined). The shorter destination is marked "Usually shorter".
+- *Start dates*: each destination's main intakes (filled) and intakes some courses offer (outlined). *When would you like to start?* is a January to December row. Picking a month shows each destination's next typical intake and how many months away it is.
+- Currency, student cities, the question to ask before applying, and the next step (destination page and official visa guidance) follow in the same table.
+- On phones the two destinations sit side by side under each row title. The month row keeps 24 px tap targets and scrolls inside its own box on 320 px screens.
+- It works with the keyboard and with screen readers: it is a real table with row and column headers, the picker and months are buttons, and changes are announced. With reduced motion it has no animation.
 
 ## v1.4 changes
 
@@ -50,7 +63,7 @@ On phones, a call-to-action bar appears after the hero and hides near the bookin
 
 - *Why edventure:* the photo sits to the right of the copy and fades under the four promise cards.
 - *Starting point:* each tab has its own background, and pointing at a tab previews it.
-- *Compare:* the two chosen destinations' landscapes meet in the middle behind the cards and cross-fade when the choice changes. Hovering a card brings its landscape forward.
+- *Compare:* the two chosen destinations' landscapes meet in the middle behind the cards and cross-fade when the choice changes. Hovering a card brings its landscape forward. (Removed in v1.5.)
 - *For parents:* the photo fills the left side with a caption chip.
 - *Book a consultation:* an evening campus town behind the form, under a dark wash for readable white text.
 - On phones, each photo becomes a full-width band that fades at the top and bottom, with the content overlapping it.

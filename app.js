@@ -539,87 +539,144 @@ $('how-steps').innerHTML = howSteps.map(([title, body, get, tool, label], i) => 
 </li>`).join('');
 
 /* ---------- Compare destinations ---------- */
+// Typical patterns only. Years: [usual, longest]. Months: 1 = January; "some" = intakes only some courses offer.
 const destFacts = {
-  uk: {ug:'Usually 3 years, 4 in Scotland', pg:'Usually 1 year', intakes:'September, with some courses in January'},
-  au: {ug:'Usually 3 years, longer with honours or some professional degrees', pg:'Usually 1.5 to 2 years', intakes:'February and July'},
-  nz: {ug:'Usually 3 years, 4 for some professional degrees', pg:'Usually 1 to 2 years', intakes:'February and July'},
-  ca: {ug:'Usually 4 years', pg:'Usually 1 to 2 years', intakes:'September and January, with some in May'},
-  europe: {ug:'Often 3 years, depending on the country', pg:'Usually 1 to 2 years', intakes:'Mostly September or October, some in February'}
+  uk: {ug:'Usually 3 years, 4 in Scotland', pg:'Usually 1 year', intakes:'September, with some courses in January', ugShort:'3 years', pgShort:'1 year', ugY:[3,4], pgY:[1,1], main:[9], some:[1]},
+  au: {ug:'Usually 3 years, longer with honours or some professional degrees', pg:'Usually 1.5 to 2 years', intakes:'February and July', ugShort:'3 years', pgShort:'1.5 to 2 years', ugY:[3,4], pgY:[1.5,2], main:[2,7], some:[]},
+  nz: {ug:'Usually 3 years, 4 for some professional degrees', pg:'Usually 1 to 2 years', intakes:'February and July', ugShort:'3 years', pgShort:'1 to 2 years', ugY:[3,4], pgY:[1,2], main:[2,7], some:[]},
+  ca: {ug:'Usually 4 years', pg:'Usually 1 to 2 years', intakes:'September and January, with some in May', ugShort:'4 years', pgShort:'1 to 2 years', ugY:[4,4], pgY:[1,2], main:[1,9], some:[5]},
+  europe: {ug:'Often 3 years, depending on the country', pg:'Usually 1 to 2 years', intakes:'Mostly September or October, some in February', ugShort:'3 years', pgShort:'1 to 2 years', ugY:[3,4], pgY:[1,2], main:[9,10], some:[2]}
 };
-const europeInfo = {name:'Europe', currency:'EUR in many countries, local currencies in others', cities:'Many student cities across the region', life:'Which language is the course taught and assessed in, and what does it cost in total?', official:'https://education.ec.europa.eu/study-in-europe', officialLabel:'European Commission study guides'};
+const europeInfo = {name:'Europe', short:'Europe', desc:'Which language will you study in?', currency:'EUR in many countries, local currencies in others', cities:'Many student cities across the region', life:'Which language is the course taught and assessed in, and what does it cost in total?', official:'https://education.ec.europa.eu/study-in-europe', officialLabel:'European Commission study guides'};
 (function compareDestinations() {
-  const pick = $('cmp-pick'), out = $('cmp'), stage = $('cmp-stage');
+  const stops = $('cmp-stops'), run = $('cmp-run'), out = $('cmp');
   const all = [...keys, 'europe'];
+  const sideName = ['left', 'right'];
+  const monthShort = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const monthName = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const levelName = {ug:'Bachelor’s degree', pg:'Master’s degree'};
   let chosen = ['uk', 'au'];
-  pick.innerHTML = all.map(k => `<button class="pill cmp-chip" type="button" data-cmp="${k}" aria-pressed="false"><span class="cmp-dot" aria-hidden="true"></span>${k === 'europe' ? 'Europe' : D[k].name}</button>`).join('') + '<span class="cmp-hint" aria-hidden="true">Choose two</span>';
+  let older = 0;      // the side whose destination was picked first
+  let level = 'ug';   // course level the student is comparing for
+  let start = 0;      // month the student would like to start (1-12), 0 = not chosen
   function info(k) { return k === 'europe' ? europeInfo : D[k]; }
-  // The stage reuses the hero landscapes: same files, so they usually come from cache.
-  const sizes = '(max-width:760px) 100vw, 50vw';
-  const heroImage = k => document.querySelector(`.destination-scene[data-destination="${k}"] .scene-landscape img`);
-  stage.innerHTML = [0, 1].map(slot => `<div class="cmp-half" data-slot="${slot}"><div class="bleed-media"><div class="bleed-layer" data-depth="${slot ? 1.3 : 0.9}"></div></div><span class="cmp-tag"><span class="cmp-dot"></span><b></b></span></div>`).join('');
-  function scene(k) {
-    const hero = heroImage(k);
-    const night = k === 'europe' ? `<source data-dark media="${darkMedia()}" srcset="${$('europe-night').getAttribute('srcset')}" sizes="${sizes}">` : '';
-    return `<picture class="bleed-pic" data-k="${k}">${night}<img src="${hero.getAttribute('src')}" srcset="${hero.getAttribute('srcset')}" sizes="${sizes}" width="2048" height="1143" alt="" loading="lazy" decoding="async"></picture>`;
+  stops.innerHTML = all.map(k => `<button class="route-stop" type="button" data-cmp="${k}" aria-pressed="false"><span class="route-node" aria-hidden="true"></span><span class="route-name">${info(k).name}</span><span class="route-side"></span></button>`).join('');
+  stops.parentElement.style.setProperty('--n', all.length);
+
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  // The next typical intake on or after the chosen month, and any earlier start some courses offer.
+  function nextStart(k) {
+    const f = destFacts[k], wait = m => (m - start + 12) % 12;
+    const soonest = list => list.map(m => [wait(m), m]).sort((x, y) => x[0] - y[0])[0];
+    const main = soonest(f.main), some = f.some.length ? soonest(f.some) : null;
+    let text = main[0] === 0 ? `${monthName[start - 1]} is a main intake.` : `Next main intake: ${monthName[main[1] - 1]}, ${plural(main[0], 'month')} later.`;
+    if (some && some[0] < main[0]) text += ` Some courses start in ${monthName[some[1] - 1]}${some[0] ? `, ${plural(some[0], 'month')} later` : ''}.`;
+    return {text, month: main[1]};
   }
-  function setHalf(slot, k) {
-    const half = stage.querySelector(`.cmp-half[data-slot="${slot}"]`), layer = half.querySelector('.bleed-layer');
-    half.querySelector('b').textContent = info(k).name;
-    if (layer.dataset.k === k) return;
-    const first = !layer.dataset.k;
-    layer.dataset.k = k;
-    let pic = layer.querySelector(`[data-k="${k}"]`);
-    if (!pic) { layer.insertAdjacentHTML('beforeend', scene(k)); pic = layer.lastElementChild; }
-    const img = pic.querySelector('img');
-    const swap = () => { if (layer.dataset.k === k) for (const other of layer.children) other.classList.toggle('is-on', other === pic); };
-    // Cross-fade only once the new landscape is decoded, so the stage never flashes empty.
-    if (first || img.complete || motionIsReduced()) swap(); else img.decode().then(swap, swap);
-  }
-  out.addEventListener('pointerover', e => { const c = e.target.closest('.cmp-card'); if (c) stage.dataset.hot = c.dataset.slot; });
-  out.addEventListener('pointerleave', () => { delete stage.dataset.hot; });
-  out.addEventListener('focusin', e => { const c = e.target.closest('.cmp-card'); if (c) stage.dataset.hot = c.dataset.slot; });
-  out.addEventListener('focusout', e => { if (!out.contains(e.relatedTarget)) delete stage.dataset.hot; });
-  function card(k, slot) {
-    const d = info(k), f = destFacts[k];
-    const href = k === 'europe' ? '#europe' : `#country/${k}`;
-    return `<article class="cmp-card" data-slot="${slot}" aria-label="${d.name}">
-      <div class="cmp-head"><span class="cmp-dot" aria-hidden="true"></span><h3>${d.name}</h3></div>
-      <dl class="cmp-facts">
-        <div><dt>Bachelor’s degree</dt><dd>${f.ug}</dd></div>
-        <div><dt>Master’s degree</dt><dd>${f.pg}</dd></div>
-        <div><dt>Main intakes</dt><dd>${f.intakes}</dd></div>
-        <div><dt>Currency</dt><dd>${d.currency}</dd></div>
-        <div><dt>Student cities</dt><dd>${d.cities}</dd></div>
-        <div class="cmp-ask"><dt>Ask before you apply</dt><dd>${d.life}</dd></div>
-      </dl>
-      <div class="cmp-actions">
-        <a class="button button-sm" href="${href}">Explore ${k === 'uk' ? 'the UK' : d.name}</a>
-        <a class="text-link" href="${d.official}" target="_blank" rel="noopener noreferrer">${k === 'europe' ? 'Official study guides' : 'Official visa guidance'} <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>`;
-  }
-  function render(changedSlot) {
-    for (const b of pick.querySelectorAll('[data-cmp]')) {
-      const slot = chosen.indexOf(b.dataset.cmp);
-      b.setAttribute('aria-pressed', String(slot >= 0));
-      b.dataset.slot = slot >= 0 ? slot : '';
+  function years([usual, longest]) {
+    let bars = '';
+    for (let y = 0; y < longest; y++) {
+      const w = Math.min(1, longest - y), fill = Math.max(0, Math.min(usual - y, w)) / w;
+      bars += `<i style="--w:${w};--f:${fill}"></i>`;
     }
-    out.innerHTML = chosen.map((k, i) => card(k, i)).join('<span class="cmp-vs" aria-hidden="true">vs</span>');
-    chosen.forEach((k, i) => setHalf(i, k));
-    if (changedSlot !== undefined && !motionIsReduced()) out.querySelectorAll('.cmp-card')[changedSlot]?.classList.add('swap');
-    $('cmp-status').textContent = `Comparing ${info(chosen[0]).name} and ${info(chosen[1]).name}.`;
+    return `<span class="cmp-years" aria-hidden="true">${bars}</span>`;
   }
-  pick.addEventListener('click', e => {
+  function cell(slot, body, extra = '') { return `<div class="cmp-cell${extra}" role="cell" data-slot="${slot}">${body}</div>`; }
+  function row(id, label, cells, after = '', sub = '') {
+    return `<div class="cmp-row" role="row" data-row="${id}"><div class="cmp-label" role="rowheader"><span class="cmp-node" aria-hidden="true"></span><span>${label}${sub ? `<small>${sub}</small>` : ''}</span></div>${cells}${after}</div>`;
+  }
+  function planner() {
+    const [a, b] = chosen;
+    const dots = (k, slot) => monthShort.map((m, i) => {
+      const f = destFacts[k], kind = f.main.includes(i + 1) ? 'is-main' : f.some.includes(i + 1) ? 'is-some' : '';
+      if (!kind) return '';
+      const next = start && nextStart(k).month === i + 1 ? ' is-next' : '';
+      return `<i class="plan-dot ${kind}${next}" data-slot="${slot}" style="grid-column:${i + 1}"></i>`;
+    }).join('');
+    const legend = (k, slot) => `<span data-slot="${slot}"><span class="cmp-dot" aria-hidden="true"></span>${info(k).short}</span>`;
+    return `<div class="cmp-row cmp-plan-row" role="row" data-row="plan"><div class="sr-only" role="rowheader">Plan your start</div><div class="cmp-plan" role="cell" aria-colspan="2">
+      <div class="plan-head"><p id="plan-label">When would you like to start?</p><p class="plan-legend" aria-hidden="true">${legend(a, 0)}${legend(b, 1)}</p></div>
+      <div class="plan-grid${start ? ' has-pick' : ''}" style="--col:${start || 1}">
+        <span class="plan-band" aria-hidden="true"></span>
+        <span class="plan-lane" aria-hidden="true">${dots(a, 0)}</span>
+        <span class="plan-months" role="group" aria-labelledby="plan-label">${monthShort.map((m, i) => `<button class="plan-month" type="button" data-month="${i + 1}" aria-pressed="${start === i + 1}" aria-label="${monthName[i]}" style="grid-column:${i + 1}">${m}</button>`).join('')}</span>
+        <span class="plan-lane" aria-hidden="true">${dots(b, 1)}</span>
+      </div>
+      <p class="plan-hint">${start ? `Starting in ${monthName[start - 1]}. Pick another month to compare again.` : 'Pick a month to see the next typical intake in each destination.'}</p>
+    </div></div>`;
+  }
+  function board() {
+    const [a, b] = chosen, A = info(a), B = info(b);
+    const pair = fn => cell(0, fn(a, info(a), destFacts[a], b)) + cell(1, fn(b, info(b), destFacts[b], a));
+    const head = (k, d, slot) => `<div class="cmp-side" role="columnheader" data-slot="${slot}"><h3><span class="cmp-dot" aria-hidden="true"></span>${d.name}</h3><p>${d.desc}</p><span class="sr-only">(${sideName[slot]} column)</span></div>`;
+    const usual = k => destFacts[k][level + 'Y'][0];
+    const length = (k, d, f, other) => `<p class="cmp-big">${f[level + 'Short']}${usual(k) < usual(other) ? ' <span class="cmp-flag">Usually shorter</span>' : ''}</p>${years(f[level + 'Y'])}${f[level] === `Usually ${f[level + 'Short']}` ? '' : `<p class="cmp-detail">${f[level]}</p>`}`;
+    const chips = (k, f) => monthShort.map((m, i) => f.main.includes(i + 1) ? `<span class="cmp-month is-main">${m}</span>` : f.some.includes(i + 1) ? `<span class="cmp-month is-some">${m}<span class="sr-only"> (some courses)</span></span>` : '').join('');
+    const starts = (k, d, f) => `<p class="cmp-months">${chips(k, f)}</p><p class="cmp-detail">${f.intakes}</p>${start ? `<p class="cmp-result">${nextStart(k).text}</p>` : ''}`;
+    const city = s => s.split(' · ').map(c => `<span class="cmp-city">${c}</span>`).join('');
+    const go = (k, d) => `<a class="button button-sm" href="${k === 'europe' ? '#europe' : `#country/${k}`}">Explore ${k === 'uk' ? 'the UK' : d.name}</a><a class="text-link" href="${d.official}" target="_blank" rel="noopener noreferrer">${k === 'europe' ? 'Official study guides' : 'Official visa guidance'}&nbsp;<span aria-hidden="true">↗</span></a>`;
+    return `<div class="cmp-row cmp-top" role="row"><div class="cmp-label" role="columnheader"><span class="cmp-node" aria-hidden="true"></span><span>Your comparison</span></div>${head(a, A, 0)}${head(b, B, 1)}</div>`
+      + row('length', 'Course length', pair(length), '', levelName[level])
+      + row('starts', 'Start dates', pair(starts), '', 'Main intakes')
+      + planner()
+      + row('currency', 'Currency', pair((k, d) => `<p class="cmp-big">${d.currency}</p>`), '', 'What you’ll pay in')
+      + row('cities', 'Student cities', pair((k, d) => `<p class="cmp-cities">${city(d.cities)}</p>`))
+      + row('ask', 'Ask before you apply', pair((k, d) => `<p class="cmp-ask">${d.life}</p>`))
+      + row('next', 'Next step', cell(0, go(a, A), ' cmp-go') + cell(1, go(b, B), ' cmp-go'));
+  }
+  function render(changed = [], focusMonth) {
+    for (const s of stops.querySelectorAll('[data-cmp]')) {
+      const slot = chosen.indexOf(s.dataset.cmp);
+      s.setAttribute('aria-pressed', String(slot >= 0));
+      s.dataset.slot = slot >= 0 ? slot : '';
+      s.querySelector('.route-side').textContent = slot >= 0 ? (slot ? 'Right' : 'Left') : '';
+    }
+    for (const b of document.querySelectorAll('[data-level]')) b.setAttribute('aria-pressed', String(b.dataset.level === level));
+    // The lit stretch of route runs between the two chosen stops.
+    const ia = all.indexOf(chosen[0]), ib = all.indexOf(chosen[1]), lo = Math.min(ia, ib), hi = Math.max(ia, ib);
+    run.style.transform = `translateX(${lo / (all.length - 1) * 100}%) scaleX(${(hi - lo) / (all.length - 1)})`;
+    run.classList.toggle('is-reversed', ia > ib);
+    out.setAttribute('aria-label', `${info(chosen[0]).name} compared with ${info(chosen[1]).name}`);
+    out.innerHTML = board();
+    if (!motionIsReduced()) for (const sel of changed) out.querySelectorAll(sel).forEach(el => el.classList.add('swap'));
+    // Re-rendering replaces the month buttons, so keep keyboard focus on the month just chosen.
+    if (focusMonth) out.querySelector(`[data-month="${focusMonth}"]`)?.focus();
+  }
+  function announce(text) { $('cmp-status').textContent = text; }
+  const pairText = () => `${info(chosen[0]).name} on the left and ${info(chosen[1]).name} on the right`;
+  stops.addEventListener('click', e => {
     const b = e.target.closest('[data-cmp]');
+    if (!b || chosen.includes(b.dataset.cmp)) return; // already compared: keep both columns on screen
+    // The new choice replaces the one picked first, on its side; the other column stays put.
+    const slot = older;
+    chosen[slot] = b.dataset.cmp;
+    older = 1 - slot;
+    render([`.cmp-cell[data-slot="${slot}"]`, `.cmp-side[data-slot="${slot}"]`, `.plan-dot[data-slot="${slot}"]`]);
+    announce(`Comparing ${pairText()}.`);
+  });
+  $('cmp-swap').addEventListener('click', () => {
+    chosen = [chosen[1], chosen[0]];
+    older = 1 - older;
+    render(['.cmp-cell', '.cmp-side', '.plan-dot']);
+    announce(`Swapped. Comparing ${pairText()}.`);
+  });
+  document.querySelector('.cmp-level').addEventListener('click', e => {
+    const b = e.target.closest('[data-level]');
+    if (!b || b.dataset.level === level) return;
+    level = b.dataset.level;
+    render(['[data-row="length"] .cmp-cell']);
+    announce(`Showing course length for a ${levelName[level].toLowerCase()}.`);
+  });
+  out.addEventListener('click', e => {
+    const b = e.target.closest('[data-month]');
     if (!b) return;
-    const k = b.dataset.cmp;
-    const at = chosen.indexOf(k);
-    if (at >= 0) return; // already compared: keep two cards on screen
-    // Replace the card that has been on screen longest.
-    chosen = [chosen[1], k];
-    render(1);
+    const m = Number(b.dataset.month);
+    start = start === m ? 0 : m;
+    render(start ? ['.cmp-result', '.plan-dot.is-next'] : [], m);
+    announce(start ? `Starting in ${monthName[start - 1]}. ${chosen.map(k => `${info(k).name}: ${nextStart(k).text}`).join(' ')}` : 'Start month cleared.');
   });
   render();
+  announce(`Comparing ${pairText()}.`);
 })();
 
 /* ---------- For parents ---------- */
@@ -826,7 +883,7 @@ document.addEventListener('pointermove', e => {
   const root = document.documentElement;
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const scrollTimeline = window.CSS?.supports?.('animation-timeline: view()');
-  const sections = [...document.querySelectorAll('#homepage .has-bleed, #compare')];
+  const sections = [...document.querySelectorAll('#homepage .has-bleed')];
   const depthLayers = new Map(sections.map(sec => [sec, [...sec.querySelectorAll('[data-depth]')].map(el => [el, +el.dataset.depth || 1])]));
   const visible = new Set();
   let enabled = false;
@@ -846,7 +903,7 @@ document.addEventListener('pointermove', e => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         early.unobserve(e.target);
-        e.target.querySelectorAll('.bleed img, .cmp-stage img').forEach(img => { img.loading = 'eager'; img.decode?.().catch(() => {}); });
+        e.target.querySelectorAll('.bleed img').forEach(img => { img.loading = 'eager'; img.decode?.().catch(() => {}); });
       }
     }, {rootMargin:'90% 0px'});
     sections.forEach(sec => early.observe(sec));
@@ -871,7 +928,7 @@ document.addEventListener('pointermove', e => {
   }, {passive:true});
 
   /* Card tilt and magnetic buttons, by delegation so re-rendered cards and buttons join in. */
-  const tiltable = '.promise, .cmp-card, .bento-tools .tool';
+  const tiltable = '.promise, .bento-tools .tool';
   const magnetic = '#homepage .section .button:not([type=submit])';
   let tiltCard = null, magnet = null;
   function clearTilt() {
@@ -1114,8 +1171,8 @@ const reveal = 'IntersectionObserver' in window ? new IntersectionObserver(entri
 function markReveals() {
   const groups = [
     ['.section-head', null], ['.why-copy', null], ['.promise', null], ['.seg', null], ['.path-panel', 'scale'],
-    ['.how', null], ['.how-foot', null], ['.cmp-pick', null], ['.cmp', 'scale'], ['.bento-feature', 'scale'], ['.tools-side', null],
-    ['.bleed', 'fade'], ['.cmp-stage', 'fade'], ['.parents-chip', null], ['.parents-copy', null], ['.faq-intro', null], ['.book', 'scale'],
+    ['.how', null], ['.how-foot', null], ['.cmp-tools', null], ['.cmp-board', 'scale'], ['.bento-feature', 'scale'], ['.tools-side', null],
+    ['.bleed', 'fade'], ['.parents-chip', null], ['.parents-copy', null], ['.faq-intro', null], ['.book', 'scale'],
     ['.facts > div', null], ['.visa-guide', null], ['.country-cta', 'scale']
   ];
   for (const [sel, kind] of groups) document.querySelectorAll(sel).forEach((el, i) => {

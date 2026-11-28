@@ -1,6 +1,6 @@
 # edventure artwork
 
-The current images are described in the **v1.4 image pack** section below. The earlier sections are history and name files that no longer exist.
+The current images are described in the **v1.5 hero** and **v1.4 image pack** sections below. The earlier sections are history and name files that no longer exist.
 
 Campus and student imagery is illustrative.
 
@@ -69,21 +69,35 @@ Content images were colour graded to match the two photography styles in the edv
 - Crimson × Midnight (`cm-*.webp`): evening and focused-study scenes. Midnight Slate shadows, cooled mid-tones, directional light from the upper left and a soft vignette, with crimson details kept at full colour. Used in the application journey and evening campus moments.
 - Hero landscapes also have 1600 px versions (`scene-*-1600w.webp`) for faster decoding.
 
-## v1.4 image pack
+## v1.5 hero
+
+The hero is back to its v1.3 images, and they are fixed: do not change them again (owner decision).
+
+| Set | Web files |
+|---|---|
+| Hero landscapes | `scene-<x>-1600w.webp` (1600 × 893) and `scene-<x>-2048w.webp` (2048 × 1143), for uk, au, nz, ca, europe and europe-night |
+| Hero cut-outs (transparent) | `students-<x>.webp` (1296 × 864) and `students-<x>-2048w.webp` (2048 × 1365) |
+
+- These are the v0.9.21 and v0.9.22 supplied hero photographs, sized for the web in v1.2 (the 2,048 px cap is a hero performance rule).
+- The v1.4 hero and cut-out files (`-1200w`, `-1672w`, `-1536w`) were removed. Their PNG originals are kept only as a record, outside the repository.
+- The Europe guide and the Europe card in the destinations menu show the hero's Europe landscape.
+- Compare destinations no longer shows any photos.
+
+## v1.4 image pack (backgrounds and gallery current; hero superseded in v1.5)
 
 All photography now comes from one image pack made with `docs/image-prompts.md`. `tools/import-images.py` converts it to WebP; the PNG originals are kept with the project files, not in the repository.
 
 | Set | Pack size | Web files |
 |---|---|---|
 | Section backgrounds (`assets/bg/`) | 1536 × 1024 (parents 1448 × 1086, book 1672 × 941) | `<slot>.webp` at pack size, `<slot>-960w.webp` |
-| Hero landscapes | 1672 × 941 | `scene-<x>-1672w.webp`, `scene-<x>-1200w.webp` |
-| Hero cut-outs (transparent) | 1536 × 1024 | `students-<x>-1536w.webp`, `students-<x>.webp` (1296 w) |
+| Hero landscapes (removed in v1.5) | 1672 × 941 | `scene-<x>-1672w.webp`, `scene-<x>-1200w.webp` |
+| Hero cut-outs (removed in v1.5) | 1536 × 1024 | `students-<x>-1536w.webp`, `students-<x>.webp` (1296 w) |
 | Destination gallery (Lime Fusion) | 1672 × 941 | `lf-<x>-<n>-1672w.webp`, `lf-<x>-<n>.webp` (828 w) |
 
 - Light-theme backgrounds and the gallery are Lime Fusion; dark-theme backgrounds and `book` are Crimson × Midnight.
 - Nothing is enlarged. The pack is smaller than the sizes the prompt pack asks for (2400 px backgrounds, 2048 px hero), so pictures are a little softer on large high-density screens. Replacing a slot with a larger image only needs a re-run of the import script and new srcset widths in `index.html`.
 - Cut-out edges: alpha values of 245 or more were set to fully opaque so the figures are solid over the landscape.
-- The compare section still reuses the hero landscapes.
+- In v1.4 the compare section reused the hero landscapes; since v1.5 it uses no photos.
 - Superseded: the v1.1 graded photos (`cm-*`, `art-*`, `<country>-<n>`), the 2752 px hero masters and the v1.3 stand-in backgrounds below.
 
 ## v1.3 section backgrounds
