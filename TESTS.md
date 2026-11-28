@@ -1,3 +1,12 @@
+# edventure v1.4.1 verification
+
+Checked in headless Chrome at 1440 × 900 and 390 × 844.
+
+- Every hero scene shows the original landscape and student pair on desktop and phone, with the original phone framing. The hero markup and image files match v1.3 exactly, and every referenced image file exists.
+- Hero in all three modes: compositor rail travel, script fallback and reduced motion all pass.
+- The compare section shows the original landscapes. All 16 section effect checks and the interaction checks pass with no console errors. `node test-logic.js` passes all 11 logic tests.
+- `tools/import-images.py` skips the hero and cut-out folders without `--hero` (checked on a scratch copy).
+
 # edventure v1.4 verification
 
 Checked in headless Chrome at 1440 × 900 and 390 × 844, light and dark themes, after importing the image pack.

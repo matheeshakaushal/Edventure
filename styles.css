@@ -1,5 +1,5 @@
 /* =========================================================
-   edventure website · v1.4
+   edventure website · v1.4.1
    Brand: edventure Brand Guidelines 2.0
    Crimson #E7474B · Lime #B8D856 · Slate #252B31
    Sora (headings) · DM Sans (body)
@@ -883,10 +883,10 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .destination-enhanced .destination-scene .scene-students{width:min(108.1vw,713px,100%);bottom:12%}
   .destination-enhanced .scene-landscape{--land-pad:72px;inset:calc(-1 * var(--land-pad)) -16px}
   .scene-landscape img{object-position:var(--scene-mobile,56%) center}
-  .destination-scene[data-destination=uk]{--scene-mobile:83%}
-  .destination-scene[data-destination=au]{--scene-mobile:78%}
-  .destination-scene[data-destination=nz]{--scene-mobile:66%}
-  .destination-scene[data-destination=ca]{--scene-mobile:80%}
+  .destination-scene[data-destination=uk]{--scene-mobile:65%}
+  .destination-scene[data-destination=au]{--scene-mobile:43%}
+  .destination-scene[data-destination=nz]{--scene-mobile:57%}
+  .destination-scene[data-destination=ca]{--scene-mobile:53%}
   .destination-scene[data-destination=europe]{--scene-mobile:58%}
   .scene-copy{padding-bottom:56px}
   .scene-copy .button{min-height:46px;padding-inline:18px;font-size:.9rem}

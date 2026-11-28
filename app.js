@@ -1,4 +1,4 @@
-/* edventure website · v1.4
+/* edventure website · v1.4.1
    Destination data, planning tools, navigation and section interactions. */
 
 const D = {
@@ -153,7 +153,7 @@ function route() {
     if (isCountry) renderCountry(country);
     else if (!content.querySelector('#europe-plan')) {
       const guide = $('europe-guide').content.cloneNode(true);
-      guide.querySelector('img').src = $('scene-panel-europe').querySelector('.scene-landscape img').currentSrc || 'assets/scene-europe-1672w.webp';
+      guide.querySelector('img').src = $('scene-panel-europe').querySelector('.scene-landscape img').currentSrc || 'assets/scene-europe-2048w.webp';
       content.replaceChildren(guide);
     }
     document.title = isCountry ? `Study in ${D[country].name} | edventure` : 'Study across Europe | edventure';
@@ -438,7 +438,7 @@ $('faq-list').addEventListener('click', e => {
 /* ---------- Destination menus ---------- */
 const destRows = [
   ...keys.map(k => ({key:k, href:`#country/${k}`, name:D[k].name, q:D[k].desc, img:photoSource(k, 1)})),
-  {key:'europe', href:'#europe', name:'Europe', q:'Which language will you study in?', img:'assets/scene-europe-1200w.webp'}
+  {key:'europe', href:'#europe', name:'Europe', q:'Which language will you study in?', img:'assets/scene-europe-1600w.webp'}
 ];
 $('mega-grid').innerHTML = destRows.map(r => `<a class="mega-card" href="${r.href}"><span class="thumb"><img src="${r.img}" alt="" loading="lazy" width="828" height="466"></span><b>${r.name}</b><small>${r.q}</small></a>`).join('');
 $('sheet-dests').innerHTML = destRows.map(r => `<a class="sheet-dest" href="${r.href}"><img src="${r.img}" alt="" loading="lazy" width="828" height="466">${r.name}</a>`).join('');
@@ -560,7 +560,7 @@ const europeInfo = {name:'Europe', currency:'EUR in many countries, local curren
   function scene(k) {
     const hero = heroImage(k);
     const night = k === 'europe' ? `<source data-dark media="${darkMedia()}" srcset="${$('europe-night').getAttribute('srcset')}" sizes="${sizes}">` : '';
-    return `<picture class="bleed-pic" data-k="${k}">${night}<img src="${hero.getAttribute('src')}" srcset="${hero.getAttribute('srcset')}" sizes="${sizes}" width="1672" height="941" alt="" loading="lazy" decoding="async"></picture>`;
+    return `<picture class="bleed-pic" data-k="${k}">${night}<img src="${hero.getAttribute('src')}" srcset="${hero.getAttribute('srcset')}" sizes="${sizes}" width="2048" height="1143" alt="" loading="lazy" decoding="async"></picture>`;
   }
   function setHalf(slot, k) {
     const half = stage.querySelector(`.cmp-half[data-slot="${slot}"]`), layer = half.querySelector('.bleed-layer');

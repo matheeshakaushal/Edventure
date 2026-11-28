@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.4** (November 2026).
+Current version: **1.4.1** (November 2026).
 
 ## What this is
 
@@ -41,6 +41,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
    - The owner supplied an image pack, "1. Eduventor images.zip", with all 34 slots.
    - The pack was imported with `tools/import-images.py`, and every stand-in was replaced.
    - The PNG originals are not in the repository. Keep that zip safe.
+9. **v1.4.1: the hero keeps the owner's original images.** The owner said the pack's hero images changed their hero and that was not wanted. The original landscapes and student cut-outs are back. **Do not replace the hero's images (`assets/scene-*`, `assets/students-*`) unless the owner asks.** The import script skips them unless run with `--hero`.
 
 ## How the site is built
 
@@ -55,7 +56,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
   - `#faq`
   - `#book` Book a consultation
   - footer
-- **Hero:** five scenes (uk, au, nz, ca, europe; Europe has a night landscape in dark theme). Each scene has three layers: landscape, title and student cut-out. One shared `.stage-shade` sits above them. A minimal rail on the side is the scene indicator. `parallax.js` runs it in compositor, script-fallback or static mode.
+- **Hero:** five scenes (uk, au, nz, ca, europe; Europe has a night landscape in dark theme), using the owner's original images. Each scene has three layers: landscape, title and student cut-out. One shared `.stage-shade` sits above them. A minimal rail on the side is the scene indicator. `parallax.js` runs it in compositor, script-fallback or static mode.
 - **Routes** (hash): `#country/<uk|au|nz|ca>` destination pages with a photo gallery, `#europe` the Europe guide.
 - **Planning tools** (dialogs, `toolInfo` in `app.js`): study path finder, fund estimator (rupees, uses only what the visitor enters), destination compare, intake planner, document checklist (saved on the device only) and readiness check.
 - **Section backgrounds:** `.bleed` components with static fades. They have scroll parallax and pointer depth, card tilt and magnetic buttons, all in the `sectionMotion` part of `app.js`. All of it is off with reduced motion or touch.
@@ -64,13 +65,11 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 
 ## Images
 
-The full pack layout, file names and sizes are in `docs/image-prompts.md` §13 and `ARTWORK.md` (v1.4 section). Notes from the v1.4 review:
+The full pack layout, file names and sizes are in `docs/image-prompts.md` §13 and `ARTWORK.md` (v1.4 and v1.4.1 sections). The pack supplies the section backgrounds and the gallery. The hero uses the owner's original images. Notes from the v1.4 review:
 
-- **Resolution:** the pack is smaller than the prompt targets. Backgrounds are 1536 px wide (target 2400) and the hero is 1672 px (allowed up to 2048). Nothing is enlarged, so photos are a little soft on large high-density screens. A larger re-export of any slot only needs `tools/import-images.py` run again and new srcset widths.
+- **Resolution:** the pack is smaller than the prompt targets. Backgrounds are 1536 px wide (target 2400) and gallery photos 1672 px. Nothing is enlarged, so photos are a little soft on large high-density screens. A larger re-export of any slot only needs `tools/import-images.py` run again and new srcset widths.
 - **Gallery:** several photos lead with a similar-looking woman in a lime jumper. The three New Zealand photos are all laptop-at-a-table scenes.
 - **Parents background:** the wide three-person photo puts one person partly in the fade on desktop.
-- **Compare stage:** the UK landmark (Big Ben) sits near the seam between the two landscapes.
-- **Cut-outs:** alpha values of 245 or more were made fully opaque so the figures are solid.
 - **Format:** WebP. AVIF would be about a third smaller, but iPhones on iOS 15 or older cannot show it, so it would need a WebP fallback for every picture. This is a possible next step.
 - **Brand guide captions:** some images in the brand guide PDF carry caption labels. Do not copy those labels into the site or docs. See rule 3 above.
 - **Prompt pack:** it aims for natural photographic results. Follow the image tool's terms and keep its records with the project files.
@@ -97,3 +96,4 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §13 a
 - v1.2: customer-journey rebuild after the hero; hero smoothness fix (compositor scroll animations, three layers per scene).
 - v1.3: full-bleed photo backgrounds with fades, parallax and pointer effects, image prompt pack.
 - v1.4: the supplied image pack in every slot, responsive WebP sizes, and this context file.
+- v1.4.1: the hero's original images restored; the import script leaves the hero alone by default.

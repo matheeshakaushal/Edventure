@@ -9,7 +9,7 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 - Serve: `python3 -m http.server 8765`, then open http://localhost:8765
 - Logic tests: `node test-logic.js`
 - Standalone preview: `node build-preview.js out.html` (not committed)
-- Import an image pack: `python3 -I tools/import-images.py <pack folder>` (PNG files named by slot, see `docs/image-prompts.md` §13)
+- Import an image pack: `python3 -I tools/import-images.py <pack folder>` (PNG files named by slot, see `docs/image-prompts.md` §13). It skips the hero unless you add `--hero`.
 
 ## Brand rules (edventure Brand Guidelines 2.0)
 
@@ -36,6 +36,7 @@ The hero must stay smooth when scenes switch.
 - Animate only `transform` and `opacity`. Never put `backdrop-filter` or `filter` over moving hero layers.
 - Keep three layers per scene (landscape with its grade painted inside, title, students) and the single shared `.stage-shade`. Do not add per-scene full-screen layers.
 - Keep hero images at 2,048 px wide or less.
+- The hero uses the owner's original landscapes and student cut-outs (`assets/scene-*`, `assets/students-*`). Do not replace them unless the owner asks.
 - Change accessibility attributes only when the active scene changes, not every frame.
 - Anywhere on the page, avoid infinite animations of properties other than `transform` and `opacity`. They repaint every frame and slow the hero.
 - Section backgrounds follow the same rules: scroll parallax animates `transform` on `.bleed-media`, pointer depth writes `translate` on `[data-depth]`, and fades are static. Pointer effects run only for a mouse with motion allowed (`.pointer-fx`).

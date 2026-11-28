@@ -1,4 +1,4 @@
-# edventure website v1.4
+# edventure website v1.4.1
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -8,7 +8,7 @@ Open `index.html` in a desktop browser, or serve the folder as a static site (fo
 
 - `node test-logic.js` runs the planning-tool logic checks.
 - `node build-preview.js <output.html>` builds a single self-contained preview file with every image embedded. The output is ignored by git.
-- `python3 -I tools/import-images.py <pack folder>` turns an image pack (PNG files named by slot) into the WebP files the site uses, with smaller copies for phones (needs numpy and Pillow). The pack layout is in `docs/image-prompts.md` §13.
+- `python3 -I tools/import-images.py <pack folder>` turns an image pack (PNG files named by slot) into the WebP files the site uses, with smaller copies for phones (needs numpy and Pillow). It leaves the hero alone unless you add `--hero`. The pack layout is in `docs/image-prompts.md` §13.
 - `docs/image-prompts.md` holds the prompts for creating new photography for every image slot, with sizes, file names and a review checklist.
 
 ## Make the booking form live
@@ -35,9 +35,15 @@ The homepage follows the order families usually need when deciding: why trust us
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
 
+## v1.4.1 changes
+
+**The hero keeps its original images.** v1.4 had replaced the hero's landscapes and student cut-outs with the image pack's versions. They are back to the owner's originals, with the same files, sizes, phone framing and alt text as v1.3. The compare section and the Europe menu and guide reuse those landscapes, so they show the originals again too. The new section backgrounds and gallery photos stay.
+
+`tools/import-images.py` now skips the pack's `hero/` and `students/` folders unless it is run with `--hero`, so importing a pack cannot replace the hero by accident.
+
 ## v1.4 changes
 
-**New photography in every slot.** The supplied image pack replaces all stand-ins: 11 section backgrounds, 6 hero landscapes (including Europe at night), 5 hero cut-outs of students and 12 destination gallery photos. Each was checked against the brand guide and its slot brief before use.
+**New photography in every slot.** The supplied image pack replaces all stand-ins: 11 section backgrounds, 6 hero landscapes (including Europe at night), 5 hero cut-outs of students and 12 destination gallery photos. (v1.4.1 restored the original hero images.) Each was checked against the brand guide and its slot brief before use.
 
 - Every image is served at its own size or smaller, never enlarged. Phones get smaller copies (960 px backgrounds, 1200 px hero landscapes, 1296 px cut-outs, 828 px gallery cards), and large views and the photo dialog use the full 1672 px gallery files.
 - Images are WebP, which every current browser shows. AVIF copies would be about a third smaller and decode as fast in Chrome, but iPhones on iOS 15 or older cannot show AVIF, so each picture would need a WebP fallback as well. That is a possible next step.

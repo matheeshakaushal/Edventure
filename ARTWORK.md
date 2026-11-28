@@ -1,6 +1,6 @@
 # edventure artwork
 
-The current images are described in the **v1.4 image pack** section below. The earlier sections are history and name files that no longer exist.
+The current images are described in the **v1.4 image pack** section below, except the hero, which uses the owner's original images (see v1.4.1). The earlier sections are history and name files that no longer exist.
 
 Campus and student imagery is illustrative.
 
@@ -68,6 +68,10 @@ Content images were colour graded to match the two photography styles in the edv
 - Lime Fusion (`lf-*.webp`): daylight campus scenes with a soft Lime Fusion gradient map and a gentle lift. Used in the gallery, destination cards, destination pages and daytime campus moments.
 - Crimson × Midnight (`cm-*.webp`): evening and focused-study scenes. Midnight Slate shadows, cooled mid-tones, directional light from the upper left and a soft vignette, with crimson details kept at full colour. Used in the application journey and evening campus moments.
 - Hero landscapes also have 1600 px versions (`scene-*-1600w.webp`) for faster decoding.
+
+## v1.4.1 hero restored
+
+The hero uses the owner's original landscapes and student cut-outs again, exactly as in v1.3: `scene-<x>-1600w.webp` and `scene-<x>-2048w.webp` (the 2752 px `scene-<x>.webp` masters are kept for future crops only), and `students-<x>.webp` (1296 w), `students-<x>-2048w.webp` and `students-<x>-2592w.webp`. The image pack's hero and cut-out versions are not used. The compare section and the Europe menu and guide reuse the hero landscapes.
 
 ## v1.4 image pack
 

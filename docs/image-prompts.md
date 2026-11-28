@@ -317,6 +317,8 @@ white text can sit over it. Landscape 16:9.
 
 ## 8. Hero landscapes
 
+> The live hero uses the owner's original images. Use §8 and §9 only if the owner asks for new hero images.
+
 The hero keeps its current layout, so new landscapes must match the existing composition: a framing branch or foliage in the top-left corner, the landmark in the middle distance right of centre, water or open ground in the lower half where the student pair stands, and calm sky in the upper centre where the destination title sits. **No people** (the students are a separate layer).
 
 | File (master) | Ratio and size | Light |
@@ -469,7 +471,7 @@ Save the generated images as PNG in one pack folder, named by slot:
 <pack>/gallery/lf-<x>-<n>.png        e.g. lf-uk-1.png
 ```
 
-Then run `python3 -I tools/import-images.py <pack>`. It writes these WebP files into `assets/`, where `<w>` is the image's own width:
+Then run `python3 -I tools/import-images.py <pack>`. It skips `hero/` and `students/`, because the hero keeps the owner's original images; add `--hero` only when the owner asks for new hero images. It writes these WebP files into `assets/`, where `<w>` is the image's own width:
 
 | Set | Files written |
 |---|---|
