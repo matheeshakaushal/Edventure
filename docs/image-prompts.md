@@ -592,6 +592,45 @@ Send these as follow-up messages in the same chat (ChatGPT) or as edits on the i
 
 ---
 
+## 9b. Enhancing an approved image (no changes)
+
+Use this to make an existing photo crisper without changing it, for example the light-mode section backgrounds (v1.13). Attach the image, paste the prompt and replace `RATIO` (3:2 for Why edventure and the three Starting point photos, 16:9 for Student stories and Book a consultation, 4:3 for For parents).
+
+```text
+Enhance the attached photograph to the highest possible quality WITHOUT changing it.
+
+This is a restoration and detail-enhancement task, not a new image. Keep everything
+exactly as it is:
+- the same composition, framing, crop, camera angle and aspect ratio (RATIO)
+- the same people: identical faces, expressions, skin tone, hair, body shape, pose,
+  hands and clothing
+- the same objects, buildings, plants and their positions; nothing added, removed or moved
+- the same light direction, colours, white balance and mood (bright natural daylight)
+- the same depth of field: what is softly out of focus stays softly out of focus
+
+Improve only the image quality:
+- Output at the highest resolution available, at exactly the same aspect ratio.
+- Crisp, true detail at a 100% view: natural skin with fine pores and subtle tone
+  variation (no smoothing), individual hair strands and flyaways, defined eyelashes and
+  clear catchlights; visible fabric weave, knit stitches, seams and creases; paper grain,
+  wood grain, stone and brick texture, leaf veins and grass blades wherever in focus.
+- Remove compression artefacts, blur, smeared noise and colour banding; keep smooth,
+  clean gradients in the sky, walls and out-of-focus areas.
+- Natural photographic sharpness, like a high-end full-frame camera with a prime lens:
+  no over-sharpening, no halos, no crunchy edges.
+
+Do NOT: change or "improve" any face, make anyone look different, younger or more
+attractive, add makeup, change expressions or eye shapes, add or remove any person or
+object, add text, logos or watermarks, add a border, change the background, or add an
+HDR, plastic, waxy, airbrushed, painterly or CGI look.
+
+Return one photograph only.
+```
+
+- The ChatGPT app returns about 1.5 megapixels (about 1536 × 1024), close to the current files, so it mainly cleans and sharpens detail. For a real increase in resolution, use the same prompt in Gemini with 4K output, or a dedicated upscaler.
+- Compare the result with the original side by side at 100%: every face must be the same person, hands and clothes unchanged, nothing added or moved. If anything changed, generate again.
+- Keep the file name, so the result goes back into the right slot. The framing must stay the same, or the people-scale measurements change.
+
 ## 10. Review checklist
 
 Check every image at **100% and 200%** before you use it.

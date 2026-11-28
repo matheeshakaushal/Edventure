@@ -1,4 +1,4 @@
-# edventure website v1.12
+# edventure website v1.13
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -34,6 +34,10 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.13 changes
+
+**Sharper section photos.** The photos behind the sections are drawn wider than their box (cropped to cover it and slightly oversized for the parallax), but the page told browsers they were drawn at box width. On ordinary laptops and many phones the browser therefore loaded the 960 px phone copy and stretched it to about 1,700 px. Each photo's `sizes` now matches how wide it is really drawn, so every laptop and phone loads the full-size file (phones download about 1 MB more in all). The Student stories photos are back to the owner's files exactly as supplied (they had been re-compressed). `docs/image-prompts.md` §9b has a prompt for enhancing the photos without changing them.
 
 ## v1.12 changes
 

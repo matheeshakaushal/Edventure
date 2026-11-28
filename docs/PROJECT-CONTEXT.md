@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.12** (November 2026).
+Current version: **1.13** (November 2026).
 
 ## What this is
 
@@ -80,6 +80,9 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 16. **v1.12.**
    - **Hero portraits 12% larger.** The owner asked to increase the people portrait layer in the hero by 12%. The cut-outs are drawn 12% larger at every size (`--people-w`), lowered slightly so heads stay clear of the copy (14 px or more at every tested size). Image files unchanged.
    - **People scale follows the hero.** Because the hero is the standard, section and gallery photos may now show people up to 12% larger (never larger than the hero). Starting point light now fills 933 of 1,099 px and For parents light 803 of 851 px at 1440 × 900.
+17. **v1.13.**
+   - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
+   - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
 
 ## How the site is built
 
@@ -151,3 +154,4 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.10: labelled sample stories (first names only), a photo slot for each student's own cut-out photo, a one-row filter on phones, Student stories background photos, Starting point on the How it works route.
 - v1.11: smooth cosine fades on all section photos; full-height section photos where the people scale allows.
 - v1.12: hero student cut-outs 12% larger; the people-scale standard follows.
+- v1.13: section photos load at full size (fixed `sizes`); stories photos as supplied; enhancement prompt.

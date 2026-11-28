@@ -1,4 +1,8 @@
-# edventure v1.12 verification
+# edventure v1.13 verification
+
+- Files loaded, light mode, before and after: a 1440 px laptop at 1× loaded the 960 px copies for Why edventure, Starting point, Student stories and For parents (now the full-size files); a phone at 2× loaded the 960 px copies for all five photo sections (now full size); 2× laptops and 3× phones already loaded full size and still do. At 100% the Why edventure photo now shows individual hair strands, leaf edges and window frames.
+- `stories-light` and `stories-dark` are byte-for-byte the supplied files.
+
 
 - Hero cut-outs measured against v1.11 at 1440 × 900, 1280 × 800, 1024 × 768, 1920 × 1080, 768 × 1024, 390 × 844, 320 × 568 and 844 × 390: every one is 12% wider (1440: 973 → 1,090 px; phone: 390 → 437 px). The top of the tallest head stays below the scene copy by 14 px or more (1280 × 800: 14 px; 1440 × 900: 21 px; phones 58 to 195 px).
 - Section photos follow the larger standard: Starting point light 933 of 1,099 px tall (was 830), For parents light 803 of 851 px (was 714); phone photo bands about 12% taller with faces clear of the cards in both themes.
