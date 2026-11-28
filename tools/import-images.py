@@ -2,23 +2,21 @@
 
 The pack follows docs/image-prompts.md:
   <pack>/backgrounds/<slot>.png   section backgrounds  -> assets/bg/<slot>.webp and <slot>-960w.webp
-  <pack>/hero/scene-<x>.png       hero landscapes      -> assets/scene-<x>-<w>w.webp and scene-<x>-1200w.webp
-  <pack>/students/students-<x>.png  hero cut-outs (RGBA) -> assets/students-<x>.webp (1296 w) and students-<x>-<w>w.webp
   <pack>/gallery/lf-<x>-<n>.png   destination gallery  -> assets/lf-<x>-<n>.webp (828 w) and lf-<x>-<n>-<w>w.webp
 
-<w> is the pack image's own width, capped at 2048 px for the hero (a hero performance rule): nothing is enlarged.
-Smaller copies are made for phones and thumbnails. If <w> changes, update the srcset names in index.html.
-Cut-outs: alpha values of 245 or more are set to fully opaque, so figures are solid over the landscape.
+Hero images are fixed (owner decision, v1.5): the hero keeps its v1.3 landscapes and cut-outs.
+This script never writes scene-* or students-* files, and skips a pack's hero/ and students/ folders.
 
-Run: python3 tools/import-images.py <pack folder>
+Nothing is enlarged. Smaller copies are made for phones and thumbnails.
+If an image's width changes, update the srcset widths in index.html.
+
+Run: python3 -I tools/import-images.py <pack folder>   (needs Pillow)
 """
 from pathlib import Path
 import sys
 from PIL import Image
-import numpy as np
 
 A = Path(__file__).resolve().parent.parent / 'assets'
-HERO_MAX = 2048
 
 
 def save(im, path, width=None, quality=80):
@@ -36,19 +34,9 @@ def main(pack):
         im = Image.open(f).convert('RGB')
         save(im, A / 'bg' / f'{f.stem}.webp')
         save(im, A / 'bg' / f'{f.stem}-960w.webp', 960, 78)
-    for f in sorted((pack / 'hero').glob('scene-*.png')):
-        im = Image.open(f).convert('RGB')
-        w = min(im.width, HERO_MAX)
-        save(im, A / f'{f.stem}-{w}w.webp', w, 82)
-        save(im, A / f'{f.stem}-1200w.webp', 1200)
-    for f in sorted((pack / 'students').glob('students-*.png')):
-        im = Image.open(f).convert('RGBA')
-        a = np.asarray(im).copy()
-        a[..., 3] = np.where(a[..., 3] >= 245, 255, a[..., 3])
-        im = Image.fromarray(a, 'RGBA')
-        w = min(im.width, HERO_MAX)
-        save(im, A / f'{f.stem}-{w}w.webp', w, 85)
-        save(im, A / f'{f.stem}.webp', 1296, 85)
+    for fixed in ('hero', 'students'):
+        if any((pack / fixed).glob('*.png')):
+            print(f'Skipped {fixed}/: hero images are fixed and are never replaced (see docs/PROJECT-CONTEXT.md).')
     for f in sorted((pack / 'gallery').glob('lf-*.png')):
         im = Image.open(f).convert('RGB')
         save(im, A / f'{f.stem}-{im.width}w.webp')
