@@ -470,6 +470,83 @@ Check at 100%: no letters anywhere (the map, the tag, the notebook), the thread 
 
 ---
 
+## 6b. Destination pages (v1.16)
+
+Each destination page has an "At a glance" section with a full-height photo on the right, fading into the page, the same way Why edventure works on the home page. Until these arrive, each country uses its lead gallery photo and Europe its hero landscape.
+
+| Slot | Page | Style | Ratio | Head size | Subject zone | Calm zone |
+|---|---|---|---|---|---|---|
+| `dest-uk-light`, `dest-uk-dark` | United Kingdom | LF, CM | 3:2 | 15-17% | right third | left 45% |
+| `dest-au-light`, `dest-au-dark` | Australia | LF, CM | 3:2 | 15-17% | right third | left 45% |
+| `dest-nz-light`, `dest-nz-dark` | New Zealand | LF, CM | 3:2 | 15-17% | right third | left 45% |
+| `dest-ca-light`, `dest-ca-dark` | Canada | LF, CM | 3:2 | 15-17% | right third | left 45% |
+| `dest-europe-light`, `dest-europe-dark` | Europe | LF, CM | 3:2 | 15-17% | right third | left 45% |
+
+All ten in one go (Gemini Pro image model at 4K is best for sharpness; ChatGPT returns about 1,536 px, so upscale its results 2x before sending):
+
+```text
+Create 10 photographs for the destination pages of edventure, an honest study-abroad guide
+for students and families in Sri Lanka. Make them one at a time, in the order below. Before
+each image, write its file name. After each one, continue with the next until all 10 are
+done. Images 2, 4, 6, 8 and 10 are evening twins of the image just before them: the same
+place, the same people, the same viewpoint and framing, only the time and light change.
+
+FOR EVERY IMAGE
+- Landscape 3:2, the highest resolution available (4K if offered), photorealistic.
+- Layout: the people stand in the right third of the frame. The left 45% is calm and low in
+  detail (soft, out-of-focus path, lawn, wall or water) so text can sit on it. Keep the top
+  15% and the bottom 20% quiet too.
+- People size: a medium-wide shot, never a close-up. The tallest head (top of hair to chin)
+  is 15 to 17% of the image height, so people are seen from about the knees or waist up.
+- People: two or three university students walking or talking naturally, at least one of
+  them Sri Lankan, with international classmates. Natural, relaxed expressions, nobody
+  looking at the camera. Real clothing with one crimson (#E7474B) or lime (#B8D856)
+  accent, everything else cream, oat, denim and charcoal (#252B31).
+- Ultra-sharp: shot on a Sony Alpha 1 II full-frame camera, 35 mm G Master prime lens at
+  f/5.6, focus on the nearest face, so the people and the middle ground are critically
+  sharp and the background softens only gently. Real micro-detail at a 100% and 200% crop:
+  individual hair strands, eyelashes and catchlights, fabric weave and knit stitches,
+  stone grain, brick and mortar lines, leaf veins, grass blades, true glass reflections.
+- Skin: clean, even and healthy, like a lightly retouched editorial portrait, with fine
+  natural pore texture and true skin tones. Never plastic, waxy or airbrushed.
+- No readable text, signs, logos, crests, university names or flags anywhere. No
+  watermark, border or caption. Not a real, recognisable university.
+- Avoid: HDR look, oversaturation, over-sharpening, halos, CGI or 3D-render look, extra or
+  fused fingers, warped faces, identical faces, floating objects, tilted horizon, heavy
+  vignette.
+
+DAYTIME (images 1, 3, 5, 7, 9), Lime Fusion: late-morning daylight in open shade with a
+gentle green-gold bounce, fresh believable greens, clean warm whites (#FAFAF6), soft natural
+contrast, no clipped highlights. The calm left side is pale and airy, close to #FAFAF6.
+
+EVENING TWINS (images 2, 4, 6, 8, 10), Crimson x Midnight: the same scene at blue hour.
+One warm key light from lamps or lit windows, cool midnight-slate shadows (#151D23) that
+keep their detail, crimson the only saturated colour, fine low-light grain like ISO 800.
+The calm left side is a soft dark slate close to #14181C.
+
+THE SCENES
+1. dest-uk-light: a historic UK university quadrangle of honey-coloured stone with
+   Gothic windows and a clipped lawn, early autumn; two students walking and talking
+   along the stone path on the right.
+2. dest-uk-dark: image 1 at blue hour, lit leaded windows and an iron lamp.
+3. dest-au-light: a sunny Australian campus with sandstone and glass buildings,
+   eucalyptus and a blooming jacaranda; three students crossing a wide lawn on the right.
+4. dest-au-dark: image 3 at blue hour, warm light from the buildings.
+5. dest-nz-light: a New Zealand campus walkway with native ferns and timber-and-glass
+   buildings, green hills and a harbour soft in the distance; two students talking on
+   the right.
+6. dest-nz-dark: image 5 at blue hour, lights along the walkway.
+7. dest-ca-light: a Canadian campus in autumn, red-brick and glass buildings, red and
+   gold maples, leaves on the path; two students walking with coffee on the right.
+8. dest-ca-dark: image 7 at blue hour, warm lamps among the maples.
+9. dest-europe-light: a European university town beside a calm canal, cobbled
+   embankment, gabled brick and stone buildings, bicycles; two students walking on the
+   right.
+10. dest-europe-dark: image 9 at blue hour, lit windows reflected in the canal.
+```
+
+Check each at 100%: no letters or crests, faces natural, the left side calm. Send them named by slot. They are installed as supplied (`assets/bg/dest-<k>-light-2000w.jpg` or the size supplied) and listed in `destPhotos` in `app.js` with their measured head shares.
+
 ## 7. Scenes: destination gallery
 
 Lime Fusion, **16:9**, lens 35-50 mm at f/2-2.8, thigh-up groups with each head **about 16-18% of the frame height**. These photos appear on the destination pages, in the destinations menu and in the photo viewer.

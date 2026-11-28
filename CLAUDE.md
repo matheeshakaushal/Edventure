@@ -33,6 +33,10 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 - A story photo is the student's own head-and-shoulders cut-out (background removed), shown in the arch beside their words and at most 260 px tall, so a head stays well under the hero's people scale. Never a generated face.
 - Sample stories (`sampleStories` in `app.js`, owner decision v1.10) preview the section. Keep them labelled on the page (the note above the list, the "Sample story" tag on each story and "Sample" in each list entry). Names are common first names only, never a real person's full name; no real university is named, no outcome is claimed, and they show initials instead of photos. They show only while `stories` is empty and `SHOW_SAMPLE_STORIES` is true. Never remove the labels or present them as real; set `SHOW_SAMPLE_STORIES = false` before the site goes public.
 
+## Destination pages
+
+`renderDestination(k)` in `app.js` builds the UK, Australia, New Zealand, Canada and Europe pages (v1.16) from the home page's parts: the destination's hero landscape (static, with the hero grade; the hero image itself is unchanged), the route-line destination switcher, an "At a glance" photo section (the Why edventure layout, people scale via `--head`), the How it works route (four steps), a campus-life mosaic (the large tile at most 520 px tall so people stay at the hero's scale), official sources on route-node cards (showing the official domain) and a booking panel. Facts come from `destFacts` and `D`, labelled as typical patterns; no new claims. The "At a glance" photo uses `destPhotos[k]` when supplied (slots `dest-<k>-light/dark`, `docs/image-prompts.md` §6b), otherwise the lead gallery photo (Europe: its landscape). Text over the hero sits on the grade (deeper on phones) and the journey line on a dark pill, for contrast.
+
 ## Booking form
 
 The consultation form posts nowhere until `CONTACT` in `app.js` has an `endpoint`, `whatsapp` number or `email`. Until then it shows a summary and says nothing was sent. Keep that honesty if you change it.

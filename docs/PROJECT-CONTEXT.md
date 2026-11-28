@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.15** (November 2026).
+Current version: **1.16** (November 2026).
 
 ## What this is
 
@@ -83,6 +83,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+21. **v1.16.** The owner asked to redesign the internal pages inspired by the home page, and for a prompt to make ultra-sharp images for them in one go. Done: `renderDestination` builds all five destination pages from the home page's parts (see `CLAUDE.md`, Destination pages). Ten new image slots, `dest-<k>-light` and `dest-<k>-dark`, with one prompt for all ten (`docs/image-prompts.md` §6b); until they arrive the pages use the lead gallery photo (Europe: its landscape).
 20. **v1.15.** The owner sent 2,000 px enhanced versions (uploads 47–67). Installed as supplied: nine section photos and ten gallery photos (list in `ARTWORK.md`). Not installed: upload 65 (a repeat of 64); `parents-dark` (reframed closer with the family on the right, so the mother disappears in the fade under the text; the owner can regenerate it with the original framing, family on the left); five chat-only images (Starting point "after a degree" light twice, "already working" light, Student stories light, For parents light) that never arrived as files, so the owner needs to send them again as attachments. The UK gallery photo 2 is slightly reframed (wider); its head share is now .25. Fades lengthened at the owner's request (side 68%, top and bottom per section).
 19. **Enhancement, round 2 (after v1.14).** The owner found the photos still not sharp enough and asked for model-like clean skin texture, one prompt for all images, and one download of every image except the hero. Supplied: a zip of all 26 non-hero images (home light, home dark, destination gallery) and the batch prompt (`docs/image-prompts.md` §9b). Explained: ChatGPT returns about 1,536 px, but the section photos are drawn up to about 1,700 px wide (3,400 device pixels on 2× screens), so hero-level crispness needs files of about 3,000 px or more (Gemini 4K or an upscaler).
 18. **v1.14.** The owner supplied ChatGPT-enhanced versions of the seven light-mode photos. Six installed as supplied (same size and framing, 4% to 37% sharper, faces unchanged at 100%). `book-light` kept its previous file, which measured sharper than the enhanced one (the owner can ask to swap it).
@@ -160,3 +161,4 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.13: section photos load at full size (fixed `sizes`); stories photos as supplied; enhancement prompt.
 - v1.14: six enhanced light-mode photos installed.
 - v1.15: nineteen 2,000 px enhanced photos (section and gallery); longer fades.
+- v1.16: destination pages redesigned in the home page's style; prompt for ten destination photos.

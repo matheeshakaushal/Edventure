@@ -1,4 +1,4 @@
-# edventure website v1.15
+# edventure website v1.16
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -34,6 +34,20 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.16 changes
+
+**Destination pages redesigned.** The United Kingdom, Australia, New Zealand, Canada and Europe pages now use the home page's design:
+
+- a full-screen hero with the destination's own landscape from the home page, a "Sri Lanka to destination" route line, the title and two actions;
+- the route-line switcher from Compare destinations, with the current destination lit;
+- "At a glance": a full-height photo with soft fades and four cards (student cities, typical course length, main intakes, currency), as in Why edventure;
+- "Your route": four numbered steps on the How it works route (shortlist, cost, timeline, official steps), each with an equal "You leave with" box and a tool or the official source;
+- "Campus life": one large photo and two smaller ones that open the photo viewer;
+- official sources as route-node cards showing the government domain;
+- the planning tools and a booking panel with route lines.
+
+Europe has the same page (its hero and photo are the Europe landscape; no gallery yet). The image prompt for the ten destination photos (`dest-<k>-light` and `-dark`) is in `docs/image-prompts.md` §6b.
 
 ## v1.15 changes
 

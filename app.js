@@ -1,4 +1,4 @@
-/* edventure website · v1.15
+/* edventure website · v1.16
    Destination data, planning tools, navigation and section interactions. */
 
 const D = {
@@ -112,38 +112,149 @@ function photoSource(country, number, large) {
 function photoSrcset(country, number) {
   return `${photoSource(country, number)} 828w, ${photoSource(country, number, true)} ${photoLarge[`${country}-${number}`] ? 2000 : 1672}w`;
 }
-function photo(x, i, index = 0) {
+function photo(x, i, index = 0, sizes = '(max-width:680px) 100vw, (max-width:960px) 50vw, 34vw') {
   const id = `${x}-${i}`;
-  return `<figure style="--i:${index}"><button class="gallery-photo" type="button" data-photo="${id}" aria-label="Open image: ${esc(photoAlt[id])}"><img data-country="${x}" src="${photoSource(x,i)}" srcset="${photoSrcset(x,i)}" sizes="(max-width:680px) 100vw, (max-width:960px) 50vw, 34vw" width="828" height="466" loading="lazy" decoding="async" alt=""><span class="gallery-cap" aria-hidden="true"><b>${D[x].name}</b><span>${photoAlt[id]}</span></span><span class="gallery-zoom" aria-hidden="true">+</span></button></figure>`;
+  return `<figure style="--i:${index}"><button class="gallery-photo" type="button" data-photo="${id}" aria-label="Open image: ${esc(photoAlt[id])}"><img data-country="${x}" src="${photoSource(x,i)}" srcset="${photoSrcset(x,i)}" sizes="${sizes}" width="828" height="466" loading="lazy" decoding="async" alt=""><span class="gallery-cap" aria-hidden="true"><b>${D[x].name}</b><span>${photoAlt[id]}</span></span><span class="gallery-zoom" aria-hidden="true">+</span></button></figure>`;
 }
-/* ---------- Destination pages ---------- */
-function renderCountry(k) {
-  const d = D[k], lead = leadPhoto(k);
-  active = k;
-  $('countrycontent').innerHTML = `
-  <section class="subhero" data-country="${k}">
-    <img fetchpriority="high" width="1672" height="941" src="${photoSource(k,lead,true)}" srcset="${photoSrcset(k,lead)}" sizes="(max-width:1240px) 100vw, 1240px" style="--head:${photoHead[`${k}-${lead}`]}" alt="${esc(photoAlt[`${k}-${lead}`])}">
-    <div>
-      <p class="eyebrow">${d.name}</p>
-      <h1>Study in ${k === 'uk' ? 'the ' : ''}${d.name}.</h1>
-      <p>${d.intro}</p>
-      <div class="actions"><button class="button button-lime" type="button" data-tool="path">Find my study path</button><button class="button button-quiet" type="button" data-tool="budget">Plan my budget</button></div>
+/* ---------- Destination pages (v1.16) ----------
+   Built from the home page's parts: a full-bleed landscape hero (the destination's hero landscape), the route-line
+   destination switcher (as in Compare), an "at a glance" photo section with soft fades and cards (as in Why
+   edventure), the numbered dashed route (as in How it works), a campus-life mosaic, official sources on route
+   nodes, the planning tools and a booking panel with route lines. Europe uses the same page. */
+// Background photo for "At a glance", per destination and theme. Until the owner's dedicated photos arrive
+// (slots dest-<k>-light and dest-<k>-dark, docs/image-prompts.md §6b), each country uses its lead gallery photo
+// and Europe its hero landscape. Add {light, dark, w, h, head: {light, dark}} here when they arrive.
+const destPhotos = {};
+const europeGuide = {
+  name: 'Europe', short: 'Europe', currency: 'EUR in many countries, local currencies in others',
+  desc: 'Which language will you study in?',
+  intro: 'Start with two courses you’d be excited to take. Compare where you’d learn, what a week would cost and how you’d get from home to campus.',
+  cities: 'Many student cities across the region',
+  life: 'Which language is the course taught and assessed in, and what does it cost in total?',
+  official: 'https://education.ec.europa.eu/study-in-europe', officialLabel: 'European Commission study guides',
+  visa: 'Confirm the provider’s deadline, then check the immigration authority of the country you choose for its current requirements. The European Commission’s study guides are a good place to start.'
+};
+const destIcon = {
+  cities: '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+  length: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  intakes: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4m8-4v4"/></svg>',
+  money: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5m11-5v5"/></svg>'
+};
+const destStops = [...keys.map(k => [k, `#country/${k}`, D[k].short]), ['europe', '#europe', 'Europe']];
+function renderDestination(k) {
+  const isEurope = k === 'europe';
+  const d = isEurope ? europeGuide : D[k], f = destFacts[k];
+  const the = k === 'uk' ? 'the ' : '';
+  const dark = darkMedia();
+  active = isEurope ? active : k;
+  // Hero landscape: the destination's hero scene (Europe has a night landscape in dark theme).
+  const scene = `assets/scene-${k}`;
+  const heroPicture = `<picture>${isEurope ? `<source data-dark media="${dark}" srcset="assets/scene-europe-night-1600w.webp 1600w, assets/scene-europe-night-2048w.webp 2048w" sizes="100vw">` : ''}<img src="${scene}-1600w.webp" srcset="${scene}-1600w.webp 1600w, ${scene}-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="" fetchpriority="high" decoding="async"></picture>`;
+  // At a glance photo: dedicated slot if supplied, else the lead gallery photo (countries) or the landscape (Europe).
+  const own = destPhotos[k];
+  let glancePic, head = '', people = true, ar = 1.79;
+  if (own) {
+    glancePic = `<picture><source data-dark media="${dark}" srcset="${own.dark}" sizes="(max-width:960px) 180vw, 120vw"><img src="${own.light}" width="${own.w}" height="${own.h}" alt="" loading="lazy" decoding="async"></picture>`;
+    head = `--head:${own.head.light};--head-dark:${own.head.dark};`; ar = own.w / own.h;
+  } else if (isEurope) {
+    people = false;
+    glancePic = `<picture><source data-dark media="${dark}" srcset="assets/scene-europe-night-1600w.webp 1600w, assets/scene-europe-night-2048w.webp 2048w" sizes="(max-width:960px) 180vw, 70vw"><img src="assets/scene-europe-1600w.webp" srcset="assets/scene-europe-1600w.webp 1600w, assets/scene-europe-2048w.webp 2048w" sizes="(max-width:960px) 180vw, 70vw" width="2048" height="1143" alt="" loading="lazy" decoding="async"></picture>`;
+  } else {
+    const lead = leadPhoto(k);
+    glancePic = `<img src="${photoSource(k, lead, true)}" srcset="${photoSrcset(k, lead)}" sizes="(max-width:960px) 180vw, 120vw" width="1672" height="941" alt="" loading="lazy" decoding="async">`;
+    head = `--head:${photoHead[`${k}-${lead}`]};--head-dark:${photoHead[`${k}-${lead}`]};`;
+  }
+  const lower = t => t.charAt(0).toLowerCase() + t.slice(1);
+  const cards = [
+    ['cities', 'Student cities to explore', d.cities],
+    ['length', 'Typical course length', `Bachelor’s: ${lower(f.ug)}. Master’s: ${lower(f.pg)}.`],
+    ['intakes', 'Main intakes', `${f.intakes}.`],
+    ['money', 'Local currency', `${d.currency}. Convert at a rate you’ve checked with your bank.`]
+  ];
+  const steps = [
+    ['Shortlist two courses', `Compare modules, assessment and campus, not just the course title. Ask each provider: ${d.life}`, 'Two courses you can compare side by side', ['tool', 'path'], 'Find my study path'],
+    ['Count the full cost', `Add tuition, rent, food and travel in ${isEurope ? 'the currency you’ll pay' : d.currency}, then convert at the rate your bank gives you.`, 'A first-year budget in rupees', ['tool', 'budget'], 'Plan my budget'],
+    ['Work back from the intake', `Main intakes are usually ${lower(f.intakes)}. Starting nine to twelve months ahead leaves time to apply without rushing.`, 'A timeline with your deadlines', ['tool', 'timeline'], 'Plan your intake'],
+    ['Check the official steps', isEurope ? 'Each country sets its own visa and residence rules. Check them with that country’s immigration authority before you apply.' : `Use the official checklist for ${the}${d.name} to see which documents apply to you.`, 'The official checklist for your visa', ['link', d.official], isEurope ? 'Open the study guides' : 'Open the official guidance']
+  ];
+  const links = [[d.officialLabel, d.official], ...(d.checklist ? [['Australian document checklist', d.checklist]] : [])];
+  const host = u => new URL(u).hostname.replace(/^www\./, '');
+  const here = destStops.findIndex(([x]) => x === k);
+  const galleryOrder = isEurope ? [] : [leadPhoto(k), ...[1, 2, 3].filter(n => n !== leadPhoto(k))];
+  const content = $('countrycontent');
+  content.dataset.dest = k;
+  content.innerHTML = `
+  <section class="dest-hero" data-destination="${k}" aria-labelledby="dest-title">
+    <div class="dest-hero-media" aria-hidden="true">${heroPicture}</div>
+    <div class="wrap dest-hero-copy">
+      <p class="story-journey"><span class="sj-end sj-from">Sri Lanka</span><span class="sj-line" aria-hidden="true"><i></i></span><span class="sr-only"> to </span><span class="sj-end sj-to">${esc(d.name)}</span></p>
+      <h1 id="dest-title">${isEurope ? 'Study across Europe.' : `Study in ${the}${d.name}.`}</h1>
+      <p class="dest-lede">${d.intro}</p>
+      <div class="actions"><button class="button button-lime" type="button" data-tool="path">Find my study path</button><button class="button button-glass" type="button" data-tool="budget">Plan my budget</button></div>
     </div>
   </section>
-  <div class="subnav"><a class="pill" href="#compare">← Compare destinations</a>${keys.filter(x => x !== k).map(x => `<a class="pill" href="#country/${x}">${D[x].name}</a>`).join('')}<a class="pill" href="#europe">Europe</a></div>
-  <section class="section">
-    <div class="section-head split"><div><p class="eyebrow">Course and campus fit</p><h2>${d.desc}</h2></div><p class="lede">Shortlist two courses and compare the details you’d notice in an ordinary week.</p></div>
-    <div class="facts"><div><strong>Student cities to explore</strong><span>${d.cities}</span></div><div><strong>Local currency</strong><span>${d.currency}. Convert at a rate you’ve checked with your bank.</span></div><div><strong>Ask the provider</strong><span>${d.life}</span></div></div>
-    <div class="subpage-gallery gallery">${[1,2,3].map((i,n) => photo(k, i, n)).join('')}</div>
+  <nav class="dest-switch" aria-labelledby="dest-switch-label">
+    <div class="wrap">
+      <div class="route-pick">
+        <p class="cmp-step" id="dest-switch-label">Explore another destination</p>
+        <div class="route"><div class="route-track" aria-hidden="true"><span class="route-run" style="transform:scaleX(${(here / (destStops.length - 1)).toFixed(3)})"></span></div>
+          <div class="route-stops">${destStops.map(([x, href, name]) => `<a class="route-stop" href="${href}"${x === k ? ' aria-current="page" data-slot="0"' : ''}><span class="route-node" aria-hidden="true"></span><span class="route-name">${name}</span></a>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <section class="section dest-glance has-bleed${people ? '' : ' no-people'}" style="${head}--ar:${ar.toFixed(3)}" aria-labelledby="dest-glance-title">
+    <div class="wrap">
+      <div class="why-copy">
+        <p class="eyebrow">Course and campus fit</p>
+        <h2 id="dest-glance-title">${d.desc}</h2>
+        <p class="lede">Shortlist two courses and compare the details you’d notice in an ordinary week.</p>
+      </div>
+      <div class="bleed bleed-right ${people ? 'bleed-people ' : ''}dest-bleed" aria-hidden="true"><div class="bleed-media"><div class="bleed-layer" data-depth="1">${glancePic}</div></div></div>
+      <ul class="promises" role="list">${cards.map(([icon, title, body]) => `<li class="promise" data-spot><span class="promise-icon" aria-hidden="true">${destIcon[icon]}</span><h3>${title}</h3><p>${esc(body)}</p></li>`).join('')}</ul>
+      <p class="note dest-note">Typical patterns only. Each course sets its own length, intake dates and entry criteria, so confirm them with the provider.</p>
+    </div>
   </section>
-  <section class="section" aria-label="Student immigration guidance">
-    <div class="visa-guide"><div><p class="eyebrow">Before you apply</p><h2>Check the official requirements.</h2></div><div><p>${d.visa}</p><a href="${d.official}" target="_blank" rel="noopener noreferrer">${d.officialLabel} <span aria-hidden="true">↗</span></a>${d.checklist ? `<a href="${d.checklist}" target="_blank" rel="noopener noreferrer">Australian document checklist <span aria-hidden="true">↗</span></a>` : ''}</div></div>
+  <section class="section section-inset" id="${isEurope ? 'europe-plan' : 'dest-route'}" aria-labelledby="${isEurope ? 'europe-plan-title' : 'dest-route-title'}">
+    <div class="wrap">
+      <div class="section-head split"><div><p class="eyebrow">Your route to ${the}${d.short === 'UK' ? 'UK' : d.name}</p><h2 id="${isEurope ? 'europe-plan-title' : 'dest-route-title'}">Four steps, <span class="accent">from shortlist to visa.</span></h2></div><p class="lede">Each step ends with something in your hands, and each one opens a free tool or the official source.</p></div>
+      <div class="how">
+        <svg class="how-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 4, 200 36, 330 20 S 540 4, 660 20 S 880 36, 1000 20"/></svg>
+        <ol class="how-steps" role="list">${steps.map(([title, body, get, [kind, target], label], i) => `<li class="how-step" style="--i:${i}">
+          <span class="how-node" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+          <h3><span class="sr-only">Step ${i + 1}: </span>${title}</h3>
+          <p>${esc(body)}</p>
+          <p class="how-get"><span>You leave with</span>${get}</p>
+          ${kind === 'tool' ? `<button class="text-link" type="button" data-tool="${target}">${label} <span aria-hidden="true">→</span></button>` : `<a class="text-link" href="${target}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`}
+        </li>`).join('')}</ol>
+      </div>
+    </div>
   </section>
-  <section class="section">
-    <div class="section-head split"><div><p class="eyebrow">Planning tools</p><h2>Plan your study journey.</h2></div><p class="lede">Estimate costs, work back from your preferred intake and organise the questions you’ll ask your provider.</p></div>
-    <div class="bento-tools country-tools">${toolInfo.map(toolCard).join('')}</div>
+  ${galleryOrder.length ? `<section class="section" aria-labelledby="dest-life-title">
+    <div class="wrap">
+      <div class="section-head split"><div><p class="eyebrow">Campus life</p><h2 id="dest-life-title">Picture <span class="accent">an ordinary week.</span></h2></div><p class="lede">Then ask each provider where your classes, library and placements actually are.</p></div>
+      <div class="dest-gallery gallery">${galleryOrder.map((n, i) => photo(k, n, i, i ? '(max-width:680px) 50vw, 40vw' : '(max-width:680px) 100vw, 60vw')).join('')}</div>
+    </div>
+  </section>` : ''}
+  <section class="section" aria-labelledby="dest-official-title">
+    <div class="wrap"><div class="dest-official">
+      <div><p class="eyebrow">Before you apply</p><h2 id="dest-official-title">Check the official requirements.</h2><p class="note">Visa and entry rules change. These official pages hold the current rules.</p></div>
+      <div><p>${d.visa}</p><ul class="source-list" role="list">${links.map(([label, url]) => `<li><a class="source-link" href="${url}" target="_blank" rel="noopener noreferrer"><span class="source-node" aria-hidden="true"></span><span><strong>${label}</strong><small>${host(url)}</small></span><span class="source-go" aria-hidden="true">↗</span></a></li>`).join('')}</ul></div>
+    </div></div>
   </section>
-  <section class="section"><div class="country-cta"><div><h2>Thinking about ${d.name}?</h2><p>Talk it through with us and leave with a shortlist, a budget in rupees and a timeline.</p></div><a class="button button-lime" href="#book" data-dest="${k}">Book a consultation</a></div></section>`;
+  <section class="section section-inset" aria-labelledby="dest-tools-title">
+    <div class="wrap">
+      <div class="section-head split"><div><p class="eyebrow">Planning tools</p><h2 id="dest-tools-title">Plan your study journey.</h2></div><p class="lede">Estimate costs, work back from your preferred intake and organise the questions you’ll ask your provider.</p></div>
+      <div class="bento-tools country-tools">${toolInfo.map(toolCard).join('')}</div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="dest-cta-title">
+    <div class="wrap"><div class="dest-cta">
+      <svg class="dest-cta-routes" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 300 C 220 260, 300 90, 520 120 S 860 300, 1220 110"/><path d="M-20 90 C 200 130, 380 300, 640 260 S 960 80, 1220 220"/></svg>
+      <div><p class="eyebrow">Next step</p><h2 id="dest-cta-title">Thinking about ${the}${d.name}?</h2><p>Talk it through with us and leave with a shortlist, a budget in rupees and a timeline.</p></div>
+      <div class="actions"><a class="button button-lime" href="#book" data-dest="${k}">Book a consultation</a><a class="button button-glass" href="#compare">Compare destinations</a></div>
+    </div></div>
+  </section>`;
 }
 
 function route() {
@@ -161,13 +272,12 @@ function route() {
 
   if (sub) {
     const content = $('countrycontent');
-    if (isCountry) renderCountry(country);
-    else if (!content.querySelector('#europe-plan')) {
-      const guide = $('europe-guide').content.cloneNode(true);
-      guide.querySelector('img').src = $('scene-panel-europe').querySelector('.scene-landscape img').currentSrc || 'assets/scene-europe-2048w.webp';
-      content.replaceChildren(guide);
+    const key = isCountry ? country : 'europe';
+    if (content.dataset.dest !== key || !content.firstElementChild) {
+      renderDestination(key);
+      imageLoading.watch(content);
     }
-    document.title = isCountry ? `Study in ${D[country].name} | edventure` : 'Study across Europe | edventure';
+    document.title = isCountry ? `Study in ${country === 'uk' ? 'the ' : ''}${D[country].name} | edventure` : 'Study across Europe | edventure';
     if (hash === 'europe-plan') {
       focusHeading($('europe-plan-title'));
       $('europe-plan').scrollIntoView({behavior:'instant'});
@@ -1138,10 +1248,14 @@ const imageLoading = (() => {
     setTimeout(done, limit);
   });
   // A theme switch loads the other photo; the browser keeps showing the current one until it has arrived.
-  document.querySelectorAll('.bleed img').forEach(img => {
-    if (ready(img)) img.classList.add('is-ready');
-    img.addEventListener('load', () => img.classList.add('is-ready'));
-  });
+  // Pages rendered later (destination pages) call watch() for their own photos.
+  function watch(root) {
+    root.querySelectorAll('.bleed img').forEach(img => {
+      if (ready(img)) img.classList.add('is-ready');
+      img.addEventListener('load', () => img.classList.add('is-ready'));
+    });
+  }
+  watch(document);
 
   const conn = navigator.connection;
   const frugal = () => !!conn && (conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || ''));
@@ -1195,12 +1309,12 @@ const imageLoading = (() => {
   function intent(e) {
     const link = e.target.closest?.('a[href^="#country/"]');
     const k = link?.getAttribute('href').slice('#country/'.length);
-    if (k && Object.hasOwn(D, k)) warm(photoSrcset(k, leadPhoto(k)), '(max-width:1240px) 100vw, 1240px');
+    if (k && Object.hasOwn(D, k)) warm(`assets/scene-${k}-1600w.webp 1600w, assets/scene-${k}-2048w.webp 2048w`, '100vw');
   }
   document.addEventListener('pointerover', intent, {passive:true});
   document.addEventListener('focusin', intent);
   document.addEventListener('touchstart', intent, {passive:true});
-  return {themeSettled};
+  return {themeSettled, watch};
 })();
 
 /* ---------- Smooth scrolling ----------
@@ -1357,11 +1471,12 @@ let lastY = scrollY, headerFrame = 0;
 function updateHeader(force) {
   const y = scrollY;
   const onHome = !$('homepage').classList.contains('hide');
-  const heroBottom = onHome ? $('destinations').getBoundingClientRect().bottom : 0;
+  const heroEl = onHome ? $('destinations') : document.querySelector('#countrypage .dest-hero');
+  const heroBottom = heroEl ? heroEl.getBoundingClientRect().bottom : 0;
   const shellBottom = header.querySelector('.nav-shell').getBoundingClientRect().bottom;
   const menuOpen = $('menu').getAttribute('aria-expanded') === 'true' || destTrigger.getAttribute('aria-expanded') === 'true';
-  header.classList.toggle('on-dark', onHome && heroBottom > shellBottom && !menuOpen);
-  const pastHero = !onHome || heroBottom < 0;
+  header.classList.toggle('on-dark', !!heroEl && heroBottom > shellBottom && !menuOpen);
+  const pastHero = !heroEl || heroBottom < 0;
   const delta = y - lastY;
   if (!menuOpen && !header.contains(document.activeElement) && pastHero && delta > 6 && y > 200) header.classList.add('nav-hidden');
   else if (delta < -6 || !pastHero || menuOpen || force === true) header.classList.remove('nav-hidden');
@@ -1438,7 +1553,7 @@ function markReveals() {
     ['.how', null], ['.how-foot', null], ['.cmp-tools', null], ['.cmp-board', 'scale'], ['.bento-feature', 'scale'], ['.tools-side', null],
     ['.story-filter', null], ['.story-stage', 'scale'], ['.story-empty', 'scale'],
     ['.bleed', 'fade'], ['.parents-chip', null], ['.parents-copy', null], ['.faq-intro', null], ['.book', 'scale'],
-    ['.facts > div', null], ['.visa-guide', null], ['.country-cta', 'scale']
+    ['.dest-switch .route-pick', null], ['.dest-gallery', 'scale'], ['.dest-official', null], ['.dest-cta', 'scale']
   ];
   for (const [sel, kind] of groups) document.querySelectorAll(sel).forEach((el, i) => {
     if (!el.hasAttribute('data-reveal') && !el.classList.contains('is-in')) { el.setAttribute('data-reveal', kind || ''); el.style.setProperty('--d', el.style.getPropertyValue('--d') || i % 4); }

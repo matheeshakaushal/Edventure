@@ -1,4 +1,10 @@
-# edventure v1.15 verification
+# edventure v1.16 verification
+
+- All five destination pages (UK, Australia, New Zealand, Canada, Europe) at 1440 × 900 and 390 × 844, light and dark: correct titles and headings, the switcher marks the current destination, four route steps, the navigation bar is dark over the hero, no console errors or failed requests. `#europe-plan` from the home page's Europe scene lands on the Europe route section with focus on its heading.
+- People scale: the "At a glance" photo draws heads at 182 px on desktop (hero 181) and 73 px on phones (hero 73) for every country; the mosaic's large tile is 520 px tall at most (lead photos' heads 130 to 172 px).
+- Contrast of every text box not on a card (hero, At a glance, booking panel), 1440, 1024 and 390 px, both themes: body text 5.55:1 or more, headings 3.82:1 or more (large text). Fixed on the way: a decorative dot behind the panel heading (removed), the journey line over bright sky (now on a dark pill), the panel paragraph over dashed lines (white text, fainter lines), the hero grade on phones (deeper).
+- 23 screen sizes × 3 pages: no sideways scrolling, clipped text, controls under 24 px or text under 12 px. Home page hero modes, regression and `node test-logic.js` (11 of 11) pass.
+
 
 - Every image request succeeds (laptop 1× and 2×, phone 3×, light and dark); each screen loads the new 2,000 px files for the replaced sections; the UK page header uses `lf-uk-2-2000w.jpg`. No broken images or console errors.
 - People scale: For parents keeps its photos (heads 182 px at 1440 × 900, equal to the hero's 181 px). UK gallery photo 2 head share re-measured at .25.

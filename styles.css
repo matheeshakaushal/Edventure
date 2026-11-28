@@ -1,5 +1,5 @@
 /* =========================================================
-   edventure website · v1.15
+   edventure website · v1.16
    Brand: edventure Brand Guidelines 2.0
    Crimson #E7474B · Lime #B8D856 · Slate #252B31
    Sora (headings) · DM Sans (body)
@@ -945,37 +945,74 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .to-top span{transition:transform .3s var(--ease-out)}
 .to-top:hover span{transform:translateY(-3px)}
 
-/* ---------- 16. Destination pages ---------- */
-#countrypage{padding-top:calc(var(--nav-gap) + var(--nav-shell-height) + 16px)}
-.subhero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(380px,42vw,520px);padding:clamp(24px,4vw,48px);border-radius:var(--r-panel);background:var(--midnight);color:#fff;margin-top:8px}
-/* People scale: the photo is drawn no taller than --ph (its people match the hero, --head from app.js),
-   right-aligned and fading into the card on its left. */
-.subhero img{--ph:calc(var(--head-k) * var(--people-w) / var(--head,.2));position:absolute;inset:0 0 auto auto;z-index:-2;width:min(100%,calc(var(--ph) * 16 / 9));height:min(100%,var(--ph));object-fit:cover;object-position:center 30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);animation:sub-zoom 1.8s var(--ease-out) both}
-@keyframes sub-zoom{from{transform:scale(1.1)}}
-.subhero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(21,29,35,.97) 0%,rgba(21,29,35,.88) 30%,rgba(21,29,35,.4) 68%,rgba(21,29,35,.1)),linear-gradient(0deg,rgba(21,29,35,.7),transparent 60%)}
-.subhero > div > *{animation:hero-copy .9s var(--ease-out) both}
-.subhero > div > :nth-child(2){animation-delay:.08s}
-.subhero > div > :nth-child(3){animation-delay:.16s}
-.subhero > div > :nth-child(4){animation-delay:.24s}
-.subhero .eyebrow{color:#fff}
-.subhero .eyebrow::before{--n:var(--lime)}
-.subhero h1{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.05;letter-spacing:-.035em;max-width:14ch}
-.subhero p{max-width:52ch;margin:16px 0 24px;color:#E6ECE8;font-size:1.08rem}
-.subhero .button-quiet{--b-bg:rgba(21,29,35,.55);--b-ink:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
-.subhero :focus-visible{outline-color:#E4F68A}
-.subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 32px}
-.facts div{padding:24px;border-radius:var(--r-card);background:var(--panel);border:1px solid var(--line)}
-.facts strong{display:block;margin-bottom:8px;font:600 1rem/1.3 var(--font-head)}
-.facts span{color:var(--muted);font-size:.95rem}
-.subpage-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.subpage-gallery .gallery-photo{aspect-ratio:16/10;height:auto}
-.visa-guide{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;padding:clamp(24px,4vw,48px);border-radius:var(--r-panel);background:var(--inset);border:1px solid var(--line)}
-.visa-guide h2{font-size:clamp(1.4rem,2.4vw,1.9rem)}
-.visa-guide a{display:flex;width:fit-content;align-items:center;gap:6px;min-height:44px;color:var(--accent-text);font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.country-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(24px,4vw,48px);border-radius:var(--r-panel);background:linear-gradient(135deg,#56656B,#303D45 50%,#151D23);color:#fff}
-.country-cta p{margin:8px 0 0;color:#DCE3DF}
-.country-cta :focus-visible{outline-color:#E4F68A}
+/* ---------- 16. Destination pages (v1.16) ----------
+   Built from the home page's parts: the hero landscape, the Compare route picker, the Why edventure photo section,
+   the How it works route, gallery tiles, route-node cards and a route-line panel. */
+#countrypage{padding-top:0}
+@keyframes sub-zoom{from{transform:scale(1.08)}}
+/* Hero: the destination's hero landscape with the hero grade, copy at the bottom left. Static (no scroll effects). */
+.dest-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(540px,84svh,800px);padding:calc(var(--nav-gap) + var(--nav-shell-height) + 56px) 0 clamp(44px,8vh,84px);overflow:hidden;background:var(--midnight);color:#fff}
+.dest-hero-media{position:absolute;inset:0;z-index:-2}
+.dest-hero-media picture,.dest-hero-media img{display:block;width:100%;height:100%}
+.dest-hero-media img{object-fit:cover;object-position:center 55%}
+.motion-ok .dest-hero-media img{animation:sub-zoom 1.8s var(--ease-out) both}
+.dest-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(0deg,rgba(21,29,35,.97) 0%,rgba(21,29,35,.78) 22%,rgba(21,29,35,.42) 46%,rgba(21,29,35,.12) 68%,rgba(21,29,35,.4) 100%),
+  linear-gradient(90deg,rgba(21,29,35,.72) 0%,rgba(21,29,35,.32) 46%,transparent 72%)}
+.dest-hero-copy{display:grid;justify-items:start}
+.motion-ok .dest-hero-copy > *{animation:hero-copy .9s var(--ease-out) both}
+.motion-ok .dest-hero-copy > :nth-child(2){animation-delay:.08s}
+.motion-ok .dest-hero-copy > :nth-child(3){animation-delay:.16s}
+.motion-ok .dest-hero-copy > :nth-child(4){animation-delay:.24s}
+.dest-hero h1{margin:0;max-width:16ch;color:#fff;font:600 clamp(2.6rem,6vw,5.4rem)/1.02 var(--font-head);letter-spacing:-.045em;text-shadow:0 2px 26px rgba(21,29,35,.6)}
+.dest-hero h1:focus{outline:none}
+.dest-lede{max-width:54ch;margin:18px 0 26px;color:#E6ECE8;font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.55}
+.dest-hero .story-journey{width:min(460px,100%);margin:0 0 18px;padding:7px 14px;border-radius:var(--r-ctl);background:rgba(21,29,35,.6);color:#fff}
+.dest-hero .sj-line{background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 5px,transparent 5px 11px)}
+.dest-hero .sj-to::after{box-shadow:none}
+.motion-ok .dest-hero .sj-line i{animation:sj-draw 1.4s var(--ease-out) .45s both}
+.dest-hero :focus-visible{outline-color:#E4F68A}
+/* Destination switcher: the Compare route line, the current destination as its crimson node. */
+.dest-switch{padding:18px 0 14px;background:var(--inset);border-bottom:1px solid var(--line)}
+.dest-switch .route-pick{max-width:760px;margin-inline:auto}
+.dest-switch .cmp-step{text-align:center}
+.route-stop[aria-current=page]{cursor:default}
+.route-stop[aria-current=page] .route-name{color:var(--accent-text)}
+/* At a glance: the Why edventure layout (copy, photo on the right at people scale, four cards). */
+.dest-glance{--ph:calc(var(--head-k) * var(--people-w) / var(--head,.2));--bh:calc((var(--ph) - 36px) / 1.18);--bleed-w:calc(100vw - max(24px,(100vw - 1240px) / 2) - 460px);--solid:12%;--fs:68%;--ft:26%;--fb:42%;padding-top:clamp(72px,9vw,128px)}
+[data-theme=dark] .dest-glance{--head:var(--head-dark,.2)}
+.dest-bleed{--pos:72% 35%;--my:.45;width:min(var(--bleed-w),calc(var(--ph) * var(--ar,1.79) - 36px))}
+.dest-glance.no-people .dest-bleed{--pos:62% 50%;width:var(--bleed-w)}
+.dest-note{margin:16px 0 0}
+/* Campus life: one large photo and two smaller ones. The large tile is at most 520 px tall, so people stay at or
+   below the hero's scale (lead photos have the smallest heads). */
+.dest-gallery.gallery{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;height:clamp(360px,40vw,520px)}
+.dest-gallery figure{margin:0;min-height:0}
+.dest-gallery figure:first-child{grid-row:1/3}
+.dest-gallery.gallery .gallery-photo{height:100%;aspect-ratio:auto}
+/* Official sources: route-node cards that show the official domain. */
+.dest-official{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,4vw,48px);border-radius:var(--r-panel);background:var(--inset);border:1px solid var(--line)}
+.dest-official h2{font-size:clamp(1.4rem,2.4vw,1.9rem)}
+.dest-official .note{margin:12px 0 0}
+.dest-official p:not(.eyebrow):not(.note){margin:0 0 18px}
+.source-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.source-link{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:56px;padding:12px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--ink);transition:border-color .2s,transform .35s var(--ease-out)}
+.source-link:hover{border-color:var(--line-strong);transform:translateX(3px)}
+.source-node{width:16px;height:16px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 4px var(--node)}
+.source-link strong{display:block;font:600 .95rem/1.3 var(--font-body)}
+.source-link small{display:block;margin-top:2px;color:var(--muted);font-size:.8rem}
+.source-go{color:var(--accent-text);font-weight:700}
+/* Next step: a slate panel with the Book a consultation route lines. */
+.dest-cta{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(28px,4.5vw,56px);border-radius:var(--r-panel);background:linear-gradient(135deg,var(--slate-mid),var(--midnight));color:#fff}
+.dest-cta-routes{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.dest-cta-routes path{fill:none;stroke:rgba(255,182,191,.22);stroke-width:1.6;stroke-dasharray:5 9}
+.dest-cta-routes path:nth-child(2){stroke:rgba(228,246,138,.2)}
+.dest-cta .eyebrow{color:#fff}
+.dest-cta .eyebrow::before{--n:var(--lime)}
+.dest-cta h2{margin:0;color:#fff;max-width:18ch}
+.dest-cta p:not(.eyebrow){max-width:52ch;margin:10px 0 0;color:#fff}
+.dest-cta .actions{margin:0}
+.dest-cta :focus-visible{outline-color:#E4F68A}
 #countrycontent .section{padding-block:clamp(56px,8vw,96px)}
 
 /* ---------- 17. Dialogs & tool results ---------- */
@@ -1044,17 +1081,24 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .nav-links,.nav-cta{display:none}
   .menu-toggle{display:block}
   .nav-shell{padding-left:18px}
-  .section-head.split,.bento,.parents,.faq,.book,.visa-guide{grid-template-columns:minmax(0,1fr)}
+  .section-head.split,.bento,.parents,.faq,.book,.dest-official{grid-template-columns:minmax(0,1fr)}
   /* Backgrounds become full-width bands in the flow, fading top and bottom, with content overlapping them */
-  .why-bleed,.paths-bleed,.parents-bleed,.stories-bleed{
+  .why-bleed,.paths-bleed,.parents-bleed,.stories-bleed,.dest-bleed{
     --ft:28%;--fb:42%;position:relative;z-index:0;top:auto;bottom:auto;left:auto;right:auto;width:auto;
     height:var(--band);margin-inline:calc(50% - 50vw);
   }
-  :is(.why-bleed,.paths-bleed,.parents-bleed,.stories-bleed)::after{background:
+  :is(.why-bleed,.paths-bleed,.parents-bleed,.stories-bleed,.dest-bleed)::after{background:
     linear-gradient(180deg,var(--k0) 0px,var(--k1) calc(0px + var(--ft) * 0.125),var(--k2) calc(0px + var(--ft) * 0.250),var(--k3) calc(0px + var(--ft) * 0.375),var(--k4) calc(0px + var(--ft) * 0.500),var(--k5) calc(0px + var(--ft) * 0.625),var(--k6) calc(0px + var(--ft) * 0.750),var(--k7) calc(0px + var(--ft) * 0.875),var(--k8) calc(0px + var(--ft) * 1.000)),
     linear-gradient(0deg,var(--k0) 0px,var(--k1) calc(0px + var(--fb) * 0.125),var(--k2) calc(0px + var(--fb) * 0.250),var(--k3) calc(0px + var(--fb) * 0.375),var(--k4) calc(0px + var(--fb) * 0.500),var(--k5) calc(0px + var(--fb) * 0.625),var(--k6) calc(0px + var(--fb) * 0.750),var(--k7) calc(0px + var(--fb) * 0.875),var(--k8) calc(0px + var(--fb) * 1.000))}
   .why-copy{min-height:0}
-  #why,#paths,#parents{--band:max(170px,var(--bh))}
+  #why,#paths,#parents,.dest-glance{--band:max(170px,var(--bh))}
+  .dest-glance{--band:var(--bh)}
+  .dest-glance.no-people{--band:clamp(200px,52vw,340px)}
+  .dest-bleed{--ft:18%;--fb:30%;margin-top:4px;margin-bottom:calc(var(--band) * -.16)}
+  /* No sideways overscan on phones (pointer depth is mouse-only), so a close-framed photo is drawn no wider than
+     the screen and its people stay at the hero's size. */
+  .dest-bleed .bleed-layer{inset:-18px 0}
+  .dest-glance.no-people .dest-bleed{width:auto}
   .why-bleed{margin-top:4px;margin-bottom:calc(var(--band) * -.38)}
   /* Student stories: a band under the heading; the filter pills (cards) overlap its faded lower edge. */
   #stories{--band:clamp(220px,52vw,360px)}
@@ -1073,7 +1117,6 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot-brand{grid-column:1/-1}
-  .facts{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){
   .story-stage,.story-empty{grid-template-columns:minmax(0,1fr)}
@@ -1184,13 +1227,16 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .footer-meta{flex-direction:column}
   .compare-hint{display:block}
   .formgrid{grid-template-columns:minmax(0,1fr)}
-  .subpage-gallery{grid-template-columns:minmax(0,1fr)}
-  .subhero::after{background:linear-gradient(0deg,rgba(21,29,35,.97),rgba(21,29,35,.85) 45%,rgba(21,29,35,.2) 90%)}
-  /* People scale on phones: the card is tall, so the photo keeps the hero scale at the top and fades into the card. */
-  .subhero img{object-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
-  /* Two columns keep the close-up gallery photos at or below the hero's people size. */
-  .subpage-gallery.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .subpage-gallery .gallery-cap span{display:none}
+  /* Destination pages on phones: the mosaic becomes one wide photo over two (people stay at the hero's scale). */
+  .dest-gallery.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:8px;height:auto}
+  .dest-gallery figure:first-child{grid-column:1/-1;grid-row:auto}
+  .dest-gallery.gallery .gallery-photo{aspect-ratio:16/10;height:auto}
+  .dest-gallery figure:not(:first-child) .gallery-cap span{display:none}
+  .dest-hero{min-height:clamp(520px,88svh,720px)}
+  /* Phones: the copy takes more of the hero's height, so the grade reaches higher behind it. */
+  .dest-hero::after{background:linear-gradient(0deg,rgba(21,29,35,.97) 0%,rgba(21,29,35,.9) 38%,rgba(21,29,35,.72) 56%,rgba(21,29,35,.3) 76%,rgba(21,29,35,.45) 100%)}
+  .dest-hero h1{font-size:clamp(2.3rem,11vw,3.4rem)}
+  .source-link{padding-inline:14px}
 }
 @media (max-height:520px) and (orientation:landscape){
   .scene-masthead{top:calc(var(--nav-gap) + var(--nav-shell-height) + 8px);gap:4px}
