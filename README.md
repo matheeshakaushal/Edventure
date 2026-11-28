@@ -1,4 +1,4 @@
-# edventure website v1.14
+# edventure website v1.15
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -34,6 +34,14 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.15 changes
+
+**Crisper photos at 2,000 px.** The owner's enhanced versions are in, at 2,000 px wide (the old files were 1,448 to 1,672 px), with cleaner skin and finer detail: nine section photos (Why edventure light and dark, Starting point "after O/Ls" light and dark, "after a degree" dark, "already working" dark, Student stories dark, Book a consultation light and dark) and ten destination gallery photos (all but Canada 2 and 3). They are served exactly as supplied; the phone and card copies are made from them. Laptops and phones now get noticeably sharper section photos.
+
+**Longer, more natural fades.** Every section photo fade is about a quarter longer (side fades 56% → 68% of the photo, top and bottom fades longer to match, the Book a consultation light wash and phone bands too).
+
+**Kept as they were:** For parents dark (the enhanced version is framed closer with the family on the right, where the photo fades under the text, so the mother disappeared) and the four light photos that arrived only as chat images (Starting point "after a degree" and "already working", Student stories, For parents).
 
 ## v1.14 changes
 

@@ -1,4 +1,10 @@
-# edventure v1.14 verification
+# edventure v1.15 verification
+
+- Every image request succeeds (laptop 1× and 2×, phone 3×, light and dark); each screen loads the new 2,000 px files for the replaced sections; the UK page header uses `lf-uk-2-2000w.jpg`. No broken images or console errors.
+- People scale: For parents keeps its photos (heads 182 px at 1440 × 900, equal to the hero's 181 px). UK gallery photo 2 head share re-measured at .25.
+- Longer fades checked on screenshots in both themes: no visible start, end or band. Contrast of every text box on a photo section, 1440, 1280 and 1024 px, both themes: lowest 4.66:1 (For parents accent, light), all AA; the longer fades raised every reading slightly.
+- 23-size sweep clean; hero compositor, script-fallback and static modes pass; whole page, a country page, the Europe guide and all six tools show no errors; `node test-logic.js` 11 of 11; the preview builds and runs.
+
 
 - Each enhanced upload matched its slot (thumbnail difference 3 to 5 against 40 or more for any other slot), at the same size, with no shift in framing, so people scale is unchanged. Sharpness (Laplacian spread) went up 4% to 37% for six photos and down 7% for `book-light`, which was not installed. Faces, hands and clothing compared at 100%: unchanged.
 - Contrast of text on the light photo sections: unchanged (lowest 4.60:1, Book a consultation).

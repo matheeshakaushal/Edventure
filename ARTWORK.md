@@ -69,6 +69,26 @@ Content images were colour graded to match the two photography styles in the edv
 - Crimson × Midnight (`cm-*.webp`): evening and focused-study scenes. Midnight Slate shadows, cooled mid-tones, directional light from the upper left and a soft vignette, with crimson details kept at full colour. Used in the application journey and evening campus moments.
 - Hero landscapes also have 1600 px versions (`scene-*-1600w.webp`) for faster decoding.
 
+## v1.15 enhanced photos at 2,000 px
+
+The owner supplied 2,000 px JPEG versions (uploads 47–67). Each was matched to its slot (difference 1.9 to 6.6 against 25 or more for any other slot), checked for framing and compared at 100% (same people, cleaner skin, finer detail). Served as supplied; the `-960w.webp` and 828 px copies are made from them; the replaced files are in git history.
+
+| Slot | Upload | Size | Notes |
+|---|---|---|---|
+| `bg/why-light-2000w.jpg` | 67 | 2000 × 1342 | |
+| `bg/why-dark-2000w.jpg` | 63 | 2000 × 1342 | |
+| `bg/path-school-light-2000w.jpg` | 61 | 2000 × 1342 | |
+| `bg/path-school-dark-2000w.jpg` | 64 | 2000 × 1342 | 65 is the same file |
+| `bg/path-graduate-dark-2000w.jpg` | 66 | 2000 × 1342 | |
+| `bg/path-working-dark-2000w.jpg` | 60 | 2000 × 1342 | |
+| `bg/stories-dark-2000w.jpg` | 57 | 2000 × 1116 | |
+| `bg/book-light-2000w.jpg` | 62 | 2000 × 1116 | |
+| `bg/book-2000w.jpg` | 59 | 2000 × 1116 | |
+| `lf-uk-1`, `uk-3`, `au-1/2/3`, `nz-1/2/3`, `ca-1` `-2000w.jpg` | 56, 54, 47–49, 50–52, 53 | 2000 × 1116 | |
+| `lf-uk-2-2000w.jpg` | 55 | 2000 × 1068 | slightly wider framing; head share .25 (was .24) |
+
+Not installed: `parents-dark` (upload 58, reframed: family on the right, where the slot fades under text); it also shows the faint wall lettering that the current file has. Kept as before: `path-graduate-light`, `path-working-light`, `stories-light`, `parents-light` (their enhanced versions arrived only as chat images), `lf-ca-2`, `lf-ca-3`.
+
 ## v1.14 enhanced light-mode photos
 
 The owner enhanced the seven light-mode home page photos in ChatGPT with the §9b prompt (no content changes). Six were installed as supplied; each matched its slot at the same size with identical framing (no shift), so the people-scale measurements stand.

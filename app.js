@@ -1,4 +1,4 @@
-/* edventure website · v1.14
+/* edventure website · v1.15
    Destination data, planning tools, navigation and section interactions. */
 
 const D = {
@@ -99,16 +99,18 @@ const photoAlt = {
 // (top of hair to chin, measured). Large views draw a photo no taller than the hero's head size
 // allows, so people are never shown larger than in the hero. Measure again when a photo changes.
 const photoHead = {
-  'uk-1': .31, 'uk-2': .24, 'uk-3': .26, 'au-1': .48, 'au-2': .34, 'au-3': .30,
+  'uk-1': .31, 'uk-2': .25, 'uk-3': .26, 'au-1': .48, 'au-2': .34, 'au-3': .30,
   'nz-1': .32, 'nz-2': .40, 'nz-3': .50, 'ca-1': .35, 'ca-2': .40, 'ca-3': .33
 };
 // Each destination leads (page header, destinations menu) with its widest-framed photo.
 const leadPhoto = k => [1, 2, 3].reduce((best, n) => photoHead[`${k}-${n}`] < photoHead[`${k}-${best}`] ? n : best, 1);
+// Large files: the owner's enhanced photos are 2000 px JPEGs as supplied (v1.15); the others are 1672 px WebP.
+const photoLarge = {'uk-1': 1, 'uk-2': 1, 'uk-3': 1, 'au-1': 1, 'au-2': 1, 'au-3': 1, 'nz-1': 1, 'nz-2': 1, 'nz-3': 1, 'ca-1': 1};
 function photoSource(country, number, large) {
-  return `assets/lf-${country}-${number}${large ? '-1672w' : ''}.webp`;
+  return `assets/lf-${country}-${number}${large ? (photoLarge[`${country}-${number}`] ? '-2000w.jpg' : '-1672w.webp') : '.webp'}`;
 }
 function photoSrcset(country, number) {
-  return `${photoSource(country, number)} 828w, ${photoSource(country, number, true)} 1672w`;
+  return `${photoSource(country, number)} 828w, ${photoSource(country, number, true)} ${photoLarge[`${country}-${number}`] ? 2000 : 1672}w`;
 }
 function photo(x, i, index = 0) {
   const id = `${x}-${i}`;
