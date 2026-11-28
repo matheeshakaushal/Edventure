@@ -1,4 +1,4 @@
-# edventure website v1.11
+# edventure website v1.12
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -34,6 +34,12 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.12 changes
+
+**Larger hero portraits.** The student cut-outs in every hero scene are drawn 12% larger at every screen size (on a 1440 × 900 laptop 1,090 px wide instead of 973 px). They sit a little lower, so heads stay clear of the title and copy. On phones and tablets the outer shoulders reach just past the screen edges. The image files are unchanged.
+
+**The people scale follows.** The hero is the standard for people size across the site, so the standard grew with it: section photos with people (Why edventure, Starting point, For parents), the phone photo bands and the destination-page photos may now show people up to 12% larger, still never larger than the hero. Starting point and For parents (light) now fill more of their sections.
 
 ## v1.11 changes
 

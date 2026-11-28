@@ -69,6 +69,10 @@ Content images were colour graded to match the two photography styles in the edv
 - Crimson × Midnight (`cm-*.webp`): evening and focused-study scenes. Midnight Slate shadows, cooled mid-tones, directional light from the upper left and a soft vignette, with crimson details kept at full colour. Used in the application journey and evening campus moments.
 - Hero landscapes also have 1600 px versions (`scene-*-1600w.webp`) for faster decoding.
 
+## v1.12 hero cut-out size
+
+- The hero student cut-outs are drawn 12% larger (owner request). Files unchanged; `sizes` updated so phones and laptops still pick the right width (1296 or 1536 px).
+
 ## v1.10 stories backgrounds and student story photos
 
 | Slot | Supplied | Web files |

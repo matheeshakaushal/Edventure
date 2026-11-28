@@ -1,5 +1,5 @@
 /* =========================================================
-   edventure website · v1.11
+   edventure website · v1.12
    Brand: edventure Brand Guidelines 2.0
    Crimson #E7474B · Lime #B8D856 · Slate #252B31
    Sora (headings) · DM Sans (body)
@@ -260,8 +260,10 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .scene-city::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
 .scene-summary{max-width:540px;margin:0;color:#fff;font-size:clamp(.95rem,1.3vw,1.12rem);line-height:1.45;text-wrap:balance}
 .scene-students{
-  z-index:-3;inset-inline:0;margin-inline:auto;bottom:-7%;
-  width:min(103.5vw,108.1svh,1012px,100%);aspect-ratio:3/2;
+  z-index:-3;left:calc(50% - var(--people-w) / 2);right:auto;
+  /* v1.12: the cut-outs are 12% larger (owner request); they sit a little lower, so heads stay clear of the copy. */
+  bottom:calc(-7% - var(--people-w) * .078);
+  width:var(--people-w);aspect-ratio:3/2;
 }
 .scene-students img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;}
 .scene-shade,.stage-shade{inset:0;z-index:-2;background:linear-gradient(0deg,rgba(21,29,35,.97) 0%,rgba(21,29,35,.5) 25%,transparent 59%)}
@@ -367,7 +369,8 @@ p{margin:0 0 1rem;text-wrap:pretty}
    the head height as a share of the photo's height, and --ar, its width ÷ height. The photo is then
    drawn --ph tall, so its people match the hero at every screen size. --bh is the box height that
    gives that, allowing for the parallax overscan (.bleed-media 118%, .bleed-layer + 36px). */
-:root{--people-w:min(103.5vw,108.1svh,1012px,100vw);--head-k:.167}
+/* v1.12: the hero cut-outs are drawn 12% larger than in v1.11 (owner request), and the standard follows them. */
+:root{--people-w:min(115.92vw,121.07svh,1133px,112vw);--head-k:.167}
 #why,#paths,#parents{--ph:calc(var(--head-k) * var(--people-w) / var(--head));--bh:calc((var(--ph) - 36px) / 1.18)}
 #why{--head:.14;--ar:1.5}
 /* Starting point: the three tabs share one frame, so each theme takes its largest head (light: working 16%; dark: working 19%). */
@@ -1133,8 +1136,8 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .scene-title{font-size:clamp(2.2rem,10vw,4rem)}
   .scene-summary{max-width:320px;font-size:.92rem}
   .scene-city{font-size:.82rem}
-  .destination-enhanced .destination-scene .scene-students{width:min(108.1vw,713px,100%);bottom:12%}
-  :root{--people-w:min(108.1vw,713px,100vw)}
+  .destination-enhanced .destination-scene .scene-students{bottom:calc(12% - var(--people-w) * .078)}
+  :root{--people-w:min(799px,112vw)}
   .destination-enhanced .scene-landscape{--land-pad:72px;inset:calc(-1 * var(--land-pad)) -16px}
   .scene-landscape img{object-position:var(--scene-mobile,56%) center}
   .destination-scene[data-destination=uk]{--scene-mobile:65%}
@@ -1195,7 +1198,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .scene-summary{font-size:.8rem;line-height:1.25}
   /* Phones held sideways: the stage is exactly one screen tall, so the buttons are never below the fold. */
   .destination-enhanced .destination-stage{min-height:0}
-  .destination-enhanced .destination-scene .scene-students{bottom:-20%}
+  .destination-enhanced .destination-scene .scene-students{bottom:calc(-20% - var(--people-w) * .078)}
   .hero-cue{display:none!important}
   .hero-rail{top:0;bottom:0;margin-block:auto}
   .scene-copy,.destination-enhanced .hero-actions{padding-bottom:12px}

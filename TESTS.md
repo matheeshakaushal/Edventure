@@ -1,4 +1,10 @@
-# edventure v1.11 verification
+# edventure v1.12 verification
+
+- Hero cut-outs measured against v1.11 at 1440 × 900, 1280 × 800, 1024 × 768, 1920 × 1080, 768 × 1024, 390 × 844, 320 × 568 and 844 × 390: every one is 12% wider (1440: 973 → 1,090 px; phone: 390 → 437 px). The top of the tallest head stays below the scene copy by 14 px or more (1280 × 800: 14 px; 1440 × 900: 21 px; phones 58 to 195 px).
+- Section photos follow the larger standard: Starting point light 933 of 1,099 px tall (was 830), For parents light 803 of 851 px (was 714); phone photo bands about 12% taller with faces clear of the cards in both themes.
+- Contrast of every text box on a photo section: lowest 4.60:1 (unchanged). 23-size sweep clean. Hero compositor, script-fallback and static modes pass; no console errors; `node test-logic.js` 11 of 11.
+- Hero smoothness (2× density, 4× CPU slowdown, four alternating runs; this machine was noisier than for earlier runs): frames over 33 ms v1.11 33, 20, 15, 18; v1.12 28, 27, 10, 23; longest frame v1.11 67 to 100 ms, v1.12 67 to 83 ms. No clear change.
+
 
 Checked in headless Chrome at 1440 × 900, 1280 × 800, 1024 × 768 and 390 × 844, light and dark, plus the 23-size sweep.
 
