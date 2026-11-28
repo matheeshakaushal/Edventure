@@ -7,8 +7,7 @@ Static site, no build step: `index.html`, `styles.css`, `app.js` (sections, tool
 - Serve: `python3 -m http.server 8765`, then open http://localhost:8765
 - Logic tests: `node test-logic.js`
 - Standalone preview: `node build-preview.js out.html` (not committed)
-- Regrade content images: `python3 tools/grade.py`
-- Build missing section backgrounds: `python3 tools/make-bg.py` (`--force` overwrites every slot)
+- Import an image pack: `python3 -I tools/import-images.py <pack folder>` (PNG files named by slot, see `docs/image-prompts.md` §13)
 
 ## Brand rules (edventure Brand Guidelines 2.0)
 
@@ -17,8 +16,8 @@ Static site, no build step: `index.html`, `styles.css`, `app.js` (sections, tool
 - Type: Sora 600–700 for headings, DM Sans for body.
 - Meet WCAG 2.2 AA contrast and keyboard access. Respect `prefers-reduced-motion`.
 - Use route-line motifs (lines and nodes) for decoration.
-- Content photos use the two brand styles: Lime Fusion (`assets/lf-*`) and Crimson × Midnight (`assets/cm-*`).
-- Section backgrounds (`assets/bg/`) are full-bleed photos that fade into the section colour (`--bg`). Light theme slots use Lime Fusion, dark theme slots and `book` use Crimson × Midnight. Theme-specific pictures use `<source data-dark media="not all">`, switched in `setTheme`. Keep text on the solid part of a fade or on a card. Prompts for every slot are in `docs/image-prompts.md`.
+- Photos use the two brand styles: Lime Fusion (daylight, light theme and the destination gallery `assets/lf-*`) and Crimson × Midnight (evening, dark theme).
+- Section backgrounds (`assets/bg/`, each with a `-960w` copy for phones) are full-bleed photos that fade into the section colour (`--bg`). Light theme slots use Lime Fusion, dark theme slots and `book` use Crimson × Midnight. Theme-specific pictures use `<source data-dark media="not all">`, switched in `setTheme`. Keep text on the solid part of a fade or on a card. Prompts for every slot are in `docs/image-prompts.md`.
 - Make no claims about admissions, scholarships, partners, results or fees that are not verified. Visa and work-rights content links to official government pages.
 - Do not label or describe any image as AI-generated, in the site or in the docs.
 - Never invent testimonials, statistics or ratings. The stories section in `app.js` stays empty until real, consented stories are supplied.

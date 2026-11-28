@@ -67,6 +67,23 @@ Content images were colour graded to match the two photography styles in the edv
 - Crimson × Midnight (`cm-*.webp`): evening and focused-study scenes. Midnight Slate shadows, cooled mid-tones, directional light from the upper left and a soft vignette, with crimson details kept at full colour. Used in the application journey and evening campus moments.
 - Hero landscapes also have 1600 px versions (`scene-*-1600w.webp`) for faster decoding.
 
+## v1.4 image pack
+
+All photography now comes from one image pack made with `docs/image-prompts.md`. `tools/import-images.py` converts it to WebP; the PNG originals are kept with the project files, not in the repository.
+
+| Set | Pack size | Web files |
+|---|---|---|
+| Section backgrounds (`assets/bg/`) | 1536 × 1024 (parents 1448 × 1086, book 1672 × 941) | `<slot>.webp` at pack size, `<slot>-960w.webp` |
+| Hero landscapes | 1672 × 941 | `scene-<x>-1672w.webp`, `scene-<x>-1200w.webp` |
+| Hero cut-outs (transparent) | 1536 × 1024 | `students-<x>-1536w.webp`, `students-<x>.webp` (1296 w) |
+| Destination gallery (Lime Fusion) | 1672 × 941 | `lf-<x>-<n>-1672w.webp`, `lf-<x>-<n>.webp` (828 w) |
+
+- Light-theme backgrounds and the gallery are Lime Fusion; dark-theme backgrounds and `book` are Crimson × Midnight.
+- Nothing is enlarged. The pack is smaller than the sizes the prompt pack asks for (2400 px backgrounds, 2048 px hero), so pictures are a little softer on large high-density screens. Replacing a slot with a larger image only needs a re-run of the import script and new srcset widths in `index.html`.
+- Cut-out edges: alpha values of 245 or more were set to fully opaque so the figures are solid over the landscape.
+- The compare section still reuses the hero landscapes.
+- Superseded: the v1.1 graded photos (`cm-*`, `art-*`, `<country>-<n>`), the 2752 px hero masters and the v1.3 stand-in backgrounds below.
+
 ## v1.3 section backgrounds
 
 Full-bleed section backgrounds live in `assets/bg/`, one file per slot. They were prepared from the graded photos by `tools/make-bg.py` (enlarged with a fine grain where the source was smaller than the slot) and are stand-ins until new photography is made with `docs/image-prompts.md`.

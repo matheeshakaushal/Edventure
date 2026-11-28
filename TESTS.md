@@ -1,3 +1,12 @@
+# edventure v1.4 verification
+
+Checked in headless Chrome at 1440 × 900 and 390 × 844, light and dark themes, after importing the image pack.
+
+- Every image slot loads its new file with no missing images and no console errors: section backgrounds in both themes, all hero scenes (including Europe at night in dark theme), the students cut-outs, the destination gallery, a country page and the photo dialog (which loads the 1672 px file).
+- Text stays on the solid part of each fade or on a card with the new pictures, at desktop width and on phones. Phone hero crops keep each landmark in view.
+- Hero performance (2× pixel density, 4× CPU slowdown, mouse off, alternating runs of v1.3 and v1.4): the same within run-to-run noise. Frames over 33 ms: v1.3 40 and 48, v1.4 56 and 41. Main-thread paint 2 to 6 ms, layout 0 ms.
+- All 16 section effect checks (parallax in compositor and script modes, pointer depth, tilt, magnetic buttons, tab preview, compare cross-fade, reduced motion and touch) and the v1.2 interaction checks still pass. `node test-logic.js` passes all 11 logic tests.
+
 # edventure v1.3 verification
 
 Checked in headless Chrome at 1440 × 900, 1100 × 900, 1920 × 900 and 390 × 844, light and dark themes, with reduced motion and with touch emulation.

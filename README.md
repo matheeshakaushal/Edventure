@@ -1,4 +1,4 @@
-# edventure website v1.3
+# edventure website v1.4
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -8,8 +8,7 @@ Open `index.html` in a desktop browser, or serve the folder as a static site (fo
 
 - `node test-logic.js` runs the planning-tool logic checks.
 - `node build-preview.js <output.html>` builds a single self-contained preview file with every image embedded. The output is ignored by git.
-- `python3 tools/grade.py` regrades the content images from the originals in `assets/` (needs numpy and Pillow).
-- `python3 tools/make-bg.py` builds any missing section background in `assets/bg/` from the current photos. It never overwrites an existing file unless you add `--force`.
+- `python3 -I tools/import-images.py <pack folder>` turns an image pack (PNG files named by slot) into the WebP files the site uses, with smaller copies for phones (needs numpy and Pillow). The pack layout is in `docs/image-prompts.md` §13.
 - `docs/image-prompts.md` holds the prompts for creating new photography for every image slot, with sizes, file names and a review checklist.
 
 ## Make the booking form live
@@ -36,6 +35,15 @@ The homepage follows the order families usually need when deciding: why trust us
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
 
+## v1.4 changes
+
+**New photography in every slot.** The supplied image pack replaces all stand-ins: 11 section backgrounds, 6 hero landscapes (including Europe at night), 5 hero cut-outs of students and 12 destination gallery photos. Each was checked against the brand guide and its slot brief before use.
+
+- Every image is served at its own size or smaller, never enlarged. Phones get smaller copies (960 px backgrounds, 1200 px hero landscapes, 1296 px cut-outs, 828 px gallery cards), and large views and the photo dialog use the full 1672 px gallery files.
+- Images are WebP, which every current browser shows. AVIF copies would be about a third smaller and decode as fast in Chrome, but iPhones on iOS 15 or older cannot show AVIF, so each picture would need a WebP fallback as well. That is a possible next step.
+- Photo framing was retuned for the new pictures: dark-theme background positions, and the phone hero crop for each destination so its landmark stays in view.
+- The old graded photos and the scripts that made the stand-ins (`tools/grade.py`, `tools/make-bg.py`) are removed. The repository's images went from about 21 MB to about 8.5 MB.
+
 ## v1.3 changes
 
 **Photos behind the content, not in boxes.** The Why edventure, Starting point, Compare, For parents and Book sections now use full-bleed background photographs that fade into the section colour, in both themes. Light theme uses Lime Fusion daylight photos; dark theme uses Crimson × Midnight evening photos.
@@ -49,7 +57,7 @@ On phones, a call-to-action bar appears after the hero and hides near the bookin
 
 **Movement.** Background photos drift more slowly than the page as you scroll (a parallax effect run by the browser's compositor, with a light script fallback). With a mouse, photos and the caption chip ease towards the cursor at different depths, cards tilt slightly, and section buttons lean towards the pointer. With reduced motion, or on touch screens, all of this is off.
 
-**Image slots.** Background photos live in `assets/bg/` with one file per slot. The current files are prepared from the existing photos as stand-ins; replace any of them with a new image of the same name and shape, using the prompts in `docs/image-prompts.md`.
+**Image slots.** Background photos live in `assets/bg/` with one file per slot. In v1.3 they were stand-ins prepared from the existing photos; v1.4 replaces them with the new photography.
 
 **Performance.** Hero transitions measure the same as v1.2 (same test, within run-to-run noise). Only `transform`, `translate` and `opacity` change while scrolling or pointing, and there are no filters, backdrop filters or infinite animations. Background photos are decoded before they scroll into view.
 

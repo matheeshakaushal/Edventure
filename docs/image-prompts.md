@@ -460,18 +460,29 @@ Check every image at 100 % before you use it.
 
 ## 13. Export and replace
 
-| Set | Export | Sizes to save |
-|---|---|---|
-| Section backgrounds | WebP, quality 80 | One file at the slot size in §7, saved over `assets/bg/<slot>.webp` |
-| Hero landscapes | WebP, quality 82 | Master `scene-<x>.webp` (2752 w), plus `scene-<x>-2048w.webp` and `scene-<x>-1600w.webp` |
-| Hero cut-outs | WebP with transparency, quality 85 | `students-<x>-2592w.webp`, `students-<x>-2048w.webp`, `students-<x>.webp` (1296 w) |
-| Gallery | WebP, quality 80 | `lf-<x>-<n>.webp` at 1656 × 924 |
+Save the generated images as PNG in one pack folder, named by slot:
+
+```
+<pack>/backgrounds/<slot>.png        e.g. why-light.png, path-school-dark.png, book.png
+<pack>/hero/scene-<x>.png            uk, au, nz, ca, europe, europe-night
+<pack>/students/students-<x>.png     transparent background
+<pack>/gallery/lf-<x>-<n>.png        e.g. lf-uk-1.png
+```
+
+Then run `python3 -I tools/import-images.py <pack>`. It writes these WebP files into `assets/`, where `<w>` is the image's own width:
+
+| Set | Files written |
+|---|---|
+| Section backgrounds | `bg/<slot>.webp` (quality 80) and `bg/<slot>-960w.webp` for phones |
+| Hero landscapes | `scene-<x>-<w>w.webp` (quality 82) and `scene-<x>-1200w.webp` |
+| Hero cut-outs | `students-<x>-<w>w.webp` and `students-<x>.webp` (1296 w), with transparency, quality 85 |
+| Gallery | `lf-<x>-<n>-<w>w.webp` for large views and `lf-<x>-<n>.webp` (828 w) for cards |
 
 Notes:
 
-- Keep hero images at **2,048 px wide or less** for anything the hero loads directly (the 2752 masters are kept for future crops only). This is a hero performance rule.
+- Hero files are capped at **2,048 px wide**. This is a hero performance rule. Nothing is ever enlarged, so a smaller image is served at its own size.
+- If an image's width differs from the current one (1536 px for backgrounds and cut-outs, 1672 px for the hero and gallery), update the matching srcset widths in `index.html` and the gallery file name in `app.js`.
 - Keep the same aspect ratio as the slot. The page crops with `object-fit: cover`, so a different ratio still works but may cut off a face.
-- `python3 tools/make-bg.py` only creates background slots that are missing, so it will not overwrite your new images. `--force` rebuilds every slot from the old photos.
 - After replacing images, open the site in both light and dark themes and on a phone, and check that each fade is invisible.
 
 ---
