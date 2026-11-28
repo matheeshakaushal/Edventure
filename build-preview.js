@@ -18,4 +18,4 @@ const html = read('index.html')
   .replace('<link rel="stylesheet" href="styles.css">', () => '<style>\n' + read('styles.css') + '</style>')
   .replace('<script src="app.js"></script>', () => '<script>\n' + app + '</script>')
   .replace('<script src="parallax.js"></script>', () => '<script>\n' + read('parallax.js') + '</script>');
-fs.writeFileSync(process.argv[2] || path.join(__dirname, 'edventure_Website_Preview_v1.13.html'), embed(html));
+fs.writeFileSync(process.argv[2] || path.join(__dirname, 'edventure_Website_Preview_v1.14.html'), embed(html));

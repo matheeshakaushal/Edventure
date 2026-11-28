@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.13** (November 2026).
+Current version: **1.14** (November 2026).
 
 ## What this is
 
@@ -83,6 +83,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+18. **v1.14.** The owner supplied ChatGPT-enhanced versions of the seven light-mode photos. Six installed as supplied (same size and framing, 4% to 37% sharper, faces unchanged at 100%). `book-light` kept its previous file, which measured sharper than the enhanced one (the owner can ask to swap it).
 
 ## How the site is built
 
@@ -155,3 +156,4 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.11: smooth cosine fades on all section photos; full-height section photos where the people scale allows.
 - v1.12: hero student cut-outs 12% larger; the people-scale standard follows.
 - v1.13: section photos load at full size (fixed `sizes`); stories photos as supplied; enhancement prompt.
+- v1.14: six enhanced light-mode photos installed.

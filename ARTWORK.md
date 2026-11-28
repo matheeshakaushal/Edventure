@@ -69,6 +69,22 @@ Content images were colour graded to match the two photography styles in the edv
 - Crimson × Midnight (`cm-*.webp`): evening and focused-study scenes. Midnight Slate shadows, cooled mid-tones, directional light from the upper left and a soft vignette, with crimson details kept at full colour. Used in the application journey and evening campus moments.
 - Hero landscapes also have 1600 px versions (`scene-*-1600w.webp`) for faster decoding.
 
+## v1.14 enhanced light-mode photos
+
+The owner enhanced the seven light-mode home page photos in ChatGPT with the §9b prompt (no content changes). Six were installed as supplied; each matched its slot at the same size with identical framing (no shift), so the people-scale measurements stand.
+
+| Slot | Supplied | Measured sharpness | Web files |
+|---|---|---|---|
+| `why-light` | 1536 × 1024 WebP, 153 KB | +4% | as supplied, new `-960w` |
+| `path-school-light` | 1536 × 1024 WebP, 221 KB | +10% | as supplied, new `-960w` |
+| `path-graduate-light` | 1536 × 1024 WebP, 183 KB | +16% | as supplied, new `-960w` |
+| `path-working-light` | 1536 × 1024 WebP, 220 KB | +37% | as supplied, new `-960w` |
+| `stories-light` | 1672 × 941 WebP, 253 KB | +34% | as supplied, new `-960w` |
+| `parents-light` | 1448 × 1086 WebP, 206 KB | +18% | as supplied, new `-960w` |
+| `book-light` | 1672 × 941 WebP, 351 KB | −7% (softer) | not installed: the previous file is sharper |
+
+Faces, hands, clothing and objects were compared with the originals at 100%: unchanged.
+
 ## v1.12 hero cut-out size
 
 - The hero student cut-outs are drawn 12% larger (owner request). Files unchanged; `sizes` updated so phones and laptops still pick the right width (1296 or 1536 px).

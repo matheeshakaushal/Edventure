@@ -1,4 +1,8 @@
-# edventure v1.13 verification
+# edventure v1.14 verification
+
+- Each enhanced upload matched its slot (thumbnail difference 3 to 5 against 40 or more for any other slot), at the same size, with no shift in framing, so people scale is unchanged. Sharpness (Laplacian spread) went up 4% to 37% for six photos and down 7% for `book-light`, which was not installed. Faces, hands and clothing compared at 100%: unchanged.
+- Contrast of text on the light photo sections: unchanged (lowest 4.60:1, Book a consultation).
+
 
 - Files loaded, light mode, before and after: a 1440 px laptop at 1× loaded the 960 px copies for Why edventure, Starting point, Student stories and For parents (now the full-size files); a phone at 2× loaded the 960 px copies for all five photo sections (now full size); 2× laptops and 3× phones already loaded full size and still do. At 100% the Why edventure photo now shows individual hair strands, leaf edges and window frames.
 - `stories-light` and `stories-dark` are byte-for-byte the supplied files.
