@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.18** (November 2026).
+Current version: **1.19** (November 2026).
 
 ## What this is
 
@@ -83,6 +83,15 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+24. **v1.19: the admin online.** The owner answered the back-end questions: "for now, only me will log. Sign in with github".
+   - **Built:** Phase 4. The admin works online with GitHub sign-in for the owner only.
+     - a GitHub App limited to this repository;
+     - the token kept on the server in an encrypted cookie, and only `ADMIN_GITHUB_LOGIN` let in;
+     - drafts on the `content-drafts` branch, publishing to `main`, history and restore through GitHub;
+     - photos processed in the browser with the same rules as on a computer.
+   - **Hosting:** Cloudflare Pages, as suggested; the owner did not choose otherwise. Moving host later only means rewriting `functions/` and `edge/`.
+   - **Tested** end to end against a git-backed stand-in for GitHub (see TESTS.md).
+   - **Setup is the owner's to do** (`docs/hosting-setup.md`): merge the work into `main` (on the owner's word), create the GitHub App, create the Pages project with its settings, sign in.
 23. **v1.18: the back end.** The owner asked to "run the back end prompt and develop accordingly". Phases 1 to 3 of `docs/backend-prompt.md` are built; Phase 4 (hosting and sign-in) waits for the owner's answers (open question 7).
    - **Content and build.** Everything the owner may change now lives in `content/`: one file per destination, site settings and section text, FAQ, planning-tool lists and stories, described by `content/schema.json`. `tools/build.js` writes the hero scenes and the site data into `index.html`. `tools/content-rules.js` holds every check, shared with the admin.
    - **No visible change from moving the data.** 24 full-page screenshots matched v1.17 pixel for pixel.
@@ -161,7 +170,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 4. **Optional:** AVIF copies, and higher-resolution images (the v1.7 set is 1,448 to 1,672 px wide).
 6. **Regenerate?** `lf-uk-2` (corner mark), `lf-nz-1` (red eye) and, optionally, the gallery at the brief's wider framing.
 5. **Hosting and domain:** not decided. The back-end prompt recommends Cloudflare Pages with Cloudflare Access sign-in (`docs/backend-prompt.md` §13).
-7. **Back end, before going online (Phase 4 of `docs/backend-prompt.md`, §13).** Phases 1 to 3 are built and run on the owner's computer. To put the admin online, the owner chooses:
+7. **Going online (v1.19).** Answered: only the owner signs in, with GitHub. Hosting is assumed to be Cloudflare Pages. Still to do, by the owner: merge the work into `main` (say when), follow `docs/hosting-setup.md`, and choose a domain. The original questions were:
    - hosting and the domain (suggested: Cloudflare Pages);
    - who signs in, and whether staff can save drafts without publishing;
    - how people sign in (suggested: a one-time email code with Cloudflare Access).
@@ -200,4 +209,5 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.15: nineteen 2,000 px enhanced photos (section and gallery); longer fades.
 - v1.16: destination pages redesigned in the home page's style; prompt for ten destination photos.
 - v1.17: roomier Compare destinations; back-end prompt (destination switches, Europe and hero rules); image prompt for new destinations.
+- v1.19: the admin online: GitHub sign-in for the owner only, drafts and publishing through GitHub, photos processed in the browser; setup steps in `docs/hosting-setup.md`.
 - v1.18: the back end, phases 1 to 3: content in `content/` with a build step and shared checks; destination switches, European countries under Europe, 1 to 7 hero scenes; a local admin that matches the site; owner's guide `docs/admin-guide.md`.

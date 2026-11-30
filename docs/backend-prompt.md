@@ -6,7 +6,7 @@ Written in v1.17 at the owner's request: *"I have a plan to extend study destina
 
 **Status (v1.18):**
 - **Built:** phases 1 to 3 (content and build, switches, and the admin with the local adapter) and the documentation (phase 5). The owner's guide is `docs/admin-guide.md`.
-- **Waiting:** phase 4 (hosting, sign-in, drafts branch and publishing to the live site) waits for the owner's answers to §13.
+- **Built in v1.19:** phase 4 (owner's answers: only the owner signs in, with GitHub; hosting assumed Cloudflare Pages). The owner's setup steps are in `docs/hosting-setup.md`.
 - **Route pickers with more than six stops:** built as a route that scrolls sideways (section 7.2). The other design, European countries folded under a Europe node, is available if the owner prefers it.
 - **Section background photos:** not yet replaceable in the admin.
 

@@ -4,9 +4,19 @@ The admin is where you switch study destinations on and off, add new ones, and c
 
 Everything you change is a **draft** until you **publish** it. The preview always shows your drafts, so you can check before visitors see anything.
 
-## Starting the admin
+## Online: signing in
 
-The admin runs on your computer until hosting is chosen; online sign-in comes with hosting, step 4 of `docs/backend-prompt.md`.
+Once the site is on Cloudflare (setup steps: `docs/hosting-setup.md`), open `https://<your site>/admin/` and press **Sign in with GitHub**. Only your GitHub account is let in.
+
+- **Saving** makes a draft on GitHub, on a branch of its own called `content-drafts`. The **Preview** shows the drafts, updated a minute or two after each save.
+- **Publish** makes the drafts the live site. Cloudflare updates it a minute or two later.
+- **How long a sign-in lasts:** 8 hours. If it runs out while you edit, sign in again and your unsaved changes on that page come back.
+- **Sign out** is under the menu on the left.
+- **Photos** are checked and resized in your browser. Use Chrome, Edge or Firefox to upload them.
+
+## On your computer
+
+The admin also runs on your computer, without signing in. There, publishing saves a version in your copy of the project, and you push it to GitHub yourself.
 
 1. **What your computer needs:**
    - the project folder
@@ -118,7 +128,7 @@ Other things are only "worth a look" and don't block publishing. For example: a 
 3. **History.** Every published version is listed. **Put this version back** makes a draft with that version's content; publish it to make it live.
 4. **Throw away unpublished drafts** returns everything to the last published version.
 
-On your computer, publishing saves a version in the project's history. Putting it on the public website comes with hosting, which is still to be chosen.
+Online, publishing updates the live site. On your computer, publishing saves a version in your copy of the project.
 
 ## Before the site goes public
 

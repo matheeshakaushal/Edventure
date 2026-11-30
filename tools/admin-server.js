@@ -109,6 +109,7 @@ async function api(req, res, url) {
     if (req.headers['x-edv-admin'] !== '1' || (origin && new URL(origin).host !== req.headers.host)) return send(res, 403, {error: 'Changes can only be made from the admin.'});
   }
   const route = `${req.method} ${url.pathname}`;
+  if (route === 'GET /api/mode') return send(res, 200, {mode: 'local'});
   if (route === 'GET /api/state') return send(res, 200, state());
 
   if (route === 'PUT /api/file') {

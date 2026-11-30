@@ -259,3 +259,10 @@ tr.is-drop-target td{box-shadow:inset 0 2px 0 var(--node)}
 @media (prefers-reduced-motion:reduce){
   .adm *,.adm *::before,.adm *::after{transition:none!important;animation:none!important}
 }
+
+/* ---------- Signed out (online): no navigation, one card ---------- */
+.adm-signed-out .adm-nav,.adm-signed-out .adm-menu-btn,.adm-signed-out .adm-top-actions .button,.adm-signed-out .adm-state{display:none}
+.adm-signed-out .adm-shell{grid-template-columns:minmax(0,1fr)}
+.adm-signed-out .adm-main > #view{max-width:640px;margin-inline:auto}
+.adm-signin .button{margin-top:8px}
+.adm-signout{min-height:32px;font-size:.82rem}

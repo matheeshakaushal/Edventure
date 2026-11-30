@@ -10,6 +10,7 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 - Logic tests: `node test-logic.js`
 - Build content into the site: `node tools/build.js` (`--check` fails on errors or out-of-date output; run it before committing)
 - Admin (local): `node tools/admin-server.js`, then open http://localhost:8790/admin/ (the site preview is at http://localhost:8790/)
+- Deploy folder for the host: `node tools/dist.js` (writes `dist/`, not committed; fails if `index.html` is out of date with `content/`)
 - Standalone preview: `node build-preview.js out.html` (not committed)
 - Import an image pack: `python3 -I tools/import-images.py <pack folder>` (PNG files named by slot, see `docs/image-prompts.md` §11). It never touches hero images.
 
@@ -55,7 +56,18 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
   Prompts for a new destination's photos: `docs/image-prompts.md` §6c.
 - **The admin** (`admin/`) is built on `styles.css` (the site's tokens, buttons, pills, fields, dialogs and theme switch) plus `admin/admin.css`. It uses plain words: no "slug", "deploy" or "commit".
   - Saving makes a draft; Publish runs every check and records a version (locally: a git commit, never a push). Version history can put any version back as a draft.
-  - The hosted adapter (sign-in, drafts branch, publishing to the live site) is Phase 4 of `docs/backend-prompt.md` and waits for the owner's answers to its §13.
+- **The admin online (v1.19; owner decision: only the owner signs in, with GitHub).** Setup steps for the owner: `docs/hosting-setup.md`. Hosting is Cloudflare Pages: build command `node tools/dist.js`, output folder `dist/`, with only the public files and the `_headers` and `_routes.json` files.
+  - **Sign-in** runs in `functions/api/` (Pages Functions), with `edge/session.js` shared between them.
+    - A GitHub App installed only on this repository, with Contents read and write.
+    - Only `ADMIN_GITHUB_LOGIN` is let in, and only with push access to the repository.
+    - The token lives in an AES-GCM-encrypted, HttpOnly, Secure, SameSite=Strict cookie for 8 hours, and never reaches the browser.
+  - **The repository guard.** `functions/api/gh/` is the admin's only way to GitHub. It allows only `repos/<GITHUB_REPO>/…`, and changes only with the `X-Edv-Admin` header and a same-site Origin. Never widen it.
+  - **`admin/hosted.js`** answers the same requests as `tools/admin-server.js`, through the Git Data API:
+    - Drafts are commits on `content-drafts`, with `index.html` rebuilt by `tools/site-build.js` (shared with `tools/build.js`).
+    - Publishing is one commit on `main`: the drafts' content and new photos, plus `index.html` rebuilt from `main`'s own.
+    - The drafts branch catches up when `main` gets new site code.
+  - **Photos online** go through `admin/images.js`, the browser version of `tools/images.py`, with the same rules. Change both together.
+  - **Test online changes** with `tools/dev/mock-github.js` (a git-backed stand-in for GitHub, including sign-in) and `tools/dev/hosted-server.js` (serves `dist/` and runs the functions). Rebuild `dist/` after changing the admin.
 
 ## Booking form
 

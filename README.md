@@ -1,4 +1,4 @@
-# edventure website v1.18
+# edventure website v1.19
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -7,7 +7,7 @@ Study abroad advice for students and families in Sri Lanka. Built to the edventu
 Open `index.html` in a desktop browser, or serve the folder as a static site (for example `python3 -m http.server`). Keep `styles.css`, `app.js`, `parallax.js` and `assets/` beside it.
 
 - **Content** (destinations, section text, FAQs, stories, settings) lives in `content/`. `node tools/build.js` writes it into `index.html`; `node tools/build.js --check` fails on errors or out-of-date output. The output is committed, so the site still opens with no build step.
-- **The admin.** Run `node tools/admin-server.js` and open http://localhost:8790/admin/. It needs Node.js 20 or later, git, and Python 3 with Pillow for photos. The owner's guide is `docs/admin-guide.md`.
+- **The admin.** Online at `/admin/` once hosted (`docs/hosting-setup.md`), or on a computer: run `node tools/admin-server.js` and open http://localhost:8790/admin/. It needs Node.js 20 or later, git, and Python 3 with Pillow for photos. The owner's guide is `docs/admin-guide.md`.
 - `node test-logic.js` runs the planning-tool logic checks and the content, build and switch checks.
 - `node build-preview.js <output.html>` builds a single self-contained preview file with every image embedded. The output is ignored by git.
 - `python3 -I tools/import-images.py <pack folder>` turns an image pack (PNG files named by slot) into the WebP files the site uses, with smaller copies for phones (needs Pillow). It skips hero images, which are fixed. The pack layout is in `docs/image-prompts.md` §11.
@@ -36,6 +36,16 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.19 changes
+
+**The admin online, with GitHub sign-in** (owner only). Setup steps: `docs/hosting-setup.md`.
+
+- **Sign-in.** A GitHub App limited to this repository. Only the owner's GitHub account is let in, and the token never reaches the browser.
+- **Drafts and publishing.** Saving makes a draft commit on `content-drafts`, which the host previews. Publish makes it the live site on `main`. History and "put this version back" work online too.
+- **Photos** are checked and resized in the browser, with the same rules as `tools/images.py`.
+- **Deploy.** `node tools/dist.js` builds the folder the host deploys, with only the public files.
+- **Testing.** `tools/dev/` holds stand-ins for GitHub and the host.
 
 ## v1.18 changes
 

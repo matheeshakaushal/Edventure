@@ -1,3 +1,47 @@
+# edventure v1.19 verification
+
+**The online admin, end to end**, with Playwright against the stand-ins in `tools/dev/` (a git-backed GitHub and the host's functions serving `dist/`):
+
+1. **Signed out:** only the sign-in screen shows.
+2. **Another GitHub account:** turned away, with no session made.
+3. **The owner signs in.** The session cookie is HttpOnly, Secure and SameSite=Strict, and the token never appears in the page. The drafts branch is created from `main`.
+4. **A switch saves a draft commit.** The drafts branch gets the change with `index.html` rebuilt; `main` is untouched.
+5. **Two At a glance photos uploaded.** The supplied JPEG is stored byte for byte, the 960 px copy is WebP, and the thumbnails show.
+6. **A change made elsewhere on the drafts branch** brings up the conflict dialog, and the newer version loads.
+7. **Publish** makes one commit on `main`: content, photos and a rebuilt `index.html`. The drafts branch then equals `main`, and the history lists the version.
+8. **Put an earlier version back:** a draft with the old content, and `main` is unchanged. **Throw away drafts:** the drafts branch equals `main`.
+9. **New site code on `main` while a draft waits:** the drafts branch catches up (its parent is `main`) and keeps the draft.
+10. **The repository guard** refuses:
+    - another repository (403);
+    - a path with `..` (403);
+    - a change without the admin header (403);
+    - signing out without it (403).
+11. **The session expires during an edit:** the sign-in screen shows, and after signing in the unsaved text is back on its page.
+12. **Sign out:** the session ends.
+
+No page errors.
+
+**Hero photos online.** A new destination's photos all went through the browser:
+
+- The 2,752 px landscape became 2,048 × 1,143 and 1,600 px WebP copies, with a colour placeholder.
+- The transparent cut-out became 1,536 and 1,296 px WebP copies: transparent corners, a fully solid figure, head share 16.7%.
+- A PNG campus photo was converted once to WebP at 2,000 px, plus the 828 px card copy.
+
+Switched live with its hero on, the drafts `index.html` has six scenes.
+
+**`node test-logic.js`:** 18 checks pass. New ones:
+
+- **The sign-in seal:** another secret or a changed cookie is refused, only `ADMIN_GITHUB_LOGIN` is accepted, and an expired session is refused.
+- **The guard:**
+  - signed out (401);
+  - another repository, outside the repository, or dot segments (403);
+  - a change without the header or from another site (403).
+
+**Other checks:**
+
+- The admin on a computer still works on every screen, with no errors.
+- `node tools/build.js --check` passes, and `tools/dist.js` builds the deploy folder (89 files).
+
 # edventure v1.18 verification
 
 - **Phase 1, no visible change.** Full-page screenshots of the home page and all five destination pages were taken at 1440 × 900 and 390 × 844, light and dark (24 in all), scrolling each page so every photo loads.

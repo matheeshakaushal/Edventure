@@ -98,3 +98,30 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   assert.ok(blocking(link).some(i => /official government/.test(i.message)), 'Unofficial visa link refused');
   console.log('PASS Owner rules: Europe lock, seven scenes, brand, claims, official links');
 }
+
+/* ---------- Online admin: sign-in session and the repository guard (v1.19) ---------- */
+(async () => {
+  const S = await import('./edge/session.js');
+  const gh = await import('./functions/api/gh/[[path]].js');
+  const env = {GITHUB_CLIENT_ID: 'id', GITHUB_CLIENT_SECRET: 'secret', GITHUB_REPO: 'owner/site', ADMIN_GITHUB_LOGIN: 'Owner', SESSION_SECRET: 'x'.repeat(40), GITHUB_API: 'http://127.0.0.1:9'};
+  const sealed = await S.seal({t: 'token', l: 'owner', e: Date.now() + 60000}, env.SESSION_SECRET);
+  assert.equal((await S.unseal(sealed, env.SESSION_SECRET)).t, 'token');
+  assert.equal(await S.unseal(sealed, 'y'.repeat(40)), null, 'Another secret cannot open the session');
+  assert.equal(await S.unseal(sealed.slice(0, -2) + 'AA', env.SESSION_SECRET), null, 'A changed cookie is refused');
+  const req = (cookie, url = 'https://site.test/api/gh/repos/owner/site/git/ref/heads/main', init = {}) => new Request(url, {...init, headers: {Cookie: `${S.COOKIE}=${cookie}`, ...(init.headers || {})}});
+  assert.ok(await S.session(req(sealed), env), 'The owner’s session is accepted (login is not case-sensitive)');
+  const stranger = await S.seal({t: 'token', l: 'someone', e: Date.now() + 60000}, env.SESSION_SECRET);
+  assert.equal(await S.session(req(stranger), env), null, 'Only ADMIN_GITHUB_LOGIN');
+  const old = await S.seal({t: 'token', l: 'owner', e: Date.now() - 1}, env.SESSION_SECRET);
+  assert.equal(await S.session(req(old), env), null, 'An expired session is refused');
+  assert.ok(S.missing({...S.config({}), secret: ''}).length >= 4, 'Missing settings are listed');
+  console.log('PASS Sign-in session: sealed, owner only, expiry');
+  const status = async (r, path) => (await gh.onRequest({request: r, env, params: {path: path.split('/')}})).status;
+  assert.equal(await status(req('nope'), 'repos/owner/site/git/ref/heads/main'), 401, 'Signed out');
+  assert.equal(await status(req(sealed), 'repos/other/site/git/ref/heads/main'), 403, 'Another repository');
+  assert.equal(await status(req(sealed), 'user'), 403, 'Outside the repository');
+  assert.equal(await status(req(sealed), 'repos/owner/site/../other/x'), 403, 'Dot segments');
+  assert.equal(await status(req(sealed, undefined, {method: 'POST', body: '{}'}), 'repos/owner/site/git/refs'), 403, 'A change without the admin header');
+  assert.equal(await status(req(sealed, undefined, {method: 'POST', body: '{}', headers: {'X-Edv-Admin': '1', Origin: 'https://evil.test'}}), 'repos/owner/site/git/refs'), 403, 'A change from another site');
+  console.log('PASS Repository guard: owner only, this repository only, changes only from the admin');
+})().catch(e => { console.error('FAIL', e.message); process.exit(1); });

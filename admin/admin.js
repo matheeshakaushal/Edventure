@@ -24,9 +24,15 @@ let S = null;          // what the server last told us: content, checks, photo f
 let ed = null;         // the page being edited: {file, draft, base, dirty}
 let view = '';         // current route
 let wiz = null;        // add-a-destination wizard
+let MODE = {mode: 'local'};   // 'local' (tools/admin-server.js) or 'github' (online, admin/hosted.js)
+const online = () => MODE.mode === 'github';
 
 /* ---------- Talking to the server ---------- */
 async function call(method, url, body, raw) {
+  if (online()) {
+    try { return await window.EdvHosted.request(method, url, body, raw); }
+    catch (e) { if (e.status === 401) signedOut(); throw e; }
+  }
   const opts = {method, headers: {'X-Edv-Admin': '1'}};
   if (raw) opts.body = raw;
   else if (body !== undefined) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
@@ -191,7 +197,7 @@ const NAV = [['overview', 'Overview'], ['destinations', 'Destinations'], ['home'
 function renderNav() {
   const top = view.split('/')[0], sect = top === 'dest' || top === 'new' ? 'destinations' : top;
   const errors = S.issues.filter(i => i.level !== 'warning').length;
-  $('#adm-nav').innerHTML = `<ol class="adm-route">${NAV.map(([id, label]) => `<li><a href="#${id}"${sect === id ? ' aria-current="page"' : ''}><span class="adm-node" aria-hidden="true"></span>${label}${id === 'publish' && S.changes.length ? `<small>${S.changes.length}<span class="sr-only"> unpublished</span></small>` : ''}${id === 'overview' && errors ? `<small>${errors}<span class="sr-only"> problems</span></small>` : ''}</a></li>`).join('')}</ol><p class="adm-nav-foot">Changes save as drafts. Visitors see them after you publish.</p>`;
+  $('#adm-nav').innerHTML = `<ol class="adm-route">${NAV.map(([id, label]) => `<li><a href="#${id}"${sect === id ? ' aria-current="page"' : ''}><span class="adm-node" aria-hidden="true"></span>${label}${id === 'publish' && S.changes.length ? `<small>${S.changes.length}<span class="sr-only"> unpublished</span></small>` : ''}${id === 'overview' && errors ? `<small>${errors}<span class="sr-only"> problems</span></small>` : ''}</a></li>`).join('')}</ol><p class="adm-nav-foot">Changes save as drafts. Visitors see them after you publish.${online() ? `<br>Signed in as <strong>${esc(MODE.user)}</strong>. <button type="button" class="text-link adm-signout" data-signout>Sign out</button>` : ''}</p>`;
   const st = $('#adm-state'), n = S.changes.length;
   st.textContent = n ? `${plural(n, 'change')} not published` : 'Everything is published';
   st.classList.toggle('has-changes', !!n);
@@ -207,6 +213,7 @@ function render(keepFocus) {
   if (keepFocus && focusKey) { const el = $(`[data-focus="${focusKey}"]`) || document.getElementById(focusKey); if (el) el.focus({preventScroll: true}); }
 }
 function go() {
+  if (!S || document.body.classList.contains('adm-signed-out')) return;
   const next = location.hash.slice(1) || 'overview';
   if (ed && ed.dirty && !ed.file.startsWith('wizard') && !sameEditor(view, next)) {
     if (!confirm('You have unsaved changes on this page. Leave without saving them?')) { history.replaceState(null, '', '#' + view); return; }
@@ -275,7 +282,9 @@ function measure({src, w, h, basis, start, guide}) {
 }
 
 /* ---------- Photos: upload, check and place in the draft ---------- */
-const asset = p => '../' + p;
+const asset = p => online() ? window.EdvHosted.assetUrl(p) : '../' + p;
+// The site with the drafts: on a computer the admin's own server; online, the host's preview of the drafts branch.
+const previewBase = () => online() && MODE.previewUrl ? MODE.previewUrl.replace(/\/$/, '') + '/' : '../';
 const exists = p => S.assets.includes(p);
 const heroBlank = d => ({title: d.name, cityLine: '', summary: '', landscape: null, students: null, mobileFocus: '50%', accent: '', secondary: {type: 'tool', tool: 'path', label: 'Find my study path'}});
 async function upload(input) {
@@ -410,7 +419,7 @@ VIEWS.dest = (key, tab = 'basics') => {
   const d = ed.draft, mine = issuesForEditor(check());
   const tabErr = t => mine.some(i => i.level !== 'warning' && linkFor(i).endsWith('/' + t));
   const body = (DEST_TAB_VIEWS[tab] || DEST_TAB_VIEWS.basics)(d);
-  return head('Destinations', `${esc(d.name)} <span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span>`, '', `<a class="button button-quiet" href="../#country/${d.key}" target="_blank" rel="noopener">Preview page <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="#destinations">All destinations</a>`)
+  return head('Destinations', `${esc(d.name)} <span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span>`, '', `<a class="button button-quiet" href="${previewBase()}#country/${d.key}" target="_blank" rel="noopener">Preview page <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="#destinations">All destinations</a>`)
     + `<nav class="adm-tabs" aria-label="Parts of ${esc(d.name)}">${DEST_TABS.map(([t, l]) => `<a class="pill" href="#dest/${key}/${t}"${t === tab ? ' aria-current="page"' : ''}>${tabErr(t) ? '<span class="dot" aria-hidden="true"></span>' : ''}${l}${tabErr(t) ? '<span class="sr-only"> (has problems)</span>' : ''}</a>`).join('')}</nav>
     <div id="ed-problems"></div>${body}${actionBar()}`;
 };
@@ -624,9 +633,10 @@ VIEWS.photos = () => {
 VIEWS.preview = (width = '1280') => {
   const sizes = [['1280', 'Laptop'], ['820', 'Tablet'], ['390', 'Phone']];
   view = `preview/${width}`;
-  return head('Preview', 'Preview your drafts', 'This is the site as it will look once you publish, drafts included.', `<a class="button button-quiet" href="../" target="_blank" rel="noopener">Open in a new tab <span aria-hidden="true">↗</span></a>`)
-    + `<nav class="adm-tabs" aria-label="Screen size">${sizes.map(([w, l]) => `<a class="pill" href="#preview/${w}"${w === width ? ' aria-current="page"' : ''}>${l}</a>`).join('')}<button type="button" class="pill" data-preview-theme>Switch the preview’s theme</button></nav>
-    <div class="adm-preview" id="pv"><iframe id="pv-frame" title="Site preview" src="../" width="${width}" height="${width === '390' ? 844 : 900}"></iframe></div>`;
+  return head('Preview', 'Preview your drafts', online() ? 'This is the site with your drafts. It updates a minute or two after each save.' : 'This is the site as it will look once you publish, drafts included.', `<a class="button button-quiet" href="${previewBase()}" target="_blank" rel="noopener">Open in a new tab <span aria-hidden="true">↗</span></a>`)
+    + (online() && !MODE.previewUrl ? '<div class="adm-notice"><p>The drafts preview address is not set on the host yet (PREVIEW_URL), so this shows the live site.</p></div>' : '')
+    + `<nav class="adm-tabs" aria-label="Screen size">${sizes.map(([w, l]) => `<a class="pill" href="#preview/${w}"${w === width ? ' aria-current="page"' : ''}>${l}</a>`).join('')}${online() ? '' : '<button type="button" class="pill" data-preview-theme>Switch the preview’s theme</button>'}</nav>
+    <div class="adm-preview" id="pv"><iframe id="pv-frame" title="Site preview" src="${previewBase()}" width="${width}" height="${width === '390' ? 844 : 900}"></iframe></div>`;
 };
 VIEWS.publish = () => {
   const errors = S.issues.filter(i => i.level !== 'warning'), warnings = S.issues.filter(i => i.level === 'warning');
@@ -638,7 +648,7 @@ VIEWS.publish = () => {
       ${warnings.length ? `<details><summary class="text-link">${plural(warnings.length, 'thing')} worth a look (not blocking)</summary>${problemList(warnings)}</details>` : ''}
       ${S.git ? `<div class="field" style="margin-top:16px"><label for="pub-sum">Summary for the version history</label><input id="pub-sum" value="${esc(S.changes[0] || '')}" maxlength="72"></div>
       <div class="actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="button button-quiet" href="#preview">Preview first</a><button type="button" class="button" data-publish${!n || errors.length ? ' aria-disabled="true"' : ''}>Publish</button>${n ? '<button type="button" class="button button-quiet" data-discard>Throw away unpublished drafts</button>' : ''}</div>` : '<p class="note">Publishing and history need git on this computer.</p>'}
-      <p class="note" style="margin-top:12px">On this computer, publishing saves a version in the project’s history. Putting it on the public website comes with hosting, which the owner has not chosen yet.</p></section>
+      <p class="note" style="margin-top:12px">${online() ? 'Publishing updates the live website; the host shows it a minute or two later.' : 'On this computer, publishing saves a version in the project’s history. The online admin publishes to the live website.'}</p></section>
     <section class="adm-card" aria-labelledby="hi-t"><h2 id="hi-t">Version history</h2><p class="note">“Put this version back” makes a draft with that version’s content; publish it to make it live.</p><div id="history"><p class="note">Loading…</p></div></section>`;
 };
 async function loadHistory() {
@@ -823,8 +833,60 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#adm-na
 addEventListener('beforeunload', e => { if (ed && ed.dirty) { e.preventDefault(); e.returnValue = ''; } });
 addEventListener('hashchange', go);
 
-(async () => {
-  try { S = await call('GET', '/api/state'); go(); }
-  catch (e) { $('#view').innerHTML = `${head('Admin', 'The admin cannot start')}<div class="adm-notice"><p>${esc(e.message)}</p><p>Start it from the project folder with <code>node tools/admin-server.js</code>, then open http://localhost:8790/admin/.</p></div>`; }
-})();
+/* ---------- Starting, and signing in online ---------- */
+const SIGNIN_WHY = {
+  'not-owner': 'Only the site owner’s GitHub account can sign in here.',
+  'no-access': 'This GitHub account cannot change the site’s repository. Check that the edventure GitHub App is installed on it.',
+  expired: 'The sign-in took too long or was interrupted. Try again.',
+  github: 'GitHub did not complete the sign-in. Try again.',
+  setup: 'The admin is not set up on the host yet.'
+};
+function screen(html) {
+  document.body.classList.add('adm-signed-out');
+  $('#adm-nav').innerHTML = ''; $('#adm-state').textContent = '';
+  $('#view').innerHTML = html;
+  $('#page-title')?.focus({preventScroll: true});
+}
+function signInScreen(why) {
+  screen(head('Admin', 'Sign in to edventure', 'Only the site owner can sign in, with their GitHub account.')
+    + (why ? `<div class="adm-notice"><p>${esc(why)}</p></div>` : '')
+    + `<section class="adm-card adm-signin" aria-labelledby="si-t"><h2 id="si-t">Sign in with GitHub</h2><p class="note">GitHub asks you to confirm, then sends you back here. The admin can change only the website’s own repository.</p><a class="button" href="/api/auth/login">Sign in with GitHub</a></section>`);
+}
+// The session ended while working: keep the unsaved page for after signing in again.
+function signedOut() {
+  try { if (ed && ed.dirty && ed.file !== 'wizard') sessionStorage.setItem('edv-unsaved', JSON.stringify({file: ed.file, draft: ed.draft, base: ed.base, view})); } catch {}
+  signInScreen('Your sign-in has expired. Sign in again; your unsaved changes on this page will be waiting.');
+}
+async function signOut() {
+  if (ed && ed.dirty && !confirm('You have unsaved changes on this page. Sign out without saving them?')) return;
+  ed = null;
+  try { await fetch('/api/auth/logout', {method: 'POST', headers: {'X-Edv-Admin': '1'}}); } catch {}
+  signInScreen('You are signed out.');
+}
+async function start() {
+  const hash = location.hash.slice(1);
+  if (hash.startsWith('signin=')) { history.replaceState(null, '', location.pathname); signInScreen(SIGNIN_WHY[hash.slice(7)] || ''); return; }
+  let mode = null;
+  try { const r = await fetch('/api/mode', {headers: {'X-Edv-Admin': '1'}}); mode = await r.json(); } catch {}
+  if (mode && mode.mode === 'github') {
+    if (mode.setup) return screen(head('Admin', 'The admin is not set up yet', 'The host is missing these settings. The steps are in docs/hosting-setup.md.') + `<div class="adm-card"><ul class="adm-changes">${mode.setup.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>`);
+    if (!mode.signedIn) return signInScreen('');
+    MODE = mode; window.EdvHosted.init(mode);
+    document.body.classList.remove('adm-signed-out');
+    $('.adm-top-actions a[href="../"]')?.setAttribute('href', previewBase());
+  }
+  $('#view').innerHTML = '<p class="adm-loading" role="status">Loading the content…</p>';
+  try { S = await call('GET', '/api/state'); }
+  catch (e) {
+    if (online() && e.status === 401) return;
+    return screen(`${head('Admin', 'The admin cannot start')}<div class="adm-notice"><p>${esc(e.message)}</p>${online() ? '' : '<p>Start it from the project folder with <code>node tools/admin-server.js</code>, then open http://localhost:8790/admin/.</p>'}</div>`);
+  }
+  // Unsaved changes kept when a session expired come back on their page.
+  let kept = null;
+  try { kept = JSON.parse(sessionStorage.getItem('edv-unsaved') || 'null'); sessionStorage.removeItem('edv-unsaved'); } catch {}
+  if (kept && kept.view) { history.replaceState(null, '', '#' + kept.view); view = kept.view; ed = {file: kept.file, draft: kept.draft, base: kept.base, dirty: true}; render(); toast('Your unsaved changes are back. Save them now.'); return; }
+  go();
+}
+$('#adm-nav').addEventListener('click', e => { if (e.target.closest('[data-signout]')) signOut(); });
+start();
 })();

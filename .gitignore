@@ -3,3 +3,5 @@ edventure_Website_Preview_*.html
 *.zip
 node_modules/
 .DS_Store
+# Deploy folder (node tools/dist.js)
+dist/

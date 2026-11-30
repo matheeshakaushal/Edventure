@@ -1,0 +1,40 @@
+#!/usr/bin/env node
+/* edventure deploy folder (v1.18). Builds dist/ for the host: only the public files (the site, its photos, the admin
+   and the two scripts the admin shares with the build), plus the host's header and route files. Project notes,
+   docs, content files and tests stay out. It stops if the generated parts of index.html are out of date with
+   content/ (fix: node tools/build.js); content warnings and errors do not stop it, so a draft with a problem still
+   gets a preview (Publish blocks those).
+   Usage: node tools/dist.js        Host build command: node tools/dist.js   Output folder: dist */
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const {build} = require('./build.js');
+
+const ROOT = path.resolve(__dirname, '..'), OUT = path.join(ROOT, 'dist');
+const r = build({root: ROOT, check: true});
+if (r.issues.some(i => i.level === 'fatal')) { console.error('The content cannot be read:\n' + r.issues.filter(i => i.level === 'fatal').map(i => '  ' + i.message).join('\n')); process.exit(1); }
+if (r.changed.length) { console.error(`Out of date with content/: ${r.changed.join(', ')}. Run node tools/build.js and commit.`); process.exit(1); }
+
+fs.rmSync(OUT, {recursive: true, force: true});
+const copy = rel => { const from = path.join(ROOT, rel); if (!fs.existsSync(from)) return; fs.cpSync(from, path.join(OUT, rel), {recursive: true}); };
+['index.html', 'styles.css', 'app.js', 'parallax.js', 'robots.txt', 'sitemap.xml', 'assets', 'admin', 'tools/content-rules.js', 'tools/site-build.js'].forEach(copy);
+// The admin: never indexed, never framed by another site, scripts from this site only. The drafts preview (another
+// *.pages.dev address) may be shown in its preview frame and photos.
+const csp = "default-src 'self'; img-src 'self' data: blob: https://*.pages.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-src 'self' https://*.pages.dev; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";
+fs.writeFileSync(path.join(OUT, '_headers'), `/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Content-Security-Policy: ${csp}
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: same-origin
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-cache
+/tools/*
+  X-Robots-Tag: noindex
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+`);
+// Only /api/ runs functions; everything else is served as files.
+fs.writeFileSync(path.join(OUT, '_routes.json'), JSON.stringify({version: 1, include: ['/api/*'], exclude: []}, null, 2) + '\n');
+const count = dir => fs.readdirSync(dir, {withFileTypes: true}).reduce((n, e) => n + (e.isDirectory() ? count(path.join(dir, e.name)) : 1), 0);
+console.log(`dist/ ready: ${count(OUT)} files.`);
