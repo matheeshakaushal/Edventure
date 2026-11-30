@@ -1,0 +1,133 @@
+{
+  "key": "ca",
+  "kind": "country",
+  "group": "standalone",
+  "status": "live",
+  "order": 4,
+  "name": "Canada",
+  "short": "Canada",
+  "article": "",
+  "show": {
+    "hero": true,
+    "menu": true,
+    "compare": true,
+    "tools": true,
+    "booking": true,
+    "page": true
+  },
+  "menuQuestion": "Compare the programme and the place.",
+  "intro": "If a programme offers co-op or placements, ask how students qualify and whether places are guaranteed. Compare the total tuition and what rent would add to your budget.",
+  "cities": [
+    "Toronto",
+    "Vancouver",
+    "Montréal",
+    "Calgary"
+  ],
+  "currency": {
+    "label": "CAD",
+    "code": "CAD"
+  },
+  "askBeforeApply": "Is co-op optional or required, and are there extra costs or selection criteria?",
+  "visa": "Check that your institution is a designated learning institution and ask about your letter of acceptance. The official checklist explains when provincial or territorial attestation applies and what to check for Quebec.",
+  "official": [
+    {
+      "label": "Canada study permit",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html",
+      "kind": "visa",
+      "checkedOn": "2026-11-30"
+    }
+  ],
+  "facts": {
+    "ug": {
+      "text": "Usually 4 years",
+      "short": "4 years",
+      "years": [
+        4,
+        4
+      ]
+    },
+    "pg": {
+      "text": "Usually 1 to 2 years",
+      "short": "1 to 2 years",
+      "years": [
+        1,
+        2
+      ]
+    },
+    "intakes": {
+      "text": "September and January, with some in May",
+      "main": [
+        1,
+        9
+      ],
+      "some": [
+        5
+      ]
+    },
+    "checkedOn": "2026-11-30",
+    "source": ""
+  },
+  "page": {
+    "heading": "",
+    "officialStepText": "",
+    "officialStepLabel": "",
+    "costCurrency": ""
+  },
+  "hero": {
+    "title": "Canada",
+    "cityLine": "Toronto · Canada",
+    "summary": "Compare housing and tuition, and ask how students qualify for any co-op or placement options.",
+    "landscape": {
+      "file": "scene-ca",
+      "w": 2048,
+      "h": 1143,
+      "alt": "Toronto’s CN Tower and the Lake Ontario waterfront in autumn",
+      "night": null,
+      "placeholder": "linear-gradient(180deg,#755d72,#9c8c93 25%,#786562 50%,#6b636c 75%,#4f4953)",
+      "placeholderNight": null
+    },
+    "students": {
+      "file": "students-ca",
+      "w": 1296,
+      "h": 864,
+      "large": 1536,
+      "alt": "Two students chatting, with books and bags",
+      "headShare": 0.167
+    },
+    "mobileFocus": "53%",
+    "accent": "#FFB6BF",
+    "secondary": {
+      "type": "tool",
+      "tool": "path",
+      "label": "Find my study path"
+    }
+  },
+  "pageHeader": null,
+  "glance": null,
+  "gallery": [
+    {
+      "n": 1,
+      "alt": "Two students talking on an autumn campus path lined with red maple trees",
+      "head": 0.35,
+      "large": "lf-ca-1-2000w.jpg",
+      "w": 2000
+    },
+    {
+      "n": 2,
+      "alt": "Students walking together between modern buildings and autumn maples",
+      "head": 0.4,
+      "large": "lf-ca-2-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 3,
+      "alt": "Student holding a coffee cup smiles up at red autumn leaves on campus",
+      "head": 0.33,
+      "large": "lf-ca-3-1672w.webp",
+      "w": 1672
+    }
+  ],
+  "seo": {
+    "title": "Study in Canada | edventure"
+  }
+}

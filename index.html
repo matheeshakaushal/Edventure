@@ -46,8 +46,8 @@
       <a class="nav-link" href="#how" data-spy="how">How it works</a>
       <a class="nav-link" href="#compare" data-spy="compare">Compare</a>
       <a class="nav-link" href="#costs" data-spy="costs">Costs</a>
-      <a class="nav-link" href="#parents" data-spy="parents">Parents</a>
-      <a class="nav-link" href="#faq" data-spy="faq">FAQ</a>
+      <a class="nav-link" href="#parents" data-spy="parents" data-c-off="parents">Parents</a>
+      <a class="nav-link" href="#faq" data-spy="faq" data-c-off="faq">FAQ</a>
     </nav>
 
     <div class="nav-actions">
@@ -75,8 +75,8 @@
       <a class="sheet-link" href="#how">How it works</a>
       <a class="sheet-link" href="#compare">Compare destinations</a>
       <a class="sheet-link" href="#costs">Costs and tools</a>
-      <a class="sheet-link" href="#parents">For parents</a>
-      <a class="sheet-link" href="#faq">FAQ</a>
+      <a class="sheet-link" href="#parents" data-c-off="parents">For parents</a>
+      <a class="sheet-link" href="#faq" data-c-off="faq">FAQ</a>
       <a class="button" href="#book">Book a consultation</a>
     </nav>
   </div>
@@ -91,7 +91,8 @@
   <div class="destination-scroll">
     <div class="destination-stage">
       <div class="destination-viewport">
-        <article class="destination-scene" id="scene-panel-uk" data-destination="uk" data-load="true" aria-labelledby="scene-uk">
+        <!-- build:hero -->
+        <article class="destination-scene" id="scene-panel-uk" data-destination="uk" data-load="true" aria-labelledby="scene-uk" style="--ph-day:linear-gradient(180deg,#43292a,#834133 25%,#4d3425 50%,#673c2b 75%,#4f2e26);--scene-mobile:65%;--scene-accent:#FFB6BF">
           <div class="scene-landscape"><img src="assets/scene-uk-1600w.webp" srcset="assets/scene-uk-1600w.webp 1600w, assets/scene-uk-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="Westminster and the Houses of Parliament overlooking the Thames at sunset" fetchpriority="high" decoding="async"></div>
           <div class="scene-masthead">
             <h2 class="scene-title" id="scene-uk">United Kingdom</h2>
@@ -104,7 +105,7 @@
             <div class="actions"><a class="button scene-primary" href="#country/uk">Explore destination</a><button class="button scene-secondary" type="button" data-tool="path">Find my study path</button></div>
           </div>
         </article>
-        <article class="destination-scene" id="scene-panel-au" data-destination="au" aria-labelledby="scene-au">
+        <article class="destination-scene" id="scene-panel-au" data-destination="au" aria-labelledby="scene-au" style="--ph-day:linear-gradient(180deg,#54717f,#8297a8 25%,#697277 50%,#466574 75%,#3c4e50);--scene-mobile:43%">
           <div class="scene-landscape"><img src="assets/scene-au-1600w.webp" srcset="assets/scene-au-1600w.webp 1600w, assets/scene-au-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="The Sydney Opera House and Harbour Bridge across Sydney Harbour" loading="lazy" decoding="async"></div>
           <div class="scene-masthead">
             <h2 class="scene-title" id="scene-au">Australia</h2>
@@ -117,7 +118,7 @@
             <div class="actions"><a class="button scene-primary" href="#country/au">Explore destination</a><button class="button scene-secondary" type="button" data-tool="path">Find my study path</button></div>
           </div>
         </article>
-        <article class="destination-scene" id="scene-panel-nz" data-destination="nz" aria-labelledby="scene-nz">
+        <article class="destination-scene" id="scene-panel-nz" data-destination="nz" aria-labelledby="scene-nz" style="--ph-day:linear-gradient(180deg,#7d8c93,#acb5b9 25%,#8a8a88 50%,#727e75 75%,#5c5d23);--scene-mobile:57%">
           <div class="scene-landscape"><img src="assets/scene-nz-1600w.webp" srcset="assets/scene-nz-1600w.webp 1600w, assets/scene-nz-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="Auckland’s Sky Tower and skyline across Waitematā Harbour" loading="lazy" decoding="async"></div>
           <div class="scene-masthead">
             <h2 class="scene-title" id="scene-nz">New Zealand</h2>
@@ -130,7 +131,7 @@
             <div class="actions"><a class="button scene-primary" href="#country/nz">Explore destination</a><button class="button scene-secondary" type="button" data-tool="path">Find my study path</button></div>
           </div>
         </article>
-        <article class="destination-scene" id="scene-panel-ca" data-destination="ca" aria-labelledby="scene-ca">
+        <article class="destination-scene" id="scene-panel-ca" data-destination="ca" aria-labelledby="scene-ca" style="--ph-day:linear-gradient(180deg,#755d72,#9c8c93 25%,#786562 50%,#6b636c 75%,#4f4953);--scene-mobile:53%;--scene-accent:#FFB6BF">
           <div class="scene-landscape"><img src="assets/scene-ca-1600w.webp" srcset="assets/scene-ca-1600w.webp 1600w, assets/scene-ca-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="Toronto’s CN Tower and the Lake Ontario waterfront in autumn" loading="lazy" decoding="async"></div>
           <div class="scene-masthead">
             <h2 class="scene-title" id="scene-ca">Canada</h2>
@@ -143,9 +144,9 @@
             <div class="actions"><a class="button scene-primary" href="#country/ca">Explore destination</a><button class="button scene-secondary" type="button" data-tool="path">Find my study path</button></div>
           </div>
         </article>
-        <article class="destination-scene" id="scene-panel-europe" data-destination="europe" aria-labelledby="scene-europe">
+        <article class="destination-scene" id="scene-panel-europe" data-destination="europe" aria-labelledby="scene-europe" style="--ph-day:linear-gradient(180deg,#8e8385,#9b9595 25%,#786857 50%,#514944 75%,#675f67);--ph-night:linear-gradient(180deg,#6180a1,#6c809c 25%,#6c6460 50%,#504b49 75%,#666370);--scene-mobile:58%">
           <picture class="scene-landscape">
-            <source id="europe-night" data-dark media="not all" srcset="assets/scene-europe-night-1600w.webp 1600w, assets/scene-europe-night-2048w.webp 2048w" sizes="100vw">
+            <source data-dark media="not all" srcset="assets/scene-europe-night-1600w.webp 1600w, assets/scene-europe-night-2048w.webp 2048w" sizes="100vw">
             <img src="assets/scene-europe-1600w.webp" srcset="assets/scene-europe-1600w.webp 1600w, assets/scene-europe-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="A European university district beside a canal" loading="lazy" decoding="async">
           </picture>
           <div class="scene-masthead">
@@ -156,9 +157,10 @@
           <div class="scene-students"><img src="assets/students-europe.webp" srcset="assets/students-europe.webp 1296w, assets/students-europe-1536w.webp 1536w" sizes="(max-width: 680px) 112vw, min(121.1svh, 1133px, 112vw)" width="1296" height="864" alt="Two university students talking, with books and backpacks" loading="lazy" decoding="async"></div>
           <div class="scene-shade" aria-hidden="true"></div>
           <div class="scene-copy">
-            <div class="actions"><a class="button scene-primary" href="#europe">Explore destination</a><a class="button scene-secondary" href="#europe-plan">Find my study path</a></div>
+            <div class="actions"><a class="button scene-primary" href="#country/europe">Explore destination</a><a class="button scene-secondary" href="#europe-plan">Find my study path</a></div>
           </div>
         </article>
+        <!-- /build:hero -->
       </div>
 
       <div class="stage-shade" aria-hidden="true"></div>
@@ -184,9 +186,9 @@
 <section class="section why has-bleed" id="why" aria-labelledby="why-title">
   <div class="wrap">
     <div class="why-copy">
-      <p class="eyebrow">Why edventure</p>
-      <h2 id="why-title">Clear advice for one of your family’s <span class="accent">biggest decisions.</span></h2>
-      <p class="lede">Where you study shapes your career, your finances and the next few years of your life. We help you compare the options honestly, so you can choose with confidence and without pressure.</p>
+      <p class="eyebrow" data-c="why.eyebrow">Why edventure</p>
+      <h2 id="why-title" data-c="why.heading">Clear advice for one of your family’s <span class="accent">biggest decisions.</span></h2>
+      <p class="lede" data-c="why.lede">Where you study shapes your career, your finances and the next few years of your life. We help you compare the options honestly, so you can choose with confidence and without pressure.</p>
       <div class="actions">
         <a class="button" href="#book">Book a consultation</a>
         <a class="button button-quiet" href="#how">See how it works</a>
@@ -227,10 +229,10 @@
   <div class="wrap">
     <div class="section-head split">
       <div>
-        <p class="eyebrow">Your starting point</p>
-        <h2 id="paths-title">Advice that starts <span class="accent">where you are.</span></h2>
+        <p class="eyebrow" data-c="paths.eyebrow">Your starting point</p>
+        <h2 id="paths-title" data-c="paths.heading">Advice that starts <span class="accent">where you are.</span></h2>
       </div>
-      <p class="lede">A school leaver, a graduate and a working professional face different decisions. Choose the one closest to you and see where we’d begin.</p>
+      <p class="lede" data-c="paths.lede">A school leaver, a graduate and a working professional face different decisions. Choose the one closest to you and see where we’d begin.</p>
     </div>
     <div class="paths" id="paths-ui">
       <div class="seg" role="tablist" aria-label="Your starting point" id="path-tabs"><span class="seg-ink" aria-hidden="true"></span></div>
@@ -251,10 +253,10 @@
   <div class="wrap">
     <div class="section-head split">
       <div>
-        <p class="eyebrow">How it works</p>
-        <h2 id="how-title">From first question to first week, <span class="accent">in four clear steps.</span></h2>
+        <p class="eyebrow" data-c="how.eyebrow">How it works</p>
+        <h2 id="how-title" data-c="how.heading">From first question to first week, <span class="accent">in four clear steps.</span></h2>
       </div>
-      <p class="lede">You always know what comes next and what you’ll have in hand at the end of each step.</p>
+      <p class="lede" data-c="how.lede">You always know what comes next and what you’ll have in hand at the end of each step.</p>
     </div>
     <div class="how">
       <svg class="how-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 4, 200 36, 330 20 S 540 4, 660 20 S 880 36, 1000 20"/></svg>
@@ -272,10 +274,10 @@
   <div class="wrap">
     <div class="section-head split">
       <div>
-        <p class="eyebrow">Destinations</p>
-        <h2 id="compare-title">Compare destinations <span class="accent">side by side.</span></h2>
+        <p class="eyebrow" data-c="compare.eyebrow">Destinations</p>
+        <h2 id="compare-title" data-c="compare.heading">Compare destinations <span class="accent">side by side.</span></h2>
       </div>
-      <p class="lede">Pick any two and your study level. See how course length, start dates and cities differ, then open the official visa guidance for each.</p>
+      <p class="lede" data-c="compare.lede">Pick any two and your study level. See how course length, start dates and cities differ, then open the official visa guidance for each.</p>
     </div>
     <div class="cmp-tools">
       <div class="route-pick" id="cmp-pick" role="group" aria-labelledby="cmp-pick-label">
@@ -308,10 +310,10 @@
   <div class="wrap">
     <div class="section-head split">
       <div>
-        <p class="eyebrow">Costs and planning</p>
-        <h2 id="costs-title">See the full first year <span class="accent">in rupees.</span></h2>
+        <p class="eyebrow" data-c="costs.eyebrow">Costs and planning</p>
+        <h2 id="costs-title" data-c="costs.heading">See the full first year <span class="accent">in rupees.</span></h2>
       </div>
-      <p class="lede">Tuition is only one line of the budget. Add rent, travel and one-off costs at the rate your bank gives you. Everything you type stays on this device.</p>
+      <p class="lede" data-c="costs.lede">Tuition is only one line of the budget. Add rent, travel and one-off costs at the rate your bank gives you. Everything you type stays on this device.</p>
     </div>
 
     <div class="bento">
@@ -359,14 +361,14 @@
 </section>
 
 <!-- ============ Student stories: real stories only, shared with the student's permission (see `stories` in app.js) ============ -->
-<section class="section section-inset has-bleed" id="stories" aria-labelledby="stories-title">
+<section class="section section-inset has-bleed" id="stories" aria-labelledby="stories-title" data-c-off="stories">
   <div class="wrap">
     <div class="section-head stories-head">
       <div>
-        <p class="eyebrow">Student stories</p>
-        <h2 id="stories-title">In their <span class="accent">own words.</span></h2>
+        <p class="eyebrow" data-c="stories.eyebrow">Student stories</p>
+        <h2 id="stories-title" data-c="stories.heading">In their <span class="accent">own words.</span></h2>
       </div>
-      <p class="lede" id="stories-lede">This is where students we’ve advised will share their experience: only with their permission, and only in their own words.</p>
+      <p class="lede" data-c="stories.lede" id="stories-lede">This is where students we’ve advised will share their experience: only with their permission, and only in their own words.</p>
     </div>
     <div class="bleed bleed-right stories-bleed" aria-hidden="true">
       <div class="bleed-media"><div class="bleed-layer" data-depth="1">
@@ -379,7 +381,7 @@
 </section>
 
 <!-- ============ For parents ============ -->
-<section class="section section-inset has-bleed" id="parents" aria-labelledby="parents-title">
+<section class="section section-inset has-bleed" id="parents" aria-labelledby="parents-title" data-c-off="parents">
   <div class="wrap parents">
     <div class="bleed bleed-left bleed-people parents-bleed" aria-hidden="true">
       <div class="bleed-media"><div class="bleed-layer" data-depth="1">
@@ -390,9 +392,9 @@
       <p class="parents-chip" data-depth="2"><span class="pa-dot" aria-hidden="true"></span>One plan, shared by the whole family.</p>
     </div>
     <div class="parents-copy">
-      <p class="eyebrow">For parents and guardians</p>
-      <h2 id="parents-title">The answers you need <span class="accent">before you say yes.</span></h2>
-      <p class="lede">Most study abroad decisions are family decisions. Parents and guardians see the same numbers, the same sources and the same plan as the student.</p>
+      <p class="eyebrow" data-c="parents.eyebrow">For parents and guardians</p>
+      <h2 id="parents-title" data-c="parents.heading">The answers you need <span class="accent">before you say yes.</span></h2>
+      <p class="lede" data-c="parents.lede">Most study abroad decisions are family decisions. Parents and guardians see the same numbers, the same sources and the same plan as the student.</p>
       <div class="concerns" id="concerns"></div>
       <div class="actions">
         <a class="button" href="#book" data-parent>Book a family consultation</a>
@@ -403,12 +405,12 @@
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="section" id="faq" aria-labelledby="faq-title">
+<section class="section" id="faq" aria-labelledby="faq-title" data-c-off="faq">
   <div class="wrap faq">
     <div class="faq-intro">
-      <p class="eyebrow">Questions</p>
-      <h2 id="faq-title">What families <span class="accent">ask us first.</span></h2>
-      <p class="lede">Straight answers to common questions. Where the rules belong to a government or a university, we say so and link to them.</p>
+      <p class="eyebrow" data-c="faq.eyebrow">Questions</p>
+      <h2 id="faq-title" data-c="faq.heading">What families <span class="accent">ask us first.</span></h2>
+      <p class="lede" data-c="faq.lede">Straight answers to common questions. Where the rules belong to a government or a university, we say so and link to them.</p>
       <a class="button button-quiet" href="#book">Ask us your question</a>
     </div>
     <div class="faq-list" id="faq-list"></div>
@@ -430,8 +432,8 @@
         <circle cx="470" cy="240" r="5"/><circle cx="960" cy="300" r="5"/><circle cx="560" cy="380" r="5"/>
       </svg>
       <div class="book-copy">
-        <p class="eyebrow">Book a consultation</p>
-        <h2 id="book-title">Let’s plan your next step, together.</h2>
+        <p class="eyebrow" data-c="book.eyebrow">Book a consultation</p>
+        <h2 id="book-title" data-c="book.heading">Let’s plan your next step, together.</h2>
         <p class="book-lede">Tell us a little about your plans. It takes under a minute, and you can bring your family to the conversation.</p>
         <ol class="next-steps" role="list">
           <li><b>1</b><div><strong>Share your plans</strong><span>Destination, study level and when you hope to start.</span></div></li>
@@ -476,8 +478,8 @@
         <a class="wordmark" href="#home" aria-label="edventure home">edventure</a>
         <p>Honest study abroad advice for students and families in Sri Lanka. Course first, full costs, official sources.</p>
       </div>
-      <nav class="footer-nav" aria-label="Study destinations"><h2>Destinations</h2><a href="#country/uk">United Kingdom</a><a href="#country/au">Australia</a><a href="#country/nz">New Zealand</a><a href="#country/ca">Canada</a><a href="#europe">Europe</a></nav>
-      <nav class="footer-nav" aria-label="Planning resources"><h2>Plan</h2><a href="#how">How it works</a><a href="#compare">Compare destinations</a><a href="#costs">Costs and tools</a><a href="#parents">For parents</a><a href="#faq">FAQ</a><a href="#book">Book a consultation</a></nav>
+      <nav class="footer-nav" aria-label="Study destinations"><h2>Destinations</h2><!-- build:footer-destinations --><a href="#country/uk">United Kingdom</a><a href="#country/au">Australia</a><a href="#country/nz">New Zealand</a><a href="#country/ca">Canada</a><a href="#country/europe">Europe</a><!-- /build:footer-destinations --></nav>
+      <nav class="footer-nav" aria-label="Planning resources"><h2>Plan</h2><a href="#how">How it works</a><a href="#compare">Compare destinations</a><a href="#costs">Costs and tools</a><a href="#parents" data-c-off="parents">For parents</a><a href="#faq" data-c-off="faq">FAQ</a><a href="#book">Book a consultation</a></nav>
     </div>
     <div class="footer-meta">
       <span>Edventure (PVT) Ltd · Sri Lanka</span>
@@ -503,6 +505,9 @@
     </div>
   </div>
 </dialog>
+<!-- build:data -->
+<script type="application/json" id="site-data">{"v":1,"seoTitle":"edventure | Plan your study abroad journey from Sri Lanka","contact":{"endpoint":"","whatsapp":"","email":""},"destinations":[{"key":"uk","kind":"country","group":"standalone","name":"United Kingdom","short":"UK","the":"the ","show":{"hero":true,"menu":true,"compare":true,"tools":true,"booking":true,"page":true},"desc":"A city campus or a university town?","intro":"Compare course modules, assessment styles and travel costs before you decide where to apply. A course title is only the beginning.","cities":"London · Manchester · Birmingham · Edinburgh","currency":"GBP","currencyCode":"GBP","life":"Which modules are compulsory, and how is the course assessed?","visa":"For the UK Student visa, ask your licensed student sponsor when it will issue your Confirmation of Acceptance for Studies (CAS). Use GOV.UK to check what else you’ll need for your application.","official":[{"label":"UK Student visa","url":"https://www.gov.uk/student-visa/documents-you-must-provide","kind":"visa"}],"facts":{"ug":"Usually 3 years, 4 in Scotland","pg":"Usually 1 year","intakes":"September, with some courses in January","ugShort":"3 years","pgShort":"1 year","ugY":[3,4],"pgY":[1,1],"main":[9],"some":[1]},"page":{"heading":"","officialStepText":"","officialStepLabel":"","costCurrency":""},"landscape":{"file":"scene-uk","night":null,"w":2048,"h":1143},"glance":null,"gallery":[{"n":1,"alt":"Student in a crimson scarf holding a book outside a historic stone university building","head":0.31,"large":"lf-uk-1-2000w.jpg","w":2000},{"n":2,"alt":"Students in scarves chatting as they walk across a stone quadrangle","head":0.25,"large":"lf-uk-2-2000w.jpg","w":2000},{"n":3,"alt":"Student holding a tablet smiles while walking with friends past Gothic buildings","head":0.26,"large":"lf-uk-3-2000w.jpg","w":2000}],"seoTitle":"Study in the United Kingdom | edventure"},{"key":"au","kind":"country","group":"standalone","name":"Australia","short":"Australia","the":"","show":{"hero":true,"menu":true,"compare":true,"tools":true,"booking":true,"page":true},"desc":"What would a week on campus look like?","intro":"When you shortlist courses, check the campus location, how practical work is organised and whether placements are included or optional.","cities":"Sydney · Melbourne · Brisbane · Adelaide","currency":"AUD","currencyCode":"AUD","life":"Where are classes and placements held, and who arranges them?","visa":"For the subclass 500 Student visa, check which enrolment document applies to you. Most students use a Confirmation of Enrolment (CoE). Use the official checklist for your passport and education provider.","official":[{"label":"Australia Student visa (subclass 500)","url":"https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500","kind":"visa"},{"label":"Australian document checklist","url":"https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool","kind":"checklist"}],"facts":{"ug":"Usually 3 years, longer with honours or some professional degrees","pg":"Usually 1.5 to 2 years","intakes":"February and July","ugShort":"3 years","pgShort":"1.5 to 2 years","ugY":[3,4],"pgY":[1.5,2],"main":[2,7],"some":[]},"page":{"heading":"","officialStepText":"","officialStepLabel":"","costCurrency":""},"landscape":{"file":"scene-au","night":null,"w":2048,"h":1143},"glance":null,"gallery":[{"n":1,"alt":"Three students with backpacks and folders talking on a sunny campus lawn","head":0.48,"large":"lf-au-1-2000w.jpg","w":2000},{"n":2,"alt":"Three students chatting on a campus path beside a glass-fronted building","head":0.34,"large":"lf-au-2-2000w.jpg","w":2000},{"n":3,"alt":"Two students laughing as they walk across a green campus lawn","head":0.3,"large":"lf-au-3-2000w.jpg","w":2000}],"seoTitle":"Study in Australia | edventure"},{"key":"nz","kind":"country","group":"standalone","name":"New Zealand","short":"New Zealand","the":"","show":{"hero":true,"menu":true,"compare":true,"tools":true,"booking":true,"page":true},"desc":"Find the right setting for your course.","intro":"Look beyond the brochure. Compare how much time you’ll spend in class, what practical work is involved and what support is available when you arrive.","cities":"Auckland · Wellington · Christchurch · Dunedin","currency":"NZD","currencyCode":"NZD","life":"What facilities, practical projects and student support come with this course?","visa":"If you’re considering the Fee Paying Student Visa, check that your provider is approved and ask what your offer of place will include. Verify the tuition, living-cost and insurance evidence that applies to you.","official":[{"label":"New Zealand Fee Paying Student Visa","url":"https://www.immigration.govt.nz/visas/fee-paying-student-visa/","kind":"visa"}],"facts":{"ug":"Usually 3 years, 4 for some professional degrees","pg":"Usually 1 to 2 years","intakes":"February and July","ugShort":"3 years","pgShort":"1 to 2 years","ugY":[3,4],"pgY":[1,2],"main":[2,7],"some":[]},"page":{"heading":"","officialStepText":"","officialStepLabel":"","costCurrency":""},"landscape":{"file":"scene-nz","night":null,"w":2048,"h":1143},"glance":null,"gallery":[{"n":1,"alt":"Four students working on a laptop at an outdoor table with mountains behind","head":0.32,"large":"lf-nz-1-2000w.jpg","w":2000},{"n":2,"alt":"Students discussing a group project around a laptop outside a modern building","head":0.4,"large":"lf-nz-2-2000w.jpg","w":2000},{"n":3,"alt":"Students sharing notes at an outdoor table while one points to a laptop screen","head":0.5,"large":"lf-nz-3-2000w.jpg","w":2000}],"seoTitle":"Study in New Zealand | edventure"},{"key":"ca","kind":"country","group":"standalone","name":"Canada","short":"Canada","the":"","show":{"hero":true,"menu":true,"compare":true,"tools":true,"booking":true,"page":true},"desc":"Compare the programme and the place.","intro":"If a programme offers co-op or placements, ask how students qualify and whether places are guaranteed. Compare the total tuition and what rent would add to your budget.","cities":"Toronto · Vancouver · Montréal · Calgary","currency":"CAD","currencyCode":"CAD","life":"Is co-op optional or required, and are there extra costs or selection criteria?","visa":"Check that your institution is a designated learning institution and ask about your letter of acceptance. The official checklist explains when provincial or territorial attestation applies and what to check for Quebec.","official":[{"label":"Canada study permit","url":"https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html","kind":"visa"}],"facts":{"ug":"Usually 4 years","pg":"Usually 1 to 2 years","intakes":"September and January, with some in May","ugShort":"4 years","pgShort":"1 to 2 years","ugY":[4,4],"pgY":[1,2],"main":[1,9],"some":[5]},"page":{"heading":"","officialStepText":"","officialStepLabel":"","costCurrency":""},"landscape":{"file":"scene-ca","night":null,"w":2048,"h":1143},"glance":null,"gallery":[{"n":1,"alt":"Two students talking on an autumn campus path lined with red maple trees","head":0.35,"large":"lf-ca-1-2000w.jpg","w":2000},{"n":2,"alt":"Students walking together between modern buildings and autumn maples","head":0.4,"large":"lf-ca-2-1672w.webp","w":1672},{"n":3,"alt":"Student holding a coffee cup smiles up at red autumn leaves on campus","head":0.33,"large":"lf-ca-3-1672w.webp","w":1672}],"seoTitle":"Study in Canada | edventure"},{"key":"europe","kind":"region","group":"standalone","name":"Europe","short":"Europe","the":"","show":{"hero":true,"menu":true,"compare":true,"tools":false,"booking":true,"page":true},"desc":"Which language will you study in?","intro":"Start with two courses you’d be excited to take. Compare where you’d learn, what a week would cost and how you’d get from home to campus.","cities":"Many student cities across the region","currency":"EUR in many countries, local currencies in others","currencyCode":"","life":"Which language is the course taught and assessed in, and what does it cost in total?","visa":"Confirm the provider’s deadline, then check the immigration authority of the country you choose for its current requirements. The European Commission’s study guides are a good place to start.","official":[{"label":"European Commission study guides","url":"https://education.ec.europa.eu/study-in-europe","kind":"guides"}],"facts":{"ug":"Often 3 years, depending on the country","pg":"Usually 1 to 2 years","intakes":"Mostly September or October, some in February","ugShort":"3 years","pgShort":"1 to 2 years","ugY":[3,4],"pgY":[1,2],"main":[9,10],"some":[2]},"page":{"heading":"Study across Europe.","officialStepText":"Each country sets its own visa and residence rules. Check them with that country’s immigration authority before you apply.","officialStepLabel":"Open the study guides","costCurrency":"the currency you’ll pay"},"landscape":{"file":"scene-europe","night":"scene-europe-night","w":2048,"h":1143},"glance":null,"gallery":[],"seoTitle":"Study across Europe | edventure"}],"paused":[],"off":[],"paths":[{"tab":"After O/Ls or A/Ls","title":"Choosing your first degree","lead":"You’re choosing a first degree, often together with your family. The big questions are what to study, where you’ll be happy and what the whole degree will cost.","decisions":[{"q":"Direct entry or a foundation year?","a":"Your results and the course’s entry criteria decide. A foundation or pathway programme can be the right bridge."},{"q":"Three years or four?","a":"Course length changes the total budget, not just the first year. Compare the full degree."},{"q":"Which city feels right?","a":"Rent, travel and daily costs vary more between cities than most people expect."}],"routes":["Foundation or pathway","Bachelor’s degree","Diploma to degree"],"tools":["path","budget"],"bg":"school"},{"tab":"After a degree or HND","title":"Taking the next step up","lead":"You know your field. Now it’s about the right specialisation, a realistic timeline and a course that leads where you want to go.","decisions":[{"q":"Taught master’s or research degree?","a":"A taught course follows modules and assessments. Research means a supervisor and your own project."},{"q":"One year or two?","a":"Compare course length, placements and what each option adds to the total cost."},{"q":"How will your HND or diploma count?","a":"Ask each university how it assesses prior study, whether for entry, top-up or advanced standing."}],"routes":["Taught master’s","Research degree","Top-up degree","Postgraduate diploma"],"tools":["path","timeline"],"bg":"graduate"},{"tab":"Already working","title":"Studying for your next role","lead":"You’re weighing a career move against time away from work and income. The right course should earn its place in your plan.","decisions":[{"q":"Which course leads to the work you want?","a":"Look at the modules, projects and where graduates of the course go on to work."},{"q":"Full-time or part-time?","a":"Study and work conditions differ by destination and visa. Check the official guidance before you plan around them."},{"q":"When can you step away?","a":"Plan around intake dates, your notice period and the savings you’ll need while you study."}],"routes":["Master’s degree","Postgraduate certificate","Specialist short course"],"tools":["readiness","budget"],"bg":"working"}],"how":[{"title":"Talk it through","body":"A conversation about your goals, results, budget and timing. Bring the family members who are part of the decision.","get":"A clear brief of what you’re looking for","tool":"consult","label":"Prepare your questions"},{"title":"Shortlist with confidence","body":"Compare courses, entry criteria, cities and full costs side by side, with the official sources linked.","get":"A shortlist you understand, and a budget in rupees","tool":"compare","label":"Compare destinations"},{"title":"Apply on time","body":"Work back from each deadline and prepare statements, references and documents in the order each provider asks for them.","get":"A timeline and a document checklist","tool":"timeline","label":"Plan your intake"},{"title":"Visa and departure","body":"Check the visa steps against the official checklist for your destination, then plan accommodation, travel and your first weeks.","get":"A pre-departure plan","tool":"checklist","label":"Open the checklist"}],"parents":[{"q":"What will it cost, all in?","a":"A first-year budget in rupees that counts tuition, rent, food, travel, insurance and one-off costs, at an exchange rate you choose. Then plan the later years of the course the same way.","action":"budget","label":"Estimate the full cost"},{"q":"Is the university genuine?","a":"Each destination keeps an official record of providers that can enrol international students. We show you where to look, so you can check for yourself.","action":"#faq","label":"See how to check"},{"q":"Where will they live, and who helps on arrival?","a":"Ask each provider about accommodation, arrival support and student services. We help you put the answers side by side.","action":"checklist","label":"Open the document checklist"},{"q":"How do we stay involved?","a":"Join the consultation, and keep the written summary, so the whole family works from the same plan and the same numbers.","action":"#book","label":"Book a family consultation"}],"faq":[{"q":"When should we start planning?","a":["Nine to twelve months before your intended start is a comfortable lead time. It leaves room to compare courses, sit an English test if you need one, meet application deadlines and prepare for the visa.","Some courses and scholarships close earlier, so check the dates for the ones you like as soon as you have a shortlist."]},{"q":"What happens in the first consultation?","a":["We talk about what you want to study, your results so far, your budget and when you hope to start. Family members who are part of the decision are welcome to join.","You leave with a written summary of the options worth exploring and the next steps, so nothing depends on memory."]},{"q":"Do I need an English language test?","a":["It depends on the university, the course and sometimes the visa route. Some providers accept certain previous study in English. Others ask for a specific test and minimum score.","Check which tests and scores your shortlisted courses accept before you book, so you only need to sit one test."]},{"q":"Is a foundation or pathway programme a step back?","a":["Not necessarily. If your current qualifications don’t meet direct entry, a foundation or pathway programme can be the right bridge.","Ask how students move on to the degree, which grades they need to progress and whether progression is guaranteed or competitive."]},{"q":"Can I work while I study?","a":["Work conditions depend on the destination, your visa and your course, and they can change. Read the current conditions on the official immigration website for your destination.","When you plan your budget, don’t count on income you haven’t secured yet."]},{"q":"Are scholarships available?","a":["Some universities, governments and organisations offer scholarships, but availability, value and eligibility vary widely and change each year.","Check each provider’s own scholarships page and note the deadline, which can be earlier than the application deadline. Plan your budget without an award until you have it confirmed in writing."]},{"q":"How can I check that a university can enrol international students?","a":["Each destination keeps an official record. In the UK, search the [register of licensed student sponsors](https://www.gov.uk/government/publications/register-of-licensed-sponsors-students). In Australia, look the provider up on [CRICOS](https://cricos.education.gov.au/). In Canada, check the [list of designated learning institutions](https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html).","For New Zealand, read [Immigration New Zealand’s student visa guidance](https://www.immigration.govt.nz/visas/fee-paying-student-visa/) and ask the provider to confirm it can enrol international students."]},{"q":"How many universities should I apply to?","a":["There’s no magic number. A balanced shortlist usually includes courses where you comfortably meet the entry criteria and one or two that would stretch you.","Each application takes time to do well, so a focused list of courses you’ve researched properly beats a long list of names."]}],"tools":{"tools":[{"id":"path","title":"Find my study path","desc":"See which study level you could explore with the qualifications you have now."},{"id":"budget","title":"Fund estimator","desc":"Add tuition, rent and one-off costs. See your first-year estimate in rupees."},{"id":"compare","title":"Compare destinations","desc":"Student cities, currencies and the official immigration page for each country."},{"id":"timeline","title":"Intake planner","desc":"Pick the month you hope to start and work backwards, step by step."},{"id":"checklist","title":"Document checklist","desc":"Tick off documents as you gather them. Your progress stays on this device."},{"id":"readiness","title":"Readiness check","desc":"Five quick questions that show where to focus next."}],"checklist":["Passport / identity documentation","Academic certificates and transcripts","English language test evidence (if required)","CV / employment evidence (if required)","Personal statement / statement of purpose","Financial and sponsorship documentation","University application requirements","Official visa documentation checklist"],"readiness":["Academic documents","English language preparation","Financial planning","Programme research","Application preparation"]},"stories":{"showSamples":true,"real":[],"samples":[{"name":"Nethmi","from":"Kandy","city":"Manchester","country":"uk","course":"BSc Computer Science","university":"University name","intake":"September 2025","quote":"I came in set on London. Once we put rent and travel next to the course modules, Manchester made more sense for me and for my family’s budget. Seeing the whole first year in rupees made the conversation at home much easier."},{"name":"Kavindu","from":"Colombo","city":"Melbourne","country":"au","course":"Master of Data Science","university":"University name","intake":"February 2026","quote":"I wanted to know what an ordinary week would look like, not just the course title. Asking where placements happen and who arranges them changed my shortlist."},{"name":"Tharushi","from":"Galle","city":"Toronto","country":"ca","course":"Diploma in Business","university":"College name","intake":"January 2026","quote":"Co-op was the reason I looked at Canada. The most useful question I learned to ask was how students qualify for it, and whether it adds to the cost."},{"name":"Arun","from":"Jaffna","city":"Auckland","country":"nz","course":"Graduate Diploma in Engineering","university":"University name","intake":"July 2025","quote":"My parents had a lot of questions. We went through the official visa page and the costs line by line together, so everyone knew what came next."},{"name":"Aisha","from":"Kurunegala","city":"Berlin","country":"europe","place":"Germany","course":"MSc Renewable Energy","university":"University name","intake":"October 2025","quote":"I hadn’t realised I could compare courses across Europe by teaching language first. Putting fees, rent and the language side by side for three cities helped me choose."}]}}</script>
+<!-- /build:data -->
 <script src="app.js"></script>
 <script src="parallax.js"></script>
 </body>

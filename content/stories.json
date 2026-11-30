@@ -1,0 +1,57 @@
+{
+  "showSamples": true,
+  "real": [],
+  "samples": [
+    {
+      "name": "Nethmi",
+      "from": "Kandy",
+      "city": "Manchester",
+      "country": "uk",
+      "course": "BSc Computer Science",
+      "university": "University name",
+      "intake": "September 2025",
+      "quote": "I came in set on London. Once we put rent and travel next to the course modules, Manchester made more sense for me and for my family’s budget. Seeing the whole first year in rupees made the conversation at home much easier."
+    },
+    {
+      "name": "Kavindu",
+      "from": "Colombo",
+      "city": "Melbourne",
+      "country": "au",
+      "course": "Master of Data Science",
+      "university": "University name",
+      "intake": "February 2026",
+      "quote": "I wanted to know what an ordinary week would look like, not just the course title. Asking where placements happen and who arranges them changed my shortlist."
+    },
+    {
+      "name": "Tharushi",
+      "from": "Galle",
+      "city": "Toronto",
+      "country": "ca",
+      "course": "Diploma in Business",
+      "university": "College name",
+      "intake": "January 2026",
+      "quote": "Co-op was the reason I looked at Canada. The most useful question I learned to ask was how students qualify for it, and whether it adds to the cost."
+    },
+    {
+      "name": "Arun",
+      "from": "Jaffna",
+      "city": "Auckland",
+      "country": "nz",
+      "course": "Graduate Diploma in Engineering",
+      "university": "University name",
+      "intake": "July 2025",
+      "quote": "My parents had a lot of questions. We went through the official visa page and the costs line by line together, so everyone knew what came next."
+    },
+    {
+      "name": "Aisha",
+      "from": "Kurunegala",
+      "city": "Berlin",
+      "country": "europe",
+      "place": "Germany",
+      "course": "MSc Renewable Energy",
+      "university": "University name",
+      "intake": "October 2025",
+      "quote": "I hadn’t realised I could compare courses across Europe by teaching language first. Putting fees, rent and the language side by side for three cities helped me choose."
+    }
+  ]
+}

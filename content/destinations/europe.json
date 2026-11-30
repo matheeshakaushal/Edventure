@@ -1,0 +1,108 @@
+{
+  "key": "europe",
+  "kind": "region",
+  "group": "standalone",
+  "status": "live",
+  "order": 5,
+  "name": "Europe",
+  "short": "Europe",
+  "article": "",
+  "show": {
+    "hero": true,
+    "menu": true,
+    "compare": true,
+    "tools": false,
+    "booking": true,
+    "page": true
+  },
+  "menuQuestion": "Which language will you study in?",
+  "intro": "Start with two courses you’d be excited to take. Compare where you’d learn, what a week would cost and how you’d get from home to campus.",
+  "cities": [
+    "Many student cities across the region"
+  ],
+  "currency": {
+    "label": "EUR in many countries, local currencies in others",
+    "code": ""
+  },
+  "askBeforeApply": "Which language is the course taught and assessed in, and what does it cost in total?",
+  "visa": "Confirm the provider’s deadline, then check the immigration authority of the country you choose for its current requirements. The European Commission’s study guides are a good place to start.",
+  "official": [
+    {
+      "label": "European Commission study guides",
+      "url": "https://education.ec.europa.eu/study-in-europe",
+      "kind": "guides",
+      "checkedOn": "2026-11-30"
+    }
+  ],
+  "facts": {
+    "ug": {
+      "text": "Often 3 years, depending on the country",
+      "short": "3 years",
+      "years": [
+        3,
+        4
+      ]
+    },
+    "pg": {
+      "text": "Usually 1 to 2 years",
+      "short": "1 to 2 years",
+      "years": [
+        1,
+        2
+      ]
+    },
+    "intakes": {
+      "text": "Mostly September or October, some in February",
+      "main": [
+        9,
+        10
+      ],
+      "some": [
+        2
+      ]
+    },
+    "checkedOn": "2026-11-30",
+    "source": ""
+  },
+  "page": {
+    "heading": "Study across Europe.",
+    "officialStepText": "Each country sets its own visa and residence rules. Check them with that country’s immigration authority before you apply.",
+    "officialStepLabel": "Open the study guides",
+    "costCurrency": "the currency you’ll pay"
+  },
+  "hero": {
+    "title": "Europe",
+    "cityLine": "Across Europe",
+    "summary": "Start with what you want to study, then compare teaching languages, course fees and life in different student cities.",
+    "landscape": {
+      "file": "scene-europe",
+      "w": 2048,
+      "h": 1143,
+      "alt": "A European university district beside a canal",
+      "night": "scene-europe-night",
+      "placeholder": "linear-gradient(180deg,#8e8385,#9b9595 25%,#786857 50%,#514944 75%,#675f67)",
+      "placeholderNight": "linear-gradient(180deg,#6180a1,#6c809c 25%,#6c6460 50%,#504b49 75%,#666370)"
+    },
+    "students": {
+      "file": "students-europe",
+      "w": 1296,
+      "h": 864,
+      "large": 1536,
+      "alt": "Two university students talking, with books and backpacks",
+      "headShare": 0.167
+    },
+    "mobileFocus": "58%",
+    "accent": "",
+    "secondary": {
+      "type": "link",
+      "href": "#europe-plan",
+      "label": "Find my study path"
+    }
+  },
+  "pageHeader": null,
+  "glance": null,
+  "gallery": [],
+  "seo": {
+    "title": "Study across Europe | edventure"
+  }
+}

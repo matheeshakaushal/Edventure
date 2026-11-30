@@ -1,0 +1,137 @@
+{
+  "key": "au",
+  "kind": "country",
+  "group": "standalone",
+  "status": "live",
+  "order": 2,
+  "name": "Australia",
+  "short": "Australia",
+  "article": "",
+  "show": {
+    "hero": true,
+    "menu": true,
+    "compare": true,
+    "tools": true,
+    "booking": true,
+    "page": true
+  },
+  "menuQuestion": "What would a week on campus look like?",
+  "intro": "When you shortlist courses, check the campus location, how practical work is organised and whether placements are included or optional.",
+  "cities": [
+    "Sydney",
+    "Melbourne",
+    "Brisbane",
+    "Adelaide"
+  ],
+  "currency": {
+    "label": "AUD",
+    "code": "AUD"
+  },
+  "askBeforeApply": "Where are classes and placements held, and who arranges them?",
+  "visa": "For the subclass 500 Student visa, check which enrolment document applies to you. Most students use a Confirmation of Enrolment (CoE). Use the official checklist for your passport and education provider.",
+  "official": [
+    {
+      "label": "Australia Student visa (subclass 500)",
+      "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+      "kind": "visa",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "label": "Australian document checklist",
+      "url": "https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool",
+      "kind": "checklist",
+      "checkedOn": "2026-11-30"
+    }
+  ],
+  "facts": {
+    "ug": {
+      "text": "Usually 3 years, longer with honours or some professional degrees",
+      "short": "3 years",
+      "years": [
+        3,
+        4
+      ]
+    },
+    "pg": {
+      "text": "Usually 1.5 to 2 years",
+      "short": "1.5 to 2 years",
+      "years": [
+        1.5,
+        2
+      ]
+    },
+    "intakes": {
+      "text": "February and July",
+      "main": [
+        2,
+        7
+      ],
+      "some": []
+    },
+    "checkedOn": "2026-11-30",
+    "source": ""
+  },
+  "page": {
+    "heading": "",
+    "officialStepText": "",
+    "officialStepLabel": "",
+    "costCurrency": ""
+  },
+  "hero": {
+    "title": "Australia",
+    "cityLine": "Sydney · Australia",
+    "summary": "Find out where classes and placements take place, then work out what a week of study and travel could cost.",
+    "landscape": {
+      "file": "scene-au",
+      "w": 2048,
+      "h": 1143,
+      "alt": "The Sydney Opera House and Harbour Bridge across Sydney Harbour",
+      "night": null,
+      "placeholder": "linear-gradient(180deg,#54717f,#8297a8 25%,#697277 50%,#466574 75%,#3c4e50)",
+      "placeholderNight": null
+    },
+    "students": {
+      "file": "students-au",
+      "w": 1296,
+      "h": 864,
+      "large": 1536,
+      "alt": "Two students chatting, with books and bags",
+      "headShare": 0.167
+    },
+    "mobileFocus": "43%",
+    "accent": "",
+    "secondary": {
+      "type": "tool",
+      "tool": "path",
+      "label": "Find my study path"
+    }
+  },
+  "pageHeader": null,
+  "glance": null,
+  "gallery": [
+    {
+      "n": 1,
+      "alt": "Three students with backpacks and folders talking on a sunny campus lawn",
+      "head": 0.48,
+      "large": "lf-au-1-2000w.jpg",
+      "w": 2000
+    },
+    {
+      "n": 2,
+      "alt": "Three students chatting on a campus path beside a glass-fronted building",
+      "head": 0.34,
+      "large": "lf-au-2-2000w.jpg",
+      "w": 2000
+    },
+    {
+      "n": 3,
+      "alt": "Two students laughing as they walk across a green campus lawn",
+      "head": 0.3,
+      "large": "lf-au-3-2000w.jpg",
+      "w": 2000
+    }
+  ],
+  "seo": {
+    "title": "Study in Australia | edventure"
+  }
+}

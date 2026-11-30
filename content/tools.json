@@ -1,0 +1,51 @@
+{
+  "tools": [
+    {
+      "id": "path",
+      "title": "Find my study path",
+      "desc": "See which study level you could explore with the qualifications you have now."
+    },
+    {
+      "id": "budget",
+      "title": "Fund estimator",
+      "desc": "Add tuition, rent and one-off costs. See your first-year estimate in rupees."
+    },
+    {
+      "id": "compare",
+      "title": "Compare destinations",
+      "desc": "Student cities, currencies and the official immigration page for each country."
+    },
+    {
+      "id": "timeline",
+      "title": "Intake planner",
+      "desc": "Pick the month you hope to start and work backwards, step by step."
+    },
+    {
+      "id": "checklist",
+      "title": "Document checklist",
+      "desc": "Tick off documents as you gather them. Your progress stays on this device."
+    },
+    {
+      "id": "readiness",
+      "title": "Readiness check",
+      "desc": "Five quick questions that show where to focus next."
+    }
+  ],
+  "checklist": [
+    "Passport / identity documentation",
+    "Academic certificates and transcripts",
+    "English language test evidence (if required)",
+    "CV / employment evidence (if required)",
+    "Personal statement / statement of purpose",
+    "Financial and sponsorship documentation",
+    "University application requirements",
+    "Official visa documentation checklist"
+  ],
+  "readiness": [
+    "Academic documents",
+    "English language preparation",
+    "Financial planning",
+    "Programme research",
+    "Application preparation"
+  ]
+}

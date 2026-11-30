@@ -221,19 +221,15 @@ p{margin:0 0 1rem;text-wrap:pretty}
   position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:end;
   min-height:clamp(560px,92svh,900px);background:var(--midnight);color:#fff;
 }
-.destination-scene:is([data-destination=uk],[data-destination=ca]){--scene-accent:#FFB6BF}
 .scene-landscape,.scene-students,.scene-shade,.stage-shade{position:absolute;pointer-events:none}
 .scene-landscape{--land-pad:100px;display:block;inset:calc(-1 * var(--land-pad)) 0;z-index:-5;overflow:hidden;background:var(--scene-ph,var(--midnight))}
 /* Loading. Placeholder: each landscape's own colours (sampled from the photo), painted in the landscape layer
    itself, so a scene never shows an empty frame. parallax.js loads the first scene alone, then the others in
    order: until a scene's turn its photos are not displayed (lazy images stacked in one frame would otherwise all
    load at once). Each photo fades in once it has fully arrived, so it never draws in half-loaded. */
-.destination-scene[data-destination=uk]{--scene-ph:linear-gradient(180deg,#43292a,#834133 25%,#4d3425 50%,#673c2b 75%,#4f2e26)}
-.destination-scene[data-destination=au]{--scene-ph:linear-gradient(180deg,#54717f,#8297a8 25%,#697277 50%,#466574 75%,#3c4e50)}
-.destination-scene[data-destination=nz]{--scene-ph:linear-gradient(180deg,#7d8c93,#acb5b9 25%,#8a8a88 50%,#727e75 75%,#5c5d23)}
-.destination-scene[data-destination=ca]{--scene-ph:linear-gradient(180deg,#755d72,#9c8c93 25%,#786562 50%,#6b636c 75%,#4f4953)}
-.destination-scene[data-destination=europe]{--scene-ph:linear-gradient(180deg,#8e8385,#9b9595 25%,#786857 50%,#514944 75%,#675f67)}
-[data-theme=dark] .destination-scene[data-destination=europe]{--scene-ph:linear-gradient(180deg,#6180a1,#6c809c 25%,#6c6460 50%,#504b49 75%,#666370)}
+/* Colour placeholders sampled from each landscape (built from content/ as --ph-day and --ph-night on the scene). */
+.destination-scene{--scene-ph:var(--ph-day)}
+[data-theme=dark] .destination-scene{--scene-ph:var(--ph-night,var(--ph-day))}
 .hero-js .destination-scene:not([data-load=true]) :is(.scene-landscape,.scene-students) img{display:none}
 .hero-js :is(.scene-landscape,.scene-students) img{opacity:0;transition:opacity .6s var(--ease-out)}
 .hero-js :is(.scene-landscape,.scene-students) img.is-ready{opacity:1}
@@ -302,12 +298,12 @@ p{margin:0 0 1rem;text-wrap:pretty}
 
 /* Entrance: plays once on load, on inner elements so it never fights the scroll transforms */
 /* A photo that arrives during the entrance joins it then; one that arrives later simply fades in. */
-.hero-intro .destination-scene[data-destination=uk] .scene-landscape img.is-ready{animation:hero-land 1.6s var(--ease-out) both}
-.hero-intro .destination-scene[data-destination=uk] .scene-students img.is-ready{animation:hero-people 1.4s .25s var(--ease-out) both}
-.hero-intro .destination-scene[data-destination=uk] .scene-masthead > *{animation:hero-copy 1s var(--ease-out) both}
-.hero-intro .destination-scene[data-destination=uk] .scene-masthead > :nth-child(1){animation-delay:.15s}
-.hero-intro .destination-scene[data-destination=uk] .scene-masthead > :nth-child(2){animation-delay:.3s}
-.hero-intro .destination-scene[data-destination=uk] .scene-masthead > :nth-child(3){animation-delay:.42s}
+.hero-intro .destination-scene:first-child .scene-landscape img.is-ready{animation:hero-land 1.6s var(--ease-out) both}
+.hero-intro .destination-scene:first-child .scene-students img.is-ready{animation:hero-people 1.4s .25s var(--ease-out) both}
+.hero-intro .destination-scene:first-child .scene-masthead > *{animation:hero-copy 1s var(--ease-out) both}
+.hero-intro .destination-scene:first-child .scene-masthead > :nth-child(1){animation-delay:.15s}
+.hero-intro .destination-scene:first-child .scene-masthead > :nth-child(2){animation-delay:.3s}
+.hero-intro .destination-scene:first-child .scene-masthead > :nth-child(3){animation-delay:.42s}
 .hero-intro .hero-actions .actions,.hero-intro .hero-rail,.hero-intro .hero-cue{animation:hero-copy 1s .6s var(--ease-out) both}
 @keyframes hero-land{from{transform:scale(1.1);opacity:.3}to{transform:none;opacity:1}}
 @keyframes hero-people{from{opacity:0;transform:translateY(60px) scale(.97)}to{opacity:1;transform:none}}
@@ -540,6 +536,8 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .motion-ok .how.is-in .how-step{opacity:1;transform:none;transition:opacity .7s var(--ease-out),transform .8s var(--ease-out);transition-delay:calc(.25s + var(--i) * 140ms)}
 .how-foot{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;margin-top:28px;padding:16px 16px 16px 22px;border-radius:var(--r-panel);background:var(--inset);border:1px solid var(--line)}
 .how-foot p{margin:0;max-width:60ch;color:var(--ink);font-weight:500}
+
+[data-off]{display:none!important}
 
 /* ---------- 10. Compare destinations ---------- */
 /* Controls: pick two destinations on a route line, the course level, and swap sides. */
@@ -1183,11 +1181,6 @@ table a{text-decoration:underline;text-underline-offset:3px}
   :root{--people-w:min(799px,112vw)}
   .destination-enhanced .scene-landscape{--land-pad:72px;inset:calc(-1 * var(--land-pad)) -16px}
   .scene-landscape img{object-position:var(--scene-mobile,56%) center}
-  .destination-scene[data-destination=uk]{--scene-mobile:65%}
-  .destination-scene[data-destination=au]{--scene-mobile:43%}
-  .destination-scene[data-destination=nz]{--scene-mobile:57%}
-  .destination-scene[data-destination=ca]{--scene-mobile:53%}
-  .destination-scene[data-destination=europe]{--scene-mobile:58%}
   .scene-copy{padding-bottom:56px}
   .scene-copy .button{min-height:46px;padding-inline:18px;font-size:.9rem}
   .hero-cue{display:none!important}

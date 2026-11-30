@@ -1,58 +1,25 @@
-/* edventure website · v1.16
-   Destination data, planning tools, navigation and section interactions. */
+/* edventure website · v1.18
+   Destination data, planning tools, navigation and section interactions.
+   Content (destinations, section text, stories, FAQs and settings) lives in content/ and reaches this script as
+   #site-data, which tools/build.js writes into index.html. Change it in the admin (admin/) or in those files,
+   then run the build. */
 
-const D = {
-  uk: {
-    name: 'United Kingdom', short: 'UK', currency: 'GBP',
-    desc: 'A city campus or a university town?',
-    intro: 'Compare course modules, assessment styles and travel costs before you decide where to apply. A course title is only the beginning.',
-    cities: 'London · Manchester · Birmingham · Edinburgh',
-    life: 'Which modules are compulsory, and how is the course assessed?',
-    official: 'https://www.gov.uk/student-visa/documents-you-must-provide',
-    officialLabel: 'UK Student visa',
-    visa: 'For the UK Student visa, ask your licensed student sponsor when it will issue your Confirmation of Acceptance for Studies (CAS). Use GOV.UK to check what else you’ll need for your application.'
-  },
-  au: {
-    name: 'Australia', short: 'Australia', currency: 'AUD',
-    desc: 'What would a week on campus look like?',
-    intro: 'When you shortlist courses, check the campus location, how practical work is organised and whether placements are included or optional.',
-    cities: 'Sydney · Melbourne · Brisbane · Adelaide',
-    life: 'Where are classes and placements held, and who arranges them?',
-    official: 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500',
-    officialLabel: 'Australia Student visa (subclass 500)',
-    visa: 'For the subclass 500 Student visa, check which enrolment document applies to you. Most students use a Confirmation of Enrolment (CoE). Use the official checklist for your passport and education provider.',
-    checklist: 'https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool'
-  },
-  nz: {
-    name: 'New Zealand', short: 'New Zealand', currency: 'NZD',
-    desc: 'Find the right setting for your course.',
-    intro: 'Look beyond the brochure. Compare how much time you’ll spend in class, what practical work is involved and what support is available when you arrive.',
-    cities: 'Auckland · Wellington · Christchurch · Dunedin',
-    life: 'What facilities, practical projects and student support come with this course?',
-    official: 'https://www.immigration.govt.nz/visas/fee-paying-student-visa/',
-    officialLabel: 'New Zealand Fee Paying Student Visa',
-    visa: 'If you’re considering the Fee Paying Student Visa, check that your provider is approved and ask what your offer of place will include. Verify the tuition, living-cost and insurance evidence that applies to you.'
-  },
-  ca: {
-    name: 'Canada', short: 'Canada', currency: 'CAD',
-    desc: 'Compare the programme and the place.',
-    intro: 'If a programme offers co-op or placements, ask how students qualify and whether places are guaranteed. Compare the total tuition and what rent would add to your budget.',
-    cities: 'Toronto · Vancouver · Montréal · Calgary',
-    life: 'Is co-op optional or required, and are there extra costs or selection criteria?',
-    official: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html',
-    officialLabel: 'Canada study permit',
-    visa: 'Check that your institution is a designated learning institution and ask about your letter of acceptance. The official checklist explains when provincial or territorial attestation applies and what to check for Quebec.'
-  }
-};
+const SITE = (() => { try { return JSON.parse(document.getElementById('site-data').textContent); } catch { return {destinations: [], paused: [], off: [], tools: {tools: [], checklist: [], readiness: []}, stories: {real: [], samples: []}, faq: [], paths: [], how: [], parents: []}; } })();
+// Live destinations in the owner's order. Each one's `show` switches say where it appears: hero, menu, compare,
+// tools, booking and page. European countries sit under Europe and follow it in every list.
+const DESTS = SITE.destinations;
+const D = Object.fromEntries(DESTS.map(d => [d.key, d]));
+const placed = where => DESTS.filter(d => d.show[where]);
+const destHref = k => `#country/${k}`;
 
 const $ = id => document.getElementById(id);
-const keys = Object.keys(D);
+const keys = placed('tools').map(d => d.key); // destinations offered in the planning tools
 const esc = s => String(s).replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const storage = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} }
 };
-let active = 'uk';
+let active = keys[0] || '';
 const options = (values, selected) => values.map(v => `<option${v === selected ? ' selected' : ''}>${esc(v)}</option>`).join('');
 const countryOptions = selected => keys.map(k => `<option value="${k}"${k === selected ? ' selected' : ''}>${D[k].name}</option>`).join('');
 
@@ -68,101 +35,80 @@ function toolIcon(id, size = 22) {
   };
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${strokes[id]}</svg>`;
 }
-const toolInfo = [
-  ['path','Find my study path','See which study level you could explore with the qualifications you have now.'],
-  ['budget','Fund estimator','Add tuition, rent and one-off costs. See your first-year estimate in rupees.'],
-  ['compare','Compare destinations','Student cities, currencies and the official immigration page for each country.'],
-  ['timeline','Intake planner','Pick the month you hope to start and work backwards, step by step.'],
-  ['checklist','Document checklist','Tick off documents as you gather them. Your progress stays on this device.'],
-  ['readiness','Readiness check','Five quick questions that show where to focus next.']
-];
-const toolCard = t => `<button class="tool" type="button" data-tool="${t[0]}" data-spot><span class="symbol">${toolIcon(t[0])}</span><strong>${t[1]}</strong><p>${t[2]}</p><span class="more" aria-hidden="true">↗</span></button>`;
+const toolInfo = SITE.tools.tools.map(t => [t.id, t.title, t.desc]);
+const toolCard = t => `<button class="tool" type="button" data-tool="${t[0]}" data-spot><span class="symbol">${toolIcon(t[0])}</span><strong>${esc(t[1])}</strong><p>${esc(t[2])}</p><span class="more" aria-hidden="true">↗</span></button>`;
 $('toolcards').innerHTML = toolInfo.map(toolCard).join('');
 
 /* ---------- Campus images ---------- */
-const photoAlt = {
-  'uk-1': 'Student in a crimson scarf holding a book outside a historic stone university building',
-  'uk-2': 'Students in scarves chatting as they walk across a stone quadrangle',
-  'uk-3': 'Student holding a tablet smiles while walking with friends past Gothic buildings',
-  'au-1': 'Three students with backpacks and folders talking on a sunny campus lawn',
-  'au-2': 'Three students chatting on a campus path beside a glass-fronted building',
-  'au-3': 'Two students laughing as they walk across a green campus lawn',
-  'nz-1': 'Four students working on a laptop at an outdoor table with mountains behind',
-  'nz-2': 'Students discussing a group project around a laptop outside a modern building',
-  'nz-3': 'Students sharing notes at an outdoor table while one points to a laptop screen',
-  'ca-1': 'Two students talking on an autumn campus path lined with red maple trees',
-  'ca-2': 'Students walking together between modern buildings and autumn maples',
-  'ca-3': 'Student holding a coffee cup smiles up at red autumn leaves on campus'
-};
-// Gallery photos come in two widths: 828 px for cards and thumbnails, 1672 px for large views.
-// People scale (v1.7): the tallest head in each gallery photo as a share of the photo's height
-// (top of hair to chin, measured). Large views draw a photo no taller than the hero's head size
-// allows, so people are never shown larger than in the hero. Measure again when a photo changes.
-const photoHead = {
-  'uk-1': .31, 'uk-2': .25, 'uk-3': .26, 'au-1': .48, 'au-2': .34, 'au-3': .30,
-  'nz-1': .32, 'nz-2': .40, 'nz-3': .50, 'ca-1': .35, 'ca-2': .40, 'ca-3': .33
-};
-// Each destination leads (page header, destinations menu) with its widest-framed photo.
-const leadPhoto = k => [1, 2, 3].reduce((best, n) => photoHead[`${k}-${n}`] < photoHead[`${k}-${best}`] ? n : best, 1);
-// Large files: the owner's enhanced photos are 2000 px JPEGs as supplied (v1.15); the others are 1672 px WebP.
-const photoLarge = {'uk-1': 1, 'uk-2': 1, 'uk-3': 1, 'au-1': 1, 'au-2': 1, 'au-3': 1, 'nz-1': 1, 'nz-2': 1, 'nz-3': 1, 'ca-1': 1};
+// Campus-life photos per destination (content/destinations/<key>.json, `gallery`). Each has an 828 px copy for cards and
+// its large file as supplied. People scale: `head` is the tallest head as a share of the photo's height (top of hair
+// to chin, measured), so large views never draw people larger than the hero does. Measure again when a photo changes.
+const photoAlt = {}, photoHead = {}, photoLarge = {};
+for (const d of DESTS) for (const g of d.gallery || []) {
+  const id = `${d.key}-${g.n}`;
+  photoAlt[id] = g.alt; photoHead[id] = g.head; photoLarge[id] = g;
+}
+// Each destination leads (page, destinations menu) with its widest-framed photo; 0 when it has none.
+const leadPhoto = k => (D[k]?.gallery || []).reduce((best, g) => !best || g.head < best.head ? g : best, null)?.n || 0;
 function photoSource(country, number, large) {
-  return `assets/lf-${country}-${number}${large ? (photoLarge[`${country}-${number}`] ? '-2000w.jpg' : '-1672w.webp') : '.webp'}`;
+  return large ? `assets/${photoLarge[`${country}-${number}`].large}` : `assets/lf-${country}-${number}.webp`;
 }
 function photoSrcset(country, number) {
-  return `${photoSource(country, number)} 828w, ${photoSource(country, number, true)} ${photoLarge[`${country}-${number}`] ? 2000 : 1672}w`;
+  return `${photoSource(country, number)} 828w, ${photoSource(country, number, true)} ${photoLarge[`${country}-${number}`].w}w`;
 }
 function photo(x, i, index = 0, sizes = '(max-width:680px) 100vw, (max-width:960px) 50vw, 34vw') {
   const id = `${x}-${i}`;
   return `<figure style="--i:${index}"><button class="gallery-photo" type="button" data-photo="${id}" aria-label="Open image: ${esc(photoAlt[id])}"><img data-country="${x}" src="${photoSource(x,i)}" srcset="${photoSrcset(x,i)}" sizes="${sizes}" width="828" height="466" loading="lazy" decoding="async" alt=""><span class="gallery-cap" aria-hidden="true"><b>${D[x].name}</b><span>${photoAlt[id]}</span></span><span class="gallery-zoom" aria-hidden="true">+</span></button></figure>`;
 }
-/* ---------- Destination pages (v1.16) ----------
-   Built from the home page's parts: a full-bleed landscape hero (the destination's hero landscape), the route-line
-   destination switcher (as in Compare), an "at a glance" photo section with soft fades and cards (as in Why
-   edventure), the numbered dashed route (as in How it works), a campus-life mosaic, official sources on route
-   nodes, the planning tools and a booking panel with route lines. Europe uses the same page. */
-// Background photo for "At a glance", per destination and theme. Until the owner's dedicated photos arrive
-// (slots dest-<k>-light and dest-<k>-dark, docs/image-prompts.md §6b), each country uses its lead gallery photo
-// and Europe its hero landscape. Add {light, dark, w, h, head: {light, dark}} here when they arrive.
-const destPhotos = {};
-const europeGuide = {
-  name: 'Europe', short: 'Europe', currency: 'EUR in many countries, local currencies in others',
-  desc: 'Which language will you study in?',
-  intro: 'Start with two courses you’d be excited to take. Compare where you’d learn, what a week would cost and how you’d get from home to campus.',
-  cities: 'Many student cities across the region',
-  life: 'Which language is the course taught and assessed in, and what does it cost in total?',
-  official: 'https://education.ec.europa.eu/study-in-europe', officialLabel: 'European Commission study guides',
-  visa: 'Confirm the provider’s deadline, then check the immigration authority of the country you choose for its current requirements. The European Commission’s study guides are a good place to start.'
-};
+/* ---------- Destination pages ----------
+   Built from the home page's parts: a full-bleed landscape hero (the destination's hero landscape; European
+   countries without one use Europe's), the route-line destination switcher (as in Compare), an "at a glance" photo
+   section with soft fades and cards (as in Why edventure), the numbered dashed route (as in How it works), a
+   campus-life mosaic, official sources on route nodes, the planning tools and a booking panel with route lines.
+   Europe lists its countries; a European country's page links back to Europe. All text comes from content/. */
+// "At a glance" photo: the destination's own slot (dest-<k>-light/dark, docs/image-prompts.md §6b) when supplied,
+// else its lead campus photo, else its landscape (no people).
 const destIcon = {
   cities: '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
   length: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   intakes: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4m8-4v4"/></svg>',
   money: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5m11-5v5"/></svg>'
 };
-const destStops = [...keys.map(k => [k, `#country/${k}`, D[k].short]), ['europe', '#europe', 'Europe']];
+const destStops = placed('page').map(d => [d.key, destHref(d.key), d.short]);
+const host = u => new URL(u).hostname.replace(/^www\./, '');
+function destSwitch(k, label) {
+  const here = destStops.findIndex(([x]) => x === k);
+  return `<nav class="dest-switch" aria-labelledby="dest-switch-label">
+    <div class="wrap">
+      <div class="route-pick">
+        <p class="cmp-step" id="dest-switch-label">${label}</p>
+        <div class="route" style="--n:${destStops.length}"><div class="route-track" aria-hidden="true"><span class="route-run" style="transform:scaleX(${(Math.max(0, here) / Math.max(1, destStops.length - 1)).toFixed(3)})"></span></div>
+          <div class="route-stops">${destStops.map(([x, href, name]) => `<a class="route-stop" href="${href}"${x === k ? ' aria-current="page" data-slot="0"' : ''}><span class="route-node" aria-hidden="true"></span><span class="route-name">${esc(name)}</span></a>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+  </nav>`;
+}
 function renderDestination(k) {
-  const isEurope = k === 'europe';
-  const d = isEurope ? europeGuide : D[k], f = destFacts[k];
-  const the = k === 'uk' ? 'the ' : '';
+  const d = D[k], f = d.facts, pg = d.page || {}, L = d.landscape;
+  const the = d.the;
   const dark = darkMedia();
-  active = isEurope ? active : k;
-  // Hero landscape: the destination's hero scene (Europe has a night landscape in dark theme).
-  const scene = `assets/scene-${k}`;
-  const heroPicture = `<picture>${isEurope ? `<source data-dark media="${dark}" srcset="assets/scene-europe-night-1600w.webp 1600w, assets/scene-europe-night-2048w.webp 2048w" sizes="100vw">` : ''}<img src="${scene}-1600w.webp" srcset="${scene}-1600w.webp 1600w, ${scene}-2048w.webp 2048w" sizes="100vw" width="2048" height="1143" alt="" fetchpriority="high" decoding="async"></picture>`;
-  // At a glance photo: dedicated slot if supplied, else the lead gallery photo (countries) or the landscape (Europe).
-  const own = destPhotos[k];
+  if (d.show.tools) active = k;
+  // A landscape picture (the hero landscape, with its night version in the dark theme when it has one).
+  const land = (sizes, load) => L ? `<picture>${L.night ? `<source data-dark media="${dark}" srcset="assets/${L.night}-1600w.webp 1600w, assets/${L.night}-2048w.webp 2048w" sizes="${sizes}">` : ''}<img src="assets/${L.file}-1600w.webp" srcset="assets/${L.file}-1600w.webp 1600w, assets/${L.file}-2048w.webp 2048w" sizes="${sizes}" width="${L.w}" height="${L.h}" alt="" ${load}></picture>` : '';
+  const heroPicture = land('100vw', 'fetchpriority="high" decoding="async"');
+  const own = d.glance, lead = leadPhoto(k);
   let glancePic, head = '', people = true, ar = 1.79;
   if (own) {
-    glancePic = `<picture><source data-dark media="${dark}" srcset="${own.dark}" sizes="(max-width:960px) 180vw, 120vw"><img src="${own.light}" width="${own.w}" height="${own.h}" alt="" loading="lazy" decoding="async"></picture>`;
-    head = `--head:${own.head.light};--head-dark:${own.head.dark};`; ar = own.w / own.h;
-  } else if (isEurope) {
-    people = false;
-    glancePic = `<picture><source data-dark media="${dark}" srcset="assets/scene-europe-night-1600w.webp 1600w, assets/scene-europe-night-2048w.webp 2048w" sizes="(max-width:960px) 180vw, 70vw"><img src="assets/scene-europe-1600w.webp" srcset="assets/scene-europe-1600w.webp 1600w, assets/scene-europe-2048w.webp 2048w" sizes="(max-width:960px) 180vw, 70vw" width="2048" height="1143" alt="" loading="lazy" decoding="async"></picture>`;
-  } else {
-    const lead = leadPhoto(k);
+    const set = x => `${x.small} 960w, ${x.src} ${x.w}w`;
+    glancePic = `<picture><source data-dark media="${dark}" srcset="${set(own.dark)}" sizes="(max-width:960px) 180vw, 120vw"><img src="${own.light.src}" srcset="${set(own.light)}" sizes="(max-width:960px) 180vw, 120vw" width="${own.light.w}" height="${own.light.h}" alt="" loading="lazy" decoding="async"></picture>`;
+    head = `--head:${own.light.head};--head-dark:${own.dark.head};`; ar = own.light.w / own.light.h;
+  } else if (lead) {
     glancePic = `<img src="${photoSource(k, lead, true)}" srcset="${photoSrcset(k, lead)}" sizes="(max-width:960px) 180vw, 120vw" width="1672" height="941" alt="" loading="lazy" decoding="async">`;
     head = `--head:${photoHead[`${k}-${lead}`]};--head-dark:${photoHead[`${k}-${lead}`]};`;
+  } else {
+    people = false;
+    glancePic = land('(max-width:960px) 180vw, 70vw', 'loading="lazy" decoding="async"');
   }
   const lower = t => t.charAt(0).toLowerCase() + t.slice(1);
   const cards = [
@@ -171,16 +117,18 @@ function renderDestination(k) {
     ['intakes', 'Main intakes', `${f.intakes}.`],
     ['money', 'Local currency', `${d.currency}. Convert at a rate you’ve checked with your bank.`]
   ];
+  const primary = d.official[0];
   const steps = [
     ['Shortlist two courses', `Compare modules, assessment and campus, not just the course title. Ask each provider: ${d.life}`, 'Two courses you can compare side by side', ['tool', 'path'], 'Find my study path'],
-    ['Count the full cost', `Add tuition, rent, food and travel in ${isEurope ? 'the currency you’ll pay' : d.currency}, then convert at the rate your bank gives you.`, 'A first-year budget in rupees', ['tool', 'budget'], 'Plan my budget'],
+    ['Count the full cost', `Add tuition, rent, food and travel in ${pg.costCurrency || d.currency}, then convert at the rate your bank gives you.`, 'A first-year budget in rupees', ['tool', 'budget'], 'Plan my budget'],
     ['Work back from the intake', `Main intakes are usually ${lower(f.intakes)}. Starting nine to twelve months ahead leaves time to apply without rushing.`, 'A timeline with your deadlines', ['tool', 'timeline'], 'Plan your intake'],
-    ['Check the official steps', isEurope ? 'Each country sets its own visa and residence rules. Check them with that country’s immigration authority before you apply.' : `Use the official checklist for ${the}${d.name} to see which documents apply to you.`, 'The official checklist for your visa', ['link', d.official], isEurope ? 'Open the study guides' : 'Open the official guidance']
+    ['Check the official steps', pg.officialStepText || `Use the official checklist for ${the}${d.name} to see which documents apply to you.`, 'The official checklist for your visa', ['link', primary.url], pg.officialStepLabel || 'Open the official guidance']
   ];
-  const links = [[d.officialLabel, d.official], ...(d.checklist ? [['Australian document checklist', d.checklist]] : [])];
-  const host = u => new URL(u).hostname.replace(/^www\./, '');
-  const here = destStops.findIndex(([x]) => x === k);
-  const galleryOrder = isEurope ? [] : [leadPhoto(k), ...[1, 2, 3].filter(n => n !== leadPhoto(k))];
+  const links = d.official.map(o => [o.label, o.url]);
+  const galleryOrder = lead ? [lead, ...d.gallery.map(g => g.n).filter(n => n !== lead)] : [];
+  // Europe lists its live countries; a European country links back to Europe.
+  const members = d.kind === 'region' ? DESTS.filter(x => x.group === k && x.show.page) : [];
+  const parent = d.group !== 'standalone' && D[d.group]?.show.page ? D[d.group] : null;
   const content = $('countrycontent');
   content.dataset.dest = k;
   content.innerHTML = `
@@ -188,26 +136,18 @@ function renderDestination(k) {
     <div class="dest-hero-media" aria-hidden="true">${heroPicture}</div>
     <div class="wrap dest-hero-copy">
       <p class="story-journey"><span class="sj-end sj-from">Sri Lanka</span><span class="sj-line" aria-hidden="true"><i></i></span><span class="sr-only"> to </span><span class="sj-end sj-to">${esc(d.name)}</span></p>
-      <h1 id="dest-title">${isEurope ? 'Study across Europe.' : `Study in ${the}${d.name}.`}</h1>
-      <p class="dest-lede">${d.intro}</p>
+      <h1 id="dest-title">${esc(pg.heading || `Study in ${the}${d.name}.`)}</h1>
+      <p class="dest-lede">${esc(d.intro)}</p>
       <div class="actions"><button class="button button-lime" type="button" data-tool="path">Find my study path</button><button class="button button-glass" type="button" data-tool="budget">Plan my budget</button></div>
+      ${parent ? `<p class="dest-parent"><a class="text-link" href="${destHref(parent.key)}">Part of ${esc(parent.the + parent.name)}: see every country <span aria-hidden="true">→</span></a></p>` : ''}
     </div>
   </section>
-  <nav class="dest-switch" aria-labelledby="dest-switch-label">
-    <div class="wrap">
-      <div class="route-pick">
-        <p class="cmp-step" id="dest-switch-label">Explore another destination</p>
-        <div class="route"><div class="route-track" aria-hidden="true"><span class="route-run" style="transform:scaleX(${(here / (destStops.length - 1)).toFixed(3)})"></span></div>
-          <div class="route-stops">${destStops.map(([x, href, name]) => `<a class="route-stop" href="${href}"${x === k ? ' aria-current="page" data-slot="0"' : ''}><span class="route-node" aria-hidden="true"></span><span class="route-name">${name}</span></a>`).join('')}</div>
-        </div>
-      </div>
-    </div>
-  </nav>
+  ${destSwitch(k, 'Explore another destination')}
   <section class="section dest-glance has-bleed${people ? '' : ' no-people'}" style="${head}--ar:${ar.toFixed(3)}" aria-labelledby="dest-glance-title">
     <div class="wrap">
       <div class="why-copy">
         <p class="eyebrow">Course and campus fit</p>
-        <h2 id="dest-glance-title">${d.desc}</h2>
+        <h2 id="dest-glance-title">${esc(d.desc)}</h2>
         <p class="lede">Shortlist two courses and compare the details you’d notice in an ordinary week.</p>
       </div>
       <div class="bleed bleed-right ${people ? 'bleed-people ' : ''}dest-bleed" aria-hidden="true"><div class="bleed-media"><div class="bleed-layer" data-depth="1">${glancePic}</div></div></div>
@@ -215,9 +155,15 @@ function renderDestination(k) {
       <p class="note dest-note">Typical patterns only. Each course sets its own length, intake dates and entry criteria, so confirm them with the provider.</p>
     </div>
   </section>
-  <section class="section section-inset" id="${isEurope ? 'europe-plan' : 'dest-route'}" aria-labelledby="${isEurope ? 'europe-plan-title' : 'dest-route-title'}">
+  ${members.length ? `<section class="section" aria-labelledby="dest-members-title">
+    <div class="wrap"><div class="dest-official">
+      <div><p class="eyebrow">Countries</p><h2 id="dest-members-title">Where in ${esc(the + d.name)}?</h2><p class="note">Each country has its own page with typical course lengths, intakes and its official sources.</p></div>
+      <div><ul class="source-list" role="list">${members.map(m => `<li><a class="source-link" href="${destHref(m.key)}"><span class="source-node" aria-hidden="true"></span><span><strong>${esc(m.name)}</strong><small>${esc(m.desc)}</small></span><span class="source-go" aria-hidden="true">→</span></a></li>`).join('')}</ul></div>
+    </div></div>
+  </section>` : ''}
+  <section class="section section-inset" id="dest-route" aria-labelledby="dest-route-title">
     <div class="wrap">
-      <div class="section-head split"><div><p class="eyebrow">Your route to ${the}${d.short === 'UK' ? 'UK' : d.name}</p><h2 id="${isEurope ? 'europe-plan-title' : 'dest-route-title'}">Four steps, <span class="accent">from shortlist to visa.</span></h2></div><p class="lede">Each step ends with something in your hands, and each one opens a free tool or the official source.</p></div>
+      <div class="section-head split"><div><p class="eyebrow">Your route to ${esc(the + d.short)}</p><h2 id="dest-route-title">Four steps, <span class="accent">from shortlist to visa.</span></h2></div><p class="lede">Each step ends with something in your hands, and each one opens a free tool or the official source.</p></div>
       <div class="how">
         <svg class="how-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 4, 200 36, 330 20 S 540 4, 660 20 S 880 36, 1000 20"/></svg>
         <ol class="how-steps" role="list">${steps.map(([title, body, get, [kind, target], label], i) => `<li class="how-step" style="--i:${i}">
@@ -225,7 +171,7 @@ function renderDestination(k) {
           <h3><span class="sr-only">Step ${i + 1}: </span>${title}</h3>
           <p>${esc(body)}</p>
           <p class="how-get"><span>You leave with</span>${get}</p>
-          ${kind === 'tool' ? `<button class="text-link" type="button" data-tool="${target}">${label} <span aria-hidden="true">→</span></button>` : `<a class="text-link" href="${target}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`}
+          ${kind === 'tool' ? `<button class="text-link" type="button" data-tool="${target}">${label} <span aria-hidden="true">→</span></button>` : `<a class="text-link" href="${esc(target)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`}
         </li>`).join('')}</ol>
       </div>
     </div>
@@ -239,7 +185,7 @@ function renderDestination(k) {
   <section class="section" aria-labelledby="dest-official-title">
     <div class="wrap"><div class="dest-official">
       <div><p class="eyebrow">Before you apply</p><h2 id="dest-official-title">Check the official requirements.</h2><p class="note">Visa and entry rules change. These official pages hold the current rules.</p></div>
-      <div><p>${d.visa}</p><ul class="source-list" role="list">${links.map(([label, url]) => `<li><a class="source-link" href="${url}" target="_blank" rel="noopener noreferrer"><span class="source-node" aria-hidden="true"></span><span><strong>${label}</strong><small>${host(url)}</small></span><span class="source-go" aria-hidden="true">↗</span></a></li>`).join('')}</ul></div>
+      <div><p>${esc(d.visa)}</p><ul class="source-list" role="list">${links.map(([label, url]) => `<li><a class="source-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span class="source-node" aria-hidden="true"></span><span><strong>${esc(label)}</strong><small>${host(url)}</small></span><span class="source-go" aria-hidden="true">↗</span></a></li>`).join('')}</ul></div>
     </div></div>
   </section>
   <section class="section section-inset" aria-labelledby="dest-tools-title">
@@ -251,18 +197,36 @@ function renderDestination(k) {
   <section class="section" aria-labelledby="dest-cta-title">
     <div class="wrap"><div class="dest-cta">
       <svg class="dest-cta-routes" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 300 C 220 260, 300 90, 520 120 S 860 300, 1220 110"/><path d="M-20 90 C 200 130, 380 300, 640 260 S 960 80, 1220 220"/></svg>
-      <div><p class="eyebrow">Next step</p><h2 id="dest-cta-title">Thinking about ${the}${d.name}?</h2><p>Talk it through with us and leave with a shortlist, a budget in rupees and a timeline.</p></div>
-      <div class="actions"><a class="button button-lime" href="#book" data-dest="${k}">Book a consultation</a><a class="button button-glass" href="#compare">Compare destinations</a></div>
+      <div><p class="eyebrow">Next step</p><h2 id="dest-cta-title">Thinking about ${esc(the + d.name)}?</h2><p>Talk it through with us and leave with a shortlist, a budget in rupees and a timeline.</p></div>
+      <div class="actions"><a class="button button-lime" href="#book" data-dest="${k}">Book a consultation</a>${placed('compare').length > 1 ? '<a class="button button-glass" href="#compare">Compare destinations</a>' : ''}</div>
     </div></div>
   </section>`;
 }
+// A destination the owner has paused (or a link to one we no longer cover): say so plainly and offer the others.
+function renderUnavailable(k) {
+  const p = SITE.paused.find(x => x.key === k);
+  const content = $('countrycontent');
+  content.dataset.dest = '';
+  content.innerHTML = `<section class="section dest-unavailable" aria-labelledby="dest-title">
+    <div class="wrap">
+      <p class="eyebrow">Destinations</p>
+      <h1 id="dest-title">${p ? `We’re not advising on study in ${esc(p.the + p.name)} at the moment.` : 'We don’t have a page for that destination.'}</h1>
+      <p class="lede">The destinations we cover change over time. These are the ones we can help you with today.</p>
+    </div>
+  </section>
+  ${destStops.length ? destSwitch('', 'Choose a destination') : ''}
+  <section class="section"><div class="wrap"><div class="actions"><a class="button" href="#book">Book a consultation</a><a class="button button-quiet" href="#home">Back to the home page</a></div></div></section>`;
+}
 
 function route() {
-  const hash = location.hash.slice(1) || 'home';
-  const country = hash.startsWith('country/') ? hash.split('/')[1] : null;
-  const isCountry = country !== null && Object.hasOwn(D, country);
-  const isEurope = hash === 'europe' || hash === 'europe-plan';
-  const sub = isCountry || isEurope;
+  let hash = location.hash.slice(1) || 'home';
+  // Earlier addresses for Europe still work.
+  if (hash === 'europe') hash = 'country/europe';
+  if (hash === 'europe-plan') hash = 'country/europe/plan';
+  const parts = hash.startsWith('country/') ? hash.split('/') : null;
+  const country = parts ? parts[1] : null;
+  const isPage = country !== null && Object.hasOwn(D, country) && D[country].show.page;
+  const sub = isPage || (country !== null && SITE.paused.some(x => x.key === country));
   const wasSub = !$('countrypage').classList.contains('hide');
   $('homepage').classList.toggle('hide', sub);
   $('countrypage').classList.toggle('hide', !sub);
@@ -272,15 +236,22 @@ function route() {
 
   if (sub) {
     const content = $('countrycontent');
-    const key = isCountry ? country : 'europe';
-    if (content.dataset.dest !== key || !content.firstElementChild) {
-      renderDestination(key);
+    if (!isPage) {
+      renderUnavailable(country);
+      document.title = `Destinations | ${SITE.seoTitle.split('|')[0].trim()}`;
+      focusHeading(content.querySelector('h1'));
+      window.scrollTo({top:0,behavior:'instant'});
+      document.dispatchEvent(new Event('page-change'));
+      return;
+    }
+    if (content.dataset.dest !== country || !content.firstElementChild) {
+      renderDestination(country);
       imageLoading.watch(content);
     }
-    document.title = isCountry ? `Study in ${country === 'uk' ? 'the ' : ''}${D[country].name} | edventure` : 'Study across Europe | edventure';
-    if (hash === 'europe-plan') {
-      focusHeading($('europe-plan-title'));
-      $('europe-plan').scrollIntoView({behavior:'instant'});
+    document.title = D[country].seoTitle || `Study in ${D[country].the}${D[country].name} | edventure`;
+    if (parts[2] === 'plan') {
+      focusHeading($('dest-route-title'));
+      $('dest-route').scrollIntoView({behavior:'instant'});
     } else {
       focusHeading(content.querySelector('h1'));
       window.scrollTo({top:0,behavior:'instant'});
@@ -289,7 +260,7 @@ function route() {
     return;
   }
 
-  document.title = 'edventure | Plan your study abroad journey from Sri Lanka';
+  document.title = SITE.seoTitle;
   if (wasSub) document.dispatchEvent(new Event('page-change'));
   if (hash === 'home') {
     if (location.hash) focusHeading($('destinations-title'));
@@ -330,20 +301,20 @@ function openTool(t) {
     html = '<p>Start with tuition from the institution and your own estimates for rent, food and travel. Enter all amounts in the destination currency.</p><p class="currency-label" id="budget-currency" role="status"></p>' + form(countryField() + input('tuition','First-year tuition',0) + input('scholarship','First-year scholarship',0) + input('paid','Tuition already paid',0) + input('living','Estimated first-year living costs',0) + input('upfront','Other upfront expenses (travel, fees, insurance, etc.)',0) + input('fx','LKR per unit of destination currency','',0.000001), 'Calculate budget');
   } else if (t === 'compare') {
     title = 'Compare study destinations';
-    html = '<p>Start with cities and currencies, then open the official immigration guidance for the destination you’re considering.</p><p class="note compare-hint">Scroll across to see all columns.</p><div class="tablewrap compare-table" tabindex="0" role="region" aria-label="Destination comparison table"><table><thead><tr><th>Destination</th><th>Currency</th><th>Student cities to explore</th><th>Official information</th></tr></thead><tbody>' + keys.map(k => `<tr><th><a href="#country/${k}" data-close>${D[k].name} ↗</a></th><td>${D[k].currency}</td><td>${D[k].cities}</td><td><a href="${D[k].official}" target="_blank" rel="noopener noreferrer">Government website ↗</a></td></tr>`).join('') + '</tbody></table></div>';
+    html = '<p>Start with cities and currencies, then open the official immigration guidance for the destination you’re considering.</p><p class="note compare-hint">Scroll across to see all columns.</p><div class="tablewrap compare-table" tabindex="0" role="region" aria-label="Destination comparison table"><table><thead><tr><th>Destination</th><th>Currency</th><th>Student cities to explore</th><th>Official information</th></tr></thead><tbody>' + keys.map(k => `<tr><th>${D[k].show.page ? `<a href="${destHref(k)}" data-close>${esc(D[k].name)} ↗</a>` : esc(D[k].name)}</th><td>${esc(D[k].currencyCode)}</td><td>${esc(D[k].cities)}</td><td><a href="${esc(D[k].official[0].url)}" target="_blank" rel="noopener noreferrer">Government website ↗</a></td></tr>`).join('') + '</tbody></table></div>';
   } else if (t === 'timeline') {
     title = 'Intake planner';
     html = '<p>Choose a start month to sketch your timeline. Check the actual closing dates with each institution.</p>' + form(countryField() + `<label class="field">Intended start month<input type="month" name="month" placeholder="YYYY-MM" min="0100-01" max="9999-12" required></label>`, 'Build timeline');
   } else if (t === 'checklist') {
     title = 'Application document checklist';
-    const items = ['Passport / identity documentation','Academic certificates and transcripts','English language test evidence (if required)','CV / employment evidence (if required)','Personal statement / statement of purpose','Financial and sponsorship documentation','University application requirements','Official visa documentation checklist'];
+    const items = SITE.tools.checklist.map(esc);
     let saved = [];
     try { saved = JSON.parse(storage.get('evcheck') || '[]'); } catch {}
     if (!Array.isArray(saved)) saved = [];
-    html = '<p>Tick off each area as you prepare. Use your institution’s and immigration authority’s checklists for the documents that apply to you.</p><progress class="meter" id="checkprogress" max="8" value="0" aria-label="Checklist completion"></progress><div id="checkcount" class="tag" role="status"></div><div class="checklist">' + items.map((v,i) => `<label><input type="checkbox" data-check="${i}" ${saved.includes(i) ? 'checked' : ''}>${v}</label>`).join('') + '</div><div class="spacer"></div><button class="button button-quiet" type="button" id="exportcheck">Export checklist</button>';
+    html = '<p>Tick off each area as you prepare. Use your institution’s and immigration authority’s checklists for the documents that apply to you.</p><progress class="meter" id="checkprogress" max="' + items.length + '" value="0" aria-label="Checklist completion"></progress><div id="checkcount" class="tag" role="status"></div><div class="checklist">' + items.map((v,i) => `<label><input type="checkbox" data-check="${i}" ${saved.includes(i) ? 'checked' : ''}>${v}</label>`).join('') + '</div><div class="spacer"></div><button class="button button-quiet" type="button" id="exportcheck">Export checklist</button>';
   } else if (t === 'readiness') {
     title = 'Study abroad readiness';
-    html = '<p>Mark what you’ve prepared to see what needs your attention next.</p>' + form(['Academic documents','English language preparation','Financial planning','Programme research','Application preparation'].map((x,i) => select('r'+i, x, ['Not started','In progress','Prepared'])).join(''), 'Review readiness');
+    html = '<p>Mark what you’ve prepared to see what needs your attention next.</p>' + form(SITE.tools.readiness.map(esc).map((x,i) => select('r'+i, x, ['Not started','In progress','Prepared'])).join(''), 'Review readiness');
   } else if (t === 'consult') {
     title = 'Prepare a consultation';
     html = '<div class="notice">Save your questions and study preferences to bring to a consultation. Your summary stays on this device unless you share it.</div>' + form(countryField() + select('level','Intended study level',levels) + select('subject','Academic interest',subjects) + select('intake','Expected start',['Within 6 months','6–12 months','More than 12 months']) + `<label class="field">Questions to discuss<input name="questions" type="text" maxlength="300" placeholder="Optional questions"></label>`, 'Create consultation summary');
@@ -377,8 +348,8 @@ function setupBudgetFields(form) {
   const drafts = {};
   let current = country.value;
   const setCurrency = () => {
-    $('budget-currency').textContent = `Amounts in ${D[current].currency}`;
-    fx.placeholder = `LKR per 1 ${D[current].currency}`;
+    $('budget-currency').textContent = `Amounts in ${D[current].currencyCode}`;
+    fx.placeholder = `LKR per 1 ${D[current].currencyCode}`;
   };
   setCurrency();
   country.addEventListener('change', () => {
@@ -427,7 +398,7 @@ function results(t, v) {
       $('result').innerHTML = '<div class="notice" role="alert">Check amounts: scholarship cannot exceed tuition, tuition paid cannot exceed net tuition, and the exchange rate must be positive. Enter finite, non-negative amounts.</div>';
       return;
     }
-    const net = a - b, remaining = Math.max(0, net - c), first = net + l + u, unpaid = remaining + l + u, cur = D[v.country].currency;
+    const net = a - b, remaining = Math.max(0, net - c), first = net + l + u, unpaid = remaining + l + u, cur = D[v.country].currencyCode;
     const money = n => `${cur} ${n.toLocaleString('en',{maximumFractionDigits:2})} / LKR ${(n*fx).toLocaleString('en',{maximumFractionDigits:0})}`;
     body = `<h3>Estimated budget · ${D[v.country].name}</h3>${budgetChart([net,l,u], first)}<table><tbody><tr><th>Net first-year tuition</th><td>${money(net)}</td></tr><tr><th>Tuition already paid</th><td>${money(c)}</td></tr><tr><th>Remaining first-year tuition</th><td>${money(remaining)}</td></tr><tr><th>First-year living costs</th><td>${money(l)}</td></tr><tr><th>Other upfront expenses</th><td>${money(u)}</td></tr><tr><th>Estimated total first-year cost</th><td>${money(first)}</td></tr><tr><th>Estimated remaining cash requirement</th><td>${money(unpaid)}</td></tr></tbody></table><p class="disclaimer">For immigration financial evidence, use the official requirements for your destination. Count each expense once. The LKR figure uses the rate you entered.</p>`;
     txt = `Budget estimate ${D[v.country].name}\nNet tuition: ${money(net)}\nRemaining tuition: ${money(remaining)}\nLiving: ${money(l)}\nOther: ${money(u)}\nTotal: ${money(first)}\nRemaining cash: ${money(unpaid)}\nVisa financial evidence not calculated.`;
@@ -521,24 +492,9 @@ $('photo-full').addEventListener('pointerup', e => {
 });
 
 /* ---------- FAQ ---------- */
-const faqs = [
-  ['When should we start planning?',
-   '<p>Nine to twelve months before your intended start is a comfortable lead time. It leaves room to compare courses, sit an English test if you need one, meet application deadlines and prepare for the visa.</p><p>Some courses and scholarships close earlier, so check the dates for the ones you like as soon as you have a shortlist.</p>'],
-  ['What happens in the first consultation?',
-   '<p>We talk about what you want to study, your results so far, your budget and when you hope to start. Family members who are part of the decision are welcome to join.</p><p>You leave with a written summary of the options worth exploring and the next steps, so nothing depends on memory.</p>'],
-  ['Do I need an English language test?',
-   '<p>It depends on the university, the course and sometimes the visa route. Some providers accept certain previous study in English. Others ask for a specific test and minimum score.</p><p>Check which tests and scores your shortlisted courses accept before you book, so you only need to sit one test.</p>'],
-  ['Is a foundation or pathway programme a step back?',
-   '<p>Not necessarily. If your current qualifications don’t meet direct entry, a foundation or pathway programme can be the right bridge.</p><p>Ask how students move on to the degree, which grades they need to progress and whether progression is guaranteed or competitive.</p>'],
-  ['Can I work while I study?',
-   '<p>Work conditions depend on the destination, your visa and your course, and they can change. Read the current conditions on the official immigration website for your destination.</p><p>When you plan your budget, don’t count on income you haven’t secured yet.</p>'],
-  ['Are scholarships available?',
-   '<p>Some universities, governments and organisations offer scholarships, but availability, value and eligibility vary widely and change each year.</p><p>Check each provider’s own scholarships page and note the deadline, which can be earlier than the application deadline. Plan your budget without an award until you have it confirmed in writing.</p>'],
-  ['How can I check that a university can enrol international students?',
-   '<p>Each destination keeps an official record. In the UK, search the <a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-students" target="_blank" rel="noopener noreferrer">register of licensed student sponsors</a>. In Australia, look the provider up on <a href="https://cricos.education.gov.au/" target="_blank" rel="noopener noreferrer">CRICOS</a>. In Canada, check the <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html" target="_blank" rel="noopener noreferrer">list of designated learning institutions</a>.</p><p>For New Zealand, read <a href="https://www.immigration.govt.nz/visas/fee-paying-student-visa/" target="_blank" rel="noopener noreferrer">Immigration New Zealand’s student visa guidance</a> and ask the provider to confirm it can enrol international students.</p>'],
-  ['How many universities should I apply to?',
-   '<p>There’s no magic number. A balanced shortlist usually includes courses where you comfortably meet the entry criteria and one or two that would stretch you.</p><p>Each application takes time to do well, so a focused list of courses you’ve researched properly beats a long list of names.</p>']
-];
+// Answers are plain paragraphs; links are written [text](https://address) in content/faq.json.
+const richText = paras => paras.map(p => `<p>${esc(p).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')}</p>`).join('');
+const faqs = SITE.faq.map(f => [esc(f.q), richText(f.a)]);
 $('faq-list').innerHTML = faqs.map(([q,a],i) => `<details class="faq-item" data-reveal style="--d:${i}"><summary>${q}<i aria-hidden="true"></i></summary><div class="faq-body"><div>${a}</div></div></details>`).join('');
 $('faq-list').addEventListener('click', e => {
   const summary = e.target.closest('summary');
@@ -559,37 +515,13 @@ $('faq-list').addEventListener('click', e => {
 });
 
 /* ---------- Destination menus ---------- */
-const destRows = [
-  ...keys.map(k => ({key:k, href:`#country/${k}`, name:D[k].name, q:D[k].desc, img:photoSource(k, leadPhoto(k))})),
-  {key:'europe', href:'#europe', name:'Europe', q:'Which language will you study in?', img:'assets/scene-europe-1600w.webp'}
-];
+const destRows = placed('menu').map(d => ({key: d.key, href: destHref(d.key), name: esc(d.name), q: esc(d.desc),
+  img: leadPhoto(d.key) ? photoSource(d.key, leadPhoto(d.key)) : d.landscape ? `assets/${d.landscape.file}-1600w.webp` : ''}));
 $('mega-grid').innerHTML = destRows.map(r => `<a class="mega-card" href="${r.href}"><span class="thumb"><img src="${r.img}" alt="" loading="lazy" width="828" height="466"></span><b>${r.name}</b><small>${r.q}</small></a>`).join('');
 $('sheet-dests').innerHTML = destRows.map(r => `<a class="sheet-dest" href="${r.href}"><img src="${r.img}" alt="" loading="lazy" width="828" height="466">${r.name}</a>`).join('');
 
 /* ---------- Starting point (tabs) ---------- */
-const paths = [
-  {tab:'After O/Ls or A/Ls', title:'Choosing your first degree',
-   lead:'You’re choosing a first degree, often together with your family. The big questions are what to study, where you’ll be happy and what the whole degree will cost.',
-   decisions:[
-     ['Direct entry or a foundation year?','Your results and the course’s entry criteria decide. A foundation or pathway programme can be the right bridge.'],
-     ['Three years or four?','Course length changes the total budget, not just the first year. Compare the full degree.'],
-     ['Which city feels right?','Rent, travel and daily costs vary more between cities than most people expect.']],
-   routes:['Foundation or pathway','Bachelor’s degree','Diploma to degree'], tools:['path','budget'], bg:'school'},
-  {tab:'After a degree or HND', title:'Taking the next step up',
-   lead:'You know your field. Now it’s about the right specialisation, a realistic timeline and a course that leads where you want to go.',
-   decisions:[
-     ['Taught master’s or research degree?','A taught course follows modules and assessments. Research means a supervisor and your own project.'],
-     ['One year or two?','Compare course length, placements and what each option adds to the total cost.'],
-     ['How will your HND or diploma count?','Ask each university how it assesses prior study, whether for entry, top-up or advanced standing.']],
-   routes:['Taught master’s','Research degree','Top-up degree','Postgraduate diploma'], tools:['path','timeline'], bg:'graduate'},
-  {tab:'Already working', title:'Studying for your next role',
-   lead:'You’re weighing a career move against time away from work and income. The right course should earn its place in your plan.',
-   decisions:[
-     ['Which course leads to the work you want?','Look at the modules, projects and where graduates of the course go on to work.'],
-     ['Full-time or part-time?','Study and work conditions differ by destination and visa. Check the official guidance before you plan around them.'],
-     ['When can you step away?','Plan around intake dates, your notice period and the savings you’ll need while you study.']],
-   routes:['Master’s degree','Postgraduate certificate','Specialist short course'], tools:['readiness','budget'], bg:'working'}
-];
+const paths = SITE.paths.map(p => ({tab: esc(p.tab), title: esc(p.title), lead: esc(p.lead), decisions: p.decisions.map(x => [esc(x.q), esc(x.a)]), routes: p.routes.map(esc), tools: p.tools, bg: p.bg}));
 const toolName = Object.fromEntries(toolInfo.map(t => [t[0], t[1]]));
 /* Theme-specific pictures: a <source data-dark> is switched on only in the dark theme. */
 const darkMedia = () => document.documentElement.dataset.theme === 'dark' ? 'all' : 'not all';
@@ -650,12 +582,7 @@ const darkMedia = () => document.documentElement.dataset.theme === 'dark' ? 'all
 })();
 
 /* ---------- How it works ---------- */
-const howSteps = [
-  ['Talk it through','A conversation about your goals, results, budget and timing. Bring the family members who are part of the decision.','A clear brief of what you’re looking for','consult','Prepare your questions'],
-  ['Shortlist with confidence','Compare courses, entry criteria, cities and full costs side by side, with the official sources linked.','A shortlist you understand, and a budget in rupees','compare','Compare destinations'],
-  ['Apply on time','Work back from each deadline and prepare statements, references and documents in the order each provider asks for them.','A timeline and a document checklist','timeline','Plan your intake'],
-  ['Visa and departure','Check the visa steps against the official checklist for your destination, then plan accommodation, travel and your first weeks.','A pre-departure plan','checklist','Open the checklist']
-];
+const howSteps = SITE.how.map(h => [esc(h.title), esc(h.body), esc(h.get), h.tool, esc(h.label)]);
 $('how-steps').innerHTML = howSteps.map(([title, body, get, tool, label], i) => `<li class="how-step" style="--i:${i}">
   <span class="how-node" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
   <h3><span class="sr-only">Step ${i + 1}: </span>${title}</h3>
@@ -666,26 +593,21 @@ $('how-steps').innerHTML = howSteps.map(([title, body, get, tool, label], i) => 
 
 /* ---------- Compare destinations ---------- */
 // Typical patterns only. Years: [usual, longest]. Months: 1 = January; "some" = intakes only some courses offer.
-const destFacts = {
-  uk: {ug:'Usually 3 years, 4 in Scotland', pg:'Usually 1 year', intakes:'September, with some courses in January', ugShort:'3 years', pgShort:'1 year', ugY:[3,4], pgY:[1,1], main:[9], some:[1]},
-  au: {ug:'Usually 3 years, longer with honours or some professional degrees', pg:'Usually 1.5 to 2 years', intakes:'February and July', ugShort:'3 years', pgShort:'1.5 to 2 years', ugY:[3,4], pgY:[1.5,2], main:[2,7], some:[]},
-  nz: {ug:'Usually 3 years, 4 for some professional degrees', pg:'Usually 1 to 2 years', intakes:'February and July', ugShort:'3 years', pgShort:'1 to 2 years', ugY:[3,4], pgY:[1,2], main:[2,7], some:[]},
-  ca: {ug:'Usually 4 years', pg:'Usually 1 to 2 years', intakes:'September and January, with some in May', ugShort:'4 years', pgShort:'1 to 2 years', ugY:[4,4], pgY:[1,2], main:[1,9], some:[5]},
-  europe: {ug:'Often 3 years, depending on the country', pg:'Usually 1 to 2 years', intakes:'Mostly September or October, some in February', ugShort:'3 years', pgShort:'1 to 2 years', ugY:[3,4], pgY:[1,2], main:[9,10], some:[2]}
-};
-const europeInfo = {name:'Europe', short:'Europe', desc:'Which language will you study in?', currency:'EUR in many countries, local currencies in others', cities:'Many student cities across the region', life:'Which language is the course taught and assessed in, and what does it cost in total?', official:'https://education.ec.europa.eu/study-in-europe', officialLabel:'European Commission study guides'};
+const destFacts = Object.fromEntries(DESTS.map(d => [d.key, d.facts]));
 (function compareDestinations() {
   const stops = $('cmp-stops'), run = $('cmp-run'), out = $('cmp');
-  const all = [...keys, 'europe'];
+  const all = placed('compare').map(d => d.key);
+  // Compare needs two destinations; with fewer, the section and the links to it step aside.
+  if (all.length < 2) { document.querySelectorAll('#compare, a[href="#compare"]').forEach(el => el.dataset.off = ''); return; }
   const sideName = ['left', 'right'];
   const monthShort = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const monthName = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const levelName = {ug:'Bachelor’s degree', pg:'Master’s degree'};
-  let chosen = ['uk', 'au'];
+  let chosen = all.slice(0, 2);
   let older = 0;      // the side whose destination was picked first
   let level = 'ug';   // course level the student is comparing for
   let start = 0;      // month the student would like to start (1-12), 0 = not chosen
-  function info(k) { return k === 'europe' ? europeInfo : D[k]; }
+  function info(k) { return D[k]; }
   stops.innerHTML = all.map(k => `<button class="route-stop" type="button" data-cmp="${k}" aria-pressed="false"><span class="route-node" aria-hidden="true"></span><span class="route-name">${info(k).name}</span><span class="route-side"></span></button>`).join('');
   stops.parentElement.style.setProperty('--n', all.length);
 
@@ -733,7 +655,7 @@ const europeInfo = {name:'Europe', short:'Europe', desc:'Which language will you
   function board() {
     const [a, b] = chosen, A = info(a), B = info(b);
     const pair = fn => cell(0, fn(a, info(a), destFacts[a], b)) + cell(1, fn(b, info(b), destFacts[b], a));
-    const links = (k, d) => `<span class="cmp-links"><a class="text-link" href="${k === 'europe' ? '#europe' : `#country/${k}`}">Explore<span class="sr-only"> ${d.name}</span>&nbsp;<span aria-hidden="true">→</span></a><a class="text-link" href="${d.official}" target="_blank" rel="noopener noreferrer">${k === 'europe' ? 'Study guides' : 'Visa guidance'}<span class="sr-only"> for ${d.name} (official site)</span>&nbsp;<span aria-hidden="true">↗</span></a></span>`;
+    const links = (k, d) => `<span class="cmp-links">${d.show.page ? `<a class="text-link" href="${destHref(k)}">Explore<span class="sr-only"> ${esc(d.name)}</span>&nbsp;<span aria-hidden="true">→</span></a>` : ''}<a class="text-link" href="${esc(d.official[0].url)}" target="_blank" rel="noopener noreferrer">${d.official[0].kind === 'guides' ? 'Study guides' : 'Visa guidance'}<span class="sr-only"> for ${d.name} (official site)</span>&nbsp;<span aria-hidden="true">↗</span></a></span>`;
     const head = (k, d, slot) => `<div class="cmp-side" role="columnheader" data-slot="${slot}"><h3><span class="cmp-dot" aria-hidden="true"></span>${d.name}<span class="sr-only"> (${sideName[slot]} column)</span></h3>${links(k, d)}</div>`;
     const usual = k => destFacts[k][level + 'Y'][0];
     const length = (k, d, f, other) => `<p class="cmp-line"><b class="cmp-big">${f[level + 'Short']}</b>${years(f[level + 'Y'])}${usual(k) < usual(other) ? '<span class="cmp-flag">Usually shorter</span>' : ''}</p>${f[level] === `Usually ${f[level + 'Short']}` ? '' : `<p class="cmp-detail">${f[level]}</p>`}`;
@@ -804,12 +726,7 @@ const europeInfo = {name:'Europe', short:'Europe', desc:'Which language will you
 })();
 
 /* ---------- For parents ---------- */
-const concerns = [
-  ['What will it cost, all in?', 'A first-year budget in rupees that counts tuition, rent, food, travel, insurance and one-off costs, at an exchange rate you choose. Then plan the later years of the course the same way.', ['budget', 'Estimate the full cost']],
-  ['Is the university genuine?', 'Each destination keeps an official record of providers that can enrol international students. We show you where to look, so you can check for yourself.', ['#faq', 'See how to check']],
-  ['Where will they live, and who helps on arrival?', 'Ask each provider about accommodation, arrival support and student services. We help you put the answers side by side.', ['checklist', 'Open the document checklist']],
-  ['How do we stay involved?', 'Join the consultation, and keep the written summary, so the whole family works from the same plan and the same numbers.', ['#book', 'Book a family consultation']]
-];
+const concerns = SITE.parents.map(c => [esc(c.q), esc(c.a), [c.action, esc(c.label)]]);
 (function parentConcerns() {
   const box = $('concerns');
   box.innerHTML = concerns.map(([q, a, [action, label]], i) => `<div class="concern" style="--i:${i}">
@@ -831,37 +748,25 @@ const concerns = [
 })();
 
 /* ---------- Student stories ----------
-   Real stories only. Add a story only when the student has agreed to share it, keep their own words unedited,
-   and record the date they agreed in `consent`: a story without it is not shown. Never invent, combine or polish
-   a story, and never add star ratings or scores. Until the first story is added the section explains, honestly,
-   that stories are on their way.
-   {name:'First name', from:'Home town', city:'Study city', country:'uk|au|nz|ca|europe', place:'Country (Europe only)',
-    course:'Course', university:'University', intake:'Month Year', quote:'Their own words', consent:'YYYY-MM-DD',
-    photo:'assets/stories/<file>.webp' (optional: the student's own head-and-shoulders photo with the background
-    removed, used with their permission; about 800 × 1000 px, transparent WebP)}
-   The name is whatever the student agreed to show (first name, or first and last name). */
-const stories = [];
-/* Sample stories (owner request, v1.10): they preview the layout and are labelled as samples on the page, never
-   presented as real reviews. They show only while `stories` has no real story and SHOW_SAMPLE_STORIES is true; the
-   first real story replaces all of them. Turn them off before the site goes public. Names are common first names
-   only (owner decision), never a real person's full name; no real university is named and no result, scholarship
-   or visa outcome is claimed. Samples show initials, never a photo, and every one is tagged "Sample". */
-const SHOW_SAMPLE_STORIES = true;
-const sampleStories = [
-  {name:'Nethmi', from:'Kandy', city:'Manchester', country:'uk', course:'BSc Computer Science', university:'University name', intake:'September 2025', quote:'I came in set on London. Once we put rent and travel next to the course modules, Manchester made more sense for me and for my family’s budget. Seeing the whole first year in rupees made the conversation at home much easier.'},
-  {name:'Kavindu', from:'Colombo', city:'Melbourne', country:'au', course:'Master of Data Science', university:'University name', intake:'February 2026', quote:'I wanted to know what an ordinary week would look like, not just the course title. Asking where placements happen and who arranges them changed my shortlist.'},
-  {name:'Tharushi', from:'Galle', city:'Toronto', country:'ca', course:'Diploma in Business', university:'College name', intake:'January 2026', quote:'Co-op was the reason I looked at Canada. The most useful question I learned to ask was how students qualify for it, and whether it adds to the cost.'},
-  {name:'Arun', from:'Jaffna', city:'Auckland', country:'nz', course:'Graduate Diploma in Engineering', university:'University name', intake:'July 2025', quote:'My parents had a lot of questions. We went through the official visa page and the costs line by line together, so everyone knew what came next.'},
-  {name:'Aisha', from:'Kurunegala', city:'Berlin', country:'europe', place:'Germany', course:'MSc Renewable Energy', university:'University name', intake:'October 2025', quote:'I hadn’t realised I could compare courses across Europe by teaching language first. Putting fees, rent and the language side by side for three cities helped me choose.'}
-];
+   Real stories only, from content/stories.json (`real`), edited in the admin. A story shows only when the student
+   has agreed to share it, in their own words, with the date they agreed in `consent`. Never invent, combine or
+   polish a story, and never add star ratings or scores. Until the first story is added the section explains,
+   honestly, that stories are on their way.
+   Sample stories (owner request, v1.10; `samples`) preview the layout and are labelled as samples on the page, never
+   presented as real reviews. They show only while there is no real story and `showSamples` is on; the first real
+   story replaces all of them. Turn them off before the site goes public. Samples use common first names only,
+   never a real university, no claimed outcome, and initials instead of photos. */
+const stories = SITE.stories.real;
+const SHOW_SAMPLE_STORIES = SITE.stories.showSamples;
+const sampleStories = SITE.stories.samples;
 (function studentStories() {
   const box = $('stories-ui'), status = $('story-status');
   const real = stories.filter(s => s && s.consent && s.name && s.quote);
   const samples = !real.length && SHOW_SAMPLE_STORIES;
   const list = real.length ? real : samples ? sampleStories : [];
-  const where = s => s.country === 'europe' ? (s.place || 'Europe') : (D[s.country]?.name || '');
-  const destLabel = k => k === 'europe' ? 'Europe' : D[k]?.name || k;
-  const shortPlace = s => s.country === 'europe' ? (s.place || 'Europe') : (D[s.country]?.short || '');
+  const where = s => s.place || D[s.country]?.name || '';
+  const destLabel = k => D[k]?.name || k;
+  const shortPlace = s => s.place || D[s.country]?.short || '';
   const journey = (from, to, pending) => `<p class="story-journey${pending ? ' is-pending' : ''}"><span class="sj-end sj-from">${esc(from)}</span><span class="sj-line" aria-hidden="true"><i></i></span><span class="sr-only"> to </span><span class="sj-end sj-to">${esc(to)}</span></p>`;
 
   if (!list.length) {
@@ -900,8 +805,8 @@ const sampleStories = [
     const s = shown[index];
     [...tabs.children].forEach((t, n) => { t.setAttribute('aria-selected', String(n === index)); t.tabIndex = n === index ? 0 : -1; });
     panel.setAttribute('aria-labelledby', `story-tab-${index}`);
-    const href = s.country === 'europe' ? '#europe' : Object.hasOwn(D, s.country) ? `#country/${s.country}` : '';
-    const explore = s.country === 'europe' ? 'Explore Europe' : `Explore ${s.country === 'uk' ? 'the ' : ''}${where(s)}`;
+    const href = D[s.country]?.show.page ? destHref(s.country) : '';
+    const explore = D[s.country] ? `Explore ${D[s.country].the}${D[s.country].name}` : '';
     // The student's own cut-out photo on a route node; samples show an outline where a real photo would go.
     const portrait = s.photo ? `<div class="story-portrait"><img src="${esc(s.photo)}" alt="" width="800" height="1000" loading="lazy" decoding="async"></div>`
       : samples ? `<div class="story-portrait is-placeholder" aria-hidden="true"><svg viewBox="0 0 160 170" focusable="false"><circle cx="80" cy="66" r="25"/><path d="M30 168c3-38 24-58 50-58s47 20 50 58"/></svg><span>Student’s own photo</span></div>` : '';
@@ -958,10 +863,10 @@ const sampleStories = [
    endpoint: a form service URL that accepts a JSON POST
    whatsapp: the number in international format, digits only (for example 94XXXXXXXXX)
    email:    the address that should receive requests */
-const CONTACT = {endpoint: '', whatsapp: '', email: ''};
+const CONTACT = SITE.contact || {endpoint: '', whatsapp: '', email: ''};
 (function booking() {
   const formEl = $('book-form'), done = $('book-done'), error = $('book-error');
-  const destinations = [...keys.map(k => [k, D[k].name]), ['europe', 'Europe'], ['unsure', 'Not sure yet']];
+  const destinations = [...placed('booking').map(d => [d.key, esc(d.name)]), ['unsure', 'Not sure yet']];
   $('book-destination').innerHTML = destinations.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
   $('book-level').innerHTML = options([...levels, 'Not sure yet'], 'Bachelor’s degree');
   $('book-start').innerHTML = options(['Within 6 months', '6–12 months', 'More than 12 months', 'Not sure yet'], '6–12 months');
@@ -1054,7 +959,7 @@ const CONTACT = {endpoint: '', whatsapp: '', email: ''};
 (function quickEstimator() {
   const formEl = $('quick');
   const sel = $('quick-country');
-  sel.innerHTML = countryOptions('uk');
+  sel.innerHTML = countryOptions(keys[0]);
   $('quick-icon').innerHTML = toolIcon('budget');
   const figure = $('quick-figure'), sub = $('quick-sub');
   const bars = formEl.closest('.bento-feature').querySelectorAll('.quick-bar span');
@@ -1074,7 +979,7 @@ const CONTACT = {endpoint: '', whatsapp: '', email: ''};
     frame = requestAnimationFrame(step);
   }
   function update() {
-    const cur = D[sel.value].currency;
+    const cur = D[sel.value]?.currencyCode || '';
     formEl.querySelectorAll('.cur').forEach(el => el.textContent = cur);
     const f = formEl.elements;
     const parts = [num(f.tuition.value), num(f.living.value), num(f.upfront.value)];
@@ -1309,7 +1214,8 @@ const imageLoading = (() => {
   function intent(e) {
     const link = e.target.closest?.('a[href^="#country/"]');
     const k = link?.getAttribute('href').slice('#country/'.length);
-    if (k && Object.hasOwn(D, k)) warm(`assets/scene-${k}-1600w.webp 1600w, assets/scene-${k}-2048w.webp 2048w`, '100vw');
+    const L = k && Object.hasOwn(D, k) ? D[k].landscape : null;
+    if (L) warm(`assets/${L.file}-1600w.webp 1600w, assets/${L.file}-2048w.webp 2048w`, '100vw');
   }
   document.addEventListener('pointerover', intent, {passive:true});
   document.addEventListener('focusin', intent);
@@ -1519,7 +1425,7 @@ document.addEventListener('click', event => {
   if (!control) return;
   if (control.dataset.tool) {
     const destination = control.closest('[data-destination]')?.dataset.destination;
-    if (destination && Object.hasOwn(D, destination)) active = destination;
+    if (destination && D[destination]?.show.tools) active = destination;
     openTool(control.dataset.tool);
   }
   if (control.dataset.photo) openPhoto(control);
@@ -1577,3 +1483,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (location.hash.startsWith('#destination-') && document.readyState !== 'complete') addEventListener('load', renderLocation, {once:true});
   else renderLocation();
 }, {once:true});
+
+/* ---------- Sections the owner switched off ----------
+   The build hides the section and the navigation links to it; this hides links drawn by the script as well. */
+for (const id of SITE.off || []) document.querySelectorAll(`a[href="#${id}"]`).forEach(a => { a.dataset.off = ''; });

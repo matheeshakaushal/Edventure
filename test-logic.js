@@ -5,6 +5,9 @@ const assert = require('node:assert/strict');
 
 const source = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
 const elements = {};
+// The site's content reaches app.js as #site-data in index.html (written by tools/build.js).
+const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+elements['site-data'] = {textContent: html.match(/<script type="application\/json" id="site-data">([\s\S]*?)<\/script>/)[1]};
 const context = vm.createContext({
   document: {
     getElementById(id) { return elements[id] ??= { innerHTML: '' }; },

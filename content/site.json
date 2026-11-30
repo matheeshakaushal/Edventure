@@ -1,0 +1,243 @@
+{
+  "contact": {
+    "endpoint": "",
+    "whatsapp": "",
+    "email": ""
+  },
+  "seo": {
+    "title": "edventure | Plan your study abroad journey from Sri Lanka",
+    "description": "Honest study abroad advice for students and families in Sri Lanka. Compare {destinations}, see the full first-year cost in rupees and book a consultation.",
+    "domain": ""
+  },
+  "sections": {
+    "why": {
+      "eyebrow": "Why edventure",
+      "heading": "Clear advice for one of your family’s",
+      "accent": "biggest decisions.",
+      "lede": "Where you study shapes your career, your finances and the next few years of your life. We help you compare the options honestly, so you can choose with confidence and without pressure."
+    },
+    "paths": {
+      "eyebrow": "Your starting point",
+      "heading": "Advice that starts",
+      "accent": "where you are.",
+      "lede": "A school leaver, a graduate and a working professional face different decisions. Choose the one closest to you and see where we’d begin."
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "heading": "From first question to first week,",
+      "accent": "in four clear steps.",
+      "lede": "You always know what comes next and what you’ll have in hand at the end of each step."
+    },
+    "compare": {
+      "eyebrow": "Destinations",
+      "heading": "Compare destinations",
+      "accent": "side by side.",
+      "lede": "Pick any two and your study level. See how course length, start dates and cities differ, then open the official visa guidance for each."
+    },
+    "costs": {
+      "eyebrow": "Costs and planning",
+      "heading": "See the full first year",
+      "accent": "in rupees.",
+      "lede": "Tuition is only one line of the budget. Add rent, travel and one-off costs at the rate your bank gives you. Everything you type stays on this device."
+    },
+    "stories": {
+      "eyebrow": "Student stories",
+      "heading": "In their",
+      "accent": "own words.",
+      "lede": "This is where students we’ve advised will share their experience: only with their permission, and only in their own words.",
+      "show": true
+    },
+    "parents": {
+      "eyebrow": "For parents and guardians",
+      "heading": "The answers you need",
+      "accent": "before you say yes.",
+      "lede": "Most study abroad decisions are family decisions. Parents and guardians see the same numbers, the same sources and the same plan as the student.",
+      "show": true
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "heading": "What families",
+      "accent": "ask us first.",
+      "lede": "Straight answers to common questions. Where the rules belong to a government or a university, we say so and link to them.",
+      "show": true
+    },
+    "book": {
+      "eyebrow": "Book a consultation",
+      "heading": "Let’s plan your next step, together.",
+      "accent": "",
+      "lede": ""
+    }
+  },
+  "paths": [
+    {
+      "tab": "After O/Ls or A/Ls",
+      "title": "Choosing your first degree",
+      "lead": "You’re choosing a first degree, often together with your family. The big questions are what to study, where you’ll be happy and what the whole degree will cost.",
+      "decisions": [
+        {
+          "q": "Direct entry or a foundation year?",
+          "a": "Your results and the course’s entry criteria decide. A foundation or pathway programme can be the right bridge."
+        },
+        {
+          "q": "Three years or four?",
+          "a": "Course length changes the total budget, not just the first year. Compare the full degree."
+        },
+        {
+          "q": "Which city feels right?",
+          "a": "Rent, travel and daily costs vary more between cities than most people expect."
+        }
+      ],
+      "routes": [
+        "Foundation or pathway",
+        "Bachelor’s degree",
+        "Diploma to degree"
+      ],
+      "tools": [
+        "path",
+        "budget"
+      ],
+      "bg": "school"
+    },
+    {
+      "tab": "After a degree or HND",
+      "title": "Taking the next step up",
+      "lead": "You know your field. Now it’s about the right specialisation, a realistic timeline and a course that leads where you want to go.",
+      "decisions": [
+        {
+          "q": "Taught master’s or research degree?",
+          "a": "A taught course follows modules and assessments. Research means a supervisor and your own project."
+        },
+        {
+          "q": "One year or two?",
+          "a": "Compare course length, placements and what each option adds to the total cost."
+        },
+        {
+          "q": "How will your HND or diploma count?",
+          "a": "Ask each university how it assesses prior study, whether for entry, top-up or advanced standing."
+        }
+      ],
+      "routes": [
+        "Taught master’s",
+        "Research degree",
+        "Top-up degree",
+        "Postgraduate diploma"
+      ],
+      "tools": [
+        "path",
+        "timeline"
+      ],
+      "bg": "graduate"
+    },
+    {
+      "tab": "Already working",
+      "title": "Studying for your next role",
+      "lead": "You’re weighing a career move against time away from work and income. The right course should earn its place in your plan.",
+      "decisions": [
+        {
+          "q": "Which course leads to the work you want?",
+          "a": "Look at the modules, projects and where graduates of the course go on to work."
+        },
+        {
+          "q": "Full-time or part-time?",
+          "a": "Study and work conditions differ by destination and visa. Check the official guidance before you plan around them."
+        },
+        {
+          "q": "When can you step away?",
+          "a": "Plan around intake dates, your notice period and the savings you’ll need while you study."
+        }
+      ],
+      "routes": [
+        "Master’s degree",
+        "Postgraduate certificate",
+        "Specialist short course"
+      ],
+      "tools": [
+        "readiness",
+        "budget"
+      ],
+      "bg": "working"
+    }
+  ],
+  "how": [
+    {
+      "title": "Talk it through",
+      "body": "A conversation about your goals, results, budget and timing. Bring the family members who are part of the decision.",
+      "get": "A clear brief of what you’re looking for",
+      "tool": "consult",
+      "label": "Prepare your questions"
+    },
+    {
+      "title": "Shortlist with confidence",
+      "body": "Compare courses, entry criteria, cities and full costs side by side, with the official sources linked.",
+      "get": "A shortlist you understand, and a budget in rupees",
+      "tool": "compare",
+      "label": "Compare destinations"
+    },
+    {
+      "title": "Apply on time",
+      "body": "Work back from each deadline and prepare statements, references and documents in the order each provider asks for them.",
+      "get": "A timeline and a document checklist",
+      "tool": "timeline",
+      "label": "Plan your intake"
+    },
+    {
+      "title": "Visa and departure",
+      "body": "Check the visa steps against the official checklist for your destination, then plan accommodation, travel and your first weeks.",
+      "get": "A pre-departure plan",
+      "tool": "checklist",
+      "label": "Open the checklist"
+    }
+  ],
+  "parents": [
+    {
+      "q": "What will it cost, all in?",
+      "a": "A first-year budget in rupees that counts tuition, rent, food, travel, insurance and one-off costs, at an exchange rate you choose. Then plan the later years of the course the same way.",
+      "action": "budget",
+      "label": "Estimate the full cost"
+    },
+    {
+      "q": "Is the university genuine?",
+      "a": "Each destination keeps an official record of providers that can enrol international students. We show you where to look, so you can check for yourself.",
+      "action": "#faq",
+      "label": "See how to check"
+    },
+    {
+      "q": "Where will they live, and who helps on arrival?",
+      "a": "Ask each provider about accommodation, arrival support and student services. We help you put the answers side by side.",
+      "action": "checklist",
+      "label": "Open the document checklist"
+    },
+    {
+      "q": "How do we stay involved?",
+      "a": "Join the consultation, and keep the written summary, so the whole family works from the same plan and the same numbers.",
+      "action": "#book",
+      "label": "Book a family consultation"
+    }
+  ],
+  "officialDomains": [
+    {
+      "domain": "gov.uk",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "domain": "homeaffairs.gov.au",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "domain": "education.gov.au",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "domain": "immigration.govt.nz",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "domain": "canada.ca",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "domain": "europa.eu",
+      "checkedOn": "2026-11-30"
+    }
+  ]
+}
