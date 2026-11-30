@@ -48,10 +48,17 @@ function build({root = ROOT, check = false, today, content} = {}) {
 }
 
 if (require.main === module) {
-  const args = process.argv.slice(2), check = args.includes('--check'), quiet = args.includes('--quiet');
+  const args = process.argv.slice(2), check = args.includes('--check'), quiet = args.includes('--quiet'), all = args.includes('--all');
   let r;
   try { r = build({check}); } catch (e) { console.error('Build failed: ' + e.message); process.exit(1); }
-  for (const i of r.issues) if (!quiet || i.level !== 'warning') console.log(`${i.level.toUpperCase().padEnd(7)} ${[i.area, i.item].filter(Boolean).join(' › ')}: ${i.message}`);
+  // Destinations visitors can't see yet (drafts, paused) list what they need before going live only with --all;
+  // otherwise one line says how many there are.
+  const later = r.issues.filter(i => i.beforeLive);
+  for (const i of r.issues) if ((!quiet || i.level !== 'warning') && (all || !i.beforeLive)) console.log(`${i.level.toUpperCase().padEnd(7)} ${[i.area, i.item].filter(Boolean).join(' › ')}: ${i.message}`);
+  if (later.length && !all && !quiet) {
+    const names = [...new Set(later.map(i => i.item))];
+    console.log(`NOTE    ${names.length} hidden destination${names.length > 1 ? 's have' : ' has'} things to do before going live (shown in the admin, or with --all).`);
+  }
   if (!r.issues.some(i => i.level === 'fatal')) {
     if (check) console.log(r.changed.length ? `Out of date: ${r.changed.join(', ')} (run node tools/build.js)` : 'Generated files are up to date.');
     else if (!quiet) console.log(r.changed.length ? `Wrote ${r.changed.join(', ')}` : 'Nothing to change.');

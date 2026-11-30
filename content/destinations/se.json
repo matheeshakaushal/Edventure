@@ -1,0 +1,84 @@
+{
+  "key": "se",
+  "kind": "country",
+  "group": "europe",
+  "status": "draft",
+  "order": 25,
+  "name": "Sweden",
+  "short": "Sweden",
+  "article": "",
+  "show": {
+    "hero": false,
+    "menu": true,
+    "compare": true,
+    "tools": true,
+    "booking": true,
+    "page": true
+  },
+  "menuQuestion": "Group projects or lectures?",
+  "intro": "Courses in Sweden often involve group work and independent study. Compare how each course is assessed, the semester dates and housing in the city.",
+  "cities": [
+    "Stockholm",
+    "Gothenburg",
+    "Uppsala",
+    "Lund"
+  ],
+  "currency": {
+    "label": "SEK",
+    "code": "SEK"
+  },
+  "askBeforeApply": "How much of the course is group work, and does the university offer housing to international students?",
+  "visa": "Students from outside the EU need a residence permit for studies before they travel. Apply online with the Swedish Migration Agency and check the financial and insurance requirements that apply to you.",
+  "official": [
+    {
+      "label": "Swedish Migration Agency: higher education",
+      "url": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html",
+      "kind": "visa",
+      "checkedOn": ""
+    }
+  ],
+  "facts": {
+    "ug": {
+      "text": "Usually 3 years",
+      "short": "3 years",
+      "years": [
+        3,
+        3
+      ]
+    },
+    "pg": {
+      "text": "Usually 1 to 2 years",
+      "short": "1 to 2 years",
+      "years": [
+        1,
+        2
+      ]
+    },
+    "intakes": {
+      "text": "Mainly August or September, some in January",
+      "main": [
+        8,
+        9
+      ],
+      "some": [
+        1
+      ]
+    },
+    "checkedOn": "",
+    "source": "Typical patterns, researched on 30 November 2026 from official study and immigration guidance and university calendars. Confirm with two or three providers before switching live."
+  },
+  "page": {
+    "heading": "",
+    "officialStepText": "",
+    "officialStepLabel": "",
+    "costCurrency": ""
+  },
+  "hero": null,
+  "pageHeader": null,
+  "glance": null,
+  "gallery": [],
+  "seo": {
+    "title": "Study in Sweden | edventure"
+  },
+  "notes": "Added as a draft on 30 November 2026 from research. Before you switch it live: open each official link, confirm it is still current and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab); then read the text once more. Photos are optional: the page works without them, and docs/image-prompts.md §6c has the prompts."
+}

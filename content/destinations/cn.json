@@ -1,0 +1,84 @@
+{
+  "key": "cn",
+  "kind": "country",
+  "group": "standalone",
+  "status": "draft",
+  "order": 12,
+  "name": "China",
+  "short": "China",
+  "article": "",
+  "show": {
+    "hero": false,
+    "menu": true,
+    "compare": true,
+    "tools": true,
+    "booking": true,
+    "page": true
+  },
+  "menuQuestion": "Taught in English or in Mandarin?",
+  "intro": "Check the teaching language, how clinical or practical training is organised and how the degree is recognised at home before you decide.",
+  "cities": [
+    "Beijing",
+    "Shanghai",
+    "Wuhan",
+    "Hangzhou",
+    "Guangzhou"
+  ],
+  "currency": {
+    "label": "CNY",
+    "code": "CNY"
+  },
+  "askBeforeApply": "Which language is the course taught in, and how is the degree recognised in Sri Lanka?",
+  "visa": "For courses longer than six months, students usually apply for an X1 study visa with the admission letter and the JW201 or JW202 form from their university, then for a residence permit after arriving. Check the current requirements with the Chinese embassy.",
+  "official": [
+    {
+      "label": "Embassy of China in Sri Lanka: visa information",
+      "url": "https://lk.china-embassy.gov.cn/eng/lsfw/202506/t20250620_11653845.htm",
+      "kind": "visa",
+      "checkedOn": ""
+    }
+  ],
+  "facts": {
+    "ug": {
+      "text": "Usually 4 years, 5 to 6 for medicine",
+      "short": "4 years",
+      "years": [
+        4,
+        6
+      ]
+    },
+    "pg": {
+      "text": "Usually 2 to 3 years",
+      "short": "2 to 3 years",
+      "years": [
+        2,
+        3
+      ]
+    },
+    "intakes": {
+      "text": "Mainly September, some in March",
+      "main": [
+        9
+      ],
+      "some": [
+        3
+      ]
+    },
+    "checkedOn": "",
+    "source": "Typical patterns, researched on 30 November 2026 from official study and immigration guidance and university calendars. Confirm with two or three providers before switching live."
+  },
+  "page": {
+    "heading": "",
+    "officialStepText": "",
+    "officialStepLabel": "",
+    "costCurrency": ""
+  },
+  "hero": null,
+  "pageHeader": null,
+  "glance": null,
+  "gallery": [],
+  "seo": {
+    "title": "Study in China | edventure"
+  },
+  "notes": "Added as a draft on 30 November 2026 from research. Before you switch it live: open each official link, confirm it is still current and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab); then read the text once more. Photos are optional: the page works without them, and docs/image-prompts.md §6c has the prompts."
+}

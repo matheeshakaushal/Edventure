@@ -1,0 +1,85 @@
+{
+  "key": "it",
+  "kind": "country",
+  "group": "europe",
+  "status": "draft",
+  "order": 24,
+  "name": "Italy",
+  "short": "Italy",
+  "article": "",
+  "show": {
+    "hero": false,
+    "menu": true,
+    "compare": true,
+    "tools": true,
+    "booking": true,
+    "page": true
+  },
+  "menuQuestion": "Where would you like to study in Italy?",
+  "intro": "Compare English-taught courses, the pre-enrolment steps and living costs in each city, and check each university’s deadlines for international students early.",
+  "cities": [
+    "Milan",
+    "Rome",
+    "Bologna",
+    "Turin",
+    "Padua"
+  ],
+  "currency": {
+    "label": "EUR",
+    "code": "EUR"
+  },
+  "askBeforeApply": "Is the course taught in English, and what are the pre-enrolment steps for international students?",
+  "visa": "Students from outside the EU pre-enrol with their university and then apply for a study visa at the Italian embassy that serves Sri Lanka. Check the current steps on the Italian Foreign Ministry’s pages.",
+  "official": [
+    {
+      "label": "Italian Foreign Ministry: studying in Italy",
+      "url": "https://www.esteri.it/en/ministero/sportello_info/domandefrequenti/studiare-in-italia/",
+      "kind": "visa",
+      "checkedOn": ""
+    }
+  ],
+  "facts": {
+    "ug": {
+      "text": "Usually 3 years",
+      "short": "3 years",
+      "years": [
+        3,
+        3
+      ]
+    },
+    "pg": {
+      "text": "Usually 2 years",
+      "short": "2 years",
+      "years": [
+        2,
+        2
+      ]
+    },
+    "intakes": {
+      "text": "Mainly September or October, some in February",
+      "main": [
+        9,
+        10
+      ],
+      "some": [
+        2
+      ]
+    },
+    "checkedOn": "",
+    "source": "Typical patterns, researched on 30 November 2026 from official study and immigration guidance and university calendars. Confirm with two or three providers before switching live."
+  },
+  "page": {
+    "heading": "",
+    "officialStepText": "",
+    "officialStepLabel": "",
+    "costCurrency": ""
+  },
+  "hero": null,
+  "pageHeader": null,
+  "glance": null,
+  "gallery": [],
+  "seo": {
+    "title": "Study in Italy | edventure"
+  },
+  "notes": "Added as a draft on 30 November 2026 from research. Before you switch it live: open each official link, confirm it is still current and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab); then read the text once more. Photos are optional: the page works without them, and docs/image-prompts.md §6c has the prompts."
+}

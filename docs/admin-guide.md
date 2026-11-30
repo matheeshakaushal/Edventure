@@ -4,6 +4,8 @@ The admin is where you switch study destinations on and off, add new ones, and c
 
 Everything you change is a **draft** until you **publish** it. The preview always shows your drafts, so you can check before visitors see anything.
 
+**Help is on every screen.** A panel at the top of each screen explains it step by step. Close it with **Hide help** once you know the screen; it stays closed in that browser, and **Show help** opens it again.
+
 ## Trying it first: the demo
 
 A working copy of the admin, with the website's real content, that keeps everything in your browser. Nothing you do reaches GitHub or the website. Try every switch, add a destination, upload photos, publish and put versions back as often as you like. **Preview** shows the website with your changes. **Start the demo again** (under the menu) clears it.
@@ -43,14 +45,33 @@ The admin only answers on your own computer.
 
 ## The screens
 
-- **Overview:** what is live, how many changes are waiting, problems to fix, and the "Before the site goes public" list.
-- **Destinations:** every destination, its switches and its order. Open one to edit it.
+- **Overview:** a "What would you like to do?" list, what is live, how many changes are waiting, problems to fix, and the "Before the site goes public" list.
+- **Destinations:** every destination, its switches and its order, with filters (Live, Drafts, Paused; outside Europe or Europe) and a search. Open one to see its checklist and edit it.
 - **Home page:** section headings and text, the Starting point tabs, How it works, the questions for parents, and the hero order.
 - **Student stories:** real stories (with the date each student agreed) and the sample stories switch.
 - **FAQ**, **Planning tools**, **Booking and contact**, **Settings:** the rest of the site's words and settings.
 - **Photos:** which photo slots are filled for each destination.
 - **Preview:** the site with your drafts, at laptop, tablet or phone size, in light or dark.
 - **Publish and history:** what changed, the Publish button, and every earlier version.
+
+## Switching on a new destination
+
+Twenty-six destinations are ready as drafts, researched for you: the United States, Malaysia, Singapore, the United Arab Emirates, Japan, South Korea, China and India, and eighteen European countries under Europe. Visitors see none of them yet.
+
+![A destination's checklist](admin-guide/checklist.jpg)
+
+1. **Find it.** On **Destinations**, press **Drafts**, or type its name in the search box.
+2. **Open its checklist.** Click its name. The **Checklist** shows what it needs before visitors can see it:
+   - **Needed** items must be done first.
+   - **Optional** items, such as photos, make its pages look better and can come later.
+3. **Check the official links.** On **Official sources**, open each link, make sure it is the current government page, and press **Checked today**.
+4. **Check the facts.** On **Facts**, compare the typical course lengths and intakes with two or three providers, correct anything that differs, and press **Checked today**.
+5. **Read the words once more** on **Basics** and **Page text**.
+6. **Switch it live.** Back on the **Checklist**, press **Switch live**. Then **Publish**.
+
+Each researched draft has a note under **Your notes** saying the same. Only you see notes.
+
+**Without photos** its page still works: the header shows a route line from Sri Lanka, drawn in the brand colours. Add photos whenever you have them (prompts in `docs/image-prompts.md` §6c). A destination outside Europe needs a landscape and a student cut-out for its own scene in the home hero.
 
 ## Switching destinations on and off
 
@@ -68,9 +89,11 @@ Each destination has a **Live** switch and one switch for each place it can appe
 | **Page** | Its own destination page. |
 
 - **Drafts straight away.** Switches on this screen save as a draft as soon as you click them.
+- **What the switches mean.** Open **What each switch does** above the list for the same table with icons.
+- **Ready or not.** Under each name it says **Ready to go live**, or how many things are left. Switching on one that isn't ready explains what is missing first, and offers its checklist.
 - **Switches that can't be on yet.** A switch that cannot be turned on says why underneath, for example "Needs its page" or "Needs a currency code".
 - **Live off means Paused.** The destination is hidden everywhere and all its content is kept. Anyone who follows an old link sees a polite note and the destinations you cover today.
-- **Order.** Use the arrows, or drag a row. The order is the same everywhere: hero, menu, Compare, tools and booking form.
+- **Order.** Use the arrows, or drag a row. The order is the same everywhere: hero, menu, Compare, tools and booking form. Clear the filters first: the order can't change while some destinations are hidden from the list.
 
 On a phone each destination becomes a card with its switches in a list.
 
@@ -96,10 +119,10 @@ On a phone each destination becomes a card with its switches in a list.
 1. **Name and region:** the name, its web address name (for example `ie`), and whether it is part of Europe.
 2. **Typical facts:** course lengths and intakes, from a source you have checked.
 3. **Page text:** the menu question, introduction, cities, currency, visa text and the official source.
-4. **Photos:** which photos it needs. You add them after creating it.
-5. **Check and create:** what is still missing.
+4. **Photos:** which photos it can have. They are optional, and you add them after creating it.
+5. **Check and create:** what is still needed before it can go live.
 
-It is created as a **draft**: visitors see nothing until you switch it **Live** and publish.
+It is created as a **draft** and opens on its checklist. Visitors see nothing until you switch it **Live** and publish.
 
 ## Photos and people size
 
@@ -124,6 +147,8 @@ Some problems block publishing until they are fixed. Each one links to its field
 - **Stories.** Real stories need the date the student agreed to share them. Sample stories stay labelled and can't be edited to look real.
 
 Other things are only "worth a look" and don't block publishing. For example: a source not checked for a year, or sample stories still showing.
+
+**Drafts don't block publishing.** What a draft or paused destination still needs is listed as "before it goes live". It blocks publishing only once you switch that destination live.
 
 ## Previewing and publishing
 

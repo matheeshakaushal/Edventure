@@ -1,0 +1,84 @@
+{
+  "key": "nl",
+  "kind": "country",
+  "group": "europe",
+  "status": "draft",
+  "order": 22,
+  "name": "Netherlands",
+  "short": "Netherlands",
+  "article": "the",
+  "show": {
+    "hero": false,
+    "menu": true,
+    "compare": true,
+    "tools": true,
+    "booking": true,
+    "page": true
+  },
+  "menuQuestion": "Research university or applied sciences?",
+  "intro": "Compare how research universities and universities of applied sciences teach, how much group work is involved and what housing costs in the city.",
+  "cities": [
+    "Amsterdam",
+    "Rotterdam",
+    "Utrecht",
+    "Groningen",
+    "Eindhoven"
+  ],
+  "currency": {
+    "label": "EUR",
+    "code": "EUR"
+  },
+  "askBeforeApply": "How is the course assessed, and does the university help international students find housing?",
+  "visa": "Your university usually applies to the Immigration and Naturalisation Service (IND) for your residence permit for study. Check what it needs from you and the current financial requirements on the IND website.",
+  "official": [
+    {
+      "label": "IND: residence permit for study",
+      "url": "https://ind.nl/en/residence-permits/study",
+      "kind": "visa",
+      "checkedOn": ""
+    }
+  ],
+  "facts": {
+    "ug": {
+      "text": "3 years at research universities, 4 at applied sciences",
+      "short": "3 to 4 years",
+      "years": [
+        3,
+        4
+      ]
+    },
+    "pg": {
+      "text": "Usually 1 to 2 years",
+      "short": "1 to 2 years",
+      "years": [
+        1,
+        2
+      ]
+    },
+    "intakes": {
+      "text": "Mainly September, some in February",
+      "main": [
+        9
+      ],
+      "some": [
+        2
+      ]
+    },
+    "checkedOn": "",
+    "source": "Typical patterns, researched on 30 November 2026 from official study and immigration guidance and university calendars. Confirm with two or three providers before switching live."
+  },
+  "page": {
+    "heading": "",
+    "officialStepText": "",
+    "officialStepLabel": "",
+    "costCurrency": ""
+  },
+  "hero": null,
+  "pageHeader": null,
+  "glance": null,
+  "gallery": [],
+  "seo": {
+    "title": "Study in the Netherlands | edventure"
+  },
+  "notes": "Added as a draft on 30 November 2026 from research. Before you switch it live: open each official link, confirm it is still current and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab); then read the text once more. Photos are optional: the page works without them, and docs/image-prompts.md §6c has the prompts."
+}

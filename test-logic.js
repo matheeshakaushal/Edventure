@@ -72,14 +72,13 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   assert.ok(rules.PLACES.every(v => !pp[v].includes('nz')) && runtime(paused).paused.some(p => p.key === 'nz'), 'A paused destination is hidden everywhere');
   console.log('PASS Every destination switch, and pausing');
 
-  // A European country sits under Europe and never gets a hero scene.
-  const eu = copy(), ie = JSON.parse(JSON.stringify(dest(eu, 'europe')));
-  Object.assign(ie, {key: 'ie', kind: 'country', group: 'europe', name: 'Ireland', short: 'Ireland', order: 9, hero: null, currency: {label: 'EUR', code: 'EUR'}, seo: {title: 'Study in Ireland | edventure'}});
-  ie.show = {...ie.show, hero: false, tools: true};
-  eu.destinations.push(ie);
+  // A European country sits under Europe and never gets a hero scene (Ireland, one of the researched drafts).
+  const eu = copy(), ie = dest(eu, 'ie');
+  ie.status = 'live';
   const order = runtime(eu).destinations.map(d => d.key);
   assert.equal(order[order.indexOf('europe') + 1], 'ie', 'European countries follow Europe');
   assert.ok(!places(eu).hero.includes('ie'), 'No hero scene for a European country');
+  assert.ok(!renderIndex(index, eu).includes('href="#country/ie">Ireland</a>'), 'The footer lists European countries on the Europe page, not one by one');
   ie.show.hero = true;
   assert.ok(blocking(eu).some(i => i.field === 'show.hero'), 'Home hero on a European country is refused');
   console.log('PASS European countries');
@@ -97,6 +96,26 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   const link = copy(); dest(link, 'uk').official[0].url = 'https://visa-help.example.com/uk';
   assert.ok(blocking(link).some(i => /official government/.test(i.message)), 'Unofficial visa link refused');
   console.log('PASS Owner rules: Europe lock, seven scenes, brand, claims, official links');
+
+  // Researched destinations (v1.20): drafts are hidden; their unfinished checks don't block publishing until they
+  // go live; a page without photos works; switching one live puts it everywhere its switches say.
+  const drafts = base.destinations.filter(d => d.status === 'draft');
+  assert.ok(drafts.length >= 26, 'The researched destinations are there');
+  assert.ok(drafts.every(d => !runtime(base).destinations.some(x => x.key === d.key)), 'Drafts are hidden from visitors');
+  const domains = base.site.officialDomains.map(x => x.domain);
+  assert.ok(drafts.every(d => d.official.every(o => rules.domainOk(o.url, domains))), 'Every researched visa link is on an official domain');
+  const before = rules.validate(base, {today: '2026-11-30', fileExists: exists}).filter(i => i.beforeLive);
+  assert.ok(before.length && before.every(i => i.level === 'warning'), 'Unchecked sources in drafts are noted, not blocking');
+  const us = copy(), u = dest(us, 'us'); u.status = 'live';
+  assert.ok(blocking(us).some(i => i.item === 'United States' && /not been checked yet/.test(i.message)), 'Going live needs the owner to check the sources');
+  u.official.forEach(o => { o.checkedOn = '2026-11-30'; }); u.facts.checkedOn = '2026-11-30';
+  assert.deepEqual(blocking(us).map(i => i.message), [], 'Checked, it can go live without photos');
+  const pu = places(us);
+  assert.ok(['menu', 'compare', 'tools', 'booking', 'page'].every(v => pu[v].includes('us')) && !pu.hero.includes('us'), 'Live: menu, Compare, tools, booking and page; no hero scene without photos');
+  assert.equal(runtime(us).destinations.find(d => d.key === 'us').landscape, null, 'Its page draws route lines instead of a photo');
+  const wide = copy(); wide.destinations.filter(d => d.status === 'draft' && d.group !== 'europe').forEach(d => { d.status = 'live'; });
+  assert.match(require('./tools/site-build.js').metaDescription(wide), /and \d+ more destinations/, 'A long list of destinations is shortened in the description');
+  console.log('PASS Researched destinations: hidden drafts, checks before going live, pages without photos');
 }
 
 /* ---------- Online admin: sign-in session and the repository guard (v1.19) ---------- */

@@ -85,13 +85,19 @@ function runtime(content) {
 }
 
 /* ---------- Text pieces ---------- */
-const list = names => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+// More than six names would make a long description: name five, then count the rest.
+const list = all => {
+  const names = all.length > 6 ? [...all.slice(0, 5), `${all.length - 5} more destinations`] : all;
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+};
 function metaDescription(content) {
   const names = rules.live(content).filter(d => !rules.isEuropean(d) && d.show.page).map(d => `${d.article ? d.article + ' ' : ''}${d.short}`);
   return content.site.seo.description.replace('{destinations}', list(names));
 }
+// European countries are listed on the Europe page, so the footer names them only when Europe is not in the menu.
 function footerLinks(data) {
-  return data.destinations.filter(d => d.show.menu).map(d => `<a href="#country/${d.key}">${esc(d.name)}</a>`).join('');
+  const europeListed = data.destinations.some(d => d.key === 'europe' && d.show.menu);
+  return data.destinations.filter(d => d.show.menu && !(europeListed && d.group === 'europe')).map(d => `<a href="#country/${d.key}">${esc(d.name)}</a>`).join('');
 }
 function sectionText(sec, part) {
   if (part === 'heading') return sec.accent ? `${esc(sec.heading)} <span class="accent">${esc(sec.accent)}</span>` : esc(sec.heading);

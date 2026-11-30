@@ -103,7 +103,8 @@
             "w": {"type": "integer", "minimum": 828}
           }}
         },
-        "seo": {"type": "object", "properties": {"title": {"type": "string", "maxLength": 70}}}
+        "seo": {"type": "object", "properties": {"title": {"type": "string", "maxLength": 70}}},
+        "notes": {"type": "string", "maxLength": 800, "$comment": "The owner's own notes (for example what to check before switching it live). Never shown on the site."}
       }
     },
     "site": {

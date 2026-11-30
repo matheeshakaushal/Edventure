@@ -1,7 +1,9 @@
-/* edventure admin (v1.18)
+/* edventure admin (v1.20)
    Everything the owner changes here is saved as a draft in content/ (through tools/admin-server.js, which also
    rebuilds the site), checked with tools/content-rules.js (the same checks the build runs), previewed, then
-   published. Plain words throughout: no "slug", "deploy" or "commit". */
+   published. Plain words throughout: no "slug", "deploy" or "commit". Built for a beginner: every screen has
+   step-by-step help, every destination has a checklist of what it needs before visitors can see it, and line
+   icons in the site's style mark the screens, switches and tabs. */
 (() => {
 'use strict';
 const R = window.EdvRules;
@@ -19,6 +21,142 @@ const PLACE_HELP = {
   booking: 'A choice in the consultation form.',
   page: 'Its own page, with the hero landscape, At a glance, the route, campus life and official sources.'
 };
+
+/* ---------- Icons: line icons in the site's style (24 px grid, 1.7 px stroke, round ends) ---------- */
+const ICON = {
+  overview: '<path d="M4 14a8 8 0 1 1 16 0"/><path d="m12 14 4.2-4.2"/><circle cx="12" cy="14" r="1.3"/><path d="M4 19h16"/>',
+  destinations: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/>',
+  home: '<path d="m4 11 8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+  stories: '<path d="M4.5 5.5h15v10h-9l-6 4.5z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/>',
+  faq: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4"/><path d="M12 16.6h.01"/>',
+  tools: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h2m4 0h2m-8 4h2m4 0h2"/>',
+  contact: '<rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 7.5 7.5 6 7.5-6"/>',
+  photos: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/>',
+  'site-settings': '<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
+  preview: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  publish: '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/>',
+  hero: '<rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m3.5 16 5-5 4 4 2.5-2.5 5.5 5"/><circle cx="16" cy="8.5" r="1.5"/>',
+  menu: '<path d="M4 6.5h16M4 12h16M4 17.5h10"/>',
+  compare: '<path d="M4 8h15m-4-4 4 4-4 4m5 4H5m4-4-4 4 4 4"/>',
+  booking: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4m8-4v4m-7 8 2 2 4-4"/>',
+  page: '<path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4M9 12h6m-6 3.5h6"/>',
+  tip: '<path d="M9 18h6m-5 3h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9v.2h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  dot: '<circle cx="12" cy="12" r="3.2"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  checklist: '<path d="M10 6h10m-10 6h10m-10 6h10M3 5l1.5 1.5L7 4M3 11l1.5 1.5L7 10M3 17l1.5 1.5L7 16"/>',
+  basics: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.9h.01"/>',
+  where: '<rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><circle cx="16" cy="12" r="3"/>',
+  text: '<path d="M5 6h14M5 10h14M5 14h9M5 18h6"/>',
+  facts: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  sources: '<path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  seo: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  live: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
+  draft: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  paused: '<circle cx="12" cy="12" r="8.5"/><path d="M10 9v6m4-6v6"/>',
+  notes: '<path d="M6 3.5h12v17H6z"/><path d="M9 8h6m-6 4h6m-6 4h3"/>',
+  world: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/>',
+  arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>'
+};
+ICON.places = {hero: ICON.hero, menu: ICON.menu, compare: ICON.compare, tools: ICON.tools, booking: ICON.booking, page: ICON.page};
+const icon = (name, size = 20) => `<svg class="adm-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON[name] || ''}</svg>`;
+const store = {
+  get(k) { try { return sessionStorage.getItem(k) ?? localStorage.getItem(k); } catch { return null; } },
+  set(k, v, session) { try { (session ? sessionStorage : localStorage).setItem(k, v); } catch {} }
+};
+
+/* ---------- Help: step by step, on every screen ----------
+   Open the first time a screen is visited; closing it is remembered in this browser. */
+const HELP = {
+  overview: ['Start here: how the admin works', [
+    '<strong>Change something.</strong> Pick a screen on the left, for example Destinations or Home page. Every field says what it is for.',
+    '<strong>Save a draft.</strong> Press <em>Save draft</em> at the bottom of the screen. Drafts are safe: visitors don’t see them yet.',
+    '<strong>Check it.</strong> Open <em>Preview</em> to see the website with your drafts, at laptop, tablet or phone size.',
+    '<strong>Publish.</strong> On <em>Publish and history</em>, press <em>Publish</em>. Every version is kept, so you can always put an earlier one back.'],
+    'A red dot means something must be fixed before you can publish. A grey dot is only worth a look.'],
+  destinations: ['How to switch a destination on or off', [
+    '<strong>Find it.</strong> Use the filters or the search box. <em>Drafts</em> have never been shown to visitors.',
+    '<strong>Check it is ready.</strong> Under each name you see <em>Ready to go live</em>, or what is left to do. Open the destination for its checklist.',
+    '<strong>Switch it live.</strong> Turn on its <em>Live</em> switch. The other switches choose where it appears (see below).',
+    '<strong>Publish.</strong> Switches save as drafts straight away. Visitors see the change after you publish.'],
+    'To stop advising on a destination for a while, switch <em>Live</em> off. It is paused: hidden everywhere, with everything kept.'],
+  'dest-checklist': ['What this checklist is for', [
+    'It lists what this destination needs before visitors can see it. A lime tick means done.',
+    '<em>Needed</em> items must be done before it can go live. <em>Optional</em> items make its pages look better, and can come later.',
+    'When everything needed is done, press <em>Switch live</em>. Then publish.'],
+    'Keep reminders in <em>Your notes</em>. Only you see them; they never appear on the website.'],
+  'dest-basics': ['Naming the destination', [
+    'The <strong>name</strong> appears in menus, Compare and on its page. The <strong>short name</strong> is used where space is tight.',
+    'The <strong>menu question</strong> sits under the name in the menu, and heads the At a glance section of its page.',
+    'Press <em>Save draft</em> when you’re done.']],
+  'dest-where': ['Choosing where it appears', [
+    'Each switch adds the destination to one part of the website. The icons match the ones on the Destinations list.',
+    'A switch that can’t be turned on yet says why underneath, and what to add first.',
+    'Nothing shows until the destination is live and you publish.']],
+  'dest-hero': ['Adding a home hero scene', [
+    'Upload a <strong>landscape</strong> (16:9, at least 2,048 px wide, no people) and a <strong>student cut-out</strong> (two students, transparent background, 3:2).',
+    'When you add the cut-out, a window opens. Drag its two lines to the top of the hair and the chin of the largest head. This keeps people the same size as in the other scenes.',
+    'Write the title, city line and summary, press <em>Save draft</em>, then switch <em>Home hero</em> on under <em>Where it shows</em>.'],
+    'The prompts that make matching photos are in docs/image-prompts.md §6c. Without photos the page still works, with route-line artwork in its header.'],
+  'dest-page': ['Writing the page', [
+    'These words appear on the destination’s page and in Compare.',
+    'Keep the visa text factual and point to the official sources. Never promise an outcome.',
+    'The <strong>currency code</strong> (three capital letters, for example EUR) lets the planning tools work in that currency.']],
+  'dest-facts': ['Course lengths and intakes', [
+    'Enter the usual course lengths, and the months when courses start, from a source you have checked.',
+    'Click a month to choose it, and again to remove it. <em>Main intakes</em> are when most courses start.',
+    'After checking them, press <em>Checked today</em>.'],
+    'They are shown as typical patterns, never as promises.'],
+  'dest-photos': ['Photos for its page', [
+    'Every photo here is optional. Without them the page uses its landscape or route-line artwork.',
+    '<strong>At a glance</strong> needs a daytime photo and its evening twin together. <strong>Campus life</strong> looks best with three photos.',
+    'A window opens to measure the people in each photo, so no one looks larger than in the home hero.']],
+  'dest-sources': ['Official sources', [
+    'Add the official government pages for visas or study permits. The first one is used in Compare and in the last step on its page.',
+    'Open each link, check it is still current, then press <em>Checked today</em>.',
+    'Only official government or EU websites are allowed. <a href="#site-settings">Settings</a> lists them.']],
+  'dest-search': ['Search engines', [
+    'The page title shows in the browser tab and in search results. Keep it under 70 characters and end it with “| edventure”.']],
+  new: ['Adding a destination, step by step', [
+    'Give it a name and a web address name (lowercase letters, for example <em>ie</em>). Say whether it is part of Europe.',
+    'Fill in what you know. Anything missing is listed at the end, and you can add it later.',
+    'It is created as a <strong>draft</strong>: visitors see nothing until you switch it live and publish.']],
+  home: ['Changing the home page', [
+    'Choose a part of the home page with the tabs.',
+    'Change the words, then press <em>Save draft</em>. <em>Preview</em> shows how they look.',
+    'Switching a section off hides it, and its link in the menu.']],
+  stories: ['Student stories', [
+    'Add a story only with the student’s permission, in their own words, with the date they agreed.',
+    'Sample stories preview the section while there are no real ones. Switch them off before the site goes public.']],
+  faq: ['Questions and answers', [
+    'Write each question the way a parent or student would ask it.',
+    'Leave an empty line between paragraphs. Write a link as [link text](https://address).',
+    'Use <em>Move up</em> and <em>Move down</em> to change the order.']],
+  tools: ['Planning tools', ['Change the names and descriptions of the planning tools. How they calculate stays the same.']],
+  contact: ['Booking and contact', [
+    'Until one of these is filled in, the booking form tells visitors that nothing was sent.',
+    'Fill in at least one: a form service address, a WhatsApp number or an email address.']],
+  photos: ['Photos at a glance', [
+    'Every destination’s photo slots. A <em>Missing</em> photo is optional, unless a switch needs it.',
+    'Click a slot to open that destination’s photo tab.']],
+  'site-settings': ['Settings', [
+    '<strong>Search engines:</strong> the site’s title and description.',
+    '<strong>Official domains:</strong> visa links must go to one of these. Add a domain only after checking that it belongs to a government or the EU.']],
+  preview: ['Previewing your drafts', [
+    'This is the website with your drafts. Choose laptop, tablet or phone size.',
+    'Click around as a visitor would. Nothing here changes the live website.']],
+  publish: ['Publishing', [
+    'Read the list of changes.',
+    'Fix anything marked <em>blocks publishing</em>. Each problem links to its field.',
+    'Press <em>Publish</em>. Every version is kept below, and <em>Put this version back</em> undoes a publish.']]
+};
+function help(id, extra = '') {
+  const h = HELP[id]; if (!h) return '';
+  const [title, steps, tip] = h;
+  const open = store.get('edv-admin-help-' + id) !== 'closed';
+  return `<details class="adm-help" data-help="${id}"${open ? ' open' : ''}><summary><span class="adm-help-ico">${icon('tip', 18)}</span><span class="adm-help-title">${esc(title)}</span><span class="adm-help-toggle" aria-hidden="true"></span></summary><div class="adm-help-body"><ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol>${tip ? `<p class="adm-help-tip"><strong>Tip:</strong> ${tip}</p>` : ''}${extra}</div></details>`;
+}
 
 let S = null;          // what the server last told us: content, checks, photo files, unpublished changes
 let ed = null;         // the page being edited: {file, draft, base, dirty}
@@ -99,7 +237,7 @@ function linkFor(i) {
     const d = S.content.destinations.find(x => x.name === i.item);
     if (!d) return '#destinations';
     const f = i.field || '';
-    const tab = /^show\./.test(f) ? 'where' : /^hero/.test(f) ? 'hero' : /^facts/.test(f) ? 'facts' : /^official/.test(f) ? 'sources'
+    const tab = f === 'notes' ? 'checklist' : /^show\./.test(f) ? 'where' : /^hero/.test(f) ? 'hero' : /^facts/.test(f) ? 'facts' : /^official/.test(f) ? 'sources'
       : /^(gallery|glance|pageHeader)/.test(f) ? 'photos' : /^seo/.test(f) ? 'search' : /^(page|visa|cities|currency|askBeforeApply)/.test(f) ? 'page' : 'basics';
     return `#dest/${d.key}/${tab}`;
   }
@@ -108,7 +246,7 @@ function linkFor(i) {
 function problemList(list, {links = true, limit = 50} = {}) {
   if (!list.length) return '';
   const sorted = list.slice().sort((a, b) => (a.level === 'warning') - (b.level === 'warning'));
-  return `<ul class="adm-problems">${sorted.slice(0, limit).map(i => `<li class="${i.level === 'warning' ? 'is-warning' : ''}"><span><span class="where">${esc([i.area, i.item].filter(Boolean).join(' › '))}${i.level === 'warning' ? ' · worth a look' : ' · blocks publishing'}</span>${esc(i.message)}${links ? ` <a href="${linkFor(i)}">Fix this</a>` : ''}</span></li>`).join('')}</ul>${sorted.length > limit ? `<p class="note">And ${sorted.length - limit} more.</p>` : ''}`;
+  return `<ul class="adm-problems">${sorted.slice(0, limit).map(i => `<li class="${i.level === 'warning' ? 'is-warning' : ''}"><span><span class="where">${esc([i.area, i.item].filter(Boolean).join(' › '))}${i.beforeLive ? ' · before it goes live' : i.level === 'warning' ? ' · worth a look' : ' · blocks publishing'}</span>${esc(i.message)}${links ? ` <a href="${linkFor(i)}">Fix this</a>` : ''}</span></li>`).join('')}</ul>${sorted.length > limit ? `<p class="note">And ${sorted.length - limit} more.</p>` : ''}`;
 }
 
 /* ---------- Form pieces (rendered as HTML, bound by data-bind paths) ---------- */
@@ -188,8 +326,10 @@ function showIssues() {
     const input = p.id ? $(`[aria-describedby~="${p.id}"]`) : null;
     if (input) input.setAttribute('aria-invalid', String(!!hit && hit.level !== 'warning'));
   }
-  const box = $('#ed-problems');
-  if (box) box.innerHTML = mine.length ? `<h2 class="sr-only">Problems on this page</h2>${problemList(mine)}` : '';
+  // What a hidden destination needs before going live is on its Checklist tab and beside each field, so the box
+  // at the top lists only what affects publishing.
+  const top = mine.filter(i => !i.beforeLive), box = $('#ed-problems');
+  if (box) box.innerHTML = top.length ? `<h2 class="sr-only">Problems on this page</h2>${problemList(top)}` : '';
 }
 let checkTimer;
 const scheduleCheck = () => { clearTimeout(checkTimer); checkTimer = setTimeout(showIssues, 250); };
@@ -199,7 +339,7 @@ const NAV = [['overview', 'Overview'], ['destinations', 'Destinations'], ['home'
 function renderNav() {
   const top = view.split('/')[0], sect = top === 'dest' || top === 'new' ? 'destinations' : top;
   const errors = S.issues.filter(i => i.level !== 'warning').length;
-  $('#adm-nav').innerHTML = `<ol class="adm-route">${NAV.map(([id, label]) => `<li><a href="#${id}"${sect === id ? ' aria-current="page"' : ''}><span class="adm-node" aria-hidden="true"></span>${label}${id === 'publish' && S.changes.length ? `<small>${S.changes.length}<span class="sr-only"> unpublished</span></small>` : ''}${id === 'overview' && errors ? `<small>${errors}<span class="sr-only"> problems</span></small>` : ''}</a></li>`).join('')}</ol><p class="adm-nav-foot">${demo() ? '<strong>Demo:</strong> everything stays in this browser; nothing reaches GitHub or the website. <button type="button" class="text-link adm-signout" data-demo-reset>Start the demo again</button>' : 'Changes save as drafts. Visitors see them after you publish.'}${online() ? `<br>Signed in as <strong>${esc(MODE.user)}</strong>. <button type="button" class="text-link adm-signout" data-signout>Sign out</button>` : ''}</p>`;
+  $('#adm-nav').innerHTML = `<ol class="adm-route">${NAV.map(([id, label]) => `<li><a href="#${id}"${sect === id ? ' aria-current="page"' : ''}><span class="adm-node" aria-hidden="true"></span>${icon(id, 18)}<span class="adm-nav-label">${label}</span>${id === 'publish' && S.changes.length ? `<small>${S.changes.length}<span class="sr-only"> unpublished</span></small>` : ''}${id === 'overview' && errors ? `<small>${errors}<span class="sr-only"> problems</span></small>` : ''}</a></li>`).join('')}</ol><p class="adm-nav-foot">${demo() ? '<strong>Demo:</strong> everything stays in this browser; nothing reaches GitHub or the website. <button type="button" class="text-link adm-signout" data-demo-reset>Start the demo again</button>' : 'Changes save as drafts. Visitors see them after you publish.'}${online() ? `<br>Signed in as <strong>${esc(MODE.user)}</strong>. <button type="button" class="text-link adm-signout" data-signout>Sign out</button>` : ''}</p>`;
   const st = $('#adm-state'), n = S.changes.length;
   st.textContent = n ? `${plural(n, 'change')} not published` : 'Everything is published';
   st.classList.toggle('has-changes', !!n);
@@ -369,7 +509,6 @@ function reasonFor(d, place, content = S.content) {
   if (place === 'menu' && !d.show.page) return 'Needs its page';
   if (place === 'tools' && !d.currency.code) return 'Needs a currency code (Page)';
   if (place === 'compare') { const f = d.facts; if (!f.ug.text || !f.pg.text || !f.intakes.text || !f.intakes.main.length) return 'Needs course lengths and intakes (Facts)'; }
-  if (place === 'page' && d.group !== 'europe' && !d.hero?.landscape && !d.pageHeader) return 'Needs a landscape (Hero scene)';
   return '';
 }
 // Switching a place on or off, with what depends on it.
@@ -380,12 +519,60 @@ function applySwitch(d, place, on) {
   return notes.length ? `${notes.join(' and ')} switched off too, because they link to the page.` : '';
 }
 
+/* ---------- Readiness: what a destination needs before visitors can see it ---------- */
+// The problems that would block publishing if it were live. For a draft or paused destination the checks mark
+// these "beforeLive"; for a live one they are errors. issues defaults to the last full check.
+function blockers(d, issues = S.issues) {
+  return issues.filter(i => i.area === 'Destinations' && i.item === d.name && (i.beforeLive || i.level === 'error' || i.level === 'fatal'));
+}
+// Its checklist: needed items (they block going live) and optional ones (photos), each with the tab that fixes it.
+function checklist(d, issues) {
+  const f = d.facts, eu = d.group === 'europe', live = d.status === 'live';
+  const fresh = d.official.length && d.official.every(o => o.checkedOn && R.monthsAgo(o.checkedOn, S.today) <= 12);
+  const factsChecked = !!f.checkedOn && R.monthsAgo(f.checkedOn, S.today) <= 12;
+  const others = blockers(d, issues).filter(i => !/^(facts|official)/.test(i.field || ''));
+  const items = [
+    {need: true, ok: !!(d.name && d.menuQuestion && d.intro), title: 'Name, menu question and introduction', why: 'How it is named in menus, and the first lines of its page.', tab: 'basics'},
+    {need: true, ok: !!(d.cities.length && d.visa && d.currency.label), title: 'Cities, currency and visa text', why: 'Shown on its page and in Compare.', tab: 'page'},
+    {need: d.show.compare, ok: !!(f.ug.text && f.pg.text && f.intakes.text && f.intakes.main.length) && factsChecked, title: 'Typical course lengths and intakes, checked by you', why: !d.show.compare ? 'Needed only if Compare is on.' : factsChecked ? `Last checked ${f.checkedOn}.` : 'Check them with two or three providers, then press “Checked today”.', tab: 'facts'},
+    {need: d.show.tools, ok: !!d.currency.code, title: 'A three-letter currency code', why: d.show.tools ? 'The planning tools work in it.' : 'Needed only if Planning tools is on.', tab: 'page'},
+    {need: true, ok: !!fresh, title: 'Official sources, checked by you in the last year', why: !d.official.length ? 'Visa links to a government website.' : fresh ? `${plural(d.official.length, 'link')}, oldest check ${d.official.map(o => o.checkedOn).sort()[0]}.` : 'Open each link, confirm it is current, then press “Checked today”.', tab: 'sources'},
+    {need: true, ok: !others.length, title: 'Nothing else that blocks going live', why: others.length ? others.map(i => i.message).slice(0, 2).join(' ') : 'Every other check passes.', tab: others.length ? linkFor(others[0]).split('/').pop() : 'where'},
+    eu ? {need: false, ok: !!d.pageHeader, title: 'Page header photo', why: 'Without one, its page uses Europe’s landscape.', tab: 'photos'}
+      : {need: false, ok: !!(d.hero?.landscape || d.pageHeader), title: 'Landscape for its page header', why: 'Without one, its page header shows route-line artwork.', tab: 'hero'},
+    ...(eu || d.kind === 'region' ? [] : [{need: false, ok: R.heroReady(d), title: 'Home hero scene (landscape and student cut-out)', why: 'Lets it have its own scene at the top of the home page.', tab: 'hero'}]),
+    {need: false, ok: !!(d.glance?.light && d.glance?.dark), title: 'At a glance photos, day and evening', why: 'Otherwise it uses a campus photo or its landscape.', tab: 'photos'},
+    ...(d.kind === 'region' ? [] : [{need: false, ok: d.gallery.length >= 3, title: 'Three campus life photos', why: d.gallery.length ? `${d.gallery.length} of 3 added.` : 'Without them, its page has no campus life section.', tab: 'photos'}])
+  ];
+  const needed = items.filter(x => x.need), todo = needed.filter(x => !x.ok);
+  return {items, needed, todo, ready: !todo.length, live};
+}
+// One line under a destination's name in the list.
+function readyLine(d) {
+  const c = checklist(d), n = c.todo.length;
+  if (d.status === 'live') return n ? `<span class="adm-ready is-todo">${icon('basics', 15)}${plural(n, 'problem')} to fix</span>` : '';
+  return n ? `<span class="adm-ready is-todo">${icon('dot', 15)}${plural(n, 'thing')} to do before going live</span>` : `<span class="adm-ready is-ok">${icon('check', 15)}Ready to go live</span>`;
+}
+// Switching a draft live from the list: if it isn't ready, say what is missing and offer its checklist.
+function goLiveDialog(d) {
+  const c = checklist(d);
+  return new Promise(resolve => {
+    let done = false;
+    openDialog(`${d.name} isn’t ready to go live yet`, `<p>Visitors would see ${esc(theName(d))} once you publish, but these are still needed. You can switch it live now and finish them before publishing, or open its checklist.</p>
+      <ul class="adm-check">${c.todo.map(x => `<li><span class="mark" aria-hidden="true"></span><span class="txt"><strong>${esc(x.title)}</strong><small>${esc(x.why)}</small></span></li>`).join('')}</ul>
+      <div class="actions"><a class="button" href="#dest/${d.key}/checklist" data-c="list">Open its checklist</a><button type="button" class="button button-quiet" data-c="anyway">Switch live anyway</button><button type="button" class="button button-quiet" data-dlg-close>Cancel</button></div>`, box => {
+      box.addEventListener('click', ev => { const c2 = ev.target.closest('[data-c]')?.dataset.c; if (!c2) return; done = true; closeDialog(); resolve(c2); });
+    });
+    $('#dlg').addEventListener('close', () => { if (!done) resolve(null); }, {once: true});
+  });
+}
+
 /* ---------- Screens ---------- */
 const VIEWS = {};
 
 VIEWS.overview = () => {
   const c = S.content, live = c.destinations.filter(d => d.status === 'live');
-  const scenes = R.heroScenes(c).length, errors = S.issues.filter(i => i.level !== 'warning'), warnings = S.issues.filter(i => i.level === 'warning');
+  const scenes = R.heroScenes(c).length, errors = S.issues.filter(i => i.level !== 'warning'), warnings = S.issues.filter(i => i.level === 'warning' && !i.beforeLive);
   const st = c.stories, contact = c.site.contact;
   const stale = live.some(d => d.official.some(o => R.monthsAgo(o.checkedOn, S.today) > 12));
   const launch = [
@@ -395,10 +582,16 @@ VIEWS.overview = () => {
     [!stale, 'Official sources checked in the last year', 'Open each one and confirm it is current.', '#destinations'],
     [!errors.length, 'Nothing blocks publishing', 'Problems are listed below.', '#publish']
   ];
+  const count = st2 => c.destinations.filter(d => d.status === st2).length;
+  const readyDrafts = c.destinations.filter(d => d.status !== 'live' && checklist(d).ready).length;
+  const tasks = [['destinations', '#destinations', 'Switch a destination on or off'], ['plus', '#new', 'Add a new destination'], ['home', '#home', 'Change the home page words'],
+    ['photos', '#photos', 'Add or replace photos'], ['preview', '#preview', 'See your changes'], ['publish', '#publish', 'Publish your changes']];
   return head('Overview', 'Your website at a glance', 'Switch destinations on and off, change the text and photos, preview, then publish. Everything you change is a draft until you publish it.')
+    + help('overview')
+    + `<section class="adm-card" aria-labelledby="qt-t"><h2 id="qt-t">What would you like to do?</h2><ul class="adm-tasks">${tasks.map(([ic, href, t]) => `<li><a href="${href}"><span class="adm-task-ico">${icon(ic)}</span><span>${t}</span>${icon('arrow', 18)}</a></li>`).join('')}</ul></section>`
     + (demo() ? '<div class="adm-notice"><p><strong>This is a demo to try everything.</strong> It works like the real admin, with the same checks, but everything stays in this browser: nothing reaches GitHub or the real website. Preview shows the website with your changes. “Start the demo again” is under the menu.</p></div>' : '')
     + `<div class="adm-cards">
-      <div class="adm-card adm-stat"><span class="note">Live destinations</span><b>${live.length}</b><span class="note">${plural(scenes, 'scene')} in the home hero (at most ${R.MAX_SCENES})</span><a class="text-link" href="#destinations">Manage destinations <span aria-hidden="true">→</span></a></div>
+      <div class="adm-card adm-stat"><span class="note">Live destinations</span><b>${live.length}</b><span class="note">${plural(count('draft'), 'draft')} (${readyDrafts} ready to go live) · ${count('paused')} paused · ${plural(scenes, 'scene')} in the home hero</span><a class="text-link" href="#destinations">Manage destinations <span aria-hidden="true">→</span></a></div>
       <div class="adm-card adm-stat"><span class="note">Not published yet</span><b>${S.changes.length}</b><span class="note">${S.lastPublish ? `Last published ${fmtDate(S.lastPublish.date)}` : 'Not published from here yet'}</span><a class="text-link" href="#publish">Review and publish <span aria-hidden="true">→</span></a></div>
       <div class="adm-card adm-stat"><span class="note">Problems to fix</span><b>${errors.length}</b><span class="note">${plural(warnings.length, 'thing')} worth a look</span><a class="text-link" href="#publish">See them all <span aria-hidden="true">→</span></a></div>
     </div>
@@ -407,42 +600,83 @@ VIEWS.overview = () => {
     ${errors.length ? `<section class="adm-card" aria-labelledby="prob-t"><h2 id="prob-t">Problems that block publishing</h2><p class="note">Each one links to the field to fix.</p>${problemList(errors, {limit: 8})}</section>` : ''}`;
 };
 
-VIEWS.destinations = () => {
-  const rows = ordered();
-  const scenes = R.heroScenes(S.content).length;
+// Filters for the destination list, kept for this browser session.
+const DF = (() => { try { return Object.assign({status: 'all', region: 'all', q: ''}, JSON.parse(sessionStorage.getItem('edv-admin-dest-filter') || '{}')); } catch { return {status: 'all', region: 'all', q: ''}; } })();
+const saveDF = () => store.set('edv-admin-dest-filter', JSON.stringify(DF), true);
+const filtering = () => DF.status !== 'all' || DF.region !== 'all' || !!DF.q.trim();
+function destRows() {
+  const q = DF.q.trim().toLowerCase();
+  return ordered().filter(d => (DF.status === 'all' || d.status === DF.status)
+    && (DF.region === 'all' || (DF.region === 'europe' ? d.group === 'europe' || d.key === 'europe' : d.group !== 'europe' && d.key !== 'europe'))
+    && (!q || [d.name, d.short, d.key, ...d.cities].some(x => String(x).toLowerCase().includes(q))));
+}
+function destTable() {
+  const rows = destRows(), all = ordered(), lock = filtering();
   const cell = (d, place, label) => {
     if (place === 'hero' && d.group === 'europe') return `<td data-label="${label}"><span class="adm-via">Via Europe</span></td>`;
     const reason = d.show[place] ? '' : reasonFor(d, place);
     return `<td data-label="${label}">${swBtn(`data-dest-switch="${place}" data-key="${d.key}" data-focus="sw-${d.key}-${place}"`, d.show[place], `${label} for ${d.name}`, reason, true)}</td>`;
   };
   const groupOf = d => d.group === 'europe' ? 'europe' : 'main';
-  const siblings = d => rows.filter(x => groupOf(x) === groupOf(d));
-  return head('Destinations', 'Destinations', `Switch each destination on or off for every place it appears. European countries sit under Europe and are shown through the Europe scene. The hero shows ${plural(scenes, 'scene')} now (at most ${R.MAX_SCENES}).`, `<a class="button" href="#new">Add a destination</a>`)
-    + `<div class="adm-notice"><p>Changes here save as drafts straight away. Visitors see them after you publish, and the preview shows them now.</p></div>
-    <div class="adm-card"><table class="adm-matrix"><caption class="sr-only">Destinations and where each appears</caption><thead><tr><th scope="col">Destination</th><th scope="col">Live</th>${R.PLACES.map(p => `<th scope="col">${R.PLACE_NAMES[p].replace('Destinations menu', 'Menu').replace('Planning tools', 'Tools').replace('Destination page', 'Page')}</th>`).join('')}<th scope="col">Order</th></tr></thead><tbody>
-    ${rows.map(d => { const sib = siblings(d), i = sib.indexOf(d); return `<tr draggable="true" data-row="${d.key}" data-group="${groupOf(d)}">
-      <td><div class="adm-dest is-${d.status}${d.group === 'europe' ? ' is-child' : ''}"><span class="adm-node" aria-hidden="true"></span><span><a href="#dest/${d.key}/basics">${esc(d.name)}</a> <span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span><small>${d.kind === 'region' ? 'Region with its own countries' : d.group === 'europe' ? 'European country' : 'Destination'}</small></span></div></td>
+  const siblings = d => all.filter(x => groupOf(x) === groupOf(d));
+  const short = p => R.PLACE_NAMES[p].replace('Destinations menu', 'Menu').replace('Planning tools', 'Tools').replace('Destination page', 'Page');
+  if (!rows.length) return `<div class="adm-card adm-empty-state"><p><strong>No destination matches.</strong></p><p class="note">Try another word, or <button type="button" class="text-link" data-filter-clear>show every destination</button>.</p></div>`;
+  return `<p class="note adm-count-line" role="status">${rows.length === all.length ? `${plural(all.length, 'destination')}` : `Showing ${rows.length} of ${all.length}`}${lock ? ' · clear the filters to change the order' : ''}</p>
+    <div class="adm-card"><table class="adm-matrix"><caption class="sr-only">Destinations and where each appears</caption><thead><tr><th scope="col">Destination</th><th scope="col"><span class="adm-th">${icon('live', 18)}<span>Live</span></span></th>${R.PLACES.map(p => `<th scope="col"><span class="adm-th">${icon(p === 'tools' ? 'tools' : p, 18)}<span>${short(p)}</span></span></th>`).join('')}<th scope="col">Order</th></tr></thead><tbody>
+    ${rows.map(d => { const sib = siblings(d), i = sib.indexOf(d); return `<tr${lock ? '' : ' draggable="true"'} data-row="${d.key}" data-group="${groupOf(d)}">
+      <td><div class="adm-dest is-${d.status}${d.group === 'europe' ? ' is-child' : ''}"><span class="adm-node" aria-hidden="true"></span><span><a href="#dest/${d.key}/checklist">${esc(d.name)}</a> <span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span><small>${d.kind === 'region' ? 'Region with its own countries' : d.group === 'europe' ? 'European country' : 'Destination'}</small>${readyLine(d)}</span></div></td>
       <td data-label="Live">${swBtn(`data-dest-live data-key="${d.key}" data-focus="sw-${d.key}-live"`, d.status === 'live', `Live for ${d.name}`, '', true)}</td>
       ${R.PLACES.map(p => cell(d, p, R.PLACE_NAMES[p])).join('')}
-      <td data-label="Order"><span class="adm-order"><button type="button" class="iconbtn" data-move="-1" data-key="${d.key}" data-focus="mv-${d.key}-up" aria-label="Move ${esc(d.name)} up"${i === 0 ? ' disabled' : ''}>↑</button><button type="button" class="iconbtn" data-move="1" data-key="${d.key}" data-focus="mv-${d.key}-down" aria-label="Move ${esc(d.name)} down"${i === sib.length - 1 ? ' disabled' : ''}>↓</button></span></td>
+      <td data-label="Order"><span class="adm-order"><button type="button" class="iconbtn" data-move="-1" data-key="${d.key}" data-focus="mv-${d.key}-up" aria-label="Move ${esc(d.name)} up"${i === 0 || lock ? ' disabled' : ''}>↑</button><button type="button" class="iconbtn" data-move="1" data-key="${d.key}" data-focus="mv-${d.key}-down" aria-label="Move ${esc(d.name)} down"${i === sib.length - 1 || lock ? ' disabled' : ''}>↓</button></span></td>
     </tr>`; }).join('')}
-    </tbody></table></div>
-    <p class="note">Drag a row, or use the arrows, to change the order. The order is the same everywhere: hero scenes, menu, Compare, tools and the booking form. Live means visitors can see it once you publish; Paused hides it and keeps everything; Draft has never been live.</p>`;
+    </tbody></table></div>`;
+}
+VIEWS.destinations = () => {
+  const all = ordered(), scenes = R.heroScenes(S.content).length;
+  const n = st => all.filter(d => d.status === st).length;
+  const seg = (key, opts, label) => `<div class="adm-seg" role="group" aria-label="${label}">${opts.map(([v, l]) => `<button type="button" class="pill" aria-pressed="${DF[key] === v}" data-filter="${key}" data-value="${v}">${l}</button>`).join('')}</div>`;
+  const legend = `<ul class="adm-legend">${[['live', 'Live', 'Visitors can see it once you publish. Off means paused: hidden everywhere, everything kept.'], ...R.PLACES.map(p => [p, R.PLACE_NAMES[p], PLACE_HELP[p]])].map(([ic, t, why]) => `<li>${icon(ic, 20)}<span><strong>${t}</strong>${why}</span></li>`).join('')}</ul>`;
+  return head('Destinations', 'Destinations', `Switch each destination on or off for every place it appears. European countries sit under Europe and are shown through the Europe scene. The hero shows ${plural(scenes, 'scene')} now (at most ${R.MAX_SCENES}).`, `<a class="button" href="#new">${icon('plus', 18)}Add a destination</a>`)
+    + help('destinations')
+    + `<details class="adm-help adm-legend-box" data-help="legend"${store.get('edv-admin-help-legend') === 'open' ? ' open' : ''}><summary><span class="adm-help-ico">${icon('where', 18)}</span><span class="adm-help-title">What each switch does</span><span class="adm-help-toggle" aria-hidden="true"></span></summary><div class="adm-help-body">${legend}</div></details>`
+    + `<div class="adm-filters">
+      ${seg('status', [['all', `All <small>${all.length}</small>`], ['live', `Live <small>${n('live')}</small>`], ['draft', `Drafts <small>${n('draft')}</small>`], ['paused', `Paused <small>${n('paused')}</small>`]], 'Show by status')}
+      ${seg('region', [['all', 'Everywhere'], ['world', 'Outside Europe'], ['europe', 'Europe']], 'Show by region')}
+      <div class="adm-search">${icon('search', 18)}<label class="sr-only" for="dest-q">Find a destination</label><input id="dest-q" type="search" placeholder="Find a destination or city" value="${esc(DF.q)}" autocomplete="off"></div>
+    </div>
+    <div id="dest-list">${destTable()}</div>
+    <p class="note">Drag a row, or use the arrows, to change the order. The order is the same everywhere: hero scenes, menu, Compare, tools and the booking form.</p>`;
 };
 
-const DEST_TABS = [['basics', 'Basics'], ['where', 'Where it shows'], ['hero', 'Hero scene'], ['page', 'Page text'], ['facts', 'Facts'], ['photos', 'Photos'], ['sources', 'Official sources'], ['search', 'Search']];
-VIEWS.dest = (key, tab = 'basics') => {
+const DEST_TABS = [['checklist', 'Checklist', 'checklist'], ['basics', 'Basics', 'basics'], ['where', 'Where it shows', 'where'], ['hero', 'Hero scene', 'hero'], ['page', 'Page text', 'text'], ['facts', 'Facts', 'facts'], ['photos', 'Photos', 'photos'], ['sources', 'Official sources', 'sources'], ['search', 'Search', 'seo']];
+VIEWS.dest = (key, tab = 'checklist') => {
   const src = destBy(key);
   if (!src) return head('Destinations', 'Destination not found', 'It may have been removed.', '<a class="button" href="#destinations">Back to destinations</a>');
   edit('destinations/' + key, src);
   const d = ed.draft, mine = issuesForEditor(check());
   const tabErr = t => mine.some(i => i.level !== 'warning' && linkFor(i).endsWith('/' + t));
-  const body = (DEST_TAB_VIEWS[tab] || DEST_TAB_VIEWS.basics)(d);
+  if (!DEST_TAB_VIEWS[tab]) tab = 'checklist';
+  const body = help('dest-' + tab) + DEST_TAB_VIEWS[tab](d, mine);
   return head('Destinations', `${esc(d.name)} <span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span>`, '', `<a class="button button-quiet" href="${previewBase()}#country/${d.key}" target="_blank" rel="noopener">Preview page <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="#destinations">All destinations</a>`)
-    + `<nav class="adm-tabs" aria-label="Parts of ${esc(d.name)}">${DEST_TABS.map(([t, l]) => `<a class="pill" href="#dest/${key}/${t}"${t === tab ? ' aria-current="page"' : ''}>${tabErr(t) ? '<span class="dot" aria-hidden="true"></span>' : ''}${l}${tabErr(t) ? '<span class="sr-only"> (has problems)</span>' : ''}</a>`).join('')}</nav>
+    + `<nav class="adm-tabs" aria-label="Parts of ${esc(d.name)}">${DEST_TABS.map(([t, l, ic]) => `<a class="pill" href="#dest/${key}/${t}"${t === tab ? ' aria-current="page"' : ''}>${icon(ic, 16)}${l}${tabErr(t) ? '<span class="dot" aria-hidden="true"></span><span class="sr-only"> (has problems)</span>' : ''}</a>`).join('')}</nav>
     <div id="ed-problems"></div>${body}${actionBar()}`;
 };
 const DEST_TAB_VIEWS = {
+  checklist: (d, mine) => {
+    const c = checklist(d, mine), places = R.PLACES.filter(p => d.show[p] && !(p === 'hero' && d.group === 'europe'));
+    const row = x => `<li class="${x.ok ? 'is-done' : ''}${x.need ? ' is-needed' : ''}"><span class="mark" aria-hidden="true">${x.ok ? icon('check', 16) : ''}</span><span class="txt"><strong>${esc(x.title)}</strong><small>${esc(x.why)}</small></span><span class="tag">${x.ok ? 'Done' : x.need ? 'Needed' : 'Optional'}</span><a class="text-link" href="#dest/${d.key}/${x.tab}">${x.ok ? 'View' : 'Open'}<span class="sr-only">: ${esc(x.title)}</span> <span aria-hidden="true">→</span></a></li>`;
+    const status = d.status === 'live'
+      ? `<div class="adm-notice is-ok"><p><strong>${esc(d.name)} is live.</strong> Visitors see it in the places below${S.changes.length ? ' once you publish your drafts' : ''}. To hide it for a while, pause it: everything is kept.</p></div><button type="button" class="button button-quiet" data-golive="paused">${icon('paused', 18)}Pause ${esc(d.name)}</button>`
+      : c.ready
+        ? `<div class="adm-notice is-ok"><p><strong>Ready to go live.</strong> Everything needed is in. Switch it live, then publish, and visitors will see it in the places below.</p></div><button type="button" class="button" data-golive="live">${icon('live', 18)}Switch ${esc(d.name)} live</button>`
+        : `<div class="adm-notice"><p><strong>${plural(c.todo.length, 'thing')} to do before ${esc(d.name)} can go live.</strong> It is ${d.status === 'paused' ? 'paused' : 'a draft'}, so visitors don’t see it yet.</p></div><button type="button" class="button button-quiet" aria-disabled="true" aria-describedby="golive-why">${icon('live', 18)}Switch ${esc(d.name)} live</button><span class="adm-reason" id="golive-why">Finish the needed items first.</span>`;
+    return `<section class="adm-card" aria-labelledby="ck-t"><h2 id="ck-t">${d.status === 'live' ? 'Live' : 'Going live'}</h2>${status}
+      <h3 class="adm-sub">Where visitors will see it</h3><ul class="adm-places">${places.map(p => `<li>${icon(p, 18)}${R.PLACE_NAMES[p]}</li>`).join('')}${d.group === 'europe' ? `<li>${icon('world', 18)}Under Europe, in the menu and on the Europe page</li>` : ''}</ul>
+      <p class="note"><a class="text-link" href="#dest/${d.key}/where">Change where it shows <span aria-hidden="true">→</span></a></p></section>
+    <section class="adm-card" aria-labelledby="ck2-t"><h2 id="ck2-t">Checklist</h2><p class="note">Needed items come first. Optional ones can come later.</p>
+      <ul class="adm-check">${c.items.filter(x => x.need).map(row).join('')}${c.items.filter(x => !x.need).map(row).join('')}</ul></section>
+    <section class="adm-card" aria-labelledby="nt-t"><h2 id="nt-t">${icon('notes', 20)}Your notes</h2><div class="adm-grid">${field('notes', 'Notes for you', {area: true, rows: 4, max: 800, wide: true, hint: 'Only you see these. They never appear on the website.'})}</div></section>`;
+  },
   basics: d => `<section class="adm-card" aria-labelledby="b-t"><h2 id="b-t">Basics</h2><p class="note">How the destination is named across the site.</p><div class="adm-grid">
       ${field('name', 'Name', {max: 40, hint: 'For example: United Kingdom'})}${field('short', 'Short name', {max: 20, hint: 'Used where space is tight, for example UK.'})}
       ${field('key', 'Web address name', {readonly: true, hint: `Part of its page address (#country/${esc(d.key)}). Set when it was added.`})}
@@ -456,7 +690,7 @@ const DEST_TAB_VIEWS = {
     </section>
     ${d.key !== 'europe' ? `<section class="adm-card" aria-labelledby="r-t"><h2 id="r-t">Remove for good</h2><p class="note">Pausing is usually better: it hides the destination and keeps everything. Removing deletes its content (photos stay in the files and in Version history).</p><button type="button" class="button button-quiet" data-remove${d.status === 'live' ? ' aria-disabled="true" aria-describedby="rm-why"' : ''}>Remove ${esc(d.name)}</button>${d.status === 'live' ? '<span class="adm-reason" id="rm-why">Pause it first.</span>' : ''}</section>` : ''}`,
   where: d => `<section class="adm-card" aria-labelledby="w-t"><h2 id="w-t">Where ${esc(d.name)} appears</h2><p class="note">${d.status === 'live' ? 'It is live.' : `It is ${d.status === 'paused' ? 'paused' : 'a draft'}, so visitors see none of these until it is live and published.`}</p>
-    ${R.PLACES.map(p => { const europe = p === 'hero' && d.group === 'europe'; const reason = europe ? 'Shown through the Europe scene' : d.show[p] ? '' : reasonFor(d, p, contentNow()); return `<div class="adm-switch-row"><p><strong>${R.PLACE_NAMES[p]}</strong><span class="adm-reason">${PLACE_HELP[p]}</span></p>${europe ? '<span class="adm-via">Via Europe</span>' : toggle('show.' + p, R.PLACE_NAMES[p], reason)}</div><p class="adm-err" data-err-for="show.${p}"></p>`; }).join('')}</section>`,
+    ${R.PLACES.map(p => { const europe = p === 'hero' && d.group === 'europe'; const reason = europe ? 'Shown through the Europe scene' : d.show[p] ? '' : reasonFor(d, p, contentNow()); return `<div class="adm-switch-row"><p class="adm-with-icon">${icon(p, 20)}<span><strong>${R.PLACE_NAMES[p]}</strong><span class="adm-reason">${PLACE_HELP[p]}</span></span></p>${europe ? '<span class="adm-via">Via Europe</span>' : toggle('show.' + p, R.PLACE_NAMES[p], reason)}</div><p class="adm-err" data-err-for="show.${p}"></p>`; }).join('')}</section>`,
   hero: d => {
     if (d.group === 'europe') return `<div class="adm-notice"><p>European countries are shown through the Europe scene in the home hero, so ${esc(d.name)} has no scene of its own. Its page header uses Europe’s landscape unless you add a page header photo under Photos.</p></div>`;
     const h = d.hero, locked = d.key === 'europe', L = h?.landscape, C = h?.students;
@@ -504,7 +738,7 @@ const DEST_TAB_VIEWS = {
       ${field('facts.pg.years.1', 'Longest length (years)', {kind: 'number', type: 'number', step: '0.5', min: 0.5, maxv: 8})}
       ${field('facts.intakes.text', 'Intakes, in words', {max: 120, wide: true, placeholder: 'September, with some courses in January'})}
     </div>${months('facts.intakes.main', 'Main intakes')}${months('facts.intakes.some', 'Intakes only some courses offer')}
-    <div class="adm-grid">${field('facts.checkedOn', 'Last checked', {type: 'date'})}${field('facts.source', 'Source you checked', {type: 'url', placeholder: 'https://'})}</div>
+    <div class="adm-grid">${field('facts.checkedOn', 'Last checked', {type: 'date'})}${field('facts.source', 'Where you checked them', {max: 300, placeholder: 'For example: three providers’ course pages, January 2027', hint: 'For your records. Never shown on the website.'})}</div>
     <button type="button" class="button button-quiet adm-small" data-today="facts.checkedOn">Checked today</button></section>`,
   photos: d => {
     const g = d.glance || {}, gal = n => d.gallery.find(x => x.n === n);
@@ -531,8 +765,8 @@ function blankDest(name, key, european) {
   return {key, kind: 'country', group: european ? 'europe' : 'standalone', status: 'draft', order, name, short: name, article: '',
     show: {hero: false, menu: true, compare: true, tools: true, booking: true, page: true},
     menuQuestion: '', intro: '', cities: [], currency: {label: '', code: ''}, askBeforeApply: '', visa: '',
-    official: [{label: '', url: 'https://', kind: 'visa', checkedOn: S.today}],
-    facts: {ug: {text: '', short: '', years: [3, 4]}, pg: {text: '', short: '', years: [1, 2]}, intakes: {text: '', main: [], some: []}, checkedOn: S.today, source: ''},
+    official: [{label: '', url: 'https://', kind: 'visa', checkedOn: ''}],
+    facts: {ug: {text: '', short: '', years: [3, 4]}, pg: {text: '', short: '', years: [1, 2]}, intakes: {text: '', main: [], some: []}, checkedOn: '', source: ''},
     page: {heading: '', officialStepText: '', officialStepLabel: '', costCurrency: ''}, hero: null, pageHeader: null, glance: null, gallery: [],
     seo: {title: `Study in ${name} | edventure`}};
 }
@@ -546,10 +780,10 @@ VIEWS.new = () => {
       <div class="adm-switch-row"><p><strong>Part of Europe</strong><span class="adm-reason">European countries sit under Europe and are shown through the Europe scene in the hero. Every other destination gets its own hero scene once its photos are in.</span></p>${swBtn('data-european', d.group === 'europe', 'Part of Europe', '')}</div>`,
     () => DEST_TAB_VIEWS.facts(d).replace(/<section[^>]*>|<\/section>/g, ''),
     () => `<div class="adm-grid">${field('menuQuestion', 'Menu question', {max: 60, wide: true, placeholder: 'What would a week on campus look like?'})}${field('intro', 'Introduction', {area: true, max: 240, wide: true})}${field('cities', 'Student cities', {kind: 'csv', hint: 'Two to six, separated by commas.'})}${field('currency.label', 'Currency, as shown', {max: 60})}${field('currency.code', 'Currency code', {max: 3, hint: 'Three capital letters, for example EUR.'})}${field('askBeforeApply', 'Question to ask before applying', {area: true, rows: 2, max: 140, wide: true})}${field('visa', 'Visa text', {area: true, max: 360, wide: true})}${field('official.0.label', 'Official source: link text', {max: 80})}${field('official.0.url', 'Official source: address', {type: 'url', hint: 'A government or EU website.'})}</div>`,
-    () => `<div class="adm-notice"><p>${d.group === 'europe' ? 'A European country needs two At a glance photos (day and evening) and three campus photos; a page header landscape is optional.' : 'This destination needs a hero landscape and a student cut-out for its home hero scene, two At a glance photos (day and evening) and three campus photos.'}</p><p>Make them with the prompt in docs/image-prompts.md §6c. You can add them after creating the destination, under Hero scene and Photos; it stays a draft until you switch it live.</p></div>`,
-    () => { const issues = check().filter(i => i.area === 'Destinations' && i.item === d.name && i.level !== 'warning'); return `<p>${esc(d.name)} will be added as a <strong>draft</strong>: visitors see nothing until you switch it live and publish. It is set to appear in ${R.PLACES.filter(p => d.show[p]).map(p => R.PLACE_NAMES[p]).join(', ')}${d.group === 'europe' ? ' (and under Europe)' : ''}.</p>${issues.length ? `<p class="note">Still to do before it can go live (you can do these after creating it):</p>${problemList(issues, {links: false})}` : '<div class="adm-notice is-ok"><p>Everything needed is in.</p></div>'}`; }
+    () => `<div class="adm-notice"><p><strong>Photos are optional.</strong> Without them its page works, with ${d.group === 'europe' ? 'Europe’s landscape' : 'route-line artwork'} in its header.</p><p>${d.group === 'europe' ? 'For the best look, add two At a glance photos (day and evening) and three campus photos; a page header landscape is optional.' : 'For the best look, add a landscape and a student cut-out (they also give it its own home hero scene), two At a glance photos (day and evening) and three campus photos.'}</p><p>Make them with the prompt in docs/image-prompts.md §6c, and add them after creating the destination.</p></div>`,
+    () => { const c = checklist(d, check()); return `<p>${esc(d.name)} will be added as a <strong>draft</strong>: visitors see nothing until you switch it live and publish. It is set to appear in ${R.PLACES.filter(p => d.show[p]).map(p => R.PLACE_NAMES[p]).join(', ')}${d.group === 'europe' ? ' (and under Europe)' : ''}.</p>${c.todo.length ? `<p class="note">Still to do before it can go live. You can do these after creating it: its checklist lists them.</p><ul class="adm-check">${c.todo.map(x => `<li class="is-needed"><span class="mark" aria-hidden="true"></span><span class="txt"><strong>${esc(x.title)}</strong><small>${esc(x.why)}</small></span></li>`).join('')}</ul>` : '<div class="adm-notice is-ok"><p>Everything needed is in. After creating it, switch it live from its checklist.</p></div>'}`; }
   ];
-  return head('Destinations', 'Add a destination', 'Five short steps. It is saved as a draft at the end.', '<a class="button button-quiet" href="#destinations">Cancel</a>') + steps
+  return head('Destinations', 'Add a destination', 'Five short steps. It is saved as a draft at the end.', '<a class="button button-quiet" href="#destinations">Cancel</a>') + help('new') + steps
     + `<section class="adm-card" aria-labelledby="wz-t"><h2 id="wz-t">${String(s + 1).padStart(2, '0')} · ${WIZ_STEPS[s]}</h2><div id="ed-problems"></div>${bodies[s]()}</section>
     <div class="adm-actionbar"><p class="adm-dirty" id="wiz-msg" role="status"></p>${s ? '<button type="button" class="button button-quiet" data-wiz="-1">Back</button>' : ''}${s < 4 ? '<button type="button" class="button" data-wiz="1">Next</button>' : '<button type="button" class="button" data-wiz-create>Create as a draft</button>'}</div>`;
 };
@@ -586,13 +820,13 @@ VIEWS.home = (tab = 'sections') => {
   };
   view = `home/${tab}`;
   return head('Home page', 'Home page', 'Section headings and text, the Starting point tabs, How it works and the questions for parents.')
-    + `<nav class="adm-tabs" aria-label="Parts of the home page">${tabs.map(([t, l]) => `<a class="pill" href="#home/${t}"${t === tab ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav><div id="ed-problems"></div>${(bodies[tab] || bodies.sections)()}${tab === 'hero' ? '' : actionBar()}`;
+    + help('home') + `<nav class="adm-tabs" aria-label="Parts of the home page">${tabs.map(([t, l]) => `<a class="pill" href="#home/${t}"${t === tab ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav><div id="ed-problems"></div>${(bodies[tab] || bodies.sections)()}${tab === 'hero' ? '' : actionBar()}`;
 };
 VIEWS.stories = () => {
   edit('stories', S.content.stories);
   const st = ed.draft, options = S.content.destinations.map(d => [d.key, d.name]);
   return head('Student stories', 'Student stories', 'Real stories only, in the student’s own words, each with the date they agreed to share it. Never invent, combine or polish a story.')
-    + `<div id="ed-problems"></div><section class="adm-card" aria-labelledby="sm-t"><h2 id="sm-t">Sample stories</h2><p class="note">Five labelled samples preview the section while there is no real story. Switch them off before the site goes public; the first real story replaces them anyway.</p>${toggle('showSamples', 'Show sample stories')}</section>
+    + help('stories') + `<div id="ed-problems"></div><section class="adm-card" aria-labelledby="sm-t"><h2 id="sm-t">Sample stories</h2><p class="note">Five labelled samples preview the section while there is no real story. Switch them off before the site goes public; the first real story replaces them anyway.</p>${toggle('showSamples', 'Show sample stories')}</section>
     <section class="adm-card" aria-labelledby="rs-t"><h2 id="rs-t">Real stories</h2><p class="note">A photo is optional: the student’s own head-and-shoulders photo with the background removed, used with their permission. Never a generated face.</p>
     <ol class="adm-list">${st.real.map((s, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(s.name || 'New story')}</h3>${listTools('real', i, st.real.length)}</div><div class="adm-grid">
       ${field(`real.${i}.name`, 'Name, as the student agreed', {max: 50})}${field(`real.${i}.consent`, 'Date they agreed to share it', {type: 'date', hint: 'Required. A story without it is not shown.'})}
@@ -607,21 +841,21 @@ VIEWS.stories = () => {
 VIEWS.faq = () => {
   edit('faq', S.content.faq);
   return head('FAQ', 'Frequently asked questions', 'Straight answers. Where the rules belong to a government or a university, say so and link to the official page.')
-    + `<div id="ed-problems"></div><section class="adm-card"><ol class="adm-list">${ed.draft.map((f, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(f.q || 'New question')}</h3>${listTools('', i, ed.draft.length, 1)}</div><div class="adm-grid">${field(`${i}.q`, 'Question', {max: 120, wide: true})}${field(`${i}.a`, 'Answer', {kind: 'paras', area: true, rows: 6, wide: true, hint: 'Leave an empty line between paragraphs. Write a link as [link text](https://address).'})}</div></li>`).join('')}</ol>
+    + help('faq') + `<div id="ed-problems"></div><section class="adm-card"><ol class="adm-list">${ed.draft.map((f, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(f.q || 'New question')}</h3>${listTools('', i, ed.draft.length, 1)}</div><div class="adm-grid">${field(`${i}.q`, 'Question', {max: 120, wide: true})}${field(`${i}.a`, 'Answer', {kind: 'paras', area: true, rows: 6, wide: true, hint: 'Leave an empty line between paragraphs. Write a link as [link text](https://address).'})}</div></li>`).join('')}</ol>
     <button type="button" class="button button-quiet" data-act="add" data-path="">Add a question</button></section>${actionBar()}`;
 };
 VIEWS.tools = () => {
   edit('tools', S.content.tools);
   const t = ed.draft;
   return head('Planning tools', 'Planning tools', 'The names and descriptions of the six tools, the document checklist and the readiness check. How the tools calculate stays fixed.')
-    + `<div id="ed-problems"></div><section class="adm-card" aria-labelledby="tl-t"><h2 id="tl-t">The tools</h2><div class="adm-grid">${t.tools.map((x, i) => field(`tools.${i}.title`, `Tool ${i + 1}: name`, {max: 40}) + field(`tools.${i}.desc`, `Tool ${i + 1}: description`, {max: 120})).join('')}</div></section>
+    + help('tools') + `<div id="ed-problems"></div><section class="adm-card" aria-labelledby="tl-t"><h2 id="tl-t">The tools</h2><div class="adm-grid">${t.tools.map((x, i) => field(`tools.${i}.title`, `Tool ${i + 1}: name`, {max: 40}) + field(`tools.${i}.desc`, `Tool ${i + 1}: description`, {max: 120})).join('')}</div></section>
     <section class="adm-card" aria-labelledby="ck-t"><h2 id="ck-t">Document checklist</h2><ol class="adm-list">${t.checklist.map((c, i) => `<li class="adm-item"><div class="adm-item-head"><h3>Item ${i + 1}</h3>${listTools('checklist', i, t.checklist.length, 3)}</div>${field(`checklist.${i}`, 'Item', {max: 80})}</li>`).join('')}</ol>${t.checklist.length < 14 ? '<button type="button" class="button button-quiet" data-act="add" data-path="checklist">Add an item</button>' : ''}</section>
     <section class="adm-card" aria-labelledby="rd-t"><h2 id="rd-t">Readiness check</h2><div class="adm-grid">${t.readiness.map((r, i) => field(`readiness.${i}`, `Area ${i + 1}`, {max: 60})).join('')}</div></section>${actionBar()}`;
 };
 VIEWS.contact = () => {
   edit('site', S.content.site);
   return head('Booking and contact', 'Where consultation requests go', 'Until one of these is set, the booking form prepares a summary the visitor can keep and says plainly that nothing was sent.')
-    + `<div id="ed-problems"></div><section class="adm-card"><div class="adm-grid">
+    + help('contact') + `<div id="ed-problems"></div><section class="adm-card"><div class="adm-grid">
       ${field('contact.endpoint', 'Form service address', {type: 'url', placeholder: 'https://', hint: 'A form service that accepts a JSON POST.'})}
       ${field('contact.whatsapp', 'WhatsApp number', {placeholder: '94XXXXXXXXX', hint: 'International format, digits only.'})}
       ${field('contact.email', 'Email address', {type: 'email', hint: 'Opens the visitor’s mail app with the request written out.'})}</div></section>${actionBar()}`;
@@ -630,7 +864,7 @@ VIEWS['site-settings'] = () => {
   edit('site', S.content.site);
   const s = ed.draft;
   return head('Settings', 'Settings', 'Search engines and the list of official domains that visa and study links may use.')
-    + `<div id="ed-problems"></div><section class="adm-card" aria-labelledby="seo-t"><h2 id="seo-t">Search engines</h2><div class="adm-grid">
+    + help('site-settings') + `<div id="ed-problems"></div><section class="adm-card" aria-labelledby="seo-t"><h2 id="seo-t">Search engines</h2><div class="adm-grid">
       ${field('seo.title', 'Site title', {max: 70, wide: true})}${field('seo.description', 'Description', {area: true, rows: 3, max: 300, wide: true, hint: '{destinations} becomes the list of live destinations.'})}
       ${field('seo.domain', 'Web address', {placeholder: 'example.lk', hint: 'Without https://. Set once hosting is chosen; it turns on the sitemap.'})}</div></section>
     <section class="adm-card" aria-labelledby="od-t"><h2 id="od-t">Official domains</h2><p class="note">Visa, study permit and work-rights links must go to one of these (or a page under it). Add a domain only after checking it belongs to a government or the EU.</p>
@@ -643,28 +877,30 @@ VIEWS.photos = () => {
       ...(d.group === 'europe' ? [['Page header (optional)', !!d.pageHeader, 'photos']] : [['Hero landscape', !!d.hero?.landscape, 'hero'], ['Hero cut-out', !!d.hero?.students, 'hero']]),
       ['At a glance, day', !!g.light, 'photos'], ['At a glance, evening', !!g.dark, 'photos'],
       ...(d.kind === 'region' ? [] : [1, 2, 3].map(n => [`Campus photo ${n}`, d.gallery.some(x => x.n === n), 'photos']))];
-    return `<li class="adm-item"><div class="adm-item-head"><h3>${esc(d.name)}</h3><a class="text-link" href="#dest/${d.key}/photos">Edit photos <span aria-hidden="true">→</span></a></div><ul class="chips">${items.map(([t, ok, tab]) => `<li class="chip" style="${ok ? '' : 'background:var(--inset);color:var(--muted)'}"><a href="#dest/${d.key}/${tab}">${ok ? 'Added' : 'Missing'}: ${t}</a></li>`).join('')}</ul></li>`;
+    return `<li class="adm-item"><div class="adm-item-head"><h3>${esc(d.name)} <span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span></h3><a class="text-link" href="#dest/${d.key}/photos">Edit photos <span aria-hidden="true">→</span></a></div><ul class="chips">${items.map(([t, ok, tab]) => `<li class="chip${ok ? '' : ' is-missing'}"><a href="#dest/${d.key}/${tab}">${ok ? icon('check', 14) : ''}${ok ? 'Added' : 'Missing'}: ${t}</a></li>`).join('')}</ul></li>`;
   });
   return head('Photos', 'Photos', 'Every destination’s photo slots. Prompts for new photos: docs/image-prompts.md §6c. People are never shown larger than in the hero, so each photo with people is measured when you add it.')
-    + `<section class="adm-card"><ol class="adm-list">${rows.join('')}</ol></section>
+    + help('photos') + `<section class="adm-card"><ol class="adm-list">${rows.join('')}</ol></section>
     <section class="adm-card" aria-labelledby="sp-t"><h2 id="sp-t">Section background photos</h2><p class="note">The home page’s section photos (Why edventure, Starting point, Student stories, For parents, Book a consultation) are not yet replaceable here; ask Claude Code to install new ones, which keeps each slot’s composition and fades as the owner decided.</p></section>`;
 };
 VIEWS.preview = (width = '1280') => {
   const sizes = [['1280', 'Laptop'], ['820', 'Tablet'], ['390', 'Phone']];
   view = `preview/${width}`;
   return head('Preview', 'Preview your drafts', online() ? 'This is the site with your drafts. It updates a minute or two after each save.' : 'This is the site as it will look once you publish, drafts included.', `<a class="button button-quiet" href="${previewBase()}" target="_blank" rel="noopener">Open in a new tab <span aria-hidden="true">↗</span></a>`)
-    + (online() && !MODE.previewUrl ? '<div class="adm-notice"><p>The drafts preview address is not set on the host yet (PREVIEW_URL), so this shows the live site.</p></div>' : '')
+    + help('preview') + (online() && !MODE.previewUrl ? '<div class="adm-notice"><p>The drafts preview address is not set on the host yet (PREVIEW_URL), so this shows the live site.</p></div>' : '')
     + `<nav class="adm-tabs" aria-label="Screen size">${sizes.map(([w, l]) => `<a class="pill" href="#preview/${w}"${w === width ? ' aria-current="page"' : ''}>${l}</a>`).join('')}${online() ? '' : '<button type="button" class="pill" data-preview-theme>Switch the preview’s theme</button>'}</nav>
     <div class="adm-preview" id="pv"><iframe id="pv-frame" title="Site preview" src="${previewBase()}" width="${width}" height="${width === '390' ? 844 : 900}"></iframe></div>`;
 };
 VIEWS.publish = () => {
-  const errors = S.issues.filter(i => i.level !== 'warning'), warnings = S.issues.filter(i => i.level === 'warning');
+  const errors = S.issues.filter(i => i.level !== 'warning'), warnings = S.issues.filter(i => i.level === 'warning' && !i.beforeLive);
+  const later = S.issues.filter(i => i.beforeLive), laterNames = [...new Set(later.map(i => i.item))];
   const n = S.changes.length;
   setTimeout(loadHistory, 0);
   return head('Publish', 'Publish and history', 'Publishing makes your drafts the live site. Every published version is kept, and any one can be put back.')
-    + `<section class="adm-card" aria-labelledby="ch-t"><h2 id="ch-t">${n ? `${plural(n, 'change')} ready` : 'Nothing new to publish'}</h2>${n ? `<ul class="adm-changes">${S.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '<p class="note">Everything is published.</p>'}
+    + help('publish') + `<section class="adm-card" aria-labelledby="ch-t"><h2 id="ch-t">${n ? `${plural(n, 'change')} ready` : 'Nothing new to publish'}</h2>${n ? `<ul class="adm-changes">${S.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '<p class="note">Everything is published.</p>'}
       ${errors.length ? `<div class="adm-notice"><p><strong>${plural(errors.length, 'problem')} to fix first.</strong> Each one links to its field.</p></div>${problemList(errors)}` : ''}
       ${warnings.length ? `<details><summary class="text-link">${plural(warnings.length, 'thing')} worth a look (not blocking)</summary>${problemList(warnings)}</details>` : ''}
+      ${later.length ? `<details><summary class="text-link">${plural(laterNames.length, 'hidden destination')} with things to do before going live (not blocking)</summary><p class="note">Drafts and paused destinations don’t block publishing. Each one’s checklist shows what it still needs.</p><ul class="adm-places">${laterNames.map(nm => { const dd = S.content.destinations.find(x => x.name === nm); return dd ? `<li><a href="#dest/${dd.key}/checklist">${esc(nm)}</a></li>` : ''; }).join('')}</ul></details>` : ''}
       ${S.git ? `<div class="field" style="margin-top:16px"><label for="pub-sum">Summary for the version history</label><input id="pub-sum" value="${esc(S.changes[0] || '')}" maxlength="72"></div>
       <div class="actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="button button-quiet" href="#preview">Preview first</a><button type="button" class="button" data-publish${!n || errors.length ? ' aria-disabled="true"' : ''}>Publish</button>${n ? '<button type="button" class="button button-quiet" data-discard>Throw away unpublished drafts</button>' : ''}</div>` : '<p class="note">Publishing and history need git on this computer.</p>'}
       <p class="note" style="margin-top:12px">${demo() ? 'In this demo, publishing saves a version in this browser. The real website does not change.' : online() ? 'Publishing updates the live website; the host shows it a minute or two later.' : 'On this computer, publishing saves a version in the project’s history. The online admin publishes to the live website.'}</p></section>
@@ -681,6 +917,7 @@ async function loadHistory() {
 /* ---------- Events ---------- */
 const view$ = $('#view');
 view$.addEventListener('input', e => {
+  if (e.target.id === 'dest-q') { DF.q = e.target.value; saveDF(); $('#dest-list').innerHTML = destTable(); return; }
   const el = e.target.closest('[data-bind]'); if (!el || !ed || el.readOnly) return;
   const kind = el.dataset.kind, raw = el.value;
   const val = kind === 'number' ? (raw === '' ? 0 : Number(raw)) : kind === 'csv' ? raw.split(',').map(x => x.trim()).filter(Boolean)
@@ -703,6 +940,13 @@ view$.addEventListener('click', async e => {
   const t = e.target.closest('button, a'); if (!t) return;
   const d = ed?.draft;
   if (t.matches('[aria-disabled=true]')) { e.preventDefault(); const why = t.getAttribute('aria-describedby'); if (why) toast($('#' + why)?.textContent || ''); return; }
+  if (t.dataset.filter) { DF[t.dataset.filter] = t.dataset.value; saveDF(); render(true); return; }
+  if (t.hasAttribute('data-filter-clear')) { Object.assign(DF, {status: 'all', region: 'all', q: ''}); saveDF(); render(); $('#dest-q')?.focus(); return; }
+  if (t.dataset.golive && ed) {
+    d.status = t.dataset.golive; markDirty(); await save();
+    toast(d.status === 'live' ? `${d.name} is live in your drafts. Publish to show it to visitors.` : `${d.name} is paused in your drafts. Publish to hide it from visitors.`);
+    return;
+  }
   if (t.dataset.switch && ed) {
     const p = t.dataset.switch, cur = getAt(d, p);
     if (p === 'article') d.article = d.article ? '' : 'the';
@@ -747,7 +991,12 @@ view$.addEventListener('click', async e => {
   // Destination list: switches, live and order save straight away.
   if (t.dataset.destSwitch || t.hasAttribute('data-dest-live')) {
     const dd = clone(destBy(t.dataset.key)); let note = '';
-    if (t.hasAttribute('data-dest-live')) dd.status = dd.status === 'live' ? 'paused' : 'live';
+    if (t.hasAttribute('data-dest-live') && dd.status !== 'live' && !checklist(dd).ready) {
+      const choice = await goLiveDialog(dd);
+      if (choice !== 'anyway') return;
+      note = `${dd.name} is live in your drafts. Finish its checklist before you publish.`;
+    }
+    if (t.hasAttribute('data-dest-live')) { dd.status = dd.status === 'live' ? 'paused' : 'live'; note ||= dd.status === 'live' ? `${dd.name} is live in your drafts. Publish to show it to visitors.` : `${dd.name} is paused in your drafts. Publish to hide it from visitors.`; }
     else note = applySwitch(dd, t.dataset.destSwitch, !dd.show[t.dataset.destSwitch]);
     await saveDest(dd, note); return;
   }
@@ -769,9 +1018,11 @@ view$.addEventListener('click', async e => {
     const f = $('#pv-frame'); try { const w = f.contentWindow; const cur = w.document.documentElement.dataset.theme; w.localStorage.setItem('evtheme', cur === 'dark' ? 'light' : 'dark'); w.location.reload(); } catch {}
   }
 });
+// Remember whether each screen's help is open or closed.
+view$.addEventListener('toggle', e => { const h = e.target; if (h.matches?.('details[data-help]')) store.set('edv-admin-help-' + h.dataset.help, h.open ? 'open' : 'closed'); }, true);
 view$.addEventListener('focusin', e => { if (ed && ed.file === 'wizard' && e.target.matches?.('[data-bind="key"]')) ed.keyTouched = true; });
 function blankItem(p) {
-  if (p === 'official') return {label: '', url: 'https://', kind: 'visa', checkedOn: S.today};
+  if (p === 'official') return {label: '', url: 'https://', kind: 'visa', checkedOn: ''};
   if (p === 'parents') return {q: '', a: '', action: '#book', label: 'Book a consultation'};
   if (p === 'real') return {name: '', from: '', city: '', country: (S.content.destinations[0] || {}).key || 'uk', place: '', course: '', university: '', intake: '', quote: '', consent: '', consentHow: '', photo: ''};
   if (p === 'checklist') return '';
@@ -830,8 +1081,8 @@ async function createDest() {
   try {
     const r = await call('PUT', `/api/file?name=destinations/${d.key}`, {data: d, base: null});
     take(r); wiz = null; ed = null;
-    location.hash = `#dest/${d.key}/${d.group === 'europe' ? 'photos' : 'hero'}`;
-    toast(`${d.name} added as a draft. Add its photos next.`);
+    location.hash = `#dest/${d.key}/checklist`;
+    toast(`${d.name} added as a draft. Its checklist shows what is left.`);
   } catch (e) {
     const msg = $('#wiz-msg'); if (msg) { msg.textContent = e.data?.problems ? `${e.message} ${e.data.problems.map(p => p.message).join('; ')}` : e.message; msg.classList.add('is-dirty'); }
   }

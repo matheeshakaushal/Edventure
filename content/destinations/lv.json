@@ -1,0 +1,82 @@
+{
+  "key": "lv",
+  "kind": "country",
+  "group": "europe",
+  "status": "draft",
+  "order": 32,
+  "name": "Latvia",
+  "short": "Latvia",
+  "article": "",
+  "show": {
+    "hero": false,
+    "menu": true,
+    "compare": true,
+    "tools": true,
+    "booking": true,
+    "page": true
+  },
+  "menuQuestion": "Which programme fits your plans?",
+  "intro": "Compare English-taught courses, entry requirements and living costs, and ask how the university supports international students when they arrive.",
+  "cities": [
+    "Riga",
+    "Jelgava",
+    "Daugavpils"
+  ],
+  "currency": {
+    "label": "EUR",
+    "code": "EUR"
+  },
+  "askBeforeApply": "Is the course taught in English, and what support do international students get on arrival?",
+  "visa": "Students from outside the EU need a residence permit to study in Latvia, usually applied for with the university’s help. Check the current steps with the Office of Citizenship and Migration Affairs.",
+  "official": [
+    {
+      "label": "Office of Citizenship and Migration Affairs: studies",
+      "url": "https://www.pmlp.gov.lv/en/studies",
+      "kind": "visa",
+      "checkedOn": ""
+    }
+  ],
+  "facts": {
+    "ug": {
+      "text": "Usually 3 to 4 years",
+      "short": "3 to 4 years",
+      "years": [
+        3,
+        4
+      ]
+    },
+    "pg": {
+      "text": "Usually 1 to 2 years",
+      "short": "1 to 2 years",
+      "years": [
+        1,
+        2
+      ]
+    },
+    "intakes": {
+      "text": "Mainly September, some in February",
+      "main": [
+        9
+      ],
+      "some": [
+        2
+      ]
+    },
+    "checkedOn": "",
+    "source": "Typical patterns, researched on 30 November 2026 from official study and immigration guidance and university calendars. Confirm with two or three providers before switching live."
+  },
+  "page": {
+    "heading": "",
+    "officialStepText": "",
+    "officialStepLabel": "",
+    "costCurrency": ""
+  },
+  "hero": null,
+  "pageHeader": null,
+  "glance": null,
+  "gallery": [],
+  "seo": {
+    "title": "Study in Latvia | edventure"
+  },
+  "notes": "Added as a draft on 30 November 2026 from research. Before you switch it live: open each official link, confirm it is still current and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab); then read the text once more. Photos are optional: the page works without them, and docs/image-prompts.md §6c has the prompts."
+}

@@ -156,6 +156,23 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .mega-card:hover img{transform:scale(1.07)}
 .mega-card b{font:600 .95rem/1.2 var(--font-head)}
 .mega-card small{font-size:.8rem;line-height:1.35;color:var(--muted)}
+/* More than eight destinations: a compact list in three columns, scrolling inside the menu if the window is short. */
+.mega-grid.is-compact{gap:2px 8px;max-height:calc(100svh - 230px);overflow-y:auto;overscroll-behavior:contain;padding:2px}
+.mega-grid.is-compact .mega-card{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center}
+.mega-grid.is-compact .thumb{grid-row:1 / span 2;aspect-ratio:1;border-radius:10px}
+.mega-grid.is-compact .mega-card b{align-self:end}
+.mega-grid.is-compact .mega-card small{align-self:start;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.mega-grid.is-compact .mega-item{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:8px;border-block:1px solid var(--line);margin-block:4px}
+.mega-grid.is-compact .mega-subs{margin:0;padding:8px}
+/* A destination switched on before its photos arrive: route lines and nodes instead of a photo. */
+.ra-line{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:2 9;vector-effect:non-scaling-stroke}
+.ra-ring{fill:none;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.thumb-route{display:block;width:100%;height:100%;background:linear-gradient(150deg,var(--inset),var(--panel))}
+.thumb-route .ra-line{stroke:var(--line-strong);stroke-dasharray:1.5 5}
+.thumb-route .ra-faint{stroke:var(--line-strong);opacity:.45}
+.thumb-route .ra-from{fill:var(--slate-light)}
+.thumb-route .ra-to{fill:var(--node)}
+[data-theme=dark] .thumb-route .ra-from{fill:var(--muted)}
 .mega-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:8px;padding:12px 8px 0;border-top:1px solid var(--line)}
 .mega-foot p{margin:0;font-size:.875rem;color:var(--muted)}
 
@@ -211,6 +228,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .sheet-dests{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scroll-snap-type:x mandatory}
 .sheet-dest{flex:0 0 120px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;font:600 .85rem/1.2 var(--font-body)}
 .sheet-dest img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.sheet-dest .thumb-route{height:auto;aspect-ratio:4/3;border-radius:12px}
 .sheet-subs{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:-4px 0 10px;font-size:.86rem;color:var(--muted)}
 .sheet-subs a{display:inline-flex;align-items:center;min-height:36px;font-weight:600;color:var(--ink)}
 .sheet-link{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-top:1px solid var(--line);font:600 1.3rem/1.2 var(--font-head)}
@@ -981,6 +999,14 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .dest-hero .sj-to::after{box-shadow:none}
 .motion-ok .dest-hero .sj-line i{animation:sj-draw 1.4s var(--ease-out) .45s both}
 .dest-hero :focus-visible{outline-color:#E4F68A}
+/* No landscape yet: the header draws the route from Sri Lanka in lines and nodes. */
+.dest-hero.no-photo{background:radial-gradient(90% 80% at 66% 32%,var(--slate-mid) 0%,var(--slate) 42%,var(--midnight) 82%)}
+.dest-hero-routes{display:block;width:100%;height:100%}
+.dest-hero-routes .ra-line{stroke:rgba(255,255,255,.55)}
+.dest-hero-routes .ra-faint{stroke:rgba(255,255,255,.2)}
+.dest-hero-routes .ra-from{fill:#FAFAF6}
+.dest-hero-routes .ra-to{fill:var(--lime)}
+.dest-hero-routes .ra-ring{stroke:rgba(184,216,86,.5)}
 /* Destination switcher: the Compare route line, the current destination as its crimson node. */
 .dest-switch{padding:18px 0 14px;background:var(--inset);border-bottom:1px solid var(--line)}
 .dest-switch .route-pick{max-width:760px;margin-inline:auto}
@@ -994,6 +1020,16 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .dest-bleed{--pos:72% 35%;--my:.45;width:min(var(--bleed-w),calc(var(--ph) * var(--ar,1.79) - 36px))}
 .dest-glance.no-people .dest-bleed{--pos:62% 50%;width:var(--bleed-w)}
 .dest-note{margin:16px 0 0}
+.dest-glance.no-photo .wrap{position:relative}
+.dest-glance.no-photo .why-copy{min-height:0}
+.dest-glance-routes{position:absolute;top:0;right:0;width:min(46%,560px);height:auto}
+.dest-glance-routes .ra-line{stroke:var(--line-strong);stroke-dasharray:2 8}
+.dest-glance-routes .ra-faint{opacity:.4}
+.dest-glance-routes .ra-from{fill:var(--slate-light)}
+.dest-glance-routes .ra-to{fill:var(--node)}
+.dest-glance-routes .ra-ring{stroke:var(--node);opacity:.4}
+[data-theme=dark] .dest-glance-routes .ra-from{fill:var(--muted)}
+@media (max-width:960px){.dest-glance-routes{display:none}}
 /* Campus life: one large photo and two smaller ones. The large tile is at most 520 px tall, so people stay at or
    below the hero's scale (lead photos have the smallest heads). */
 .dest-gallery.gallery{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;height:clamp(360px,40vw,520px)}
@@ -1006,6 +1042,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .dest-official .note{margin:12px 0 0}
 .dest-official p:not(.eyebrow):not(.note){margin:0 0 18px}
 .source-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.source-list.is-many{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .source-link{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:56px;padding:12px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--ink);transition:border-color .2s,transform .35s var(--ease-out)}
 .source-link:hover{border-color:var(--line-strong);transform:translateX(3px)}
 .source-node{width:16px;height:16px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 4px var(--node)}

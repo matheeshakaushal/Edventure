@@ -85,7 +85,7 @@
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) strings(x, path ? `${path}.${k}` : k, out);
     return out;
   }
-  const NOT_TEXT = /(\.|^)(url|src|small|file|large|night|key|kind|group|status|placeholder|placeholderNight|href|tool|bg|id|code|action|photo|consent|checkedOn|accent|mobileFocus|source|domain|endpoint|email|whatsapp)$/;
+  const NOT_TEXT = /(\.|^)(url|src|small|file|large|night|key|kind|group|status|placeholder|placeholderNight|href|tool|bg|id|code|action|photo|consent|checkedOn|checkedBy|accent|mobileFocus|source|domain|endpoint|email|whatsapp|notes)$/;
 
   /* ---------- Helpers shared with the build and the admin ---------- */
   const byOrder = (a, b) => (a.order - b.order) || a.key.localeCompare(b.key);
@@ -112,7 +112,10 @@
   function validate(content, opts = {}) {
     const issues = [];
     const today = opts.today || new Date().toISOString().slice(0, 10);
-    const add = (level, area, item, field, message) => issues.push({level, area, item, field, message});
+    // beforeLive: a problem in a destination visitors can't see yet (a draft or paused one). It is shown as a warning
+    // and doesn't block publishing; it becomes an error when the destination is switched live.
+    const add = (level, area, item, field, message, hidden) => issues.push(hidden && level === 'error'
+      ? {level: 'warning', area, item, field, message, beforeLive: true} : {level, area, item, field, message});
     const schema = content.schema, defs = schema.defs;
     const shape = (value, file, area, item) => {
       const out = [];
@@ -127,17 +130,17 @@
     if (issues.some(i => i.level === 'fatal')) return issues;
 
     // Text checks across every file.
-    const lint = (value, area, item, base = '') => {
+    const lint = (value, area, item, base = '', hidden = false) => {
       for (const [p, s] of strings(value, base)) {
         if (NOT_TEXT.test(p)) continue;
-        for (const [level, msg] of textIssues(s)) add(level, area, item, p, `“${s.length > 60 ? s.slice(0, 57) + '…' : s}” ${msg}`);
+        for (const [level, msg] of textIssues(s)) add(level, area, item, p, `“${s.length > 60 ? s.slice(0, 57) + '…' : s}” ${msg}`, hidden);
       }
     };
     lint(content.site, 'Home page', '');
     lint(content.faq, 'FAQ', '');
     lint(content.tools, 'Planning tools', '');
     lint(content.stories, 'Student stories', '');
-    for (const d of content.destinations) lint(d, 'Destinations', d.name);
+    for (const d of content.destinations) lint(d, 'Destinations', d.name, '', d.status !== 'live');
 
     const domains = content.site.officialDomains.map(x => x.domain);
     const exists = opts.fileExists || (() => true);
@@ -146,7 +149,8 @@
     const seen = new Set();
     const europe = content.destinations.find(d => d.key === 'europe');
     for (const d of content.destinations) {
-      const at = (level, field, msg) => add(level, 'Destinations', d.name, field, msg);
+      const on = d.status === 'live';
+      const at = (level, field, msg) => add(level, 'Destinations', d.name, field, msg, !on);
       if (seen.has(d.key)) at('fatal', 'key', `Two destinations use the web address name “${d.key}”.`);
       seen.add(d.key);
       if (d.kind === 'region' && d.group === 'europe') at('error', 'group', 'A region cannot sit under Europe.');
@@ -158,9 +162,8 @@
       if (d.key === 'europe' && heroReady(d)) {
         const h = d.hero;
         if (h.landscape.file !== EUROPE_LOCK.landscape || h.landscape.night !== EUROPE_LOCK.night || h.students.file !== EUROPE_LOCK.students)
-          at('error', 'hero', 'Europe’s hero images are locked and must stay as they are.');
+          add('error', 'Destinations', d.name, 'hero', 'Europe’s hero images are locked and must stay as they are.');
       }
-      const on = d.status === 'live';
       const s = d.show;
       if (s.menu && !s.page) at('error', 'show.menu', 'The destinations menu links to the destination’s page: switch its page on, or the menu off.');
       if (s.hero && !isEuropean(d)) {
@@ -172,13 +175,16 @@
         const f = d.facts;
         if (!f.ug.text || !f.pg.text || !f.intakes.text || !f.intakes.main.length) at('error', 'facts', 'Compare needs course lengths and main intakes. Add them under Facts, or switch Compare off.');
       }
-      if (s.page && !isEuropean(d) && !d.hero?.landscape && !d.pageHeader) at('error', 'show.page', 'A destination page needs a landscape for its header: add a hero scene or a page header photo.');
-      if (on && !d.official.length) at('error', 'official', 'Add at least one official source.');
+      // Without a landscape the page opens on a plain header with route lines, which works but looks best with a photo.
+      if (on && s.page && !isEuropean(d) && !d.hero?.landscape && !d.pageHeader) at('warning', 'show.page', 'Its page opens on a plain header with route lines. Add a landscape (Hero scene tab) or a page header photo (Photos tab) when you have one.');
+      if (!d.official.length) at('error', 'official', 'Add at least one official source.');
       d.official.forEach((o, i) => {
         if (!domainOk(o.url, domains)) at('error', `official.${i}.url`, `“${o.label}” must link to an official government or EU website (https). Its address is not on the list of official domains.`);
-        if (monthsAgo(o.checkedOn, today) > 12) at('warning', `official.${i}.checkedOn`, `“${o.label}” has not been checked for over a year. Open it, confirm it is current, and update the date.`);
+        if (!o.checkedOn) at('error', `official.${i}.checkedOn`, `“${o.label}” has not been checked yet. Open it, confirm it is current, then press “Checked today”.`);
+        else if (monthsAgo(o.checkedOn, today) > 12) at('warning', `official.${i}.checkedOn`, `“${o.label}” has not been checked for over a year. Open it, confirm it is current, and update the date.`);
       });
-      if (s.compare && monthsAgo(d.facts.checkedOn, today) > 12) at('warning', 'facts.checkedOn', 'The typical course lengths and intakes have not been checked for over a year.');
+      if (s.compare && !d.facts.checkedOn) at('error', 'facts.checkedOn', 'Check the typical course lengths and intakes with two or three providers, then press “Checked today”.');
+      else if (s.compare && monthsAgo(d.facts.checkedOn, today) > 12) at('warning', 'facts.checkedOn', 'The typical course lengths and intakes have not been checked for over a year.');
       const f = d.facts;
       for (const m of [...f.intakes.main, ...f.intakes.some]) if (m < 1 || m > 12) at('error', 'facts.intakes', 'Months must be between 1 and 12.');
       if (f.ug.years[0] > f.ug.years[1] || f.pg.years[0] > f.pg.years[1]) at('error', 'facts', 'The usual course length cannot be longer than the longest.');

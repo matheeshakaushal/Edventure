@@ -708,6 +708,251 @@ FOR EVERY IMAGE
 - Climate and clothing: rain jackets, knitwear and scarves
 ```
 
+**Cards for the researched destinations (v1.20).** Twenty-six destinations wait as drafts in the admin (`docs/PROJECT-CONTEXT.md` decision 26). Copy a card into the destination card above. The United States and Ireland cards are the examples above. Photos are optional: a page works without them, with route lines in its header.
+
+- **Worldwide destinations** need images 1 to 7. Images 1 and 2 give a destination its own home hero scene. The hero shows at most seven scenes, and five are used today.
+- **European countries** need images 3 to 8, where image 8 is optional.
+
+```text
+- Destination: Malaysia
+- File key: my
+- European country: no
+- Hero view: the Kuala Lumpur skyline with the twin towers, seen across the lake in the park below them
+- Hero light: soft golden late afternoon after a tropical shower
+- Campus look: modern white and glass buildings with covered walkways, palms and rain trees, lush tropical greens
+- Climate and clothing: light, breathable cotton; long sleeves and a headscarf for some
+```
+
+```text
+- Destination: Singapore
+- File key: sg
+- European country: no
+- Hero view: the Marina Bay skyline seen across the water from the waterfront promenade
+- Hero light: golden late afternoon under a clear tropical sky
+- Campus look: modern open buildings with planted terraces, covered walkways and tropical trees
+- Climate and clothing: light cotton and linen, sneakers
+```
+
+```text
+- Destination: United Arab Emirates
+- File key: ae
+- European country: no
+- Hero view: the Dubai skyline seen across the Dubai Water Canal
+- Hero light: warm late afternoon, clear sky with a soft desert haze
+- Campus look: sand-coloured modern buildings with shaded courtyards, palms and geometric screens
+- Climate and clothing: light, modest clothes: long sleeves and loose trousers, an abaya or a headscarf for some
+```
+
+```text
+- Destination: Japan
+- File key: jp
+- European country: no
+- Hero view: the Sumida River in Tokyo with the Skytree in the distance and cherry trees along the bank
+- Hero light: soft spring late afternoon, early April
+- Campus look: low modern brick and concrete buildings, ginkgo and cherry trees, tidy stone paths
+- Climate and clothing: light spring jackets and cardigans
+```
+
+```text
+- Destination: South Korea
+- File key: kr
+- European country: no
+- Hero view: the Seoul skyline with the tower on Namsan, seen across the Han River
+- Hero light: clear golden late afternoon, early autumn
+- Campus look: granite and red-brick buildings on a hillside, ginkgo trees turning gold
+- Climate and clothing: light jackets and knitwear
+```
+
+```text
+- Destination: China
+- File key: cn
+- European country: no
+- Hero view: the Pudong skyline in Shanghai, seen across the Huangpu River from the Bund
+- Hero light: clear late afternoon, early autumn
+- Campus look: wide avenues lined with plane trees, red-brick and stone buildings with traditional tiled roofs, lakeside paths
+- Climate and clothing: light jackets and knitwear
+```
+
+```text
+- Destination: India
+- File key: in
+- European country: no
+- Hero view: the curve of Marine Drive in Mumbai, seen across the bay
+- Hero light: warm golden late afternoon in the dry season
+- Campus look: red-brick and sandstone buildings with arched verandas, wide lawns, banyan and flame trees
+- Climate and clothing: light cotton shirts, kurtas and long skirts
+```
+
+```text
+- Destination: Germany
+- File key: de
+- European country: yes
+- Hero view: the old bridge and old town of Heidelberg across the Neckar, the castle on the hillside
+- Hero light: golden late afternoon, early October
+- Campus look: sandstone and modern glass buildings, linden trees, bicycles
+- Climate and clothing: light jackets and knitwear
+```
+
+```text
+- Destination: Netherlands
+- File key: nl
+- European country: yes
+- Hero view: gabled canal houses in Amsterdam along a canal, seen from a bridge
+- Hero light: soft late afternoon, early autumn
+- Campus look: modern brick and glass buildings beside canals, rows of bicycles, plane trees
+- Climate and clothing: rain jackets and knitwear
+```
+
+```text
+- Destination: France
+- File key: fr
+- European country: yes
+- Hero view: the Seine and its stone bridges in Paris, seen from the quay near the Île de la Cité
+- Hero light: golden late afternoon, early autumn
+- Campus look: honey-coloured stone buildings with tall windows, courtyards with plane trees
+- Climate and clothing: light coats and knitwear
+```
+
+```text
+- Destination: Italy
+- File key: it
+- European country: yes
+- Hero view: the Ponte Vecchio across the Arno in Florence
+- Hero light: warm golden late afternoon, late September
+- Campus look: terracotta and ochre buildings with arcades, stone courtyards, cypress trees
+- Climate and clothing: light jackets and linen shirts
+```
+
+```text
+- Destination: Sweden
+- File key: se
+- European country: yes
+- Hero view: the old town waterfront of Stockholm, seen across the water
+- Hero light: soft golden late afternoon, late August
+- Campus look: red-brick and pale timber buildings, birch trees, wide lawns
+- Climate and clothing: light jackets and knitwear
+```
+
+```text
+- Destination: Finland
+- File key: fi
+- European country: yes
+- Hero view: Helsinki's South Harbour with the white cathedral above the city
+- Hero light: clear late afternoon, early September
+- Campus look: modern light-brick and timber buildings among pines and birches
+- Climate and clothing: light jackets and knitwear
+```
+
+```text
+- Destination: Denmark
+- File key: dk
+- European country: yes
+- Hero view: the coloured townhouses of Nyhavn in Copenhagen along the canal
+- Hero light: golden late afternoon, early September
+- Campus look: red-brick buildings, bicycles, lime trees
+- Climate and clothing: rain jackets and knitwear
+```
+
+```text
+- Destination: Norway
+- File key: no
+- European country: yes
+- Hero view: the wooden wharf houses of Bergen across the harbour, mountains behind
+- Hero light: soft late afternoon, late August
+- Campus look: modern glass and timber buildings, birch trees, mountain views
+- Climate and clothing: rain jackets, fleeces and knitwear
+```
+
+```text
+- Destination: Hungary
+- File key: hu
+- European country: yes
+- Hero view: the Danube in Budapest with the Chain Bridge and the castle hill
+- Hero light: golden late afternoon, September
+- Campus look: neoclassical stone buildings, leafy courtyards, chestnut trees
+- Climate and clothing: light jackets
+```
+
+```text
+- Destination: Poland
+- File key: pl
+- European country: yes
+- Hero view: Wawel Castle in Kraków, seen across the Vistula
+- Hero light: golden late afternoon, early October
+- Campus look: red-brick Gothic and modern buildings beside a leafy park, chestnut trees
+- Climate and clothing: light coats and knitwear
+```
+
+```text
+- Destination: Spain
+- File key: es
+- European country: yes
+- Hero view: the old town and cathedral of Salamanca across the Tormes, with the Roman bridge
+- Hero light: warm golden late afternoon, early October
+- Campus look: golden sandstone buildings, cloisters, orange trees
+- Climate and clothing: light jackets and linen
+```
+
+```text
+- Destination: Latvia
+- File key: lv
+- European country: yes
+- Hero view: the spires of Riga's old town across the Daugava
+- Hero light: golden late afternoon, September
+- Campus look: art nouveau and modern buildings, linden trees, parks
+- Climate and clothing: light jackets and knitwear
+```
+
+```text
+- Destination: Lithuania
+- File key: lt
+- European country: yes
+- Hero view: Vilnius old town and its church towers, seen across the Neris
+- Hero light: golden late afternoon, September
+- Campus look: baroque courtyards with arcades and modern glass buildings, maple trees
+- Climate and clothing: light jackets and knitwear
+```
+
+```text
+- Destination: Cyprus
+- File key: cy
+- European country: yes
+- Hero view: the Limassol seafront and marina, seen across the water
+- Hero light: warm late afternoon, October
+- Campus look: white and sand-coloured modern buildings, shaded courtyards, olive trees and palms
+- Climate and clothing: light cotton and linen
+```
+
+```text
+- Destination: Malta
+- File key: mt
+- European country: yes
+- Hero view: Valletta's skyline and bastions, seen across the harbour
+- Hero light: warm golden late afternoon, October
+- Campus look: honey-coloured limestone buildings, shaded courtyards, palms
+- Climate and clothing: light cotton and linen
+```
+
+```text
+- Destination: Switzerland
+- File key: ch
+- European country: yes
+- Hero view: the Limmat in Zurich with the old town's church towers
+- Hero light: clear golden late afternoon, September
+- Campus look: stone and modern glass buildings on a hillside, lake views, linden trees
+- Climate and clothing: light jackets and knitwear
+```
+
+```text
+- Destination: Austria
+- File key: at
+- European country: yes
+- Hero view: the domed church on Karlsplatz in Vienna, seen across its reflecting pool
+- Hero light: golden late afternoon, October
+- Campus look: grand stone buildings with arcaded courtyards, chestnut trees
+- Climate and clothing: light coats and knitwear
+```
+
 **Getting the sharpest result**
 
 - **Tool.** Use Gemini with the Pro image model at 4K output.

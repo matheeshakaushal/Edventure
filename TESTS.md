@@ -1,3 +1,60 @@
+# edventure v1.20 verification
+
+**The live site is unchanged**, because the 26 new destinations are drafts. Before and after, compared across six pages (home and the five destination pages) on desktop and phone, in light and dark themes:
+
+- all 24 full-page screenshots are pixel-identical;
+- the text and markup snapshots match.
+
+**With every new destination switched live** (a scratch copy):
+
+- **Pages without photos.** The United States page opens on route lines and nodes on Slate. At a glance has a route-line mark instead of a photo. No page has a sideways scroll at 1440 px or 390 px.
+- **European countries.** Germany's page uses Europe's landscape and links back to Europe. The Europe page lists all 18 countries in two columns.
+- **Menus.** The Destinations menu turns into a compact three-column list, with the European countries in one row under Europe. The phone menu lists the European countries under Europe.
+- **Footer.** It lists the 13 top-level destinations, without the European countries one by one.
+- **Compare.** The route scrolls sideways.
+- **No errors** on any page.
+
+**The admin, end to end** (Playwright, on a scratch copy with `tools/admin-server.js`). The v1.18 test still passes, with Estonia in place of Ireland, which is now one of the drafts. New in v1.20:
+
+1. **Filters.** Drafts shows 26, and Europe with Drafts shows 18. While filtered, the order arrows and dragging are off. A search for "kyoto" finds Japan, with the cursor kept in the box. "zzz" shows "No destination matches" and a link that clears the filters.
+2. **Japan, not ready yet:**
+   - its line says "2 things to do before going live";
+   - its Live switch opens "Japan isn't ready to go live yet", listing the two unchecked items, and offers its checklist;
+   - on the checklist, Switch live is unavailable and says why.
+3. **Checking makes it ready.** After "Checked today" on both official sources and on the facts, the checklist says "Ready to go live". Switch live makes it live in the drafts, with Japan in the site data and the footer.
+4. **Help remembers.** It stays closed after a reload once closed. "What each switch does" starts closed.
+5. **"Switch live anyway".** Korea goes live with its checks undone, its two problems block publishing, and Publish is unavailable.
+6. **The wizard** lists what is still needed before going live, then opens the new destination's checklist.
+
+No page errors. The one 409 is the conflict the test sets up on purpose.
+
+**Online** (`tools/dev/` stand-ins): the v1.19 online test passes unchanged. Malaysia, checked and switched live from its checklist, is live on the `content-drafts` branch with its `index.html` rebuilt, and `main` is untouched until Publish.
+
+**The demo** (served as plain files): the v1.19 demo test passes, with no native dialogs and no errors. In the demo, Singapore checked and switched live shows its page in the preview, with the route-line header and its place in the menu.
+
+**Contrast.** Every admin screen, including the new checklist, filters and help, passes WCAG AA in both themes at desktop and phone sizes. The lowest is 4.70.
+
+**`node test-logic.js`:** 19 checks pass. New:
+
+- **"Researched destinations: hidden drafts, checks before going live, pages without photos".**
+  - Every draft is hidden, and every researched visa link is on an official domain.
+  - Unchecked sources are notes, not blocking. Switching the United States live makes them block.
+  - Once checked, it goes live without photos: in the menu, Compare, tools, booking and its page, with no hero scene.
+  - A long list of destinations is shortened in the description.
+- **European countries** now uses the real Ireland draft, and checks that the footer leaves European countries to the Europe page.
+
+**Sources for the research** (official pages are listed in each destination's file):
+
+- Where Sri Lankan students study abroad:
+  - ICEF Monitor, https://monitor.icef.com/?p=44843
+  - WENR, https://wenr.wes.org/?p=25802
+  - Open Doors fact sheet for Sri Lanka, https://opendoorsdata.org/wp-content/uploads/2024/12/OpenDoors_FactSheet_SriLanka_2024.pdf
+  - Friedrich Naumann Foundation, https://www.freiheit.org/sites/default/files/2025-08/sl-migration_8.pdf
+- Switzerland, student visa checklist of the Swiss embassy in Colombo: https://www.dfae.admin.ch/content/dam/countries/countries-content/sri-lanka/en/visa-requirements-student_EN.pdf
+- Hungary, the EU Immigration Portal: https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-hungary_en
+
+---
+
 # edventure v1.19 verification
 
 **The online admin, end to end**, with Playwright against the stand-ins in `tools/dev/` (a git-backed GitHub and the host's functions serving `dist/`):

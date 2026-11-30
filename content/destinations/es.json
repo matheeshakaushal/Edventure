@@ -1,0 +1,89 @@
+{
+  "key": "es",
+  "kind": "country",
+  "group": "europe",
+  "status": "draft",
+  "order": 31,
+  "name": "Spain",
+  "short": "Spain",
+  "article": "",
+  "show": {
+    "hero": false,
+    "menu": true,
+    "compare": true,
+    "tools": true,
+    "booking": true,
+    "page": true
+  },
+  "menuQuestion": "Taught in English or in Spanish?",
+  "intro": "Check the teaching language, how the academic year runs and what living costs in each city before you apply.",
+  "cities": [
+    "Madrid",
+    "Barcelona",
+    "Valencia",
+    "Seville",
+    "Salamanca"
+  ],
+  "currency": {
+    "label": "EUR",
+    "code": "EUR"
+  },
+  "askBeforeApply": "Is the course taught in English or Spanish, and is it an official degree?",
+  "visa": "For a course longer than 90 days, students apply for a study visa through the Spanish embassy that serves Sri Lanka. Check the current document list with the embassy before you apply.",
+  "official": [
+    {
+      "label": "Spanish embassy: study visa for more than 90 days (PDF)",
+      "url": "https://www.exteriores.gob.es/Embajadas/nuevadelhi/en/ServiciosConsulares/Documents/STUDY%20VISA%20FOR%20MORE%20THAN%2090%20DAYS.pdf",
+      "kind": "checklist",
+      "checkedOn": ""
+    },
+    {
+      "label": "Embassy of Spain in New Delhi",
+      "url": "https://www.exteriores.gob.es/Embajadas/nuevadelhi/en/Paginas/index.aspx",
+      "kind": "other",
+      "checkedOn": ""
+    }
+  ],
+  "facts": {
+    "ug": {
+      "text": "Usually 4 years",
+      "short": "4 years",
+      "years": [
+        4,
+        4
+      ]
+    },
+    "pg": {
+      "text": "Usually 1 to 2 years",
+      "short": "1 to 2 years",
+      "years": [
+        1,
+        2
+      ]
+    },
+    "intakes": {
+      "text": "Mainly September or October",
+      "main": [
+        9,
+        10
+      ],
+      "some": []
+    },
+    "checkedOn": "",
+    "source": "Typical patterns, researched on 30 November 2026 from official study and immigration guidance and university calendars. Confirm with two or three providers before switching live."
+  },
+  "page": {
+    "heading": "",
+    "officialStepText": "",
+    "officialStepLabel": "",
+    "costCurrency": ""
+  },
+  "hero": null,
+  "pageHeader": null,
+  "glance": null,
+  "gallery": [],
+  "seo": {
+    "title": "Study in Spain | edventure"
+  },
+  "notes": "Added as a draft on 30 November 2026 from research. Before you switch it live: open each official link, confirm it is still current and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab); then read the text once more. Photos are optional: the page works without them, and docs/image-prompts.md §6c has the prompts."
+}

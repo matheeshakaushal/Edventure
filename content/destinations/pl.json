@@ -1,0 +1,84 @@
+{
+  "key": "pl",
+  "kind": "country",
+  "group": "europe",
+  "status": "draft",
+  "order": 30,
+  "name": "Poland",
+  "short": "Poland",
+  "article": "",
+  "show": {
+    "hero": false,
+    "menu": true,
+    "compare": true,
+    "tools": true,
+    "booking": true,
+    "page": true
+  },
+  "menuQuestion": "A capital city or a student town?",
+  "intro": "Compare English-taught courses, entry requirements and living costs across student cities, and check how the degree is recognised at home.",
+  "cities": [
+    "Warsaw",
+    "Kraków",
+    "Wrocław",
+    "Gdańsk",
+    "Poznań"
+  ],
+  "currency": {
+    "label": "PLN",
+    "code": "PLN"
+  },
+  "askBeforeApply": "Is the course taught in English, and how is the degree recognised in Sri Lanka?",
+  "visa": "Students from Sri Lanka usually apply for a national study visa through the Polish embassy that serves Sri Lanka. New requirements apply from July 2025, so check the current list on the embassy’s official page.",
+  "official": [
+    {
+      "label": "Polish embassy: study visa requirements",
+      "url": "https://www.gov.pl/web/india/new-requirements-for-study-visa-from-1-july-2025",
+      "kind": "visa",
+      "checkedOn": ""
+    }
+  ],
+  "facts": {
+    "ug": {
+      "text": "Usually 3 to 3.5 years",
+      "short": "3 to 3.5 years",
+      "years": [
+        3,
+        3.5
+      ]
+    },
+    "pg": {
+      "text": "Usually 1.5 to 2 years",
+      "short": "1.5 to 2 years",
+      "years": [
+        1.5,
+        2
+      ]
+    },
+    "intakes": {
+      "text": "Mainly October, some in February",
+      "main": [
+        10
+      ],
+      "some": [
+        2
+      ]
+    },
+    "checkedOn": "",
+    "source": "Typical patterns, researched on 30 November 2026 from official study and immigration guidance and university calendars. Confirm with two or three providers before switching live."
+  },
+  "page": {
+    "heading": "",
+    "officialStepText": "",
+    "officialStepLabel": "",
+    "costCurrency": ""
+  },
+  "hero": null,
+  "pageHeader": null,
+  "glance": null,
+  "gallery": [],
+  "seo": {
+    "title": "Study in Poland | edventure"
+  },
+  "notes": "Added as a draft on 30 November 2026 from research. Before you switch it live: open each official link, confirm it is still current and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab); then read the text once more. Photos are optional: the page works without them, and docs/image-prompts.md §6c has the prompts."
+}

@@ -1,4 +1,4 @@
-# edventure website v1.19
+# edventure website v1.20
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -36,6 +36,24 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.20 changes
+
+**More destinations, ready to switch on, and an admin for a beginner.**
+
+- **26 researched destinations, as drafts.** Visitors see none of them until the owner switches one live and publishes.
+  - **Worldwide:** United States, Malaysia, Singapore, United Arab Emirates, Japan, South Korea, China and India.
+  - **Under Europe:** Ireland, Germany, the Netherlands, France, Italy, Sweden, Finland, Denmark, Norway, Hungary, Poland, Spain, Latvia, Lithuania, Cyprus, Malta, Switzerland and Austria.
+  - **Content:** each has page text, typical course lengths and intakes, and links to official government pages; the 29 new official domains are in Settings.
+  - **Checks:** the owner confirms the links and facts ("Checked today") before a destination can go live.
+- **Pages before photos.** A destination switched on without photos gets route lines and nodes in its page header and menu card. Menus, the footer and the description stay tidy with many destinations.
+- **The admin:**
+  - step-by-step help on every screen;
+  - a "What would you like to do?" list on the Overview;
+  - filters and a search for destinations;
+  - a checklist for each destination, with a Switch live button and private notes;
+  - line icons in the site's style.
+- **Drafts don't block publishing.** What a hidden destination still needs is listed as "before it goes live".
 
 ## v1.19 changes
 

@@ -2,11 +2,11 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.19** (November 2026).
+Current version: **1.20** (November 2026).
 
 ## What this is
 
-edventure is a study-abroad consultancy for students and families in Sri Lanka. The website helps them decide where and how to study abroad, and book a free consultation. Destinations: United Kingdom, Australia, New Zealand, Canada and Europe.
+edventure is a study-abroad consultancy for students and families in Sri Lanka. The website helps them decide where and how to study abroad, and book a free consultation. Live destinations: United Kingdom, Australia, New Zealand, Canada and Europe. Twenty-six more are ready as drafts (decision 26), switched on in the admin when the owner is ready.
 
 - Legal company name: **Edventure (PVT) Ltd**, used only in the footer ("Edventure (PVT) Ltd · Sri Lanka"). Everywhere else the brand is lowercase **edventure**.
 - Source of truth for the look: *edventure Brand Guidelines, Edition 2.0* (PDF, supplied by the owner). `CLAUDE.md` holds the rules in short form.
@@ -83,6 +83,23 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+26. **v1.20: more destinations, ready to switch on.** The owner asked to "add additional International Study Destinations (Countries) that we can send the student in the future", switchable in the back end, with the back end "beginner friendly", with instructions, help text and icons, and matching the site.
+   - **Researched and added as drafts** (hidden from visitors), chosen from where Sri Lankan students study abroad (sources in TESTS.md):
+     - **Worldwide, each with its own hero scene once photos arrive:** United States, Malaysia, Singapore, United Arab Emirates, Japan, South Korea, China and India.
+     - **Under Europe:** Ireland, Germany, the Netherlands, France, Italy, Sweden, Finland, Denmark, Norway, Hungary, Poland, Spain, Latvia, Lithuania, Cyprus, Malta, Switzerland and Austria.
+   - **What each one holds:** page text, cities and currency; a visa paragraph that points to the official pages and promises nothing; typical course lengths and intakes; and official government links. The 29 new official domains are in Settings.
+   - **The owner checks before going live.** The links and facts come from research, so they start as "not checked". Each destination's checklist asks the owner to open each link and press "Checked today", and to confirm the facts with two or three providers. Until then it cannot go live. Each draft also carries a note saying so, which only the owner sees.
+   - **Lithuania:** its Migration Department says temporary residence permit applications can no longer be made in Sri Lanka. The page says so and links to that notice.
+   - **Pages without photos.** Switching a destination on now works before its photos exist. Its page header shows route lines and nodes on Slate, and its menu card shows a small route mark. This replaces the v1.17 rule that a non-European page needs a landscape: a missing landscape is now advice, not a block. European countries still use Europe's landscape.
+   - **Drafts don't block publishing.** Problems in a draft or paused destination are listed as "before it goes live". They become blocking when it is switched live.
+   - **Many destinations.** With more than eight destinations the Destinations menu becomes a compact three-column list. The footer lists European countries on the Europe page, not one by one. The site description names five destinations and counts the rest. The Europe page lists its countries in two columns once there are more than six.
+   - **The admin for a beginner:**
+     - every screen has step-by-step help, open the first time, closed once dismissed;
+     - Overview has a "What would you like to do?" list;
+     - Destinations has filters (status, region) and a search, and shows under each name what is left before it can go live;
+     - each destination opens on its **Checklist**: needed and optional items, where visitors will see it, a **Switch live** button, and **Your notes**;
+     - switching an unready destination live from the list explains what is missing first;
+     - line icons in the site's style mark the screens, switches and tabs.
 25. **v1.19, continued: `main` and the demo.**
    - **`main`.** The owner said "Merge the work into main" (30 November 2026), and `main` now has v1.19 (`7c970eb`). It had one commit the work branch lacked: 396baf9, "v1.4.1: restore the original hero images", from a separate session. Its landscapes are byte-identical to the work branch's. Its v1.3 student cut-outs were superseded by the v1.7 cut-outs the owner asked for, so the merge kept the work branch's files, and 396baf9 stays in the history.
    - **The demo.** The owner asked to "test all first here". A demo of the admin (`tools/demo.js`) is published as a private claude.ai page. It holds the site's real content, keeps everything in the browser, and changes nothing.
@@ -183,12 +200,12 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
    - European countries are compared one by one;
    - a paused destination's page shows an honest note;
    - more than six stops on a route picker scroll sideways. The other design, European countries folded under a Europe node, is available on request.
-8. **Which destinations come next?** They make good first real uses of the admin.
+8. **Which destinations come next?** Twenty-six are ready as drafts (decision 26). For each, before switching it live: check its official links and typical facts (its checklist asks for this), and add photos when ready (optional; prompts in `docs/image-prompts.md` §6c). A worldwide destination needs a landscape and a student cut-out for its own home hero scene; the hero shows at most seven scenes, and five are used today.
 9. **Section photos in the admin?** Replacing the home page's section background photos is not in the admin yet; Claude Code installs them.
 
 ## How to check work
 
-- `node test-logic.js`: 11 logic tests.
+- `node test-logic.js`: 19 logic and content tests.
 - Serve with `python3 -m http.server 8765` and check in a browser at desktop and phone widths, in light and dark themes, with reduced motion and with touch.
 - After any hero or animation change, test all three `parallax.js` modes. Measure smoothness at 2× pixel density with a 4× CPU slowdown, for example with Playwright and Chrome tracing. Count frames over 33 ms in one pass through all scenes, and compare against the previous version in alternating runs.
 - `TESTS.md` lists what was checked for each version.
@@ -213,5 +230,6 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.15: nineteen 2,000 px enhanced photos (section and gallery); longer fades.
 - v1.16: destination pages redesigned in the home page's style; prompt for ten destination photos.
 - v1.17: roomier Compare destinations; back-end prompt (destination switches, Europe and hero rules); image prompt for new destinations.
+- v1.20: 26 researched destinations as drafts; pages that work before photos arrive; a beginner-friendly admin with help on every screen, a checklist per destination, filters and icons.
 - v1.19: the admin online: GitHub sign-in for the owner only, drafts and publishing through GitHub, photos processed in the browser; setup steps in `docs/hosting-setup.md`.
 - v1.18: the back end, phases 1 to 3: content in `content/` with a build step and shared checks; destination switches, European countries under Europe, 1 to 7 hero scenes; a local admin that matches the site; owner's guide `docs/admin-guide.md`.

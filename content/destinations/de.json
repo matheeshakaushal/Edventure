@@ -1,0 +1,90 @@
+{
+  "key": "de",
+  "kind": "country",
+  "group": "europe",
+  "status": "draft",
+  "order": 21,
+  "name": "Germany",
+  "short": "Germany",
+  "article": "",
+  "show": {
+    "hero": false,
+    "menu": true,
+    "compare": true,
+    "tools": true,
+    "booking": true,
+    "page": true
+  },
+  "menuQuestion": "University or university of applied sciences?",
+  "intro": "Compare the teaching language, entry requirements and semester dates, and check whether the university charges tuition or only a semester fee.",
+  "cities": [
+    "Berlin",
+    "Munich",
+    "Hamburg",
+    "Frankfurt",
+    "Aachen"
+  ],
+  "currency": {
+    "label": "EUR",
+    "code": "EUR"
+  },
+  "askBeforeApply": "Is the course taught in English or German, and what does each semester cost?",
+  "visa": "Students usually apply for a national (D) visa for study at the German Embassy in Colombo, with proof of funds such as a blocked account. Check the current documents and appointment steps on the official pages.",
+  "official": [
+    {
+      "label": "German Federal Foreign Office: visas for study",
+      "url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/606850-606850",
+      "kind": "visa",
+      "checkedOn": ""
+    },
+    {
+      "label": "German Embassy Colombo: visa services",
+      "url": "https://colombo.diplo.de/lk-en/service/2702864-2702864",
+      "kind": "checklist",
+      "checkedOn": ""
+    }
+  ],
+  "facts": {
+    "ug": {
+      "text": "Usually 3 to 3.5 years",
+      "short": "3 to 3.5 years",
+      "years": [
+        3,
+        3.5
+      ]
+    },
+    "pg": {
+      "text": "Usually 2 years",
+      "short": "2 years",
+      "years": [
+        2,
+        2
+      ]
+    },
+    "intakes": {
+      "text": "Mainly October, some in April",
+      "main": [
+        10
+      ],
+      "some": [
+        4
+      ]
+    },
+    "checkedOn": "",
+    "source": "Typical patterns, researched on 30 November 2026 from official study and immigration guidance and university calendars. Confirm with two or three providers before switching live."
+  },
+  "page": {
+    "heading": "",
+    "officialStepText": "",
+    "officialStepLabel": "",
+    "costCurrency": ""
+  },
+  "hero": null,
+  "pageHeader": null,
+  "glance": null,
+  "gallery": [],
+  "seo": {
+    "title": "Study in Germany | edventure"
+  },
+  "notes": "Added as a draft on 30 November 2026 from research. Before you switch it live: open each official link, confirm it is still current and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab); then read the text once more. Photos are optional: the page works without them, and docs/image-prompts.md §6c has the prompts."
+}

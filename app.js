@@ -1,4 +1,4 @@
-/* edventure website · v1.18
+/* edventure website · v1.20
    Destination data, planning tools, navigation and section interactions.
    Content (destinations, section text, stories, FAQs and settings) lives in content/ and reaches this script as
    #site-data, which tools/build.js writes into index.html. Change it in the admin (admin/) or in those files,
@@ -75,6 +75,13 @@ const destIcon = {
   money: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5m11-5v5"/></svg>'
 };
 const destStops = placed('page').map(d => [d.key, destHref(d.key), d.short]);
+// A destination switched on before its photos arrive: route lines and nodes in the brand colours, never a stock photo.
+// The large version sits behind the page header; the small one fills menu thumbnails.
+function routeArt(cls, small) {
+  return small
+    ? `<svg class="${cls}" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="ra-line ra-faint" d="M-10 40 C 30 52, 60 22, 100 30 S 150 58, 170 44"/><path class="ra-line" d="M-6 104 C 26 92, 40 70, 66 72 S 104 86, 118 50"/><circle class="ra-node ra-from" cx="66" cy="72" r="4"/><circle class="ra-node ra-to" cx="118" cy="50" r="5"/></svg>`
+    : `<svg class="${cls}" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="ra-line ra-faint" d="M-40 230 C 240 280, 560 130, 860 260 S 1220 330, 1500 250"/><path class="ra-line ra-faint" d="M620 960 C 780 800, 1020 760, 1220 820 S 1420 900, 1500 860"/><path class="ra-line" d="M1500 700 C 1300 640, 1180 560, 1120 470 S 940 300, 860 260 S 640 60, 520 -40"/><circle class="ra-node ra-from" cx="1120" cy="470" r="7"/><circle class="ra-ring" cx="860" cy="260" r="24"/><circle class="ra-node ra-to" cx="860" cy="260" r="9"/></svg>`;
+}
 const host = u => new URL(u).hostname.replace(/^www\./, '');
 function destSwitch(k, label, bare) {
   const here = destStops.findIndex(([x]) => x === k);
@@ -97,7 +104,7 @@ function renderDestination(k) {
   if (d.show.tools) active = k;
   // A landscape picture (the hero landscape, with its night version in the dark theme when it has one).
   const land = (sizes, load) => L ? `<picture>${L.night ? `<source data-dark media="${dark}" srcset="assets/${L.night}-1600w.webp 1600w, assets/${L.night}-2048w.webp 2048w" sizes="${sizes}">` : ''}<img src="assets/${L.file}-1600w.webp" srcset="assets/${L.file}-1600w.webp 1600w, assets/${L.file}-2048w.webp 2048w" sizes="${sizes}" width="${L.w}" height="${L.h}" alt="" ${load}></picture>` : '';
-  const heroPicture = land('100vw', 'fetchpriority="high" decoding="async"');
+  const heroPicture = L ? land('100vw', 'fetchpriority="high" decoding="async"') : routeArt('dest-hero-routes');
   const own = d.glance, lead = leadPhoto(k);
   let glancePic, head = '', people = true, ar = 1.79;
   if (own) {
@@ -109,7 +116,7 @@ function renderDestination(k) {
     head = `--head:${photoHead[`${k}-${lead}`]};--head-dark:${photoHead[`${k}-${lead}`]};`;
   } else {
     people = false;
-    glancePic = land('(max-width:960px) 180vw, 70vw', 'loading="lazy" decoding="async"');
+    glancePic = L ? land('(max-width:960px) 180vw, 70vw', 'loading="lazy" decoding="async"') : '';
   }
   const lower = t => t.charAt(0).toLowerCase() + t.slice(1);
   const cards = [
@@ -133,7 +140,7 @@ function renderDestination(k) {
   const content = $('countrycontent');
   content.dataset.dest = k;
   content.innerHTML = `
-  <section class="dest-hero" data-destination="${k}" aria-labelledby="dest-title">
+  <section class="dest-hero${L ? '' : ' no-photo'}" data-destination="${k}" aria-labelledby="dest-title">
     <div class="dest-hero-media" aria-hidden="true">${heroPicture}</div>
     <div class="wrap dest-hero-copy">
       <p class="story-journey"><span class="sj-end sj-from">Sri Lanka</span><span class="sj-line" aria-hidden="true"><i></i></span><span class="sr-only"> to </span><span class="sj-end sj-to">${esc(d.name)}</span></p>
@@ -144,14 +151,14 @@ function renderDestination(k) {
     </div>
   </section>
   ${destSwitch(k, 'Explore another destination')}
-  <section class="section dest-glance has-bleed${people ? '' : ' no-people'}" style="${head}--ar:${ar.toFixed(3)}" aria-labelledby="dest-glance-title">
+  <section class="section dest-glance${glancePic ? ' has-bleed' : ' no-photo'}${people ? '' : ' no-people'}" style="${head}--ar:${ar.toFixed(3)}" aria-labelledby="dest-glance-title">
     <div class="wrap">
       <div class="why-copy">
         <p class="eyebrow">Course and campus fit</p>
         <h2 id="dest-glance-title">${esc(d.desc)}</h2>
         <p class="lede">Shortlist two courses and compare the details you’d notice in an ordinary week.</p>
       </div>
-      <div class="bleed bleed-right ${people ? 'bleed-people ' : ''}dest-bleed" aria-hidden="true"><div class="bleed-media"><div class="bleed-layer" data-depth="1">${glancePic}</div></div></div>
+      ${glancePic ? `<div class="bleed bleed-right ${people ? 'bleed-people ' : ''}dest-bleed" aria-hidden="true"><div class="bleed-media"><div class="bleed-layer" data-depth="1">${glancePic}</div></div></div>` : '<svg class="dest-glance-routes" viewBox="0 0 600 400" aria-hidden="true" focusable="false"><path class="ra-line ra-faint" d="M0 330 C 120 300, 180 200, 300 210 S 480 300, 600 250"/><path class="ra-line" d="M20 120 C 140 160, 220 80, 330 110 S 470 250, 560 190"/><circle class="ra-node ra-from" cx="330" cy="110" r="6"/><circle class="ra-ring" cx="560" cy="190" r="18"/><circle class="ra-node ra-to" cx="560" cy="190" r="7"/></svg>'}
       <ul class="promises" role="list">${cards.map(([icon, title, body]) => `<li class="promise" data-spot><span class="promise-icon" aria-hidden="true">${destIcon[icon]}</span><h3>${title}</h3><p>${esc(body)}</p></li>`).join('')}</ul>
       <p class="note dest-note">Typical patterns only. Each course sets its own length, intake dates and entry criteria, so confirm them with the provider.</p>
     </div>
@@ -159,7 +166,7 @@ function renderDestination(k) {
   ${members.length ? `<section class="section" aria-labelledby="dest-members-title">
     <div class="wrap"><div class="dest-official">
       <div><p class="eyebrow">Countries</p><h2 id="dest-members-title">Where in ${esc(the + d.name)}?</h2><p class="note">Each country has its own page with typical course lengths, intakes and its official sources.</p></div>
-      <div><ul class="source-list" role="list">${members.map(m => `<li><a class="source-link" href="${destHref(m.key)}"><span class="source-node" aria-hidden="true"></span><span><strong>${esc(m.name)}</strong><small>${esc(m.desc)}</small></span><span class="source-go" aria-hidden="true">→</span></a></li>`).join('')}</ul></div>
+      <div><ul class="source-list${members.length > 6 ? ' is-many' : ''}" role="list">${members.map(m => `<li><a class="source-link" href="${destHref(m.key)}"><span class="source-node" aria-hidden="true"></span><span><strong>${esc(m.name)}</strong><small>${esc(m.desc)}</small></span><span class="source-go" aria-hidden="true">→</span></a></li>`).join('')}</ul></div>
     </div></div>
   </section>` : ''}
   <section class="section section-inset" id="dest-route" aria-labelledby="dest-route-title">
@@ -523,10 +530,15 @@ const destRows = menuDests.filter(d => !underEurope.includes(d)).map(d => ({key:
   img: leadPhoto(d.key) ? photoSource(d.key, leadPhoto(d.key)) : d.landscape ? `assets/${d.landscape.file}-1600w.webp` : '',
   subs: d.key === 'europe' ? underEurope : []}));
 const subLinks = r => r.subs.map(x => `<a href="${destHref(x.key)}">${esc(x.name)}</a>`).join('');
-const megaCard = r => `<a class="mega-card" href="${r.href}"><span class="thumb"><img src="${r.img}" alt="" loading="lazy" width="828" height="466"></span><b>${r.name}</b><small>${r.q}</small></a>`;
-$('mega-grid').style.setProperty('--cols', Math.min(destRows.length, destRows.length > 6 ? 4 : 6) || 1);
+const thumb = r => r.img ? `<img src="${r.img}" alt="" loading="lazy" width="828" height="466">` : routeArt('thumb-route', true);
+const megaCard = r => `<a class="mega-card" href="${r.href}"><span class="thumb">${thumb(r)}</span><b>${r.name}</b><small>${r.q}</small></a>`;
+// Up to eight destinations get picture cards; more than that, a compact list in three columns.
+const compactMenu = destRows.length > 8;
+$('mega-grid').classList.toggle('is-compact', compactMenu);
+$('dest-menu').classList.toggle('is-compact', compactMenu);
+$('mega-grid').style.setProperty('--cols', compactMenu ? 3 : Math.min(destRows.length, destRows.length > 6 ? 4 : 6) || 1);
 $('mega-grid').innerHTML = destRows.map(r => r.subs.length ? `<div class="mega-item">${megaCard(r)}<p class="mega-subs" aria-label="Countries in ${r.name}">${subLinks(r)}</p></div>` : megaCard(r)).join('');
-$('sheet-dests').innerHTML = destRows.map(r => `<a class="sheet-dest" href="${r.href}"><img src="${r.img}" alt="" loading="lazy" width="828" height="466">${r.name}</a>`).join('');
+$('sheet-dests').innerHTML = destRows.map(r => `<a class="sheet-dest" href="${r.href}">${thumb(r)}${r.name}</a>`).join('');
 if (underEurope.length) $('sheet-dests').insertAdjacentHTML('afterend', `<p class="sheet-subs"><span>In ${esc(D.europe.name)}:</span>${subLinks({subs: underEurope})}</p>`);
 
 /* ---------- Starting point (tabs) ---------- */

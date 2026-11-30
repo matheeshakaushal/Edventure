@@ -1,0 +1,84 @@
+{
+  "key": "at",
+  "kind": "country",
+  "group": "europe",
+  "status": "draft",
+  "order": 37,
+  "name": "Austria",
+  "short": "Austria",
+  "article": "",
+  "show": {
+    "hero": false,
+    "menu": true,
+    "compare": true,
+    "tools": true,
+    "booking": true,
+    "page": true
+  },
+  "menuQuestion": "Vienna or a smaller student city?",
+  "intro": "Compare the teaching language, the admission steps and the semester dates, and check what the university charges each semester.",
+  "cities": [
+    "Vienna",
+    "Graz",
+    "Innsbruck",
+    "Salzburg",
+    "Linz"
+  ],
+  "currency": {
+    "label": "EUR",
+    "code": "EUR"
+  },
+  "askBeforeApply": "Is the course taught in English or German, and what does each semester cost?",
+  "visa": "Students from outside the EU usually need a residence permit for students, applied for at the Austrian embassy that serves Sri Lanka. Check the current documents in the official guide before you apply.",
+  "official": [
+    {
+      "label": "Austria’s migration portal: guide for students (PDF)",
+      "url": "https://www.migration.gv.at/fileadmin/downloads/infoblaetter/Leitfaden-Studi-engl.pdf",
+      "kind": "checklist",
+      "checkedOn": ""
+    }
+  ],
+  "facts": {
+    "ug": {
+      "text": "Usually 3 years",
+      "short": "3 years",
+      "years": [
+        3,
+        4
+      ]
+    },
+    "pg": {
+      "text": "Usually 2 years",
+      "short": "2 years",
+      "years": [
+        2,
+        2
+      ]
+    },
+    "intakes": {
+      "text": "Mainly October, some in March",
+      "main": [
+        10
+      ],
+      "some": [
+        3
+      ]
+    },
+    "checkedOn": "",
+    "source": "Typical patterns, researched on 30 November 2026 from official study and immigration guidance and university calendars. Confirm with two or three providers before switching live."
+  },
+  "page": {
+    "heading": "",
+    "officialStepText": "",
+    "officialStepLabel": "",
+    "costCurrency": ""
+  },
+  "hero": null,
+  "pageHeader": null,
+  "glance": null,
+  "gallery": [],
+  "seo": {
+    "title": "Study in Austria | edventure"
+  },
+  "notes": "Added as a draft on 30 November 2026 from research. Before you switch it live: open each official link, confirm it is still current and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab); then read the text once more. Photos are optional: the page works without them, and docs/image-prompts.md §6c has the prompts."
+}

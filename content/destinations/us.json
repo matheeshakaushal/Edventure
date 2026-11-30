@@ -1,0 +1,85 @@
+{
+  "key": "us",
+  "kind": "country",
+  "group": "standalone",
+  "status": "draft",
+  "order": 6,
+  "name": "United States",
+  "short": "USA",
+  "article": "the",
+  "show": {
+    "hero": false,
+    "menu": true,
+    "compare": true,
+    "tools": true,
+    "booking": true,
+    "page": true
+  },
+  "menuQuestion": "A large university or a small college?",
+  "intro": "Look at how the first two years work before you choose a major. Compare credit requirements, campus housing and the full cost of attendance, not just tuition.",
+  "cities": [
+    "Boston",
+    "New York",
+    "Chicago",
+    "Austin",
+    "San Francisco Bay Area"
+  ],
+  "currency": {
+    "label": "USD",
+    "code": "USD"
+  },
+  "askBeforeApply": "Which courses count towards the major, and what does the full cost of attendance include?",
+  "visa": "For an F-1 student visa, your school must be SEVP-certified and issue a Form I-20. Check the fee, the interview steps and the financial evidence that apply to you on the official pages before you book an appointment.",
+  "official": [
+    {
+      "label": "U.S. Department of State: student visas",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+      "kind": "visa",
+      "checkedOn": ""
+    }
+  ],
+  "facts": {
+    "ug": {
+      "text": "Usually 4 years",
+      "short": "4 years",
+      "years": [
+        4,
+        4
+      ]
+    },
+    "pg": {
+      "text": "Usually 1 to 2 years",
+      "short": "1 to 2 years",
+      "years": [
+        1,
+        2
+      ]
+    },
+    "intakes": {
+      "text": "Mainly August or September, some in January",
+      "main": [
+        8,
+        9
+      ],
+      "some": [
+        1
+      ]
+    },
+    "checkedOn": "",
+    "source": "Typical patterns, researched on 30 November 2026 from official study and immigration guidance and university calendars. Confirm with two or three providers before switching live."
+  },
+  "page": {
+    "heading": "",
+    "officialStepText": "",
+    "officialStepLabel": "",
+    "costCurrency": ""
+  },
+  "hero": null,
+  "pageHeader": null,
+  "glance": null,
+  "gallery": [],
+  "seo": {
+    "title": "Study in the United States | edventure"
+  },
+  "notes": "Added as a draft on 30 November 2026 from research. Before you switch it live: open each official link, confirm it is still current and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab); then read the text once more. Photos are optional: the page works without them, and docs/image-prompts.md §6c has the prompts."
+}
