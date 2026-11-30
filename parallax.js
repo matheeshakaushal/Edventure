@@ -72,6 +72,7 @@
   cue.hidden = false;
 
   /* ---- Rail (slide indicator: a vertical route at the right edge of the hero) ---- */
+  rail.style.setProperty('--rail-n', layers.length);
   rail.innerHTML = `<div class="rail-body"><div class="rail-line"><i></i></div>${layers.map((l, i) =>
       `<button class="rail-node" type="button" data-scene="${i}" aria-label="${l.title}"><span class="rail-label">${l.title}</span><span class="rail-dot"></span></button>`).join('')}</div>`;
   const railFill = rail.querySelector('.rail-line i');

@@ -164,6 +164,7 @@
       if (s.menu && !s.page) at('error', 'show.menu', 'The destinations menu links to the destination’s page: switch its page on, or the menu off.');
       if (s.hero && !isEuropean(d)) {
         if (!d.hero) at('error', 'show.hero', 'Home hero needs a landscape, a student cut-out and their descriptions. Add them under Hero scene.');
+        if (!s.page) at('error', 'show.hero', 'The hero scene’s “Explore destination” button opens the destination’s page: switch its page on, or Home hero off.');
       }
       if (s.tools && !d.currency.code) at('error', 'show.tools', 'Planning tools work in one currency: add a three-letter currency code (for example EUR), or switch Planning tools off.');
       if (s.compare) {

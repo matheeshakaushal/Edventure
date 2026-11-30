@@ -143,7 +143,12 @@ p{margin:0 0 1rem;text-wrap:pretty}
 }
 .mega.open{opacity:1;transform:translate(-30%,0) scale(1)}
 .mega::before{content:"";position:absolute;inset:-20px 0 auto;height:20px}
-.mega-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mega-grid{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:8px}
+/* A card with its countries (Europe): small links under the card. */
+.mega-item{display:flex;flex-direction:column}
+.mega-subs{display:flex;flex-wrap:wrap;gap:0 12px;margin:-4px 0 0;padding:0 8px 8px}
+.mega-subs a{display:inline-flex;align-items:center;min-height:28px;font-size:.82rem;font-weight:600;color:var(--accent-text)}
+.mega-subs a:hover{text-decoration:underline;text-underline-offset:3px}
 .mega-card{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:var(--r-card);transition:background .2s}
 .mega-card:hover{background:var(--inset)}
 .mega-card .thumb{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--inset)}
@@ -206,6 +211,8 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .sheet-dests{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scroll-snap-type:x mandatory}
 .sheet-dest{flex:0 0 120px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;font:600 .85rem/1.2 var(--font-body)}
 .sheet-dest img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.sheet-subs{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:-4px 0 10px;font-size:.86rem;color:var(--muted)}
+.sheet-subs a{display:inline-flex;align-items:center;min-height:36px;font-weight:600;color:var(--ink)}
 .sheet-link{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-top:1px solid var(--line);font:600 1.3rem/1.2 var(--font-head)}
 .sheet-link::after{content:"→";font-family:var(--font-body);color:var(--accent-text);transition:transform .3s var(--ease-out)}
 .sheet-link:hover::after{transform:translateX(4px)}
@@ -543,8 +550,12 @@ p{margin:0 0 1rem;text-wrap:pretty}
 /* Controls: pick two destinations on a route line, the course level, and swap sides. */
 .cmp-tools{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 40px}
 .cmp-step{margin:0 0 4px;font:600 .82rem/1.3 var(--font-body);color:var(--muted)}
-.route-pick{flex:1 1 560px;max-width:780px}
-.route{--n:5;position:relative}
+.route-pick{flex:1 1 560px;min-width:0;max-width:780px}
+.route{--n:5;position:relative;min-width:calc(var(--n) * var(--stop-min,56px))}
+/* Route pickers scroll sideways once the stops no longer fit (each keeps at least 56 px, 76 px with more than six). */
+.route-scroll{overflow-x:auto;overflow-y:hidden;margin:-8px;padding:8px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:thin}
+.route-pick.is-long{--stop-min:76px;max-width:none}
+.route-pick.is-long .route-stop{scroll-snap-align:center}
 .route-track{position:absolute;top:21px;left:calc(50% / var(--n));right:calc(50% / var(--n));height:2px;background:repeating-linear-gradient(90deg,var(--line-strong) 0 5px,transparent 5px 11px)}
 .route-run{position:absolute;inset:-1px 0;border-radius:2px;background:linear-gradient(90deg,var(--crimson),var(--lime));transform-origin:left center;transform:scaleX(0);transition:transform .7s var(--ease-out)}
 .route-run.is-reversed{background:linear-gradient(90deg,var(--lime),var(--crimson))}
@@ -973,6 +984,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 /* Destination switcher: the Compare route line, the current destination as its crimson node. */
 .dest-switch{padding:18px 0 14px;background:var(--inset);border-bottom:1px solid var(--line)}
 .dest-switch .route-pick{max-width:760px;margin-inline:auto}
+.dest-switch .route-pick.is-long{max-width:1100px}
 .dest-switch .cmp-step{text-align:center}
 .route-stop[aria-current=page]{cursor:default}
 .route-stop[aria-current=page] .route-name{color:var(--accent-text)}
@@ -1130,7 +1142,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .story-tab{flex:0 0 auto;max-width:230px;min-height:56px;padding:8px 14px 8px 4px;scroll-snap-align:start;background:color-mix(in srgb,var(--panel) 55%,transparent)}
   .story-tab::before{display:none}
   .cmp-tools{flex-direction:column;align-items:stretch;row-gap:20px}
-  .route-pick{flex-basis:auto;max-width:none}
+  .route-pick{flex-basis:auto;width:100%;max-width:none}
   .route-stop{padding-inline:2px;font-size:.8rem}
   .cmp-tools-side{justify-content:space-between}
   .cmp-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"label label" "a b";column-gap:16px;row-gap:10px;padding:16px}
@@ -1185,7 +1197,9 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .scene-copy .button{min-height:46px;padding-inline:18px;font-size:.9rem}
   .hero-cue{display:none!important}
   /* The rail stays centred, but never higher than just below the scene's title and copy (narrow phones). */
-  .hero-rail{top:max(calc(50% - 60px),calc(clamp(110px,20svh,180px) + 10vw + 116px));bottom:auto;margin:0}
+  /* Centred on the screen, below the scene copy and above the buttons; a longer rail (more than five scenes) may
+     start a little higher, beside the end of the copy. */
+  .hero-rail{top:min(max(calc(50% - var(--rail-n,5) * 12px),calc(clamp(110px,20svh,180px) + 10vw + 116px - max(0px, (var(--rail-n,5) - 5) * 8px))),calc(100% - 166px - var(--rail-n,5) * 24px));bottom:auto;margin:0}
   .promises{grid-template-columns:minmax(0,1fr)}
   .promise{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px}
   .promise h3{margin:2px 0 4px}
@@ -1257,3 +1271,13 @@ table a{text-decoration:underline;text-underline-offset:3px}
 
 /* Headings receive programmatic focus for screen readers; no visible ring needed there. */
 [tabindex="-1"]:focus{outline:none}
+
+/* ---------- Destinations added and paused from the admin (v1.18) ---------- */
+/* A European country's page links back to Europe. */
+.dest-parent{margin:14px 0 0}
+.dest-parent .text-link{color:#fff}
+/* A paused destination's page: an honest note and the destinations we cover today. */
+#countrycontent .dest-unavailable{padding-top:clamp(132px,20vh,200px)}
+.dest-unavailable h1{max-width:24ch;margin:0 0 12px;font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.dest-unavailable .lede{max-width:60ch}
+.dest-unavailable .route-pick{max-width:760px;margin:clamp(28px,4vw,44px) 0}

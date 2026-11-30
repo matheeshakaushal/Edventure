@@ -76,16 +76,17 @@ const destIcon = {
 };
 const destStops = placed('page').map(d => [d.key, destHref(d.key), d.short]);
 const host = u => new URL(u).hostname.replace(/^www\./, '');
-function destSwitch(k, label) {
+function destSwitch(k, label, bare) {
   const here = destStops.findIndex(([x]) => x === k);
-  return `<nav class="dest-switch" aria-labelledby="dest-switch-label">
-    <div class="wrap">
-      <div class="route-pick">
+  const pick = `<div class="route-pick${destStops.length > 6 ? ' is-long' : ''}">
         <p class="cmp-step" id="dest-switch-label">${label}</p>
-        <div class="route" style="--n:${destStops.length}"><div class="route-track" aria-hidden="true"><span class="route-run" style="transform:scaleX(${(Math.max(0, here) / Math.max(1, destStops.length - 1)).toFixed(3)})"></span></div>
+        <div class="route-scroll"><div class="route" style="--n:${destStops.length}"><div class="route-track" aria-hidden="true"><span class="route-run" style="transform:scaleX(${(Math.max(0, here) / Math.max(1, destStops.length - 1)).toFixed(3)})"></span></div>
           <div class="route-stops">${destStops.map(([x, href, name]) => `<a class="route-stop" href="${href}"${x === k ? ' aria-current="page" data-slot="0"' : ''}><span class="route-node" aria-hidden="true"></span><span class="route-name">${esc(name)}</span></a>`).join('')}</div>
-        </div>
-      </div>
+        </div></div>
+      </div>`;
+  return bare ? pick : `<nav class="dest-switch" aria-labelledby="dest-switch-label">
+    <div class="wrap">
+      ${pick}
     </div>
   </nav>`;
 }
@@ -212,10 +213,10 @@ function renderUnavailable(k) {
       <p class="eyebrow">Destinations</p>
       <h1 id="dest-title">${p ? `We’re not advising on study in ${esc(p.the + p.name)} at the moment.` : 'We don’t have a page for that destination.'}</h1>
       <p class="lede">The destinations we cover change over time. These are the ones we can help you with today.</p>
+      ${destStops.length ? destSwitch('', 'Choose a destination', true) : ''}
+      <div class="actions"><a class="button" href="#book">Book a consultation</a><a class="button button-quiet" href="#home">Back to the home page</a></div>
     </div>
-  </section>
-  ${destStops.length ? destSwitch('', 'Choose a destination') : ''}
-  <section class="section"><div class="wrap"><div class="actions"><a class="button" href="#book">Book a consultation</a><a class="button button-quiet" href="#home">Back to the home page</a></div></div></section>`;
+  </section>`;
 }
 
 function route() {
@@ -515,10 +516,18 @@ $('faq-list').addEventListener('click', e => {
 });
 
 /* ---------- Destination menus ---------- */
-const destRows = placed('menu').map(d => ({key: d.key, href: destHref(d.key), name: esc(d.name), q: esc(d.desc),
-  img: leadPhoto(d.key) ? photoSource(d.key, leadPhoto(d.key)) : d.landscape ? `assets/${d.landscape.file}-1600w.webp` : ''}));
-$('mega-grid').innerHTML = destRows.map(r => `<a class="mega-card" href="${r.href}"><span class="thumb"><img src="${r.img}" alt="" loading="lazy" width="828" height="466"></span><b>${r.name}</b><small>${r.q}</small></a>`).join('');
+// European countries are listed under Europe as small links; with no Europe card they get cards of their own.
+const menuDests = placed('menu');
+const underEurope = D.europe?.show.menu ? menuDests.filter(d => d.group === 'europe') : [];
+const destRows = menuDests.filter(d => !underEurope.includes(d)).map(d => ({key: d.key, href: destHref(d.key), name: esc(d.name), q: esc(d.desc),
+  img: leadPhoto(d.key) ? photoSource(d.key, leadPhoto(d.key)) : d.landscape ? `assets/${d.landscape.file}-1600w.webp` : '',
+  subs: d.key === 'europe' ? underEurope : []}));
+const subLinks = r => r.subs.map(x => `<a href="${destHref(x.key)}">${esc(x.name)}</a>`).join('');
+const megaCard = r => `<a class="mega-card" href="${r.href}"><span class="thumb"><img src="${r.img}" alt="" loading="lazy" width="828" height="466"></span><b>${r.name}</b><small>${r.q}</small></a>`;
+$('mega-grid').style.setProperty('--cols', Math.min(destRows.length, destRows.length > 6 ? 4 : 6) || 1);
+$('mega-grid').innerHTML = destRows.map(r => r.subs.length ? `<div class="mega-item">${megaCard(r)}<p class="mega-subs" aria-label="Countries in ${r.name}">${subLinks(r)}</p></div>` : megaCard(r)).join('');
 $('sheet-dests').innerHTML = destRows.map(r => `<a class="sheet-dest" href="${r.href}"><img src="${r.img}" alt="" loading="lazy" width="828" height="466">${r.name}</a>`).join('');
+if (underEurope.length) $('sheet-dests').insertAdjacentHTML('afterend', `<p class="sheet-subs"><span>In ${esc(D.europe.name)}:</span>${subLinks({subs: underEurope})}</p>`);
 
 /* ---------- Starting point (tabs) ---------- */
 const paths = SITE.paths.map(p => ({tab: esc(p.tab), title: esc(p.title), lead: esc(p.lead), decisions: p.decisions.map(x => [esc(x.q), esc(x.a)]), routes: p.routes.map(esc), tools: p.tools, bg: p.bg}));
@@ -610,6 +619,7 @@ const destFacts = Object.fromEntries(DESTS.map(d => [d.key, d.facts]));
   function info(k) { return D[k]; }
   stops.innerHTML = all.map(k => `<button class="route-stop" type="button" data-cmp="${k}" aria-pressed="false"><span class="route-node" aria-hidden="true"></span><span class="route-name">${info(k).name}</span><span class="route-side"></span></button>`).join('');
   stops.parentElement.style.setProperty('--n', all.length);
+  $('cmp-pick').classList.toggle('is-long', all.length > 6);
 
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
   // The next typical intake on or after the chosen month, and any earlier start some courses offer.
