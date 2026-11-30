@@ -37,6 +37,25 @@ Switched live with its hero on, the drafts `index.html` has six scenes.
   - another repository, outside the repository, or dot segments (403);
   - a change without the header or from another site (403).
 
+**The demo, served as plain files** (as the preview host serves it):
+
+- Opens with its notice.
+- A switch shows in the preview (Canada leaves the Compare route).
+- A new destination with a hero landscape and a cut-out appears as a sixth scene in the preview, with the photo from the demo. The preview's theme switch works, and the destination's page opens in the preview.
+- Drafts survive a reload.
+- Remove, put back, throw away and leave-without-saving all ask in the page. No browser dialogs appeared.
+- Publish and history work, "start again" clears everything, and the settings screen opens at `#site-settings`.
+- The measuring window shows the uploaded photo, at its full 3000 × 2000.
+- No page errors and no failed requests.
+
+**Fixed on the way:**
+
+- `confirm()` questions are ignored by the preview host: all of them are now in-page dialogs.
+- The measuring window's photo did not show in the browser-only modes: a version marker was added to an address made in the browser.
+- The preview briefly asked for demo photos by their file names.
+
+**Online and on-computer suites re-run** with the in-page dialogs: all steps pass. Signing out with unsaved changes now asks first.
+
 **Other checks:**
 
 - The admin on a computer still works on every screen, with no errors.

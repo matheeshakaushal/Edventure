@@ -4,6 +4,12 @@ The admin is where you switch study destinations on and off, add new ones, and c
 
 Everything you change is a **draft** until you **publish** it. The preview always shows your drafts, so you can check before visitors see anything.
 
+## Trying it first: the demo
+
+A working copy of the admin, with the website's real content, that keeps everything in your browser. Nothing you do reaches GitHub or the website. Try every switch, add a destination, upload photos, publish and put versions back as often as you like. **Preview** shows the website with your changes. **Start the demo again** (under the menu) clears it.
+
+`node tools/demo.js` builds it into `demo/`.
+
 ## Online: signing in
 
 Once the site is on Cloudflare (setup steps: `docs/hosting-setup.md`), open `https://<your site>/admin/` and press **Sign in with GitHub**. Only your GitHub account is let in.

@@ -24,11 +24,13 @@ let S = null;          // what the server last told us: content, checks, photo f
 let ed = null;         // the page being edited: {file, draft, base, dirty}
 let view = '';         // current route
 let wiz = null;        // add-a-destination wizard
-let MODE = {mode: 'local'};   // 'local' (tools/admin-server.js) or 'github' (online, admin/hosted.js)
+let MODE = {mode: 'local'};   // 'local' (tools/admin-server.js), 'github' (online, admin/hosted.js) or 'demo' (tools/demo.js)
 const online = () => MODE.mode === 'github';
+const demo = () => MODE.mode === 'demo';
 
 /* ---------- Talking to the server ---------- */
 async function call(method, url, body, raw) {
+  if (demo()) return window.EdvDemo.request(method, url, body, raw);
   if (online()) {
     try { return await window.EdvHosted.request(method, url, body, raw); }
     catch (e) { if (e.status === 401) signedOut(); throw e; }
@@ -101,7 +103,7 @@ function linkFor(i) {
       : /^(gallery|glance|pageHeader)/.test(f) ? 'photos' : /^seo/.test(f) ? 'search' : /^(page|visa|cities|currency|askBeforeApply)/.test(f) ? 'page' : 'basics';
     return `#dest/${d.key}/${tab}`;
   }
-  return {'Home page': '#home', FAQ: '#faq', 'Planning tools': '#tools', 'Student stories': '#stories', 'Booking and contact': '#contact', 'Site settings': '#settings'}[i.area] || '#publish';
+  return {'Home page': '#home', FAQ: '#faq', 'Planning tools': '#tools', 'Student stories': '#stories', 'Booking and contact': '#contact', 'Site settings': '#site-settings'}[i.area] || '#publish';
 }
 function problemList(list, {links = true, limit = 50} = {}) {
   if (!list.length) return '';
@@ -193,11 +195,11 @@ let checkTimer;
 const scheduleCheck = () => { clearTimeout(checkTimer); checkTimer = setTimeout(showIssues, 250); };
 
 /* ---------- Navigation ---------- */
-const NAV = [['overview', 'Overview'], ['destinations', 'Destinations'], ['home', 'Home page'], ['stories', 'Student stories'], ['faq', 'FAQ'], ['tools', 'Planning tools'], ['contact', 'Booking and contact'], ['photos', 'Photos'], ['settings', 'Settings'], ['preview', 'Preview'], ['publish', 'Publish and history']];
+const NAV = [['overview', 'Overview'], ['destinations', 'Destinations'], ['home', 'Home page'], ['stories', 'Student stories'], ['faq', 'FAQ'], ['tools', 'Planning tools'], ['contact', 'Booking and contact'], ['photos', 'Photos'], ['site-settings', 'Settings'], ['preview', 'Preview'], ['publish', 'Publish and history']];
 function renderNav() {
   const top = view.split('/')[0], sect = top === 'dest' || top === 'new' ? 'destinations' : top;
   const errors = S.issues.filter(i => i.level !== 'warning').length;
-  $('#adm-nav').innerHTML = `<ol class="adm-route">${NAV.map(([id, label]) => `<li><a href="#${id}"${sect === id ? ' aria-current="page"' : ''}><span class="adm-node" aria-hidden="true"></span>${label}${id === 'publish' && S.changes.length ? `<small>${S.changes.length}<span class="sr-only"> unpublished</span></small>` : ''}${id === 'overview' && errors ? `<small>${errors}<span class="sr-only"> problems</span></small>` : ''}</a></li>`).join('')}</ol><p class="adm-nav-foot">Changes save as drafts. Visitors see them after you publish.${online() ? `<br>Signed in as <strong>${esc(MODE.user)}</strong>. <button type="button" class="text-link adm-signout" data-signout>Sign out</button>` : ''}</p>`;
+  $('#adm-nav').innerHTML = `<ol class="adm-route">${NAV.map(([id, label]) => `<li><a href="#${id}"${sect === id ? ' aria-current="page"' : ''}><span class="adm-node" aria-hidden="true"></span>${label}${id === 'publish' && S.changes.length ? `<small>${S.changes.length}<span class="sr-only"> unpublished</span></small>` : ''}${id === 'overview' && errors ? `<small>${errors}<span class="sr-only"> problems</span></small>` : ''}</a></li>`).join('')}</ol><p class="adm-nav-foot">${demo() ? '<strong>Demo:</strong> everything stays in this browser; nothing reaches GitHub or the website. <button type="button" class="text-link adm-signout" data-demo-reset>Start the demo again</button>' : 'Changes save as drafts. Visitors see them after you publish.'}${online() ? `<br>Signed in as <strong>${esc(MODE.user)}</strong>. <button type="button" class="text-link adm-signout" data-signout>Sign out</button>` : ''}</p>`;
   const st = $('#adm-state'), n = S.changes.length;
   st.textContent = n ? `${plural(n, 'change')} not published` : 'Everything is published';
   st.classList.toggle('has-changes', !!n);
@@ -216,8 +218,13 @@ function go() {
   if (!S || document.body.classList.contains('adm-signed-out')) return;
   const next = location.hash.slice(1) || 'overview';
   if (ed && ed.dirty && !ed.file.startsWith('wizard') && !sameEditor(view, next)) {
-    if (!confirm('You have unsaved changes on this page. Leave without saving them?')) { history.replaceState(null, '', '#' + view); return; }
-    ed = null;
+    // Stay here, and ask; leaving goes on only if they choose to.
+    history.replaceState(null, '', '#' + view);
+    ask('Leave without saving?', 'You have unsaved changes on this page. Leave without saving them, or cancel and press Save draft.', 'Leave without saving').then(yes => {
+      if (!yes) return;
+      ed = null; history.replaceState(null, '', '#' + next); go();
+    });
+    return;
   }
   if (!sameEditor(view, next)) ed = null;
   view = next;
@@ -241,6 +248,16 @@ function openDialog(title, html, bind) {
 function closeDialog() { const d = $('#dlg'); if (d.open) d.close(); }
 $('#dlg').addEventListener('close', () => { $('#dlg-body').innerHTML = ''; dlgReturn?.focus?.(); });
 $('#dlg').addEventListener('click', e => { if (e.target.closest('[data-dlg-close]')) closeDialog(); });
+// A yes-or-no question in the admin's own dialog. Resolves true only when the person presses the action button.
+function ask(title, message, action) {
+  return new Promise(resolve => {
+    let done = false;
+    openDialog(title, `<p>${esc(message)}</p><div class="actions"><button type="button" class="button" data-yes autofocus>${esc(action)}</button><button type="button" class="button button-quiet" data-dlg-close>Cancel</button></div>`, box => {
+      $('[data-yes]', box).addEventListener('click', () => { done = true; closeDialog(); resolve(true); });
+    });
+    $('#dlg').addEventListener('close', () => { if (!done) resolve(false); }, {once: true});
+  });
+}
 function confirmTyped(title, message, word, action) {
   return new Promise(resolve => {
     let done = false;
@@ -282,9 +299,9 @@ function measure({src, w, h, basis, start, guide}) {
 }
 
 /* ---------- Photos: upload, check and place in the draft ---------- */
-const asset = p => online() ? window.EdvHosted.assetUrl(p) : '../' + p;
+const asset = p => demo() ? window.EdvDemo.assetUrl(p) : online() ? window.EdvHosted.assetUrl(p) : '../' + p;
 // The site with the drafts: on a computer the admin's own server; online, the host's preview of the drafts branch.
-const previewBase = () => online() && MODE.previewUrl ? MODE.previewUrl.replace(/\/$/, '') + '/' : '../';
+const previewBase = () => demo() ? 'preview.html' : online() && MODE.previewUrl ? MODE.previewUrl.replace(/\/$/, '') + '/' : '../';
 const exists = p => S.assets.includes(p);
 const heroBlank = d => ({title: d.name, cityLine: '', summary: '', landscape: null, students: null, mobileFocus: '50%', accent: '', secondary: {type: 'tool', tool: 'path', label: 'Find my study path'}});
 async function upload(input) {
@@ -302,7 +319,8 @@ async function upload(input) {
   try { r = await call('POST', `/api/upload?kind=${kind}&key=${encodeURIComponent(input.dataset.key || key)}&n=${encodeURIComponent(n)}${replace}`, undefined, file); }
   catch (e) { toast(e.message); return; }
   S.assets = r.assets;
-  const bust = `?v=${Date.now()}`;
+  // A fresh copy of a file just replaced (an address made in this browser needs no marker, and breaks with one).
+  const v = Date.now(), fresh = u => u.startsWith('blob:') ? u : `${u}?v=${v}`;
   if (kind === 'hero-landscape') {
     d.hero ||= heroBlank(d);
     const old = d.hero.landscape || {};
@@ -313,17 +331,17 @@ async function upload(input) {
     d.hero ||= heroBlank(d);
     const old = d.hero.students || {};
     const top = r.top ?? 0.03;
-    const share = await measure({src: asset(`assets/${r.file}-1536w.webp`) + bust, w: r.w, h: r.h, basis: 'width', start: [top, Math.min(0.95, top + 0.25)], guide: `The hero standard is ${(R.HEAD_K * 100).toFixed(1)}% of the width.`});
+    const share = await measure({src: fresh(asset(`assets/${r.file}-1536w.webp`)), w: r.w, h: r.h, basis: 'width', start: [top, Math.min(0.95, top + 0.25)], guide: `The hero standard is ${(R.HEAD_K * 100).toFixed(1)}% of the width.`});
     d.hero.students = {file: r.file, w: r.w, h: r.h, large: r.large, alt: old.alt || '', headShare: share ?? old.headShare ?? R.HEAD_K};
   } else if (kind === 'page-header') {
     d.pageHeader = {file: r.file, w: r.w, h: r.h, alt: d.pageHeader?.alt || `${d.name} landscape`, night: null, placeholder: r.placeholder, placeholderNight: null};
   } else if (kind === 'glance-light' || kind === 'glance-dark') {
     const t = kind.split('-')[1];
     d.glance ||= {light: null, dark: null};
-    const share = await measure({src: asset(r.src) + bust, w: r.w, h: r.h, basis: 'height', start: [0.32, 0.48], guide: '15 to 17% fills the section best.'});
+    const share = await measure({src: fresh(asset(r.src)), w: r.w, h: r.h, basis: 'height', start: [0.32, 0.48], guide: '15 to 17% fills the section best.'});
     d.glance[t] = {src: r.src, small: r.small, w: r.w, h: r.h, head: share ?? 0.16};
   } else if (kind === 'gallery') {
-    const share = await measure({src: asset('assets/' + r.large) + bust, w: r.w, h: r.w * 9 / 16, basis: 'height', start: [0.3, 0.47], guide: '16 to 18% keeps people at the hero’s size in large views.'});
+    const share = await measure({src: fresh(asset('assets/' + r.large)), w: r.w, h: r.w * 9 / 16, basis: 'height', start: [0.3, 0.47], guide: '16 to 18% keeps people at the hero’s size in large views.'});
     const old = d.gallery.find(g => g.n === r.n);
     d.gallery = d.gallery.filter(g => g.n !== r.n).concat({n: r.n, alt: old?.alt || '', head: share ?? old?.head ?? 0.17, large: r.large, w: r.w}).sort((a, b) => a.n - b.n);
   } else if (kind === 'story-photo') {
@@ -373,11 +391,12 @@ VIEWS.overview = () => {
   const launch = [
     [!!(contact.endpoint || contact.whatsapp || contact.email), 'The booking form is connected', 'Until then it tells visitors nothing was sent.', '#contact'],
     [!st.showSamples || st.real.length > 0, 'Sample stories are switched off', 'They preview the section and are labelled as samples.', '#stories'],
-    [!!c.site.seo.domain, 'The site’s web address is set', 'Needed for search engines, once hosting is chosen.', '#settings'],
+    [!!c.site.seo.domain, 'The site’s web address is set', 'Needed for search engines, once hosting is chosen.', '#site-settings'],
     [!stale, 'Official sources checked in the last year', 'Open each one and confirm it is current.', '#destinations'],
     [!errors.length, 'Nothing blocks publishing', 'Problems are listed below.', '#publish']
   ];
   return head('Overview', 'Your website at a glance', 'Switch destinations on and off, change the text and photos, preview, then publish. Everything you change is a draft until you publish it.')
+    + (demo() ? '<div class="adm-notice"><p><strong>This is a demo to try everything.</strong> It works like the real admin, with the same checks, but everything stays in this browser: nothing reaches GitHub or the real website. Preview shows the website with your changes. “Start the demo again” is under the menu.</p></div>' : '')
     + `<div class="adm-cards">
       <div class="adm-card adm-stat"><span class="note">Live destinations</span><b>${live.length}</b><span class="note">${plural(scenes, 'scene')} in the home hero (at most ${R.MAX_SCENES})</span><a class="text-link" href="#destinations">Manage destinations <span aria-hidden="true">→</span></a></div>
       <div class="adm-card adm-stat"><span class="note">Not published yet</span><b>${S.changes.length}</b><span class="note">${S.lastPublish ? `Last published ${fmtDate(S.lastPublish.date)}` : 'Not published from here yet'}</span><a class="text-link" href="#publish">Review and publish <span aria-hidden="true">→</span></a></div>
@@ -607,7 +626,7 @@ VIEWS.contact = () => {
       ${field('contact.whatsapp', 'WhatsApp number', {placeholder: '94XXXXXXXXX', hint: 'International format, digits only.'})}
       ${field('contact.email', 'Email address', {type: 'email', hint: 'Opens the visitor’s mail app with the request written out.'})}</div></section>${actionBar()}`;
 };
-VIEWS.settings = () => {
+VIEWS['site-settings'] = () => {
   edit('site', S.content.site);
   const s = ed.draft;
   return head('Settings', 'Settings', 'Search engines and the list of official domains that visa and study links may use.')
@@ -648,7 +667,7 @@ VIEWS.publish = () => {
       ${warnings.length ? `<details><summary class="text-link">${plural(warnings.length, 'thing')} worth a look (not blocking)</summary>${problemList(warnings)}</details>` : ''}
       ${S.git ? `<div class="field" style="margin-top:16px"><label for="pub-sum">Summary for the version history</label><input id="pub-sum" value="${esc(S.changes[0] || '')}" maxlength="72"></div>
       <div class="actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="button button-quiet" href="#preview">Preview first</a><button type="button" class="button" data-publish${!n || errors.length ? ' aria-disabled="true"' : ''}>Publish</button>${n ? '<button type="button" class="button button-quiet" data-discard>Throw away unpublished drafts</button>' : ''}</div>` : '<p class="note">Publishing and history need git on this computer.</p>'}
-      <p class="note" style="margin-top:12px">${online() ? 'Publishing updates the live website; the host shows it a minute or two later.' : 'On this computer, publishing saves a version in the project’s history. The online admin publishes to the live website.'}</p></section>
+      <p class="note" style="margin-top:12px">${demo() ? 'In this demo, publishing saves a version in this browser. The real website does not change.' : online() ? 'Publishing updates the live website; the host shows it a minute or two later.' : 'On this computer, publishing saves a version in the project’s history. The online admin publishes to the live website.'}</p></section>
     <section class="adm-card" aria-labelledby="hi-t"><h2 id="hi-t">Version history</h2><p class="note">“Put this version back” makes a draft with that version’s content; publish it to make it live.</p><div id="history"><p class="note">Loading…</p></div></section>`;
 };
 async function loadHistory() {
@@ -704,7 +723,7 @@ view$.addEventListener('click', async e => {
   if (t.dataset.act && ed) {
     const p = t.dataset.act === 'add' ? t.dataset.path : t.dataset.path, arr = p ? getAt(d, p) : d, i = +t.dataset.i;
     if (t.dataset.act === 'add') arr.push(blankItem(p));
-    if (t.dataset.act === 'remove') { if (!confirm('Remove this item? You can undo with “Undo unsaved changes” until you save.')) return; arr.splice(i, 1); }
+    if (t.dataset.act === 'remove') { if (!await ask('Remove this item?', 'You can bring it back with “Undo unsaved changes” until you save.', 'Remove')) return; arr.splice(i, 1); }
     if (t.dataset.act === 'up' && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
     if (t.dataset.act === 'down' && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
     markDirty(); render(true); return;
@@ -737,12 +756,12 @@ view$.addEventListener('click', async e => {
   if (t.hasAttribute('data-wiz-create')) { createDest(); return; }
   if (t.hasAttribute('data-publish')) { publish(); return; }
   if (t.hasAttribute('data-discard')) {
-    if (!confirm('Throw away every unpublished draft? The live site stays as it is. New photo files stay in the project.')) return;
+    if (!await ask('Throw away the drafts?', 'Every unpublished draft goes. The live site stays as it is, and new photo files stay in the project.', 'Throw away drafts')) return;
     try { take(await call('POST', '/api/discard')); ed = null; render(); toast('Drafts thrown away.'); } catch (err) { toast(err.message); }
     return;
   }
   if (t.dataset.restore) {
-    if (!confirm('Put this version back as a draft? Your current drafts are replaced; publish to make it live.')) return;
+    if (!await ask('Put this version back?', 'It becomes your draft, replacing the current drafts. Publish it to make it live.', 'Put this version back')) return;
     try { take(await call('POST', '/api/restore', {hash: t.dataset.restore})); ed = null; render(); toast('That version is back as a draft. Preview it, then publish.'); } catch (err) { toast(err.message); }
     return;
   }
@@ -858,12 +877,18 @@ function signedOut() {
   signInScreen('Your sign-in has expired. Sign in again; your unsaved changes on this page will be waiting.');
 }
 async function signOut() {
-  if (ed && ed.dirty && !confirm('You have unsaved changes on this page. Sign out without saving them?')) return;
+  if (ed && ed.dirty && !await ask('Sign out without saving?', 'You have unsaved changes on this page.', 'Sign out')) return;
   ed = null;
   try { await fetch('/api/auth/logout', {method: 'POST', headers: {'X-Edv-Admin': '1'}}); } catch {}
   signInScreen('You are signed out.');
 }
 async function start() {
+  if (window.EdvDemo) {
+    MODE = {mode: 'demo'};
+    try { await window.EdvDemo.init(); } catch {}
+    try { S = await call('GET', '/api/state'); } catch (e) { return screen(`${head('Admin', 'The demo cannot start')}<div class="adm-notice"><p>${esc(e.message)}</p></div>`); }
+    return go();
+  }
   const hash = location.hash.slice(1);
   if (hash.startsWith('signin=')) { history.replaceState(null, '', location.pathname); signInScreen(SIGNIN_WHY[hash.slice(7)] || ''); return; }
   let mode = null;
@@ -887,6 +912,12 @@ async function start() {
   if (kept && kept.view) { history.replaceState(null, '', '#' + kept.view); view = kept.view; ed = {file: kept.file, draft: kept.draft, base: kept.base, dirty: true}; render(); toast('Your unsaved changes are back. Save them now.'); return; }
   go();
 }
-$('#adm-nav').addEventListener('click', e => { if (e.target.closest('[data-signout]')) signOut(); });
+$('#adm-nav').addEventListener('click', async e => {
+  if (e.target.closest('[data-signout]')) signOut();
+  if (e.target.closest('[data-demo-reset]') && await ask('Start the demo again?', 'Every change, photo and published version in this demo is cleared, and it starts from the website as it is today.', 'Start again')) {
+    await window.EdvDemo.reset(); ed = null; wiz = null;
+    S = await call('GET', '/api/state'); location.hash = '#overview'; render(); toast('The demo starts again from the website as it is today.');
+  }
+});
 start();
 })();

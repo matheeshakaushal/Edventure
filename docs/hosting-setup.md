@@ -12,11 +12,9 @@ No accounts, apps or deployments have been created for you. Each step below is y
 - **Publishing** puts the drafts on `main`, and Cloudflare updates the live site a minute or two later.
 - **Your GitHub token stays on the server.** It is kept in an encrypted cookie that page scripts cannot read.
 
-## Step 1: put this work on `main`
+## Step 1: put this work on `main` (done)
 
-The live site is published from `main`, which still has v1.4. All the work since then, including the admin, is on the branch `claude/upbeat-curie-q0rkvn`.
-
-Tell Claude "merge the work into main". Nothing is merged without you saying so.
+The live site is published from `main`. It got all the work up to v1.19 on 30 November 2026, when the owner asked for the merge. Later changes reach `main` the same way: only when the owner says so.
 
 ## Step 2: create the GitHub App
 

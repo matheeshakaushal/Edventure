@@ -46,6 +46,8 @@ On phones, a call-to-action bar appears after the hero and hides near the bookin
 - **Photos** are checked and resized in the browser, with the same rules as `tools/images.py`.
 - **Deploy.** `node tools/dist.js` builds the folder the host deploys, with only the public files.
 - **Testing.** `tools/dev/` holds stand-ins for GitHub and the host.
+- **The demo.** `node tools/demo.js` builds a browser-only copy of the admin for trying everything safely.
+- **Confirmations.** Every question (remove, throw away, put back, leave without saving, sign out) is asked in the admin's own dialog.
 
 ## v1.18 changes
 

@@ -83,6 +83,10 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+25. **v1.19, continued: `main` and the demo.**
+   - **`main`.** The owner said "Merge the work into main" (30 November 2026), and `main` now has v1.19 (`7c970eb`). It had one commit the work branch lacked: 396baf9, "v1.4.1: restore the original hero images", from a separate session. Its landscapes are byte-identical to the work branch's. Its v1.3 student cut-outs were superseded by the v1.7 cut-outs the owner asked for, so the merge kept the work branch's files, and 396baf9 stays in the history.
+   - **The demo.** The owner asked to "test all first here". A demo of the admin (`tools/demo.js`) is published as a private claude.ai page. It holds the site's real content, keeps everything in the browser, and changes nothing.
+   - **Found while testing the demo:** these pages ignore `confirm()`, so every question is now asked in the admin's own dialog. Also, the photo in the people-measuring window did not show in the browser-only modes (online and demo); fixed.
 24. **v1.19: the admin online.** The owner answered the back-end questions: "for now, only me will log. Sign in with github".
    - **Built:** Phase 4. The admin works online with GitHub sign-in for the owner only.
      - a GitHub App limited to this repository;
@@ -170,7 +174,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 4. **Optional:** AVIF copies, and higher-resolution images (the v1.7 set is 1,448 to 1,672 px wide).
 6. **Regenerate?** `lf-uk-2` (corner mark), `lf-nz-1` (red eye) and, optionally, the gallery at the brief's wider framing.
 5. **Hosting and domain:** not decided. The back-end prompt recommends Cloudflare Pages with Cloudflare Access sign-in (`docs/backend-prompt.md` §13).
-7. **Going online (v1.19).** Answered: only the owner signs in, with GitHub. Hosting is assumed to be Cloudflare Pages. Still to do, by the owner: merge the work into `main` (say when), follow `docs/hosting-setup.md`, and choose a domain. The original questions were:
+7. **Going online (v1.19).** Answered: only the owner signs in, with GitHub. Hosting is assumed to be Cloudflare Pages. `main` has the work (decision 25). Still to do, by the owner: try the demo, follow `docs/hosting-setup.md`, and choose a domain. The original questions were:
    - hosting and the domain (suggested: Cloudflare Pages);
    - who signs in, and whether staff can save drafts without publishing;
    - how people sign in (suggested: a one-time email code with Cloudflare Access).

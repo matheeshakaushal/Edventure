@@ -67,6 +67,8 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
     - Publishing is one commit on `main`: the drafts' content and new photos, plus `index.html` rebuilt from `main`'s own.
     - The drafts branch catches up when `main` gets new site code.
   - **Photos online** go through `admin/images.js`, the browser version of `tools/images.py`, with the same rules. Change both together.
+  - **Ask in the page, never with `confirm()`.** Questions such as "Throw away the drafts?" or "Leave without saving?" use the admin's own dialog (`ask()` in `admin.js`), because some hosts and sandboxes ignore `confirm()`. The settings screen's address is `#site-settings`, since some hosts reserve `#settings`.
+  - **The demo** (`node tools/demo.js` builds `demo/`, not committed; the code is in `tools/demo/`) is the whole admin working in the browser only, for the owner to try things safely. It uses the same checks, the same photo processing and the same site build, keeps everything in localStorage and IndexedDB, and uses `preview.html` to show the site with the drafts. Rebuild and republish it after changing the admin.
   - **Test online changes** with `tools/dev/mock-github.js` (a git-backed stand-in for GitHub, including sign-in) and `tools/dev/hosted-server.js` (serves `dist/` and runs the functions). Rebuild `dist/` after changing the admin.
 
 ## Booking form

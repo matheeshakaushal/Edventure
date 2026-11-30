@@ -266,3 +266,6 @@ tr.is-drop-target td{box-shadow:inset 0 2px 0 var(--node)}
 .adm-signed-out .adm-main > #view{max-width:640px;margin-inline:auto}
 .adm-signin .button{margin-top:8px}
 .adm-signout{min-height:32px;font-size:.82rem}
+/* Sliders (measuring people): brand colour, no field box. */
+.adm .field input[type=range]{min-height:44px;padding:0;border:0;background:none;box-shadow:none;accent-color:var(--deep-red)}
+[data-theme=dark] .adm .field input[type=range]{accent-color:var(--lime)}

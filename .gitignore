@@ -4,4 +4,6 @@ edventure_Website_Preview_*.html
 node_modules/
 .DS_Store
 # Deploy folder (node tools/dist.js)
-dist/
+/dist/
+# Admin demo (node tools/demo.js)
+/demo/

@@ -1,0 +1,22 @@
+/* edventure admin demo: the website with the drafts. Builds index.html from the drafts (inside the admin's preview
+   frame from the admin itself; on its own from this browser's storage) and shows it in place of this page.
+   preview.html?published shows the last version published in the demo. */
+(async function () {
+  'use strict';
+  const published = location.search.indexOf('published') > -1;
+  let content = null, urls = {};
+  try { const from = parent !== self && parent.EdvDemo; if (from) ({content, urls} = from.forPreview(published)); } catch {}
+  if (!content) {
+    const s = EdvDemoStore.load();
+    content = s ? {schema: EDV_DEMO.content.schema, ...(published ? s.published : s.drafts)} : EDV_DEMO.content;
+    try { for (const [p, b] of await EdvDemoStore.allFiles()) urls[p] = URL.createObjectURL(b); } catch {}
+  }
+  let html = EdvSiteBuild.renderIndex(EDV_DEMO.index, content);
+  if (Object.keys(urls).length) {
+    // Photos added in the demo: written into the page, and swapped in as the site draws its pages.
+    html = html.replace(/assets\/[a-z0-9\/._-]+/g, m => urls[m] || m);
+    const swap = `<script>(function(U){function f(el){['src','srcset'].forEach(function(a){var v=el.getAttribute(a);if(v&&v.indexOf('assets/')>-1){var n=v.replace(/assets\\/[a-z0-9\\/._-]+/g,function(m){return U[m]||m;});if(n!==v)el.setAttribute(a,n);}});}var R=function(v){return typeof v==='string'?v.replace(/assets\\/[a-z0-9\\/._-]+/g,function(m){return U[m]||m;}):v;};var d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');Object.defineProperty(Element.prototype,'innerHTML',{get:d.get,set:function(v){d.set.call(this,R(v));},configurable:true});var ia=Element.prototype.insertAdjacentHTML;Element.prototype.insertAdjacentHTML=function(w,v){return ia.call(this,w,R(v));};new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes'){f(m.target);return;}m.addedNodes.forEach(function(n){if(!n.querySelectorAll)return;if(n.matches('img,source'))f(n);n.querySelectorAll('img,source').forEach(f);});});}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','srcset']});})(${JSON.stringify(urls)});<\/script>`;
+    html = html.replace('<script src="app.js"></script>', swap + '<script src="app.js"></script>');
+  }
+  document.open(); document.write(html); document.close();
+})();
