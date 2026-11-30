@@ -1,4 +1,4 @@
-# edventure website v1.16
+# edventure website v1.17
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -34,6 +34,21 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.17 changes
+
+**Compare destinations has more room.** The comparison board's rows, chips, start planner and "ask" boxes have more space around them, with more room above the board and around the note. Phones too. Nothing was removed.
+
+**Back-end prompt.** `docs/backend-prompt.md` is a complete brief for building an admin panel that matches the site. It covers:
+
+- **Switches** for each destination: Live, Home hero, Destinations menu, Compare, Planning tools, Booking form and its page.
+- **Destinations over time:** adding new ones and pausing or removing others.
+- **Editing the site:** text, stories, FAQs, contact settings and photos, within the brand rules.
+- **Preview, publish and version history.**
+
+Europe keeps its hero scene; European countries sit under it. Every other destination gets its own hero scene with a switch.
+
+**Images for new destinations.** One prompt makes a new destination's whole image set: hero landscape, hero cut-out, "At a glance" day and evening, and three campus-life photos (`docs/image-prompts.md` §6c).
 
 ## v1.16 changes
 

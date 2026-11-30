@@ -9,7 +9,7 @@ Copy-ready prompts for every photograph the website can replace, for **Gemini** 
 - A quality workflow with ready follow-up prompts: detail pass, fixes, 4K pass ([§8](#8-quality-workflow)).
 - Tool settings that actually raise resolution, and what prompt words can and cannot do ([§2](#2-tool-settings-for-top-quality)).
 
-The hero images change only when the owner asks (v1.7 replaced the student cut-outs) and are not in this pack. Their old briefs are kept as a record in the appendix.
+The hero images change only when the owner asks (v1.7 replaced the student cut-outs) and are not in this pack. Their old briefs are kept as a record in the appendix. A **new** destination's hero images (a landscape and a student cut-out for a destination that has no scene yet) are in [§6c](#6c-new-destinations-v117).
 
 ---
 
@@ -21,7 +21,10 @@ The hero images change only when the owner asks (v1.7 replaced the student cut-o
 4. [Brand look in one page](#4-brand-look-in-one-page)
 5. [The prompts](#5-the-prompts)
 6. [Scenes: section backgrounds](#6-scenes-section-backgrounds)
+   - [6b. Destination pages](#6b-destination-pages-v116)
+   - [6c. New destinations](#6c-new-destinations-v117)
 7. [Scenes: destination gallery](#7-scenes-destination-gallery)
+   - [7b. Student story photos](#7b-student-story-photos-real-students-only)
 8. [Quality workflow](#8-quality-workflow)
 9. [Fixes](#9-fixes)
 10. [Review checklist](#10-review-checklist)
@@ -547,6 +550,175 @@ THE SCENES
 
 Check each at 100%: no letters or crests, faces natural, the left side calm. Send them named by slot. They are installed as supplied (`assets/bg/dest-<k>-light-2000w.jpg` or the size supplied) and listed in `destPhotos` in `app.js` with their measured head shares.
 
+## 6c. New destinations (v1.17)
+
+The owner plans to add and remove destinations from time to time, from the back end (`docs/backend-prompt.md`). A new destination needs the images below.
+
+- **Europe keeps its hero scene as it is.** A European country, such as Germany or Ireland, is shown through the Europe scene, so it needs no hero images.
+- **Every other new destination gets its own scene in the home page hero.**
+
+| # | File | What it is | Non-European | European country | Shape and minimum size | Style |
+|---|---|---|---|---|---|---|
+| 1 | `scene-<key>` | Hero landscape, no people | Yes | No (uses Europe's) | 16:9, 2752 × 1536 | The destination's own light, like the current hero landscapes |
+| 2 | `students-<key>` | Hero cut-out: two students | Yes | No | 3:2, 2592 × 1728, transparent | Soft daylight matching image 1 |
+| 3 | `dest-<key>-light` | At a glance, day | Yes | Yes | 3:2, 4K | Lime Fusion |
+| 4 | `dest-<key>-dark` | At a glance, evening twin | Yes | Yes | 3:2, 4K | Crimson × Midnight |
+| 5-7 | `lf-<key>-1` to `-3` | Campus life | Yes | Yes | 16:9, 4K | Lime Fusion |
+| 8 | `page-<key>` | Page header landscape, no people | No (uses image 1) | Optional (otherwise Europe's landscape) | 16:9, 2752 × 1536 | Like image 1 |
+
+`<key>` is the destination's short lowercase name, used in file names and web addresses, for example `us`, `ie` or `de`.
+
+**Hero cut-out framing.** These figures were measured on the current cut-outs. They make every hero pair the same size on screen, and the hero sets the people scale for the whole site:
+
+- The two people fill about 90% of the width.
+- The top of the taller head is 1 to 4% below the top edge.
+- Each head (top of hair to chin) is 16.7% of the image width, which is 25% of its height.
+- The bottom edge crosses mid-thigh.
+
+**References to attach.** Attach these from the current site with the prompt, so the new set matches. They are also in `edventure-image-references.zip`, sent in v1.17.
+
+| File | Shows |
+|---|---|
+| `scene-uk-2048w.webp`, `scene-au-2048w.webp` | Hero landscapes |
+| `students-uk-1536w.webp` | Cut-out framing |
+| `lf-uk-2-2000w.jpg` | Campus life |
+| `why-light-2000w.jpg`, `why-dark-2000w.jpg` | The two photo styles |
+
+The prompt itself already tells the tool to use them for look only, not for people or layout.
+
+Fill in the destination card, then paste the whole block:
+
+```text
+Create the photographs for a new study destination on the edventure website, an honest
+study-abroad guide for students and families in Sri Lanka. They must match the attached
+reference images from the current website in light, colour grade, lens look, sharpness
+and realism. Use the references only for that: do not copy their people, faces or layout.
+
+DESTINATION CARD
+- Destination: [for example: United States]
+- File key: [short lowercase name, for example: us]
+- European country: [yes or no]
+- Hero view: [one famous view of its best-known student city, seen across water or open
+  ground at eye level, for example: the Boston skyline across the Charles River]
+- Hero light: [time of day and season, for example: golden late afternoon, early autumn]
+- Campus look: [buildings, trees and season typical of its universities, for example:
+  red-brick halls with white window frames, tall oaks, early autumn]
+- Climate and clothing: [for example: light jackets, knitwear and scarves]
+
+WHICH IMAGES
+If "European country" is no, make images 1 to 7. If it is yes, skip images 1 and 2 (the
+website shows European countries through its existing Europe scene) and make images 3 to
+8. Make them one at a time, in order. Before each image, write its file name with the
+file key in place of [key]. After each one, continue with the next until all are done.
+Image 4 is the evening twin of image 3: the same place, the same people, the same
+viewpoint and framing; only the time and the light change.
+
+FOR EVERY IMAGE
+- Photorealistic, landscape, the highest resolution available (4K if offered).
+- Ultra-sharp: shot on a Sony Alpha 1 II full-frame camera with a G Master prime lens,
+  from RAW, 16-bit, true-to-life colour, sRGB. Real micro-detail at a 100% and 200% crop:
+  individual hair strands, eyelashes and catchlights, fabric weave and knit stitches,
+  stone grain, brick and mortar lines, leaf veins, grass blades, true glass reflections.
+- People: university students aged 18 to 30. The lead person is Sri Lankan, with a
+  natural mix of international classmates. Never repeat a face across the images.
+  Natural, relaxed expressions, nobody looking at the camera. Modest, everyday clothes
+  for the climate: one lime or sage piece (#B8D856), at most one crimson piece (#E7474B),
+  everything else cream, oat, denim, navy and charcoal (#252B31).
+- Skin: clean, even and healthy, like a lightly retouched editorial portrait, with fine
+  natural pore texture and true skin tones. Never plastic, waxy or airbrushed.
+- No readable text, signs, logos, crests, university names or flags anywhere. Not a real,
+  recognisable university. No watermark, border or caption.
+- Avoid: HDR look, oversaturation, over-sharpening, halos, CGI or 3D-render look,
+  illustration, extra or fused fingers, warped faces or glasses, identical faces,
+  floating objects, warped architecture, tilted horizon, heavy vignette, lens flare.
+
+1. scene-[key]: the hero landscape. 16:9, at least 2752 x 1536. The Hero view in the Hero
+   light, with no person close enough to see a face. Layout (the website places a large
+   white title over the upper centre and two students over the lower centre): a calm,
+   simple sky across the upper centre; the landmark in the middle distance, right of
+   centre; water or open ground across the lower half; a branch or foliage framing the
+   top-left corner. Eye level from a riverside or harbourside, 24-70 mm zoom at about
+   35 mm, f/8, on a tripod, sharp from front to back. Rich but natural colour, with
+   detail kept in the sky and around the sun.
+
+2. students-[key]: the hero cut-out. 3:2, at least 2592 x 1728. Two university students
+   walk towards the camera side by side, turned slightly towards each other in the middle
+   of a conversation; one is Sri Lankan, the other an international classmate. One holds
+   books or a notebook against the chest, both wear backpacks, one gestures while
+   talking. Framing, exactly: seen from mid-thigh up, with the bottom edge crossing the
+   thighs; together they fill about 90% of the image width, centred; the top of the
+   taller head is 2-4% below the top edge; each head (top of hair to chin) is about 25%
+   of the image height. 50 mm at f/8, so both are sharp. Soft daylight from the same side
+   and with the same warmth as image 1, so they sit naturally in that scene. Background:
+   a plain, even, mid-grey (#8C949C) seamless backdrop with no floor, shadows or
+   vignette, so the two can be cut out cleanly. Clean edges on every hair strand and
+   clear gaps between arms and bodies. If you can output a transparent background, do.
+
+3. dest-[key]-light: "At a glance", daytime (Lime Fusion). 3:2. A campus with the Campus
+   look. Two or three students walk or talk in the right third. The left 45% is calm and
+   low in detail (a soft path, lawn, wall or water), pale and airy, close to #FAFAF6; the
+   top 15% and the bottom 20% are quiet too. Medium-wide, never a close-up: the tallest
+   head is 15-17% of the image height, so people are seen from about the knees up. 35 mm
+   at f/5.6, focus on the nearest face. Late-morning daylight in open shade with a gentle
+   green-gold bounce, fresh greens, clean warm whites, no clipped highlights.
+
+4. dest-[key]-dark: image 3 at blue hour (Crimson x Midnight). One warm key light from
+   lamps or lit windows, cool midnight-slate shadows (#151D23) that keep their detail,
+   crimson the only saturated colour, fine low-light grain like ISO 800. The calm left
+   side is a soft dark slate close to #14181C.
+
+5. lf-[key]-1: campus life (Lime Fusion), 16:9. The lead Sri Lankan student walks and
+   talks with one or two classmates on campus, with the Campus look behind.
+
+6. lf-[key]-2: campus life (Lime Fusion), 16:9. A small group studies together at an
+   outdoor table or in a bright library corner, with paper notes and books, not only
+   laptops. A different lead person.
+
+7. lf-[key]-3: city life near campus (Lime Fusion), 16:9. Two students in a typical
+   street, market, café terrace or tram stop of the city. A different lead person.
+
+   For images 5 to 7: thigh-up, eye level, 35-50 mm at f/2.8-4, faces critically sharp
+   and the background softly out of focus; the tallest head about 16-18% of the image
+   height; a different accent garment in each. Late-morning or early-afternoon daylight,
+   fresh greens, clean warm whites.
+
+8. page-[key] (European countries only): the page header landscape. 16:9, at least
+   2752 x 1536. The Hero view in the Hero light, framed and shot like image 1.
+```
+
+**Example cards.** These are examples only; fill in the destinations the owner chooses.
+
+```text
+- Destination: United States
+- File key: us
+- European country: no
+- Hero view: the Boston skyline across the Charles River, with the Longfellow Bridge
+- Hero light: golden late afternoon, early autumn
+- Campus look: red-brick halls with white window frames, tall oaks and maples, early autumn
+- Climate and clothing: light jackets, knitwear and scarves
+```
+
+```text
+- Destination: Ireland
+- File key: ie
+- European country: yes
+- Hero view: Dublin's Ha'penny Bridge over the River Liffey, seen from the quay
+- Hero light: soft late afternoon after rain, early autumn
+- Campus look: grey stone and red-brick buildings around cobbled squares, mature trees
+- Climate and clothing: rain jackets, knitwear and scarves
+```
+
+**Getting the sharpest result**
+
+- **Tool.** Use Gemini with the Pro image model at 4K output.
+- **ChatGPT.** It returns about 1,536 px, so run every result through a 2× upscaler before sending. Section and gallery photos need at least 2,000 px, and the hero landscape at least 2,048 px.
+- **The cut-out (image 2).** If the tool did not give a transparent background, remove it afterwards. Use ChatGPT ("Remove the background and give me a transparent PNG. Keep every hair strand and change nothing else"), remove.bg or Photoshop. Send both the original and the cut-out.
+- **Check at 100%.** Look at faces, hands, glasses, any lettering and architecture. Remake any image that fails, with: *"Same photographer, same camera, same grade as the approved image above, new attempt:"* and the image's paragraph.
+- **Sending.** Send the images as attachments named by slot (`scene-us.png`, `students-us.png`, `dest-us-light.png` and so on), not pasted into the chat.
+- **What happens next.** Each image is checked for size, framing, people scale and text contrast before it goes in. Until the back end exists, Claude Code installs them. After that, they are uploaded in the destination's Photos tab, which runs the same checks.
+
+---
+
 ## 7. Scenes: destination gallery
 
 Lime Fusion, **16:9**, lens 35-50 mm at f/2-2.8, thigh-up groups with each head **about 16-18% of the frame height**. These photos appear on the destination pages, in the destinations menu and in the photo viewer.
@@ -815,7 +987,7 @@ Check every image at **100% and 200%** before you use it.
 
 Notes:
 
-- **Hero images are fixed** at the v1.3 set. The script skips a pack's `hero/` and `students/` folders and never writes `scene-*` or `students-*` files.
+- **Hero images are fixed** at the v1.3 landscapes and v1.7 cut-outs. The script skips a pack's `hero/` and `students/` folders and never writes `scene-*` or `students-*` files. A new destination's first hero images ([§6c](#6c-new-destinations-v117)) are added by hand until the back end exists.
 - **No enlarging.** The import tool never enlarges, so a smaller image is served at its own size.
 - **New widths.** If a width differs from the current one (1536 px for most backgrounds, 1672 px for the gallery), the srcset widths in `index.html` and the gallery file name in `app.js` must be updated.
 - **Same ratio.** Keep the slot's aspect ratio. The page crops with `object-fit: cover`, so a different ratio still works but may cut off a face.

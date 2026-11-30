@@ -37,6 +37,10 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 
 `renderDestination(k)` in `app.js` builds the UK, Australia, New Zealand, Canada and Europe pages (v1.16) from the home page's parts: the destination's hero landscape (static, with the hero grade; the hero image itself is unchanged), the route-line destination switcher, an "At a glance" photo section (the Why edventure layout, people scale via `--head`), the How it works route (four steps), a campus-life mosaic (the large tile at most 520 px tall so people stay at the hero's scale), official sources on route-node cards (showing the official domain) and a booking panel. Facts come from `destFacts` and `D`, labelled as typical patterns; no new claims. The "At a glance" photo uses `destPhotos[k]` when supplied (slots `dest-<k>-light/dark`, `docs/image-prompts.md` §6b), otherwise the lead gallery photo (Europe: its landscape). Text over the hero sits on the grade (deeper on phones) and the journey line on a dark pill, for contrast.
 
+## Adding and removing destinations (owner decision, v1.17)
+
+The owner will add and remove destinations over time through a back end that is planned but not built (`docs/backend-prompt.md`). Europe keeps its hero scene as it is; European countries added later sit under Europe and never get a hero scene of their own. Every other destination gets its own hero scene, with a switch per destination for the home hero (and for the menu, Compare, tools, booking form and its page). Images for a new destination: `docs/image-prompts.md` §6c.
+
 ## Booking form
 
 The consultation form posts nowhere until `CONTACT` in `app.js` has an `endpoint`, `whatsapp` number or `email`. Until then it shows a summary and says nothing was sent. Keep that honesty if you change it.

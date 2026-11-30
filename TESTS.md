@@ -1,3 +1,14 @@
+# edventure v1.17 verification
+
+- **Compare destinations, before and after.** Checked at 1440 × 900, 1024 × 768 and 390 × 844, in light and dark, with a start month picked.
+  - All content is unchanged.
+  - The board grows from 510 to 658 px at 1440 px and from 847 to 1,049 px on phones. The whole section grows from 1,055 to 1,224 px at 1440 px.
+  - No overlap or wrapping problems were found.
+- **23-size sweep.**
+  - No sideways scrolling, no clipped text, no controls under 24 px and no text under 12 px.
+  - The only notes are the Student stories filter pills inside their own sideways strip on phones held sideways, unchanged since v1.10.
+- **No colour or text changes,** so contrast is unchanged from v1.16.
+
 # edventure v1.16 verification
 
 - All five destination pages (UK, Australia, New Zealand, Canada, Europe) at 1440 × 900 and 390 × 844, light and dark: correct titles and headings, the switcher marks the current destination, four route steps, the navigation bar is dark over the hero, no console errors or failed requests. `#europe-plan` from the home page's Europe scene lands on the Europe route section with focus on its heading.

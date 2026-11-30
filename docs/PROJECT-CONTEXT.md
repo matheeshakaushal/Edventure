@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.16** (November 2026).
+Current version: **1.17** (November 2026).
 
 ## What this is
 
@@ -84,6 +84,19 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
 21. **v1.16.** The owner asked to redesign the internal pages inspired by the home page, and for a prompt to make ultra-sharp images for them in one go. Done: `renderDestination` builds all five destination pages from the home page's parts (see `CLAUDE.md`, Destination pages). Ten new image slots, `dest-<k>-light` and `dest-<k>-dark`, with one prompt for all ten (`docs/image-prompts.md` §6b); until they arrive the pages use the lead gallery photo (Europe: its landscape).
+22. **v1.17.**
+   - **Compare destinations was "a bit too packed".** The spacing was loosened, following the site's own panel and chip values:
+     - board rows 12 → 16 to 20 px; the top row 14 → 18 to 24 px
+     - chips 2 × 10 → 4 × 12 px, chip gaps 5 → 8 px
+     - the start planner, the "ask" boxes, the gap above the board and the note get more room
+     - phones get roomier rows too
+
+     Nothing was removed. The section is about 16% taller on a laptop (1,055 → 1,224 px at 1440 × 900), still well under its size before v1.6.
+   - **Destinations will change over time.** The owner plans to add and remove destinations and wants a back end with switches to turn each one on and off, matching the site's theme and able to change the front end. They asked for a comprehensive prompt first: `docs/backend-prompt.md`. It is not built yet.
+     - The prompt's architecture is content files in the repository, a small build script, and an admin at `/admin/` built on the site's own design. The recommended hosting is Cloudflare Pages with Cloudflare Access, which needs the owner's choice.
+     - Each destination has switches for Live, Home hero, Destinations menu, Compare, Planning tools, Booking form and its page.
+   - **Europe keeps its hero scene as it is.** European countries added later sit under Europe and never get their own hero scene. Every other destination gets its own scene, with a Home hero switch per destination. This is our reading of the owner's words ("for europe destinations keep the hero as it is and all other destinations should also include on the home page hero as well"); confirm it if in doubt.
+   - **Images for new destinations.** One prompt makes a destination's whole set: hero landscape, hero cut-out, two "At a glance" photos and three campus-life photos, plus an optional page-header landscape for European countries (`docs/image-prompts.md` §6c). It comes with a zip of six reference images from the site.
 20. **v1.15.** The owner sent 2,000 px enhanced versions (uploads 47–67). Installed as supplied: nine section photos and ten gallery photos (list in `ARTWORK.md`). Not installed: upload 65 (a repeat of 64); `parents-dark` (reframed closer with the family on the right, so the mother disappears in the fade under the text; the owner can regenerate it with the original framing, family on the left); five chat-only images (Starting point "after a degree" light twice, "already working" light, Student stories light, For parents light) that never arrived as files, so the owner needs to send them again as attachments. The UK gallery photo 2 is slightly reframed (wider); its head share is now .25. Fades lengthened at the owner's request (side 68%, top and bottom per section).
 19. **Enhancement, round 2 (after v1.14).** The owner found the photos still not sharp enough and asked for model-like clean skin texture, one prompt for all images, and one download of every image except the hero. Supplied: a zip of all 26 non-hero images (home light, home dark, destination gallery) and the batch prompt (`docs/image-prompts.md` §9b). Explained: ChatGPT returns about 1,536 px, but the section photos are drawn up to about 1,700 px wide (3,400 device pixels on 2× screens), so hero-level crispness needs files of about 3,000 px or more (Gemini 4K or an upscaler).
 18. **v1.14.** The owner supplied ChatGPT-enhanced versions of the seven light-mode photos. Six installed as supplied (same size and framing, 4% to 37% sharper, faces unchanged at 100%). `book-light` kept its previous file, which measured sharper than the enhanced one (the owner can ask to swap it).
@@ -134,7 +147,8 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 3. **Logo:** no official logo master was supplied, so the name is set as text in Sora. Replace it if a logo file arrives.
 4. **Optional:** AVIF copies, and higher-resolution images (the v1.7 set is 1,448 to 1,672 px wide).
 6. **Regenerate?** `lf-uk-2` (corner mark), `lf-nz-1` (red eye) and, optionally, the gallery at the brief's wider framing.
-5. **Hosting and domain:** not decided.
+5. **Hosting and domain:** not decided. The back-end prompt recommends Cloudflare Pages with Cloudflare Access sign-in (`docs/backend-prompt.md` §13).
+7. **Back end:** before its Phase 4, the owner chooses hosting, who signs in and how, whether European countries are compared one by one, what a paused destination's page shows, and which destinations come next.
 
 ## How to check work
 
@@ -162,3 +176,4 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.14: six enhanced light-mode photos installed.
 - v1.15: nineteen 2,000 px enhanced photos (section and gallery); longer fades.
 - v1.16: destination pages redesigned in the home page's style; prompt for ten destination photos.
+- v1.17: roomier Compare destinations; back-end prompt (destination switches, Europe and hero rules); image prompt for new destinations.
