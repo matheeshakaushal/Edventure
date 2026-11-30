@@ -53,12 +53,12 @@ if (require.main === module) {
   try { r = build({check}); } catch (e) { console.error('Build failed: ' + e.message); process.exit(1); }
   // Destinations visitors can't see yet (drafts, paused) list what they need before going live only with --all;
   // otherwise one line says how many there are.
-  const later = r.issues.filter(i => i.beforeLive);
-  for (const i of r.issues) if ((!quiet || i.level !== 'warning') && (all || !i.beforeLive)) console.log(`${i.level.toUpperCase().padEnd(7)} ${[i.area, i.item].filter(Boolean).join(' › ')}: ${i.message}`);
-  if (later.length && !all && !quiet) {
-    const names = [...new Set(later.map(i => i.item))];
-    console.log(`NOTE    ${names.length} hidden destination${names.length > 1 ? 's have' : ' has'} things to do before going live (shown in the admin, or with --all).`);
-  }
+  // Likewise, official links and typical facts not yet checked by the owner are summed up in one line.
+  const later = r.issues.filter(i => i.beforeLive), unchecked = r.issues.filter(i => i.toCheck);
+  for (const i of r.issues) if ((!quiet || i.level !== 'warning') && (all || !(i.beforeLive || i.toCheck))) console.log(`${i.level.toUpperCase().padEnd(7)} ${[i.area, i.item].filter(Boolean).join(' › ')}: ${i.message}`);
+  const count = list => new Set(list.map(i => i.item)).size;
+  if (later.length && !all && !quiet) console.log(`NOTE    ${count(later)} hidden destination${count(later) > 1 ? 's have' : ' has'} things to do before going live (shown in the admin, or with --all).`);
+  if (unchecked.length && !all && !quiet) console.log(`NOTE    ${count(unchecked)} destination${count(unchecked) > 1 ? 's have' : ' has'} official links or typical facts not checked yet: check them before the site goes public (shown in the admin, or with --all).`);
   if (!r.issues.some(i => i.level === 'fatal')) {
     if (check) console.log(r.changed.length ? `Out of date: ${r.changed.join(', ')} (run node tools/build.js)` : 'Generated files are up to date.');
     else if (!quiet) console.log(r.changed.length ? `Wrote ${r.changed.join(', ')}` : 'Nothing to change.');

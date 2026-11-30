@@ -708,6 +708,8 @@ FOR EVERY IMAGE
 - Climate and clothing: rain jackets, knitwear and scarves
 ```
 
+**ChatGPT:** for the 26 researched destinations, use `docs/image-prompts-chatgpt.md`. It has a shorter brief made for ChatGPT, one prompt per photo, and the crop and upscale steps that ChatGPT's 1,536 px photos need.
+
 **Cards for the researched destinations (v1.20).** Twenty-six destinations wait as drafts in the admin (`docs/PROJECT-CONTEXT.md` decision 26). Copy a card into the destination card above. The United States and Ireland cards are the examples above. Photos are optional: a page works without them, with route lines in its header.
 
 - **Worldwide destinations** need images 1 to 7. Images 1 and 2 give a destination its own home hero scene. The hero shows at most seven scenes, and five are used today.

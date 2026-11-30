@@ -7,3 +7,4 @@ node_modules/
 /dist/
 # Admin demo (node tools/demo.js)
 /demo/
+__pycache__/

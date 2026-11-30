@@ -1,0 +1,221 @@
+<title>edventure photo prompts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Sora:wght@600;700&display=swap">
+<style>
+/* VOICE everyday: a working tool for the site's owner
+   IDEA a photo shoot's shot list, laid along an edventure route line: each photo is a stop
+   PICTURE the chosen destination's shots as nodes on a dashed route, each with its frame shape drawn
+   COLOUR the site's own: off-white ground, Slate ink, Deep Red for actions, Lime for done
+   TYPE Sora 600 + DM Sans
+   LAYOUT laptop: destination route on the left, the shot list on the right; phone: a destination picker, then the shots */
+:root{color-scheme:light dark;--bg:#FAFAF6;--panel:#FFFFFF;--inset:#EFF2ED;--line:#E2E6E0;--ink:#252B31;--muted:#5A6268;--accent:#C92F3C;--node:#C92F3C;--lime:#B8D856;--chip:#E4F68A;--chip-ink:#252B31;--dash:color-mix(in srgb,#C92F3C 38%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181C;--panel:#22272C;--inset:#1B2025;--line:#394147;--ink:#FAFAF6;--muted:#C0C8C5;--accent:#FFB6BF;--node:#FFB6BF;--chip:#2C3238;--chip-ink:#E4F68A;--dash:color-mix(in srgb,#FFB6BF 38%,transparent)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14181C;--panel:#22272C;--inset:#1B2025;--line:#394147;--ink:#FAFAF6;--muted:#C0C8C5;--accent:#FFB6BF;--node:#FFB6BF;--chip:#2C3238;--chip-ink:#E4F68A;--dash:color-mix(in srgb,#FFB6BF 38%,transparent)}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,'DM Sans',system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+a{color:var(--accent)}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.mark{font:700 1.25rem/1 Sora,sans-serif;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+h1{font-size:clamp(2rem,4.4vw,3.2rem);margin:14px 0 12px;max-width:16ch}
+.lede{margin:0;max-width:60ch;color:var(--muted);font-size:1.05rem}
+.progress{padding:18px 20px;border-radius:20px;background:var(--inset)}
+.progress b{display:block;font:600 2.4rem/1 Sora,sans-serif;letter-spacing:-.03em}
+.progress span{color:var(--muted);font-size:.92rem}
+.bar{position:relative;height:6px;margin-top:14px;border-radius:9px;background:repeating-linear-gradient(90deg,var(--dash) 0 6px,transparent 6px 11px)}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--lime);transition:width .4s}
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:28px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps::before{content:"";position:absolute;left:14px;right:14px;top:14px;border-top:2px dashed var(--dash)}
+.steps li{position:relative;counter-increment:s;font-size:.9rem;line-height:1.45;color:var(--muted)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;margin-bottom:10px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 2px var(--node);font:600 .8rem/1 Sora,sans-serif;color:var(--ink)}
+.steps b{display:block;color:var(--ink);font-weight:600}
+.work{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;align-items:start}
+.dests{position:sticky;top:16px;max-height:calc(100svh - 32px);overflow:auto;padding:4px 4px 12px}
+.dests h2{font:600 .82rem/1.3 'DM Sans',sans-serif;color:var(--muted);margin:14px 0 6px 6px}
+.route{position:relative;margin:0;padding:0;list-style:none}
+.route::before{content:"";position:absolute;left:14px;top:18px;bottom:18px;border-left:2px dashed var(--dash)}
+.route a{position:relative;display:flex;align-items:center;gap:12px;min-height:40px;padding:4px 10px 4px 8px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500}
+.route a:hover{background:var(--inset)}
+.route a[aria-current=page]{background:var(--inset);font-weight:600}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 2px var(--node)}
+.dot.part{background:linear-gradient(90deg,var(--lime) 50%,var(--panel) 50%);box-shadow:inset 0 0 0 2px var(--ink)}
+.dot.full{background:var(--lime);box-shadow:inset 0 0 0 2px var(--ink)}
+.route a[aria-current=page] .dot{transform:scale(1.2)}
+.route small{margin-left:auto;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.picker{display:none}
+.dest-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+.dest-head h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+.dest-head p{margin:6px 0 0;color:var(--muted)}
+.card{margin:0 0 18px;padding:clamp(16px,2.2vw,24px);border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.card h3{font-size:1.15rem}
+.label{margin:0 0 4px;font-size:.84rem;font-weight:600;color:var(--accent)}
+.why{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.prompt{position:relative;margin-top:14px;border-radius:14px;background:var(--inset)}
+.prompt pre{margin:0;padding:16px 16px 64px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 'DM Sans',system-ui,sans-serif;color:var(--ink);max-height:300px;overflow:auto}
+.prompt.open pre{max-height:none}
+.prompt-bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:10px 12px;border-radius:0 0 14px 14px;background:linear-gradient(transparent,var(--inset) 40%)}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border:0;border-radius:999px;background:#C92F3C;color:#fff;font-weight:600;font-size:.92rem}
+.btn:hover{background:#A91D3A}
+.btn.quiet{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.quiet:hover{box-shadow:inset 0 0 0 1px var(--muted)}
+.btn:focus-visible,.tick:focus-visible,.route a:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.shots{position:relative;margin:0;padding:0;list-style:none}
+.shots::before{content:"";position:absolute;left:21px;top:30px;bottom:30px;border-left:2px dashed var(--dash)}
+.shot{position:relative;padding-left:58px;margin-bottom:18px}
+.tick{position:absolute;left:4px;top:22px;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 2px var(--node);color:var(--chip-ink)}
+.tick svg{opacity:0}
+.tick[aria-pressed=true]{background:var(--lime);box-shadow:inset 0 0 0 2px var(--ink);color:#252B31}
+.tick[aria-pressed=true] svg{opacity:1}
+.shot .card{margin:0}
+.shot-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.frame{display:grid;justify-items:center;gap:4px;margin:0;font-size:.78rem;font-weight:600;color:var(--muted)}
+.frame i{display:block;border-radius:4px;border:2px solid var(--ink);background:linear-gradient(160deg,var(--chip),var(--inset))}
+.frame i.cut{background:repeating-conic-gradient(var(--line) 0 25%,var(--panel) 0 50%) 0 0/8px 8px}
+.opt{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--muted);font:600 .74rem/1.6 'DM Sans',sans-serif;color:var(--muted);vertical-align:middle}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.facts li{padding:3px 11px;border-radius:999px;background:var(--inset);font-size:.82rem;font-weight:500}
+.facts li.key{background:var(--chip);color:var(--chip-ink);font-weight:600}
+.after-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.after-grid .card{margin:0}
+.after-grid ol,.after-grid ul{margin:10px 0 0;padding-left:1.2em;font-size:.92rem}
+.after-grid li{margin:6px 0}
+.fix{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.92rem}
+.fix:first-of-type{border-top:0}
+.fix p{margin:0}
+.fix .btn{flex:none;min-height:34px;padding:4px 12px;font-size:.84rem}
+.status{visibility:hidden;position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);padding:10px 18px;border-radius:999px;background:#252B31;color:#fff;font-size:.9rem;font-weight:500;transition:transform .3s;z-index:5}
+.status.on{visibility:visible;transform:translate(-50%,0)}
+code{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+@media (max-width:980px){.top-grid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps::before{left:14px;right:auto;top:14px;bottom:14px;border-top:0;border-left:2px dashed var(--dash)}.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px}.steps li::before{margin:0}.after-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.work{grid-template-columns:minmax(0,1fr);gap:16px}.dests{display:none}.picker{display:block}.picker select{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--muted);background:var(--panel);color:var(--ink);font:500 16px 'DM Sans',sans-serif}}
+@media (max-width:520px){.shot{padding-left:0}.shots::before{display:none}.tick{position:static;margin-bottom:10px}.shot-head{grid-template-columns:minmax(0,1fr)}.frame{justify-items:start;grid-auto-flow:column;align-items:center}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="top-grid">
+      <div>
+        <span class="mark">edventure</span>
+        <h1>Photo prompts for ChatGPT</h1>
+        <p class="lede">Every photo for the 26 new destinations, matched to the website’s current photos. Pick a destination, paste its brief, then each photo’s prompt, one at a time.</p>
+      </div>
+      <div class="progress" aria-live="polite"><b id="done-n">0 of 138</b><span id="done-t">photos done. Optional ones are extra.</span><div class="bar" aria-hidden="true"><i id="done-bar" style="width:0"></i></div></div>
+    </div>
+    <ol class="steps">
+      <li><span><b>Open a new chat</b>One chat per destination. Attach the seven reference photos (edventure-photo-references.zip).</span></li>
+      <li><span><b>Paste the brief</b>ChatGPT replies “Ready”.</span></li>
+      <li><span><b>Paste each photo’s prompt</b>One at a time, in order. Check each at full size.</span></li>
+      <li><span><b>Crop and upscale</b>Crop to 16:9 where marked, then upscale 2× in Upscayl (free).</span></li>
+      <li><span><b>Upload it</b>In the admin, on the tab shown with each photo. Tick it off here.</span></li>
+    </ol>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap work">
+    <nav class="dests" aria-label="Destinations" id="dests"></nav>
+    <div>
+      <div class="picker"><label for="pick" class="label">Destination</label><select id="pick"></select></div>
+      <section id="dest" aria-live="polite"></section>
+    </div>
+  </div>
+</main>
+
+<section class="band" style="background:var(--inset)" aria-labelledby="after-t">
+  <div class="wrap">
+    <h2 id="after-t" style="font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:18px">After ChatGPT, and when a photo isn’t right</h2>
+    <div class="after-grid">
+      <div class="card"><h3>Crop, upscale, upload</h3><ol>
+        <li><b>Download</b> each photo at the highest quality ChatGPT offers. It is about 1,536 px wide.</li>
+        <li><b>Crop to 16:9</b> where marked: keep the middle. Windows: Photos › Edit › Crop. Mac: Preview › Tools › Crop.</li>
+        <li><b>Upscale 2×</b> with Upscayl (upscayl.org, free). Choose a model for photos, not digital art, and save as PNG. It becomes about 3,072 px wide.</li>
+        <li><b>Name it</b> as shown, for example lf-us-1.png, and upload it on the tab shown. The admin checks it and asks you to measure the people.</li>
+      </ol></div>
+      <div class="card"><h3>The hero cut-out</h3><ul>
+        <li>It needs a <b>transparent background</b>. If it came back grey, or the corners turn grey after upscaling, remove the background: Windows: Paint › Remove background. Mac: Preview › Tools › Remove Background.</li>
+        <li>Check the corners are see-through, and that hair and fingers have clean edges.</li>
+        <li>Only two hero places are free. Make cut-outs only for the destinations you choose for the home hero.</li>
+      </ul></div>
+      <div class="card"><h3>If a photo isn’t right</h3><p class="why">Send one of these in the same chat.</p><div id="fixes"></div></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>The seven reference photos</h3><p class="why">From the site’s own files, in edventure-photo-references.zip. Attach all seven at the start of each chat.</p><ul class="facts" id="refs"></ul></div>
+  </div>
+</section>
+<p class="status" id="status" role="status"></p>
+
+<script>
+{
+const D = /*DATA*/;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+let done = {};
+try { done = JSON.parse(localStorage.getItem('edv-photo-done') || '{}') || {}; } catch {}
+const save = () => { try { localStorage.setItem('edv-photo-done', JSON.stringify(done)); } catch {} };
+const orderOf = c => c.eu ? D.europe : D.world;
+const optional = s => s === 'cut' || s === 'head';
+function fill(t, c, nums, total, n) {
+  return t.replaceAll('{Name}', cap(c.name)).replaceAll('{View}', cap(c.view)).replaceAll('{view}', c.view).replaceAll('{light}', c.light)
+    .replaceAll('{campus}', c.campus).replaceAll('{clothes}', c.clothes).replaceAll('{city}', c.city).replaceAll('{key}', c.key)
+    .replaceAll('{total}', total).replaceAll('{n}', n).replaceAll('{c1}', nums.c1 || '').replaceAll('{day}', nums.day || '').replaceAll('{land}', nums.land || '');
+}
+const shapeBox = (shape, cut) => { const [w, h] = shape === '16:9' ? [44, 25] : [42, 28]; return `<i class="${cut ? 'cut' : ''}" style="width:${w}px;height:${h}px"></i>`; };
+const required = D.cards.reduce((n, c) => n + orderOf(c).filter(s => !optional(s)).length, 0);
+function counts(c) { const o = orderOf(c).filter(s => !optional(s)); return [o.filter(s => done[c.key + ':' + s]).length, o.length]; }
+function progress() {
+  const n = D.cards.reduce((t, c) => t + counts(c)[0], 0);
+  document.getElementById('done-n').textContent = `${n} of ${required}`;
+  document.getElementById('done-bar').style.width = (100 * n / required).toFixed(1) + '%';
+}
+function nav(cur) {
+  const group = (eu, title) => `<h2>${title}</h2><ol class="route">${D.cards.filter(c => c.eu === eu).map(c => { const [a, b] = counts(c); return `<li><a href="#${c.key}"${c.key === cur ? ' aria-current="page"' : ''}><span class="dot ${a === b ? 'full' : a ? 'part' : ''}" aria-hidden="true"></span>${esc(cap(c.name))}<small>${a}/${b}<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"> photos done</span></small></a></li>`; }).join('')}</ol>`;
+  document.getElementById('dests').innerHTML = group(false, 'Worldwide · 8') + group(true, 'Under Europe · 18');
+  document.getElementById('pick').innerHTML = [false, true].map(eu => `<optgroup label="${eu ? 'Under Europe' : 'Worldwide'}">${D.cards.filter(c => c.eu === eu).map(c => { const [a, b] = counts(c); return `<option value="${c.key}"${c.key === cur ? ' selected' : ''}>${esc(cap(c.name))} (${a}/${b} done)</option>`; }).join('')}</optgroup>`).join('');
+}
+function show(key) {
+  const c = D.cards.find(x => x.key === key) || D.cards[0];
+  const order = orderOf(c), nums = Object.fromEntries(order.map((s, i) => [s, i + 1])), total = order.length;
+  const tickIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const shot = s => { const S = D.slots[s], n = nums[s], id = c.key + ':' + s, file = S.file.replace('{key}', c.key) + '.png';
+    return `<li class="shot"><button class="tick" type="button" aria-pressed="${!!done[id]}" data-done="${id}" aria-label="Photo ${n}, ${esc(S.title)}: done">${tickIcon}</button>
+      <div class="card"><div class="shot-head"><div><p class="label">Photo ${n} of ${total}</p><h3>${esc(S.title.replace(' (optional)', ''))}${optional(s) ? '<span class="opt">Optional</span>' : ''}</h3><p class="why">${esc(S.what)}.</p></div><figure class="frame">${shapeBox(S.shape, s === 'cut')}<figcaption>${S.shape}</figcaption></figure></div>
+      <div class="prompt"><pre id="p-${s}">${esc(fill(S.prompt, c, nums, total, n))}</pre><div class="prompt-bar"><button class="btn quiet" type="button" data-more>Show all</button><button class="btn" type="button" data-copy="p-${s}">Copy prompt ${n}</button></div></div>
+      <ul class="facts"><li class="key">${esc(file)}</li>${S.crop ? '<li>Crop to 16:9</li>' : ''}<li>Upscale 2× · ${esc(S.size)}</li><li>Upload: ${esc(S.where)}</li></ul></div></li>`; };
+  const [a, b] = counts(c);
+  document.getElementById('dest').innerHTML = `<div class="dest-head"><div><h2>${esc(cap(c.name))}</h2><p>${b} photos${c.eu ? ', plus an optional page header' : ', plus an optional hero cut-out'} · ${a} done · Landscape: ${esc(c.view)}</p></div></div>
+    <div class="card"><p class="label">Message 1 · start of the chat</p><h3>The brief</h3><p class="why">Attach the seven reference photos, then paste this. ChatGPT replies “Ready”.</p>
+      <div class="prompt"><pre id="p-brief">${esc(fill(D.brief, c, nums, total, 0))}</pre><div class="prompt-bar"><button class="btn quiet" type="button" data-more>Show all</button><button class="btn" type="button" data-copy="p-brief">Copy the brief</button></div></div></div>
+    <ol class="shots">${order.map(shot).join('')}</ol>`;
+  nav(c.key); progress();
+  // "Show all" only where a prompt is cut off.
+  document.querySelectorAll('.prompt').forEach(p => { const pre = p.querySelector('pre'); if (pre.scrollHeight <= pre.clientHeight + 4) p.querySelector('[data-more]').hidden = true; });
+  document.title = `${cap(c.name)} · edventure photo prompts`;
+}
+const status = document.getElementById('status'); let statusT;
+const say = m => { status.textContent = m; status.classList.add('on'); clearTimeout(statusT); statusT = setTimeout(() => status.classList.remove('on'), 2600); };
+async function copy(id, btn) {
+  const el = document.getElementById(id), text = el.textContent;
+  try { await navigator.clipboard.writeText(text); const old = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = old; }, 1800); say('Copied. Paste it into ChatGPT.'); }
+  catch { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); say('Selected: press Ctrl+C (or ⌘C) to copy.'); }
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.copy) copy(t.dataset.copy, t);
+  if (t.hasAttribute('data-more')) { const p = t.closest('.prompt'); p.classList.toggle('open'); t.textContent = p.classList.contains('open') ? 'Show less' : 'Show all'; }
+  if (t.dataset.done) { done[t.dataset.done] = !done[t.dataset.done]; if (!done[t.dataset.done]) delete done[t.dataset.done]; save(); t.setAttribute('aria-pressed', String(!!done[t.dataset.done])); nav(location.hash.slice(1) || D.cards[0].key); progress(); }
+});
+document.getElementById('pick').addEventListener('change', e => { location.hash = e.target.value; });
+document.getElementById('fixes').innerHTML = D.fixes.map(([t, m], i) => `<div class="fix"><p><b>${esc(t)}</b><br><span id="fx-${i}">${esc(m)}</span></p><button class="btn quiet" type="button" data-copy="fx-${i}">Copy</button></div>`).join('');
+document.getElementById('refs').innerHTML = D.refs.map(([f, w]) => `<li title="${esc(w)}"><code>${esc(f)}</code> · ${esc(w)}</li>`).join('');
+const route = () => { const k = location.hash.slice(1); show(D.cards.some(c => c.key === k) ? k : D.cards[0].key); };
+addEventListener('hashchange', () => { route(); document.getElementById('dest').scrollIntoView({block: 'start'}); });
+route();
+}
+</script>

@@ -180,10 +180,11 @@
       if (!d.official.length) at('error', 'official', 'Add at least one official source.');
       d.official.forEach((o, i) => {
         if (!domainOk(o.url, domains)) at('error', `official.${i}.url`, `“${o.label}” must link to an official government or EU website (https). Its address is not on the list of official domains.`);
-        if (!o.checkedOn) at('error', `official.${i}.checkedOn`, `“${o.label}” has not been checked yet. Open it, confirm it is current, then press “Checked today”.`);
+        // toCheck: research found it, the owner hasn't confirmed it yet. Listed before the site goes public, not blocking.
+        if (!o.checkedOn) issues.push({level: 'warning', area: 'Destinations', item: d.name, field: `official.${i}.checkedOn`, toCheck: true, message: `“${o.label}” has not been checked yet. Open it, confirm it is the current official page, then press “Checked today”.`});
         else if (monthsAgo(o.checkedOn, today) > 12) at('warning', `official.${i}.checkedOn`, `“${o.label}” has not been checked for over a year. Open it, confirm it is current, and update the date.`);
       });
-      if (s.compare && !d.facts.checkedOn) at('error', 'facts.checkedOn', 'Check the typical course lengths and intakes with two or three providers, then press “Checked today”.');
+      if (s.compare && !d.facts.checkedOn) issues.push({level: 'warning', area: 'Destinations', item: d.name, field: 'facts.checkedOn', toCheck: true, message: 'The typical course lengths and intakes have not been checked yet. Check them with two or three providers, then press “Checked today”.'});
       else if (s.compare && monthsAgo(d.facts.checkedOn, today) > 12) at('warning', 'facts.checkedOn', 'The typical course lengths and intakes have not been checked for over a year.');
       const f = d.facts;
       for (const m of [...f.intakes.main, ...f.intakes.some]) if (m < 1 || m > 12) at('error', 'facts.intakes', 'Months must be between 1 and 12.');

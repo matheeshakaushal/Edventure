@@ -74,7 +74,6 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
 
   // A European country sits under Europe and never gets a hero scene (Ireland, one of the researched drafts).
   const eu = copy(), ie = dest(eu, 'ie');
-  ie.status = 'live';
   const order = runtime(eu).destinations.map(d => d.key);
   assert.equal(order[order.indexOf('europe') + 1], 'ie', 'European countries follow Europe');
   assert.ok(!places(eu).hero.includes('ie'), 'No hero scene for a European country');
@@ -97,25 +96,27 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   assert.ok(blocking(link).some(i => /official government/.test(i.message)), 'Unofficial visa link refused');
   console.log('PASS Owner rules: Europe lock, seven scenes, brand, claims, official links');
 
-  // Researched destinations (v1.20): drafts are hidden; their unfinished checks don't block publishing until they
-  // go live; a page without photos works; switching one live puts it everywhere its switches say.
-  const drafts = base.destinations.filter(d => d.status === 'draft');
-  assert.ok(drafts.length >= 26, 'The researched destinations are there');
-  assert.ok(drafts.every(d => !runtime(base).destinations.some(x => x.key === d.key)), 'Drafts are hidden from visitors');
+  // Researched destinations (v1.20): switched live on the owner's word before their links and facts were checked.
+  // Unchecked items are listed to check before the site goes public, never blocking and never given a made-up date.
+  const researched = base.destinations.filter(d => /^Switched live on 30 November 2026/.test(d.notes || ''));
+  assert.ok(researched.length >= 26, 'The researched destinations are there');
+  const shown = runtime(base).destinations.map(d => d.key);
+  assert.ok(researched.every(d => d.status === 'live' && shown.includes(d.key)), 'They are live and shown');
   const domains = base.site.officialDomains.map(x => x.domain);
-  assert.ok(drafts.every(d => d.official.every(o => rules.domainOk(o.url, domains))), 'Every researched visa link is on an official domain');
-  const before = rules.validate(base, {today: '2026-11-30', fileExists: exists}).filter(i => i.beforeLive);
-  assert.ok(before.length && before.every(i => i.level === 'warning'), 'Unchecked sources in drafts are noted, not blocking');
-  const us = copy(), u = dest(us, 'us'); u.status = 'live';
-  assert.ok(blocking(us).some(i => i.item === 'United States' && /not been checked yet/.test(i.message)), 'Going live needs the owner to check the sources');
+  assert.ok(researched.every(d => d.official.every(o => rules.domainOk(o.url, domains))), 'Every researched visa link is on an official domain');
+  const all2 = rules.validate(base, {today: '2026-11-30', fileExists: exists});
+  assert.ok(researched.every(d => all2.some(i => i.toCheck && i.item === d.name && i.level === 'warning')), 'Unchecked links and facts are listed to check, not blocking');
+  assert.ok(researched.every(d => d.official.every(o => !o.checkedOn) && !d.facts.checkedOn), 'No checked date was filled in by research');
+  const us = copy(), u = dest(us, 'us');
   u.official.forEach(o => { o.checkedOn = '2026-11-30'; }); u.facts.checkedOn = '2026-11-30';
-  assert.deepEqual(blocking(us).map(i => i.message), [], 'Checked, it can go live without photos');
-  const pu = places(us);
+  assert.ok(!rules.validate(us, {today: '2026-11-30', fileExists: exists}).some(i => i.toCheck && i.item === 'United States'), 'Checked, nothing is left to check');
+  const pu = places(base);
   assert.ok(['menu', 'compare', 'tools', 'booking', 'page'].every(v => pu[v].includes('us')) && !pu.hero.includes('us'), 'Live: menu, Compare, tools, booking and page; no hero scene without photos');
-  assert.equal(runtime(us).destinations.find(d => d.key === 'us').landscape, null, 'Its page draws route lines instead of a photo');
-  const wide = copy(); wide.destinations.filter(d => d.status === 'draft' && d.group !== 'europe').forEach(d => { d.status = 'live'; });
-  assert.match(require('./tools/site-build.js').metaDescription(wide), /and \d+ more destinations/, 'A long list of destinations is shortened in the description');
-  console.log('PASS Researched destinations: hidden drafts, checks before going live, pages without photos');
+  assert.equal(runtime(base).destinations.find(d => d.key === 'us').landscape, null, 'Its page draws route lines instead of a photo');
+  const draft = copy(); dest(draft, 'jp').status = 'draft'; dest(draft, 'jp').visa = 'Edventure guarantees a visa.';
+  assert.ok(!blocking(draft).some(i => i.item === 'Japan') && rules.validate(draft, {today: '2026-11-30'}).some(i => i.item === 'Japan' && i.beforeLive), 'A draft’s problems wait until it goes live');
+  assert.match(require('./tools/site-build.js').metaDescription(base), /and \d+ more destinations/, 'A long list of destinations is shortened in the description');
+  console.log('PASS Researched destinations: live, to check before the site goes public, pages without photos');
 }
 
 /* ---------- Online admin: sign-in session and the repository guard (v1.19) ---------- */

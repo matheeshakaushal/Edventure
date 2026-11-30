@@ -6,7 +6,7 @@ Current version: **1.20** (November 2026).
 
 ## What this is
 
-edventure is a study-abroad consultancy for students and families in Sri Lanka. The website helps them decide where and how to study abroad, and book a free consultation. Live destinations: United Kingdom, Australia, New Zealand, Canada and Europe. Twenty-six more are ready as drafts (decision 26), switched on in the admin when the owner is ready.
+edventure is a study-abroad consultancy for students and families in Sri Lanka. The website helps them decide where and how to study abroad, and book a free consultation. Live destinations: United Kingdom, Australia, New Zealand, Canada and Europe, plus 26 researched in v1.20 (decisions 26 and 27): eight worldwide and eighteen European countries under Europe.
 
 - Legal company name: **Edventure (PVT) Ltd**, used only in the footer ("Edventure (PVT) Ltd · Sri Lanka"). Everywhere else the brand is lowercase **edventure**.
 - Source of truth for the look: *edventure Brand Guidelines, Edition 2.0* (PDF, supplied by the owner). `CLAUDE.md` holds the rules in short form.
@@ -83,6 +83,14 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+27. **v1.20, continued: all destinations on, and photo prompts for ChatGPT.** The owner asked to "Switch on all the locations" and for prompts to make all their images in ChatGPT, matching the current images and the theme, "ultra clear and crisp".
+   - **All 26 are live** in menus, Compare, the planning tools, the booking form and their own pages. None has a hero scene yet: that needs its landscape and student cut-out. The hero shows at most seven scenes, and five are used, so at most two worldwide destinations can join it.
+   - **Their links and facts are still unchecked.** This session's network can't open the government sites, so nothing was marked as checked. Since the owner switched the destinations on, unchecked links and facts no longer block publishing. Instead they are listed to check before the site goes public: the Overview's list, the "To check" filter on Destinations, and each checklist.
+   - **The image prompts** for ChatGPT are in `docs/image-prompts-chatgpt.md`.
+     - **The copy-and-paste page** has every prompt filled in for each destination: https://claude.ai/artifact/RZZZAWQnYzqzsiwaCMXaMp
+     - **References:** a pack of seven photos from the site, `edventure-photo-references.zip`.
+     - **How it works:** one chat per destination, a brief first, then one prompt per photo.
+     - **ChatGPT's photos are about 1,536 px wide**, so each is cropped to 16:9 where needed and upscaled 2× with Upscayl (free) before upload. The admin needs 2,000 px for section and campus photos and 2,048 px for landscapes.
 26. **v1.20: more destinations, ready to switch on.** The owner asked to "add additional International Study Destinations (Countries) that we can send the student in the future", switchable in the back end, with the back end "beginner friendly", with instructions, help text and icons, and matching the site.
    - **Researched and added as drafts** (hidden from visitors), chosen from where Sri Lankan students study abroad (sources in TESTS.md):
      - **Worldwide, each with its own hero scene once photos arrive:** United States, Malaysia, Singapore, United Arab Emirates, Japan, South Korea, China and India.
@@ -200,7 +208,10 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
    - European countries are compared one by one;
    - a paused destination's page shows an honest note;
    - more than six stops on a route picker scroll sideways. The other design, European countries folded under a Europe node, is available on request.
-8. **Which destinations come next?** Twenty-six are ready as drafts (decision 26). For each, before switching it live: check its official links and typical facts (its checklist asks for this), and add photos when ready (optional; prompts in `docs/image-prompts.md` §6c). A worldwide destination needs a landscape and a student cut-out for its own home hero scene; the hero shows at most seven scenes, and five are used today.
+8. **The 26 new destinations (live since decision 27).**
+   - **Before the site goes public:** check each one's official links and typical facts. Its checklist, the "To check" filter and the Overview list them.
+   - **Photos:** ChatGPT prompts are in `docs/image-prompts-chatgpt.md`.
+   - **The hero:** which two worldwide destinations, if any, get the free hero places? The hero shows at most seven scenes.
 9. **Section photos in the admin?** Replacing the home page's section background photos is not in the admin yet; Claude Code installs them.
 
 ## How to check work

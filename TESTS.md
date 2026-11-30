@@ -1,5 +1,17 @@
 # edventure v1.20 verification
 
+**All 26 new destinations switched on** (the owner's request):
+
+- **Every page.** All 31 destination pages open with their heading, with no errors and no sideways scroll, at 1440 and 390 px in both themes.
+- **Menu and footer.** The Destinations menu is the compact list. The phone menu lists the 18 European countries under Europe. The footer lists the 13 top-level destinations. Compare scrolls along its route.
+- **Not checked.** This session's network can't reach the government sites, so the 32 official links were not opened, and no checked date was filled in.
+- **Shown in the admin.** Unchecked links and facts appear in the Overview's "Before the site goes public" list and under the "To check" filter, and don't block publishing.
+- **`node test-logic.js`:** 19 checks pass, including "Researched destinations: live, to check before the site goes public, pages without photos".
+
+**The photo prompt page** works at 1366 and 390 px in both themes, with no errors and no sideways scroll: the brief and seven prompts for a worldwide destination, six for a European one. Copy and the tick list work.
+
+**Before the switch-on (drafts):**
+
 **The live site is unchanged**, because the 26 new destinations are drafts. Before and after, compared across six pages (home and the five destination pages) on desktop and phone, in light and dark themes:
 
 - all 24 full-page screenshots are pixel-identical;

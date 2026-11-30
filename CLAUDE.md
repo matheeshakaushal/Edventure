@@ -13,6 +13,7 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 - Deploy folder for the host: `node tools/dist.js` (writes `dist/`, not committed; fails if `index.html` is out of date with `content/`)
 - Standalone preview: `node build-preview.js out.html` (not committed)
 - Import an image pack: `python3 -I tools/import-images.py <pack folder>` (PNG files named by slot, see `docs/image-prompts.md` §11). It never touches hero images.
+- Photo prompts for ChatGPT: `python3 -I tools/photo-prompts/build.py . <page.html>` writes `docs/image-prompts-chatgpt.md` and the copy-and-paste page (republish it to its claude.ai page; the URL is in the script).
 
 ## Brand rules (edventure Brand Guidelines 2.0)
 
@@ -48,9 +49,9 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 - **Europe keeps its hero scene as it is**, and its hero images are locked: `content-rules.js` blocks changes and `tools/images.py` refuses to write them. European countries (`group: "europe"`) sit under Europe: they are listed on the Europe menu card, the phone menu and the Europe page, they follow Europe in every list, and they never get a hero scene. Every other destination gets its own hero scene once it has a landscape and a cut-out, with its own Home hero switch. The hero shows 1 to 7 scenes; the phone rail takes its length from `--rail-n`.
 - **Rules between switches:** a hero scene and a menu entry need the destination's page. Planning tools need a three-letter currency code. Compare needs course lengths and intakes. A page without a landscape is allowed since v1.20 (route-line header); adding one is advice.
 - **Drafts and checks (v1.20).** Problems in a draft or paused destination are marked `beforeLive`: shown as "before it goes live", not blocking publishing, and blocking once it is live.
-  - Official links (`official[].checkedOn`) and typical facts (`facts.checkedOn`) carry the date the owner checked them. Research never fills these dates. A live destination with an unchecked link, or with Compare on and unchecked facts, cannot be published.
+  - Official links (`official[].checkedOn`) and typical facts (`facts.checkedOn`) carry the date the owner checked them. Research never fills these dates. Unchecked ones are marked `toCheck`. They don't block publishing; they are listed to check before the site goes public, in each destination's checklist, the "To check" filter and the Overview. The owner switched the 26 researched destinations live unchecked (decision 27).
   - `notes` is the owner's private note on a destination, never shown on the site.
-- **Researched drafts (v1.20).** Twenty-six destinations wait as drafts (`docs/PROJECT-CONTEXT.md` decision 26). Keep their visa text pointing to the official pages, with no promises.
+- **Researched destinations (v1.20).** Twenty-six were added from research (decisions 26 and 27) and are live. Keep their visa text pointing to the official pages, with no promises.
 - **Many destinations.** With more than eight, the Destinations menu is a compact list. The footer names European countries only through the Europe page. The meta description names five destinations and counts the rest.
 - **Photos** go through `tools/images.py`, which the admin calls:
   - Supplied JPEG and WebP files are kept as supplied; PNG photos are converted once to WebP at quality 90.

@@ -83,7 +83,7 @@ const HELP = {
     'To stop advising on a destination for a while, switch <em>Live</em> off. It is paused: hidden everywhere, with everything kept.'],
   'dest-checklist': ['What this checklist is for', [
     'It lists what this destination needs before visitors can see it. A lime tick means done.',
-    '<em>Needed</em> items must be done before it can go live. <em>Optional</em> items make its pages look better, and can come later.',
+    '<em>Needed</em> items must be done before it can go live. <em>To check</em> items are facts and links found by research: confirm them before the site goes public. <em>Optional</em> items make its pages look better, and can come later.',
     'When everything needed is done, press <em>Switch live</em>. Then publish.'],
     'Keep reminders in <em>Your notes</em>. Only you see them; they never appear on the website.'],
   'dest-basics': ['Naming the destination', [
@@ -246,7 +246,7 @@ function linkFor(i) {
 function problemList(list, {links = true, limit = 50} = {}) {
   if (!list.length) return '';
   const sorted = list.slice().sort((a, b) => (a.level === 'warning') - (b.level === 'warning'));
-  return `<ul class="adm-problems">${sorted.slice(0, limit).map(i => `<li class="${i.level === 'warning' ? 'is-warning' : ''}"><span><span class="where">${esc([i.area, i.item].filter(Boolean).join(' › '))}${i.beforeLive ? ' · before it goes live' : i.level === 'warning' ? ' · worth a look' : ' · blocks publishing'}</span>${esc(i.message)}${links ? ` <a href="${linkFor(i)}">Fix this</a>` : ''}</span></li>`).join('')}</ul>${sorted.length > limit ? `<p class="note">And ${sorted.length - limit} more.</p>` : ''}`;
+  return `<ul class="adm-problems">${sorted.slice(0, limit).map(i => `<li class="${i.level === 'warning' ? 'is-warning' : ''}"><span><span class="where">${esc([i.area, i.item].filter(Boolean).join(' › '))}${i.beforeLive ? ' · before it goes live' : i.toCheck ? ' · to check before the site goes public' : i.level === 'warning' ? ' · worth a look' : ' · blocks publishing'}</span>${esc(i.message)}${links ? ` <a href="${linkFor(i)}">Fix this</a>` : ''}</span></li>`).join('')}</ul>${sorted.length > limit ? `<p class="note">And ${sorted.length - limit} more.</p>` : ''}`;
 }
 
 /* ---------- Form pieces (rendered as HTML, bound by data-bind paths) ---------- */
@@ -530,13 +530,14 @@ function checklist(d, issues) {
   const f = d.facts, eu = d.group === 'europe', live = d.status === 'live';
   const fresh = d.official.length && d.official.every(o => o.checkedOn && R.monthsAgo(o.checkedOn, S.today) <= 12);
   const factsChecked = !!f.checkedOn && R.monthsAgo(f.checkedOn, S.today) <= 12;
-  const others = blockers(d, issues).filter(i => !/^(facts|official)/.test(i.field || ''));
+  const others = blockers(d, issues);
   const items = [
     {need: true, ok: !!(d.name && d.menuQuestion && d.intro), title: 'Name, menu question and introduction', why: 'How it is named in menus, and the first lines of its page.', tab: 'basics'},
     {need: true, ok: !!(d.cities.length && d.visa && d.currency.label), title: 'Cities, currency and visa text', why: 'Shown on its page and in Compare.', tab: 'page'},
-    {need: d.show.compare, ok: !!(f.ug.text && f.pg.text && f.intakes.text && f.intakes.main.length) && factsChecked, title: 'Typical course lengths and intakes, checked by you', why: !d.show.compare ? 'Needed only if Compare is on.' : factsChecked ? `Last checked ${f.checkedOn}.` : 'Check them with two or three providers, then press “Checked today”.', tab: 'facts'},
+    {need: d.show.compare, ok: !!(f.ug.text && f.pg.text && f.intakes.text && f.intakes.main.length), title: 'Typical course lengths and intakes', why: d.show.compare ? 'Compare shows them.' : 'Needed only if Compare is on.', tab: 'facts'},
+    {need: d.show.compare ? 'check' : false, ok: factsChecked, title: 'Course lengths and intakes checked by you', why: factsChecked ? `Last checked ${f.checkedOn}.` : 'Compare them with two or three providers, then press “Checked today”.', tab: 'facts'},
     {need: d.show.tools, ok: !!d.currency.code, title: 'A three-letter currency code', why: d.show.tools ? 'The planning tools work in it.' : 'Needed only if Planning tools is on.', tab: 'page'},
-    {need: true, ok: !!fresh, title: 'Official sources, checked by you in the last year', why: !d.official.length ? 'Visa links to a government website.' : fresh ? `${plural(d.official.length, 'link')}, oldest check ${d.official.map(o => o.checkedOn).sort()[0]}.` : 'Open each link, confirm it is current, then press “Checked today”.', tab: 'sources'},
+    {need: 'check', ok: !!fresh, title: 'Official sources checked by you in the last year', why: !d.official.length ? 'Visa links to a government website.' : fresh ? `${plural(d.official.length, 'link')}, oldest check ${d.official.map(o => o.checkedOn).sort()[0]}.` : 'Open each link, confirm it is current, then press “Checked today”.', tab: 'sources'},
     {need: true, ok: !others.length, title: 'Nothing else that blocks going live', why: others.length ? others.map(i => i.message).slice(0, 2).join(' ') : 'Every other check passes.', tab: others.length ? linkFor(others[0]).split('/').pop() : 'where'},
     eu ? {need: false, ok: !!d.pageHeader, title: 'Page header photo', why: 'Without one, its page uses Europe’s landscape.', tab: 'photos'}
       : {need: false, ok: !!(d.hero?.landscape || d.pageHeader), title: 'Landscape for its page header', why: 'Without one, its page header shows route-line artwork.', tab: 'hero'},
@@ -544,15 +545,17 @@ function checklist(d, issues) {
     {need: false, ok: !!(d.glance?.light && d.glance?.dark), title: 'At a glance photos, day and evening', why: 'Otherwise it uses a campus photo or its landscape.', tab: 'photos'},
     ...(d.kind === 'region' ? [] : [{need: false, ok: d.gallery.length >= 3, title: 'Three campus life photos', why: d.gallery.length ? `${d.gallery.length} of 3 added.` : 'Without them, its page has no campus life section.', tab: 'photos'}])
   ];
-  const needed = items.filter(x => x.need), todo = needed.filter(x => !x.ok);
-  return {items, needed, todo, ready: !todo.length, live};
+  const needed = items.filter(x => x.need === true), todo = needed.filter(x => !x.ok), checks = items.filter(x => x.need === 'check' && !x.ok);
+  return {items, needed, todo, checks, ready: !todo.length, live};
 }
 // One line under a destination's name in the list.
 function readyLine(d) {
-  const c = checklist(d), n = c.todo.length;
-  if (d.status === 'live') return n ? `<span class="adm-ready is-todo">${icon('basics', 15)}${plural(n, 'problem')} to fix</span>` : '';
-  return n ? `<span class="adm-ready is-todo">${icon('dot', 15)}${plural(n, 'thing')} to do before going live</span>` : `<span class="adm-ready is-ok">${icon('check', 15)}Ready to go live</span>`;
+  const c = checklist(d), n = c.todo.length, k = c.checks.length;
+  const check = k ? `<span class="adm-ready is-check">${icon('sources', 15)}${plural(k, 'thing')} to check before the site goes public</span>` : '';
+  if (d.status === 'live') return n ? `<span class="adm-ready is-todo">${icon('basics', 15)}${plural(n, 'problem')} to fix</span>${check}` : check;
+  return n ? `<span class="adm-ready is-todo">${icon('dot', 15)}${plural(n, 'thing')} to do before going live</span>` : `<span class="adm-ready is-ok">${icon('check', 15)}Ready to go live</span>${check}`;
 }
+const toCheck = d => S.issues.some(i => i.toCheck && i.item === d.name);
 // Switching a draft live from the list: if it isn't ready, say what is missing and offer its checklist.
 function goLiveDialog(d) {
   const c = checklist(d);
@@ -572,14 +575,15 @@ const VIEWS = {};
 
 VIEWS.overview = () => {
   const c = S.content, live = c.destinations.filter(d => d.status === 'live');
-  const scenes = R.heroScenes(c).length, errors = S.issues.filter(i => i.level !== 'warning'), warnings = S.issues.filter(i => i.level === 'warning' && !i.beforeLive);
+  const scenes = R.heroScenes(c).length, errors = S.issues.filter(i => i.level !== 'warning'), warnings = S.issues.filter(i => i.level === 'warning' && !i.beforeLive && !i.toCheck);
+  const unchecked = live.filter(toCheck).length;
   const st = c.stories, contact = c.site.contact;
   const stale = live.some(d => d.official.some(o => R.monthsAgo(o.checkedOn, S.today) > 12));
   const launch = [
     [!!(contact.endpoint || contact.whatsapp || contact.email), 'The booking form is connected', 'Until then it tells visitors nothing was sent.', '#contact'],
     [!st.showSamples || st.real.length > 0, 'Sample stories are switched off', 'They preview the section and are labelled as samples.', '#stories'],
     [!!c.site.seo.domain, 'The site’s web address is set', 'Needed for search engines, once hosting is chosen.', '#site-settings'],
-    [!stale, 'Official sources checked in the last year', 'Open each one and confirm it is current.', '#destinations'],
+    [!stale && !unchecked, 'Official sources and typical facts checked', unchecked ? `${plural(unchecked, 'live destination')} still to check. Each one’s checklist shows what.` : 'Open each official link once a year and confirm it is current.', '#destinations/check'],
     [!errors.length, 'Nothing blocks publishing', 'Problems are listed below.', '#publish']
   ];
   const count = st2 => c.destinations.filter(d => d.status === st2).length;
@@ -606,7 +610,7 @@ const saveDF = () => store.set('edv-admin-dest-filter', JSON.stringify(DF), true
 const filtering = () => DF.status !== 'all' || DF.region !== 'all' || !!DF.q.trim();
 function destRows() {
   const q = DF.q.trim().toLowerCase();
-  return ordered().filter(d => (DF.status === 'all' || d.status === DF.status)
+  return ordered().filter(d => (DF.status === 'all' || (DF.status === 'check' ? toCheck(d) : d.status === DF.status))
     && (DF.region === 'all' || (DF.region === 'europe' ? d.group === 'europe' || d.key === 'europe' : d.group !== 'europe' && d.key !== 'europe'))
     && (!q || [d.name, d.short, d.key, ...d.cities].some(x => String(x).toLowerCase().includes(q))));
 }
@@ -631,7 +635,8 @@ function destTable() {
     </tr>`; }).join('')}
     </tbody></table></div>`;
 }
-VIEWS.destinations = () => {
+VIEWS.destinations = filter => {
+  if (filter === 'check') { DF.status = 'check'; saveDF(); view = 'destinations'; history.replaceState(null, '', '#destinations'); }
   const all = ordered(), scenes = R.heroScenes(S.content).length;
   const n = st => all.filter(d => d.status === st).length;
   const seg = (key, opts, label) => `<div class="adm-seg" role="group" aria-label="${label}">${opts.map(([v, l]) => `<button type="button" class="pill" aria-pressed="${DF[key] === v}" data-filter="${key}" data-value="${v}">${l}</button>`).join('')}</div>`;
@@ -640,7 +645,7 @@ VIEWS.destinations = () => {
     + help('destinations')
     + `<details class="adm-help adm-legend-box" data-help="legend"${store.get('edv-admin-help-legend') === 'open' ? ' open' : ''}><summary><span class="adm-help-ico">${icon('where', 18)}</span><span class="adm-help-title">What each switch does</span><span class="adm-help-toggle" aria-hidden="true"></span></summary><div class="adm-help-body">${legend}</div></details>`
     + `<div class="adm-filters">
-      ${seg('status', [['all', `All <small>${all.length}</small>`], ['live', `Live <small>${n('live')}</small>`], ['draft', `Drafts <small>${n('draft')}</small>`], ['paused', `Paused <small>${n('paused')}</small>`]], 'Show by status')}
+      ${seg('status', [['all', `All <small>${all.length}</small>`], ['live', `Live <small>${n('live')}</small>`], ['draft', `Drafts <small>${n('draft')}</small>`], ['paused', `Paused <small>${n('paused')}</small>`], ['check', `To check <small>${all.filter(toCheck).length}</small>`]], 'Show by status')}
       ${seg('region', [['all', 'Everywhere'], ['world', 'Outside Europe'], ['europe', 'Europe']], 'Show by region')}
       <div class="adm-search">${icon('search', 18)}<label class="sr-only" for="dest-q">Find a destination</label><input id="dest-q" type="search" placeholder="Find a destination or city" value="${esc(DF.q)}" autocomplete="off"></div>
     </div>
@@ -664,17 +669,17 @@ VIEWS.dest = (key, tab = 'checklist') => {
 const DEST_TAB_VIEWS = {
   checklist: (d, mine) => {
     const c = checklist(d, mine), places = R.PLACES.filter(p => d.show[p] && !(p === 'hero' && d.group === 'europe'));
-    const row = x => `<li class="${x.ok ? 'is-done' : ''}${x.need ? ' is-needed' : ''}"><span class="mark" aria-hidden="true">${x.ok ? icon('check', 16) : ''}</span><span class="txt"><strong>${esc(x.title)}</strong><small>${esc(x.why)}</small></span><span class="tag">${x.ok ? 'Done' : x.need ? 'Needed' : 'Optional'}</span><a class="text-link" href="#dest/${d.key}/${x.tab}">${x.ok ? 'View' : 'Open'}<span class="sr-only">: ${esc(x.title)}</span> <span aria-hidden="true">→</span></a></li>`;
+    const row = x => `<li class="${x.ok ? 'is-done' : ''}${x.need === true ? ' is-needed' : x.need ? ' is-check' : ''}"><span class="mark" aria-hidden="true">${x.ok ? icon('check', 16) : ''}</span><span class="txt"><strong>${esc(x.title)}</strong><small>${esc(x.why)}</small></span><span class="tag">${x.ok ? 'Done' : x.need === true ? 'Needed' : x.need ? 'To check' : 'Optional'}</span><a class="text-link" href="#dest/${d.key}/${x.tab}">${x.ok ? 'View' : 'Open'}<span class="sr-only">: ${esc(x.title)}</span> <span aria-hidden="true">→</span></a></li>`;
     const status = d.status === 'live'
-      ? `<div class="adm-notice is-ok"><p><strong>${esc(d.name)} is live.</strong> Visitors see it in the places below${S.changes.length ? ' once you publish your drafts' : ''}. To hide it for a while, pause it: everything is kept.</p></div><button type="button" class="button button-quiet" data-golive="paused">${icon('paused', 18)}Pause ${esc(d.name)}</button>`
+      ? `<div class="adm-notice${c.checks.length ? '' : ' is-ok'}"><p><strong>${esc(d.name)} is live.</strong> Visitors see it in the places below${S.changes.length ? ' once you publish your drafts' : ''}.${c.checks.length ? ` ${plural(c.checks.length, 'thing')} to check before the site goes public: see the checklist below.` : ''} To hide it for a while, pause it: everything is kept.</p></div><button type="button" class="button button-quiet" data-golive="paused">${icon('paused', 18)}Pause ${esc(d.name)}</button>`
       : c.ready
         ? `<div class="adm-notice is-ok"><p><strong>Ready to go live.</strong> Everything needed is in. Switch it live, then publish, and visitors will see it in the places below.</p></div><button type="button" class="button" data-golive="live">${icon('live', 18)}Switch ${esc(d.name)} live</button>`
         : `<div class="adm-notice"><p><strong>${plural(c.todo.length, 'thing')} to do before ${esc(d.name)} can go live.</strong> It is ${d.status === 'paused' ? 'paused' : 'a draft'}, so visitors don’t see it yet.</p></div><button type="button" class="button button-quiet" aria-disabled="true" aria-describedby="golive-why">${icon('live', 18)}Switch ${esc(d.name)} live</button><span class="adm-reason" id="golive-why">Finish the needed items first.</span>`;
     return `<section class="adm-card" aria-labelledby="ck-t"><h2 id="ck-t">${d.status === 'live' ? 'Live' : 'Going live'}</h2>${status}
       <h3 class="adm-sub">Where visitors will see it</h3><ul class="adm-places">${places.map(p => `<li>${icon(p, 18)}${R.PLACE_NAMES[p]}</li>`).join('')}${d.group === 'europe' ? `<li>${icon('world', 18)}Under Europe, in the menu and on the Europe page</li>` : ''}</ul>
       <p class="note"><a class="text-link" href="#dest/${d.key}/where">Change where it shows <span aria-hidden="true">→</span></a></p></section>
-    <section class="adm-card" aria-labelledby="ck2-t"><h2 id="ck2-t">Checklist</h2><p class="note">Needed items come first. Optional ones can come later.</p>
-      <ul class="adm-check">${c.items.filter(x => x.need).map(row).join('')}${c.items.filter(x => !x.need).map(row).join('')}</ul></section>
+    <section class="adm-card" aria-labelledby="ck2-t"><h2 id="ck2-t">Checklist</h2><p class="note">Needed items come first, then what to check before the site goes public. Optional ones can come later.</p>
+      <ul class="adm-check">${[true, 'check', false].map(k => c.items.filter(x => x.need === k).map(row).join('')).join('')}</ul></section>
     <section class="adm-card" aria-labelledby="nt-t"><h2 id="nt-t">${icon('notes', 20)}Your notes</h2><div class="adm-grid">${field('notes', 'Notes for you', {area: true, rows: 4, max: 800, wide: true, hint: 'Only you see these. They never appear on the website.'})}</div></section>`;
   },
   basics: d => `<section class="adm-card" aria-labelledby="b-t"><h2 id="b-t">Basics</h2><p class="note">How the destination is named across the site.</p><div class="adm-grid">
@@ -892,14 +897,16 @@ VIEWS.preview = (width = '1280') => {
     <div class="adm-preview" id="pv"><iframe id="pv-frame" title="Site preview" src="${previewBase()}" width="${width}" height="${width === '390' ? 844 : 900}"></iframe></div>`;
 };
 VIEWS.publish = () => {
-  const errors = S.issues.filter(i => i.level !== 'warning'), warnings = S.issues.filter(i => i.level === 'warning' && !i.beforeLive);
+  const errors = S.issues.filter(i => i.level !== 'warning'), warnings = S.issues.filter(i => i.level === 'warning' && !i.beforeLive && !i.toCheck);
   const later = S.issues.filter(i => i.beforeLive), laterNames = [...new Set(later.map(i => i.item))];
+  const checkNames = [...new Set(S.issues.filter(i => i.toCheck).map(i => i.item))];
   const n = S.changes.length;
   setTimeout(loadHistory, 0);
   return head('Publish', 'Publish and history', 'Publishing makes your drafts the live site. Every published version is kept, and any one can be put back.')
     + help('publish') + `<section class="adm-card" aria-labelledby="ch-t"><h2 id="ch-t">${n ? `${plural(n, 'change')} ready` : 'Nothing new to publish'}</h2>${n ? `<ul class="adm-changes">${S.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '<p class="note">Everything is published.</p>'}
       ${errors.length ? `<div class="adm-notice"><p><strong>${plural(errors.length, 'problem')} to fix first.</strong> Each one links to its field.</p></div>${problemList(errors)}` : ''}
       ${warnings.length ? `<details><summary class="text-link">${plural(warnings.length, 'thing')} worth a look (not blocking)</summary>${problemList(warnings)}</details>` : ''}
+      ${checkNames.length ? `<details><summary class="text-link">${plural(checkNames.length, 'destination')} with links or facts to check before the site goes public (not blocking)</summary><p class="note">Research found these. Open each one’s checklist to confirm them.</p><ul class="adm-places">${checkNames.map(nm => { const dd = S.content.destinations.find(x => x.name === nm); return dd ? `<li><a href="#dest/${dd.key}/checklist">${esc(nm)}</a></li>` : ''; }).join('')}</ul></details>` : ''}
       ${later.length ? `<details><summary class="text-link">${plural(laterNames.length, 'hidden destination')} with things to do before going live (not blocking)</summary><p class="note">Drafts and paused destinations don’t block publishing. Each one’s checklist shows what it still needs.</p><ul class="adm-places">${laterNames.map(nm => { const dd = S.content.destinations.find(x => x.name === nm); return dd ? `<li><a href="#dest/${dd.key}/checklist">${esc(nm)}</a></li>` : ''; }).join('')}</ul></details>` : ''}
       ${S.git ? `<div class="field" style="margin-top:16px"><label for="pub-sum">Summary for the version history</label><input id="pub-sum" value="${esc(S.changes[0] || '')}" maxlength="72"></div>
       <div class="actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="button button-quiet" href="#preview">Preview first</a><button type="button" class="button" data-publish${!n || errors.length ? ' aria-disabled="true"' : ''}>Publish</button>${n ? '<button type="button" class="button button-quiet" data-discard>Throw away unpublished drafts</button>' : ''}</div>` : '<p class="note">Publishing and history need git on this computer.</p>'}

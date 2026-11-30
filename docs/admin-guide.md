@@ -56,7 +56,11 @@ The admin only answers on your own computer.
 
 ## Switching on a new destination
 
-Twenty-six destinations are ready as drafts, researched for you: the United States, Malaysia, Singapore, the United Arab Emirates, Japan, South Korea, China and India, and eighteen European countries under Europe. Visitors see none of them yet.
+Twenty-six destinations were researched for you in v1.20, and you switched them all on: the United States, Malaysia, Singapore, the United Arab Emirates, Japan, South Korea, China and India, and eighteen European countries under Europe.
+
+**Before the site goes public, check them.** On **Destinations**, press **To check**. For each one, open its checklist and do steps 3 and 4 below. The **Overview** counts how many are left. Until then they don't block publishing.
+
+For a destination you add yourself:
 
 ![A destination's checklist](admin-guide/checklist.jpg)
 
@@ -69,9 +73,9 @@ Twenty-six destinations are ready as drafts, researched for you: the United Stat
 5. **Read the words once more** on **Basics** and **Page text**.
 6. **Switch it live.** Back on the **Checklist**, press **Switch live**. Then **Publish**.
 
-Each researched draft has a note under **Your notes** saying the same. Only you see notes.
+Each researched destination has a note under **Your notes** saying the same. Only you see notes.
 
-**Without photos** its page still works: the header shows a route line from Sri Lanka, drawn in the brand colours. Add photos whenever you have them (prompts in `docs/image-prompts.md` §6c). A destination outside Europe needs a landscape and a student cut-out for its own scene in the home hero.
+**Without photos** its page still works: the header shows a route line from Sri Lanka, drawn in the brand colours. Add photos whenever you have them; the ChatGPT prompts are in `docs/image-prompts-chatgpt.md`. A destination outside Europe needs a landscape and a student cut-out for its own scene in the home hero.
 
 ## Switching destinations on and off
 

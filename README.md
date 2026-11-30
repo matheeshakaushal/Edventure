@@ -54,6 +54,8 @@ On phones, a call-to-action bar appears after the hero and hides near the bookin
   - a checklist for each destination, with a Switch live button and private notes;
   - line icons in the site's style.
 - **Drafts don't block publishing.** What a hidden destination still needs is listed as "before it goes live".
+- **All 26 switched on** at the owner's request. Their official links and typical facts are listed "to check before the site goes public", in the admin.
+- **Photo prompts for ChatGPT:** `docs/image-prompts-chatgpt.md`, with a copy-and-paste page and a reference photo pack.
 
 ## v1.19 changes
 

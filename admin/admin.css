@@ -335,6 +335,8 @@ tr.is-drop-target td{box-shadow:inset 0 2px 0 var(--node)}
 .adm-ready{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:.78rem;font-weight:600;line-height:1.3}
 .adm-ready.is-ok{color:var(--success-ink)}
 .adm-ready.is-todo{color:var(--accent-text)}
+.adm-ready.is-check{color:var(--muted)}
+.adm-ready.is-check .adm-icon{color:var(--accent-text)}
 [data-theme=dark] .adm-ready.is-ok{color:var(--lime-light)}
 @media (max-width:1100px){.adm-th{flex-direction:row}}
 
@@ -347,6 +349,8 @@ tr.is-drop-target td{box-shadow:inset 0 2px 0 var(--node)}
 .adm-check li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-radius:14px;background:var(--inset)}
 .adm-check .mark{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 2px var(--line-strong);color:var(--slate)}
 .adm-check li.is-needed .mark{box-shadow:inset 0 0 0 2px var(--node)}
+.adm-check li.is-check .mark{box-shadow:inset 0 0 0 2px var(--node);background:color-mix(in srgb,var(--node) 10%,var(--panel))}
+.adm-check li.is-check:not(.is-done) .tag{box-shadow:inset 0 0 0 1.5px var(--accent-text);color:var(--accent-text)}
 .adm-check li.is-done .mark{background:var(--lime);box-shadow:none}
 .adm-check .txt{flex:1 1 240px;min-width:0;font-size:.92rem;line-height:1.4}
 .adm-check .txt strong{display:block}
