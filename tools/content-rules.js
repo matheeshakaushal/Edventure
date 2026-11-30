@@ -92,7 +92,8 @@
   function live(content) { return content.destinations.filter(d => d.status === 'live').sort(byOrder); }
   function isEuropean(d) { return d.group === 'europe'; }
   // Hero scenes: live standalone destinations with Home hero on and their images in place, in order.
-  function heroScenes(content) { return live(content).filter(d => !isEuropean(d) && d.show.hero && d.hero); }
+  const heroReady = d => !!(d.hero && d.hero.landscape && d.hero.students);
+  function heroScenes(content) { return live(content).filter(d => !isEuropean(d) && d.show.hero && heroReady(d)); }
   function domainOk(url, domains) {
     try {
       const u = new URL(url);
@@ -154,7 +155,7 @@
         if (d.show.hero) at('error', 'show.hero', 'European countries are shown through the Europe scene: switch Home hero off.');
         if (!europe) at('error', 'group', 'A European country needs the Europe destination.');
       }
-      if (d.key === 'europe' && d.hero) {
+      if (d.key === 'europe' && heroReady(d)) {
         const h = d.hero;
         if (h.landscape.file !== EUROPE_LOCK.landscape || h.landscape.night !== EUROPE_LOCK.night || h.students.file !== EUROPE_LOCK.students)
           at('error', 'hero', 'Europe’s hero images are locked and must stay as they are.');
@@ -163,7 +164,7 @@
       const s = d.show;
       if (s.menu && !s.page) at('error', 'show.menu', 'The destinations menu links to the destination’s page: switch its page on, or the menu off.');
       if (s.hero && !isEuropean(d)) {
-        if (!d.hero) at('error', 'show.hero', 'Home hero needs a landscape, a student cut-out and their descriptions. Add them under Hero scene.');
+        if (!heroReady(d)) at('error', 'show.hero', 'Home hero needs a landscape and a student cut-out. Add them under Hero scene.');
         if (!s.page) at('error', 'show.hero', 'The hero scene’s “Explore destination” button opens the destination’s page: switch its page on, or Home hero off.');
       }
       if (s.tools && !d.currency.code) at('error', 'show.tools', 'Planning tools work in one currency: add a three-letter currency code (for example EUR), or switch Planning tools off.');
@@ -171,7 +172,7 @@
         const f = d.facts;
         if (!f.ug.text || !f.pg.text || !f.intakes.text || !f.intakes.main.length) at('error', 'facts', 'Compare needs course lengths and main intakes. Add them under Facts, or switch Compare off.');
       }
-      if (s.page && !isEuropean(d) && !d.hero && !d.pageHeader) at('error', 'show.page', 'A destination page needs a landscape for its header: add a hero scene or a page header photo.');
+      if (s.page && !isEuropean(d) && !d.hero?.landscape && !d.pageHeader) at('error', 'show.page', 'A destination page needs a landscape for its header: add a hero scene or a page header photo.');
       if (on && !d.official.length) at('error', 'official', 'Add at least one official source.');
       d.official.forEach((o, i) => {
         if (!domainOk(o.url, domains)) at('error', `official.${i}.url`, `“${o.label}” must link to an official government or EU website (https). Its address is not on the list of official domains.`);
@@ -181,7 +182,7 @@
       const f = d.facts;
       for (const m of [...f.intakes.main, ...f.intakes.some]) if (m < 1 || m > 12) at('error', 'facts.intakes', 'Months must be between 1 and 12.');
       if (f.ug.years[0] > f.ug.years[1] || f.pg.years[0] > f.pg.years[1]) at('error', 'facts', 'The usual course length cannot be longer than the longest.');
-      if (d.hero) {
+      if (heroReady(d)) {
         const h = d.hero;
         const share = h.students.headShare;
         if (share < 0.14 || share > 0.2) at('error', 'hero.students.headShare', `The cut-out’s heads measure ${share} of its width; the hero standard is ${HEAD_K}. People would look a different size from the other hero scenes. Remake it with the framing in docs/image-prompts.md §6c.`);
@@ -192,8 +193,10 @@
           if (!exists(f2)) at('error', 'hero', `Missing hero image file ${f2}.`);
       }
       if (d.pageHeader) for (const f2 of [`assets/${d.pageHeader.file}-1600w.webp`, `assets/${d.pageHeader.file}-2048w.webp`]) if (!exists(f2)) at('error', 'pageHeader', `Missing page header file ${f2}.`);
+      if (d.glance && (!d.glance.light || !d.glance.dark)) at('error', 'glance', 'Add both At a glance photos, the daytime one and its evening twin, or remove both.');
       if (d.glance) for (const t of ['light', 'dark']) {
         const g = d.glance[t];
+        if (!g) continue;
         if (!g.head) at('error', `glance.${t}.head`, `Measure the head size of the ${t === 'light' ? 'daytime' : 'evening'} At a glance photo, so people are never shown larger than in the hero.`);
         else if (g.head < 0.1 || g.head > 0.22) at('warning', `glance.${t}.head`, `The ${t === 'light' ? 'daytime' : 'evening'} At a glance photo’s heads are ${g.head} of its height; 0.15 to 0.17 fills the section best.`);
         for (const f2 of [g.src, g.small]) if (!exists(f2)) at('error', `glance.${t}`, `Missing photo file ${f2}.`);
@@ -243,6 +246,67 @@
     return issues;
   }
 
-  return {validate, textIssues, checkSchema, heroScenes, live, isEuropean, domainOk, monthsAgo, theName,
+  /* ---------- What changed, in plain words (for Publish and Version history) ---------- */
+  const FIELD_NAMES = {name: 'name', short: 'short name', article: '“the”', menuQuestion: 'menu question', intro: 'introduction', cities: 'cities',
+    currency: 'currency', askBeforeApply: 'question to ask', visa: 'visa text', official: 'official sources', facts: 'course lengths and intakes',
+    page: 'page text', seo: 'page title', group: 'region', kind: 'kind'};
+  const SECTION_NAMES = {why: 'Why edventure', paths: 'Your starting point', how: 'How it works', compare: 'Compare destinations', costs: 'Costs',
+    stories: 'Student stories', parents: 'For parents', faq: 'FAQ', book: 'Book a consultation'};
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function describeChanges(before, after) {
+    const out = [];
+    const B = Object.fromEntries((before.destinations || []).map(d => [d.key, d]));
+    const A = Object.fromEntries((after.destinations || []).map(d => [d.key, d]));
+    const statusWord = {live: 'now live', paused: 'paused', draft: 'back to draft'};
+    for (const k of new Set([...Object.keys(B), ...Object.keys(A)])) {
+      const b = B[k], a = A[k];
+      if (!b) { out.push(`${a.name}: new destination (${a.status === 'live' ? 'live' : a.status}).`); continue; }
+      if (!a) { out.push(`${b.name}: removed.`); continue; }
+      const bits = [];
+      if (a.status !== b.status) bits.push(statusWord[a.status]);
+      const sw = PLACES.filter(p => a.show[p] !== b.show[p]).map(p => `${PLACE_NAMES[p]} ${a.show[p] ? 'on' : 'off'}`);
+      if (sw.length) bits.push(sw.join(', '));
+      const fields = Object.keys(FIELD_NAMES).filter(f => !same(a[f], b[f])).map(f => FIELD_NAMES[f]);
+      if (fields.length) bits.push(`changed ${fields.join(', ')}`);
+      const photos = [];
+      if (!same(a.hero, b.hero)) {
+        const ha = a.hero || {}, hb = b.hero || {};
+        if (!same(ha.landscape?.file, hb.landscape?.file) || !same(ha.landscape?.night, hb.landscape?.night)) photos.push('hero landscape');
+        if (!same(ha.students?.file, hb.students?.file) || !same(ha.students?.headShare, hb.students?.headShare)) photos.push('hero students');
+        if (!photos.length) bits.push('changed hero scene');
+      }
+      if (!same(a.pageHeader, b.pageHeader)) photos.push('page header');
+      if (!same(a.glance, b.glance)) photos.push('At a glance photos');
+      if (!same(a.gallery, b.gallery)) photos.push('campus photos');
+      if (photos.length) bits.push(`new or changed ${photos.join(', ')}`);
+      if (bits.length) out.push(`${a.name}: ${bits.join('; ')}.`);
+    }
+    // Order among destinations that exist in both versions (adding or removing one is reported above).
+    const order = (c, other) => (c.destinations || []).filter(d => (other.destinations || []).some(x => x.key === d.key)).sort(byOrder).map(d => d.key).join();
+    if (order(before, after) !== order(after, before)) out.push('The order of destinations changed.');
+    const sb = before.site || {}, sa = after.site || {};
+    const secs = Object.keys(SECTION_NAMES).filter(id => !same((sa.sections || {})[id], (sb.sections || {})[id])).map(id => SECTION_NAMES[id]);
+    if (secs.length) out.push(`Home page text or visibility: ${secs.join(', ')}.`);
+    if (!same(sa.paths, sb.paths)) out.push('Your starting point tabs changed.');
+    if (!same(sa.how, sb.how)) out.push('How it works steps changed.');
+    if (!same(sa.parents, sb.parents)) out.push('For parents questions changed.');
+    if (!same(sa.contact, sb.contact)) out.push('The booking form connection changed.');
+    if (!same(sa.seo, sb.seo)) out.push('Search engine settings changed.');
+    if (!same(sa.officialDomains, sb.officialDomains)) out.push('The list of official domains changed.');
+    if (!same(after.faq, before.faq)) {
+      const n = (after.faq || []).length - (before.faq || []).length;
+      out.push(n > 0 ? `FAQ: ${n} question${n > 1 ? 's' : ''} added.` : n < 0 ? `FAQ: ${-n} question${n < -1 ? 's' : ''} removed.` : 'FAQ answers changed.');
+    }
+    if (!same(after.tools, before.tools)) out.push('Planning tools text changed.');
+    const stb = before.stories || {}, sta = after.stories || {};
+    if (stb.showSamples !== sta.showSamples) out.push(`Sample stories switched ${sta.showSamples ? 'on' : 'off'}.`);
+    if (!same(sta.real, stb.real)) {
+      const n = (sta.real || []).length - (stb.real || []).length;
+      out.push(n > 0 ? `${n} real stor${n > 1 ? 'ies' : 'y'} added.` : n < 0 ? `${-n} stor${n < -1 ? 'ies' : 'y'} removed.` : 'Student stories edited.');
+    }
+    return out;
+  }
+
+  return {validate, textIssues, describeChanges, SECTION_NAMES, heroReady, checkSchema, heroScenes, live, isEuropean, domainOk, monthsAgo, theName,
     MONTHS, PLACES, PLACE_NAMES, MAX_SCENES, HEAD_K, HEAD_K_MIN, HEAD_K_MAX, EUROPE_LOCK};
 });

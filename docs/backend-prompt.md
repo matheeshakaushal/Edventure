@@ -2,7 +2,13 @@
 
 Written in v1.17 at the owner's request: *"I have a plan to extend study destinations time to time and remove some destinations time to time. Therefore, I want a back end with relevant options to switch on and off these from back end. For Europe destinations keep the hero as it is, and all other destinations should also include on the home page hero as well. Give an option from the back end to enable each destination for this as well. The back end also match to our theme and should flexible to change the things on the front end."*
 
-**How to use it.** Start a Claude Code session on this repository and paste everything below the line, or give this file to a developer. It is written for the person or agent who will build the back end in this repository. Nothing in it has been built yet.
+**How to use it.** Start a Claude Code session on this repository and paste everything below the line, or give this file to a developer. It is written for the person or agent who will build the back end in this repository.
+
+**Status (v1.18):**
+- **Built:** phases 1 to 3 (content and build, switches, and the admin with the local adapter) and the documentation (phase 5). The owner's guide is `docs/admin-guide.md`.
+- **Waiting:** phase 4 (hosting, sign-in, drafts branch and publishing to the live site) waits for the owner's answers to §13.
+- **Route pickers with more than six stops:** built as a route that scrolls sideways (section 7.2). The other design, European countries folded under a Europe node, is available if the owner prefers it.
+- **Section background photos:** not yet replaceable in the admin.
 
 ---
 

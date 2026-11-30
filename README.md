@@ -1,4 +1,4 @@
-# edventure website v1.17
+# edventure website v1.18
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -6,14 +6,16 @@ Study abroad advice for students and families in Sri Lanka. Built to the edventu
 
 Open `index.html` in a desktop browser, or serve the folder as a static site (for example `python3 -m http.server`). Keep `styles.css`, `app.js`, `parallax.js` and `assets/` beside it.
 
-- `node test-logic.js` runs the planning-tool logic checks.
+- **Content** (destinations, section text, FAQs, stories, settings) lives in `content/`. `node tools/build.js` writes it into `index.html`; `node tools/build.js --check` fails on errors or out-of-date output. The output is committed, so the site still opens with no build step.
+- **The admin.** Run `node tools/admin-server.js` and open http://localhost:8790/admin/. It needs Node.js 20 or later, git, and Python 3 with Pillow for photos. The owner's guide is `docs/admin-guide.md`.
+- `node test-logic.js` runs the planning-tool logic checks and the content, build and switch checks.
 - `node build-preview.js <output.html>` builds a single self-contained preview file with every image embedded. The output is ignored by git.
 - `python3 -I tools/import-images.py <pack folder>` turns an image pack (PNG files named by slot) into the WebP files the site uses, with smaller copies for phones (needs Pillow). It skips hero images, which are fixed. The pack layout is in `docs/image-prompts.md` §11.
 - `docs/image-prompts.md` (Edition 2, ultra quality) holds a complete prompt for each photo style and a scene for every image slot, with people-scale framing, tool settings for 4K results, a quality workflow and a review checklist.
 
 ## Make the booking form live
 
-The consultation form works without a server. Until it is connected, it prepares a summary the visitor can save and says plainly that nothing was sent. To receive requests, set one value in `CONTACT` near the booking section of `app.js`:
+The consultation form works without a server. Until it is connected, it prepares a summary the visitor can save and says plainly that nothing was sent. To receive requests, set one value in the admin (Booking and contact), or in `contact` in `content/site.json`:
 
 - `endpoint`: a form service URL that accepts a JSON POST (the request includes every field plus a ready-to-read `message`).
 - `whatsapp`: your number in international format, digits only. The form opens WhatsApp with the request written out.
@@ -29,11 +31,32 @@ The homepage follows the order families usually need when deciding: why trust us
 4. **How it works:** four steps, each stating what the family leaves with.
 5. **Compare destinations:** pick any two on a route line and a study level, then compare course length, start dates (with a start-month planner), currency, cities, the question to ask and official links.
 6. **Costs:** the live first-year estimate in rupees plus six planning tools.
-7. **Student stories:** real stories only, each shared with the student's permission. A list of stories on a route line, the open story with its journey from home to campus, a destination filter and previous/next buttons. Until the first story is added to `stories` in `app.js`, the section says plainly that stories are on their way.
+7. **Student stories:** real stories only, each shared with the student's permission. A list of stories on a route line, the open story with its journey from home to campus, a destination filter and previous/next buttons. Until the first real story is added (Student stories in the admin, `content/stories.json`), the section says plainly that stories are on their way.
 8. **For parents and guardians:** the four questions parents ask first.
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+## v1.18 changes
+
+**The back end, phases 1 to 3** (`docs/backend-prompt.md`).
+
+- **Content files and a build step.** Destinations, section text, FAQs, planning-tool lists, stories and settings moved from the code into `content/`.
+  - `tools/build.js` writes the hero scenes and the site data into `index.html`.
+  - `tools/content-rules.js` checks everything against the owner's rules.
+  - Nothing on the site changed visibly: 24 full-page screenshots matched v1.17.
+- **Destinations come and go.** Each destination is draft, live or paused, and has switches for Home hero, Destinations menu, Compare, Planning tools, Booking form and its page.
+  - A paused destination disappears everywhere, and an old link to it shows an honest note.
+  - European countries sit under Europe (menu, Europe page, a link back to Europe) and are shown through the Europe scene, which stays as it is.
+  - Every other destination gets its own hero scene, with a switch. The hero takes 1 to 7 scenes.
+  - Route pickers scroll sideways when they have more than six stops.
+- **The admin** (`admin/`), built on the site's own stylesheet, with route-line navigation and light and dark modes:
+  - the switch list, an add-a-destination wizard, and destination editing;
+  - photo upload with checks and people-scale measuring;
+  - home page text, stories, FAQ, tools, contact and settings;
+  - preview, publish and version history.
+
+  It runs on your computer for now; online sign-in and publishing come with hosting (phase 4).
 
 ## v1.17 changes
 

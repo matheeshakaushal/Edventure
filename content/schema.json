@@ -81,8 +81,8 @@
             "title": {"type": "string", "minLength": 2, "maxLength": 32},
             "cityLine": {"type": "string", "maxLength": 50},
             "summary": {"type": "string", "maxLength": 160},
-            "landscape": {"$ref": "landscape"},
-            "students": {"type": "object", "required": ["file", "w", "h", "alt", "headShare"], "properties": {
+            "landscape": {"oneOf": [{"type": "null"}, {"$ref": "landscape"}]},
+            "students": {"type": ["object", "null"], "required": ["file", "w", "h", "alt", "headShare"], "properties": {
               "file": {"type": "string", "pattern": "^students-[a-z]{2,12}$"}, "w": {"type": "integer"}, "h": {"type": "integer"}, "large": {"type": "integer"},
               "alt": {"type": "string", "minLength": 1, "maxLength": 150}, "headShare": {"$ref": "share"}
             }},
@@ -92,7 +92,7 @@
           }
         },
         "pageHeader": {"oneOf": [{"type": "null"}, {"$ref": "landscape"}]},
-        "glance": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["light", "dark"], "properties": {"light": {"$ref": "image"}, "dark": {"$ref": "image"}}}]},
+        "glance": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["light", "dark"], "properties": {"light": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}, "dark": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}}}]},
         "gallery": {
           "type": "array", "maxItems": 3,
           "items": {"type": "object", "required": ["n", "alt", "head", "large", "w"], "properties": {

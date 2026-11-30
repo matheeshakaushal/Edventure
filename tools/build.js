@@ -80,7 +80,7 @@ function runtime(content) {
       official: d.official.map(({label, url, kind}) => ({label, url, kind})),
       facts: {ug: f.ug.text, pg: f.pg.text, intakes: f.intakes.text, ugShort: f.ug.short, pgShort: f.pg.short, ugY: f.ug.years, pgY: f.pg.years, main: f.intakes.main, some: f.intakes.some},
       page: d.page || {}, landscape: landscape && {file: landscape.file, night: landscape.night || null, w: landscape.w, h: landscape.h},
-      glance: d.glance, gallery: d.gallery, seoTitle: d.seo.title
+      glance: d.glance && d.glance.light && d.glance.dark ? d.glance : null, gallery: d.gallery, seoTitle: d.seo.title
     };
   };
   const live = rules.live(content);

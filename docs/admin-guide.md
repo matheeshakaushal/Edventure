@@ -1,0 +1,131 @@
+# edventure admin: owner's guide
+
+The admin is where you switch study destinations on and off, add new ones, and change the site's text, stories, FAQs and photos, without touching code. It looks and works like the website: the same colours, type, route lines and light and dark modes.
+
+Everything you change is a **draft** until you **publish** it. The preview always shows your drafts, so you can check before visitors see anything.
+
+## Starting the admin
+
+The admin runs on your computer until hosting is chosen; online sign-in comes with hosting, step 4 of `docs/backend-prompt.md`.
+
+1. **What your computer needs:**
+   - the project folder
+   - Node.js 20 or later
+   - git
+   - Python 3 with Pillow, which checks and resizes photos
+2. **Start it.** In the project folder, run:
+
+   ```bash
+   node tools/admin-server.js
+   ```
+
+3. **Open it.** Go to **http://localhost:8790/admin/**. The site preview is at http://localhost:8790/.
+
+The admin only answers on your own computer.
+
+![The overview screen](admin-guide/overview.jpg)
+
+## The screens
+
+- **Overview:** what is live, how many changes are waiting, problems to fix, and the "Before the site goes public" list.
+- **Destinations:** every destination, its switches and its order. Open one to edit it.
+- **Home page:** section headings and text, the Starting point tabs, How it works, the questions for parents, and the hero order.
+- **Student stories:** real stories (with the date each student agreed) and the sample stories switch.
+- **FAQ**, **Planning tools**, **Booking and contact**, **Settings:** the rest of the site's words and settings.
+- **Photos:** which photo slots are filled for each destination.
+- **Preview:** the site with your drafts, at laptop, tablet or phone size, in light or dark.
+- **Publish and history:** what changed, the Publish button, and every earlier version.
+
+## Switching destinations on and off
+
+![Destinations and their switches](admin-guide/destinations.jpg)
+
+Each destination has a **Live** switch and one switch for each place it can appear:
+
+| Switch | What it controls |
+|---|---|
+| **Home hero** | Its own scene at the top of the home page. |
+| **Menu** | The Destinations menu, the phone menu and the footer. |
+| **Compare** | A stop on the Compare route. |
+| **Tools** | The destination choice in the planning tools. |
+| **Booking form** | The destination choice in the consultation form. |
+| **Page** | Its own destination page. |
+
+- **Drafts straight away.** Switches on this screen save as a draft as soon as you click them.
+- **Switches that can't be on yet.** A switch that cannot be turned on says why underneath, for example "Needs its page" or "Needs a currency code".
+- **Live off means Paused.** The destination is hidden everywhere and all its content is kept. Anyone who follows an old link sees a polite note and the destinations you cover today.
+- **Order.** Use the arrows, or drag a row. The order is the same everywhere: hero, menu, Compare, tools and booking form.
+
+On a phone each destination becomes a card with its switches in a list.
+
+![Destinations on a phone, dark mode](admin-guide/phone-destinations.jpg)
+
+## Europe and European countries
+
+- **The Europe scene stays as it is.** Its hero photos are locked and can't be replaced from the admin.
+- **European countries sit under Europe.** For example Ireland or Germany: switch **Part of Europe** on when you add one. They:
+  - appear under Europe in the menu and on the Europe page;
+  - follow Europe in every list;
+  - link back to Europe from their own page;
+  - never get a hero scene of their own; they are shown through the Europe scene.
+- **Every other destination gets its own hero scene** once its landscape and student cut-out are in, with its own **Home hero** switch.
+- **The hero shows at most seven scenes.**
+
+## Adding a destination
+
+![Adding a destination](admin-guide/add-destination.jpg)
+
+**Destinations › Add a destination** walks you through five steps:
+
+1. **Name and region:** the name, its web address name (for example `ie`), and whether it is part of Europe.
+2. **Typical facts:** course lengths and intakes, from a source you have checked.
+3. **Page text:** the menu question, introduction, cities, currency, visa text and the official source.
+4. **Photos:** which photos it needs. You add them after creating it.
+5. **Check and create:** what is still missing.
+
+It is created as a **draft**: visitors see nothing until you switch it **Live** and publish.
+
+## Photos and people size
+
+![A hero scene with its preview](admin-guide/hero-scene.jpg)
+
+The prompt that makes a new destination's whole photo set is in `docs/image-prompts.md` §6c. Upload photos on the destination's **Hero scene** and **Photos** tabs.
+
+- **The admin checks every photo** for size and shape. It keeps your JPEG files exactly as supplied and makes the smaller copies itself.
+- **Measuring people.** When a photo has people in it, a measuring window opens. Drag the two lines to the top of the hair and the chin of the person whose head looks largest. This keeps people on the site no larger than in the home hero, as you decided in v1.6.
+- **Hero cut-outs** need a transparent background and the 3:2 shape.
+- **Replacing a destination's existing hero photos** asks you to type its name first. The old photos stay in the version history.
+- **Section background photos** on the home page are not replaceable in the admin yet. Ask Claude Code to install them.
+
+## Checks that keep the site honest
+
+Some problems block publishing until they are fixed. Each one links to its field.
+
+- **The brand name.** "edventure" is always lowercase. The legal name belongs only in the footer.
+- **No promises.** No unverified claims about admissions, scholarships, partners, results or fees: "guaranteed visa", "100%", "the best", "success rate" and the like. Advice such as "ask whether places are guaranteed" is fine.
+- **Images.** Nothing may say or suggest an image is AI-generated.
+- **Official links.** Visa and study permit links must go to an official government or EU website on the list in **Settings › Official domains**. Add a domain there only after checking it.
+- **Stories.** Real stories need the date the student agreed to share them. Sample stories stay labelled and can't be edited to look real.
+
+Other things are only "worth a look" and don't block publishing. For example: a source not checked for a year, or sample stories still showing.
+
+## Previewing and publishing
+
+![Publish and history](admin-guide/publish.jpg)
+
+1. **Preview.** Open **Preview** to see the site with your drafts at laptop, tablet or phone size, in light or dark mode.
+2. **Publish.** On **Publish and history**, read the list of changes, edit the one-line summary if you like, and press **Publish**. Publish only works when nothing blocks it.
+3. **History.** Every published version is listed. **Put this version back** makes a draft with that version's content; publish it to make it live.
+4. **Throw away unpublished drafts** returns everything to the last published version.
+
+On your computer, publishing saves a version in the project's history. Putting it on the public website comes with hosting, which is still to be chosen.
+
+## Before the site goes public
+
+The Overview lists these:
+
+1. **Connect the booking form** (Booking and contact). Until then it tells visitors nothing was sent.
+2. **Switch the sample stories off** (Student stories), or add real ones.
+3. **Set the web address** (Settings), once hosting is chosen.
+4. **Check every official source** in the last year.
+5. **Fix anything that blocks publishing.**

@@ -38,3 +38,63 @@ test('Invalid intake', 'timeline', {country:'ca',month:'2027-13'}, ['Enter a val
 test('Readiness', 'readiness', {r0:'Prepared',r1:'Not started',r2:'Prepared',r3:'In progress',r4:'Prepared'}, ['3 of 5','value="3"','Prioritize']);
 test('Consultation output escaping', 'consult', {country:'nz',level:'Bachelor’s degree',subject:'Engineering',intake:'Within 6 months',questions:'<script>'}, ['&lt;script&gt;','No appointment has been booked']);
 assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result escaped markup');
+
+/* ---------- Content, build and destination switches (v1.18) ---------- */
+{
+  const {readContent, runtime, renderIndex} = require('./tools/build.js');
+  const rules = require('./tools/content-rules.js');
+  const base = readContent(__dirname);
+  const exists = f => fs.existsSync(path.join(__dirname, f));
+  const blocking = c => rules.validate(c, {today: '2026-11-30', fileExists: exists}).filter(i => i.level !== 'warning');
+  const copy = () => JSON.parse(JSON.stringify(base));
+  const dest = (c, k) => c.destinations.find(d => d.key === k);
+  assert.deepEqual(blocking(base).map(i => i.message), [], 'Current content has no blocking problems');
+  console.log('PASS Content passes every check');
+
+  const index = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  assert.equal(renderIndex(index, base), index, 'index.html is up to date with content/');
+  assert.equal(renderIndex(renderIndex(index, base), base), index, 'Building twice gives the same file');
+  console.log('PASS Build is up to date and repeatable');
+
+  // Each switch removes the destination from its own place only.
+  const places = c => {
+    const r = runtime(c), html = renderIndex(index, c), on = w => r.destinations.filter(d => d.show[w]).map(d => d.key);
+    return {hero: [...html.matchAll(/id="scene-panel-(\w+)"/g)].map(m => m[1]), menu: on('menu'), compare: on('compare'), tools: on('tools'), booking: on('booking'), page: on('page')};
+  };
+  const all = places(base);
+  for (const w of rules.PLACES) {
+    const c = copy(); dest(c, 'nz').show[w] = false; if (w === 'page') dest(c, 'nz').show.menu = dest(c, 'nz').show.hero = false;
+    const got = places(c);
+    for (const v of rules.PLACES) assert.equal(got[v].includes('nz'), v === w || (w === 'page' && ['menu', 'hero'].includes(v)) ? false : all[v].includes('nz'), `New Zealand ${w} off: ${v}`);
+  }
+  const paused = copy(); dest(paused, 'nz').status = 'paused';
+  const pp = places(paused);
+  assert.ok(rules.PLACES.every(v => !pp[v].includes('nz')) && runtime(paused).paused.some(p => p.key === 'nz'), 'A paused destination is hidden everywhere');
+  console.log('PASS Every destination switch, and pausing');
+
+  // A European country sits under Europe and never gets a hero scene.
+  const eu = copy(), ie = JSON.parse(JSON.stringify(dest(eu, 'europe')));
+  Object.assign(ie, {key: 'ie', kind: 'country', group: 'europe', name: 'Ireland', short: 'Ireland', order: 9, hero: null, currency: {label: 'EUR', code: 'EUR'}, seo: {title: 'Study in Ireland | edventure'}});
+  ie.show = {...ie.show, hero: false, tools: true};
+  eu.destinations.push(ie);
+  const order = runtime(eu).destinations.map(d => d.key);
+  assert.equal(order[order.indexOf('europe') + 1], 'ie', 'European countries follow Europe');
+  assert.ok(!places(eu).hero.includes('ie'), 'No hero scene for a European country');
+  ie.show.hero = true;
+  assert.ok(blocking(eu).some(i => i.field === 'show.hero'), 'Home hero on a European country is refused');
+  console.log('PASS European countries');
+
+  // The owner's rules: Europe's hero is locked, at most seven scenes, brand name, claims, official links.
+  const lock = copy(); dest(lock, 'europe').hero.students.file = 'students-other';
+  assert.ok(blocking(lock).some(i => /locked/.test(i.message)), 'Europe hero locked');
+  const many = copy();
+  for (let i = 0; i < 3; i++) many.destinations.push({...JSON.parse(JSON.stringify(dest(many, 'nz'))), key: 'extra' + 'abc'[i], name: 'Extra ' + i, order: 20 + i});
+  assert.ok(blocking(many).some(i => /at most 7 scenes/.test(i.message)), 'Eight scenes refused');
+  assert.ok(rules.textIssues('Edventure can help').some(([l]) => l === 'error'), 'Capital E refused');
+  assert.ok(rules.textIssues('We guarantee a visa').some(([l]) => l === 'error'), 'A promise refused');
+  assert.ok(!rules.textIssues('Ask whether places are guaranteed.').some(([l]) => l === 'error'), 'A question about guarantees is advice, not a claim');
+  assert.ok(rules.textIssues('These photos are AI-generated').some(([l]) => l === 'error'), 'Never describe images as AI-generated');
+  const link = copy(); dest(link, 'uk').official[0].url = 'https://visa-help.example.com/uk';
+  assert.ok(blocking(link).some(i => /official government/.test(i.message)), 'Unofficial visa link refused');
+  console.log('PASS Owner rules: Europe lock, seven scenes, brand, claims, official links');
+}

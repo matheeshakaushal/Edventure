@@ -1,3 +1,34 @@
+# edventure v1.18 verification
+
+- **Phase 1, no visible change.** Full-page screenshots of the home page and all five destination pages were taken at 1440 × 900 and 390 × 844, light and dark (24 in all), scrolling each page so every photo loads.
+  - Against v1.17 they are pixel-identical, and the visible text and page titles match.
+  - After phase 2 the only difference is sub-pixel anti-aliasing on the Compare route line (at most 39 of 255 on about 550 pixels).
+  - Markup differences are intended: `#country/europe` links, scene variables inline, `--n` on the switcher.
+- **Hero.** Compositor, script-fallback and static modes pass with the five real scenes and with seven test scenes. Script mode reaches each of the seven in order. Rail clicks work.
+- **Switches,** on a scratch copy with test destinations: two extra non-European ones, a European country, a paused one and a draft.
+  - Each switch removes the destination from its own place only. Page off also takes the menu and hero entries off.
+  - Paused hides it everywhere and its address shows the note. A draft is invisible.
+  - The European country is listed under Europe in the menus and on the Europe page, follows Europe in every list, links back to Europe, and never appears in the hero.
+- **23-size sweep,** with seven scenes and eight Compare stops: no sideways scrolling, no clipped text, no controls under 24 px and no text under 12 px.
+  - Fixed on the way: the long Compare picker widened the page on phones; the seven-dot rail touched the buttons at 320 × 568.
+- **`node test-logic.js`:** 16 checks pass. The 11 tool checks, plus content passes every rule, the build is up to date and repeatable, every switch and pausing, European countries, and the owner's rules (Europe lock, seven scenes, brand name, claims, official links).
+- **Admin, end to end** (Playwright, scratch copy):
+  - a switch by keyboard;
+  - the add-a-destination wizard by keyboard;
+  - an unofficial visa link blocked, then cleared by adding the official domain in Settings;
+  - five photos uploaded and measured; the supplied JPEGs kept byte for byte;
+  - a new destination's hero landscape and cut-out (head 16.7% of the width), with its hero switch on: the home page builds six scenes;
+  - a capital-E brand name and a promise flagged inline;
+  - replacing the UK hero asks for the typed name; Europe's hero refused by the admin and the server;
+  - an 800 px photo refused; a change without the admin header refused (403);
+  - publish (a version in history); put an earlier version back (exactly that content); throw away drafts;
+  - a file changed elsewhere: the conflict dialog appears and loads the newer version.
+
+  Fixed on the way: JPEGs were re-encoded (now kept as supplied); restoring a version left destinations added after it; "load the newer version" showed stale text.
+- **Admin contrast,** every text on 20 screens, light and dark, laptop and phone: lowest 4.70:1, all AA.
+- **Admin layout,** 7 sizes from 320 to 2560 px, 20 screens: no sideways scrolling. The only targets under 24 px are links inside sentences ("Fix this", "Go there"), which WCAG 2.5.8 allows.
+- **Single-file preview** (`build-preview.js`): every photo on the home page and the UK and Europe pages is embedded and shows offline, with no errors.
+
 # edventure v1.17 verification
 
 - **Compare destinations, before and after.** Checked at 1440 × 900, 1024 × 768 and 390 × 844, in light and dark, with a start month picked.

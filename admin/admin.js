@@ -1,0 +1,830 @@
+/* edventure admin (v1.18)
+   Everything the owner changes here is saved as a draft in content/ (through tools/admin-server.js, which also
+   rebuilds the site), checked with tools/content-rules.js (the same checks the build runs), previewed, then
+   published. Plain words throughout: no "slug", "deploy" or "commit". */
+(() => {
+'use strict';
+const R = window.EdvRules;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const clone = x => JSON.parse(JSON.stringify(x));
+const MONTHS = R.MONTHS, MON = MONTHS.map(m => m.slice(0, 3));
+const TOOLS = [['path', 'Find my study path'], ['budget', 'Fund estimator'], ['compare', 'Compare destinations'], ['timeline', 'Intake planner'], ['checklist', 'Document checklist'], ['readiness', 'Readiness check'], ['consult', 'Prepare a consultation']];
+const PLACE_HELP = {
+  hero: 'Its own scene in the scroll-driven hero at the top of the home page.',
+  menu: 'A card in the Destinations menu and the phone menu, and a link in the footer.',
+  compare: 'A stop on the Compare destinations route, with its typical course lengths and intakes.',
+  tools: 'A choice in the study path finder, fund estimator, intake planner and the cost estimate.',
+  booking: 'A choice in the consultation form.',
+  page: 'Its own page, with the hero landscape, At a glance, the route, campus life and official sources.'
+};
+
+let S = null;          // what the server last told us: content, checks, photo files, unpublished changes
+let ed = null;         // the page being edited: {file, draft, base, dirty}
+let view = '';         // current route
+let wiz = null;        // add-a-destination wizard
+
+/* ---------- Talking to the server ---------- */
+async function call(method, url, body, raw) {
+  const opts = {method, headers: {'X-Edv-Admin': '1'}};
+  if (raw) opts.body = raw;
+  else if (body !== undefined) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  let res;
+  try { res = await fetch(url, opts); } catch { throw new Error('The admin cannot reach its server. Is “node tools/admin-server.js” still running?'); }
+  let data = {};
+  try { data = await res.json(); } catch {}
+  if (!res.ok) throw Object.assign(new Error(data.error || 'Something went wrong.'), {status: res.status, data});
+  return data;
+}
+const take = d => { if (d && d.content) S = Object.assign(S || {}, d); };
+
+/* ---------- Small helpers ---------- */
+const getAt = (o, p) => p.split('.').reduce((x, k) => x == null ? undefined : x[k], o);
+function setAt(o, p, v) {
+  const ks = p.split('.'); let x = o;
+  ks.slice(0, -1).forEach((k, i) => { if (x[k] == null) x[k] = /^\d+$/.test(ks[i + 1]) ? [] : {}; x = x[k]; });
+  x[ks[ks.length - 1]] = v;
+}
+const byOrder = (a, b) => (a.order - b.order) || a.key.localeCompare(b.key);
+const dests = () => S.content.destinations.slice().sort(byOrder);
+const destBy = k => S.content.destinations.find(d => d.key === k);
+const theName = d => `${d.article ? d.article + ' ' : ''}${d.name}`;
+const fileOf = d => 'destinations/' + d.key;
+const plural = (n, w, ws = w + 's') => `${n} ${n === 1 ? w : ws}`;
+const fmtDate = iso => { try { return new Date(iso).toLocaleString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'}); } catch { return iso; } };
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('is-on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('is-on'), 4200);
+}
+// The destination list in the order visitors see it: European countries follow Europe.
+function ordered() {
+  const all = dests(), eu = all.filter(d => d.group === 'europe');
+  const out = all.filter(d => d.group !== 'europe').flatMap(d => d.key === 'europe' ? [d, ...eu] : [d]);
+  return destBy('europe') ? out : [...out, ...eu];
+}
+// The content with the page being edited put in place, for live checks.
+function contentNow() {
+  const c = clone(S.content);
+  if (ed && ed.draft) {
+    if (ed.file.startsWith('destinations/') || ed.file === 'wizard') {
+      const i = c.destinations.findIndex(d => d.key === ed.draft.key);
+      if (i >= 0) c.destinations[i] = clone(ed.draft); else c.destinations.push(clone(ed.draft));
+    } else c[ed.file] = clone(ed.draft);
+  }
+  return c;
+}
+function check(c = contentNow()) {
+  const set = new Set(S.assets);
+  try { return R.validate(c, {today: S.today, fileExists: f => set.has(f)}); } catch (e) { return [{level: 'fatal', area: '', item: '', field: '', message: e.message}]; }
+}
+const AREA_OF_FILE = {site: ['Home page', 'Site settings', 'Booking and contact'], faq: ['FAQ'], tools: ['Planning tools'], stories: ['Student stories']};
+function issuesForEditor(all) {
+  if (!ed) return [];
+  if (ed.file.startsWith('destinations/')) return all.filter(i => i.area === 'Destinations' && i.item === ed.draft.name);
+  return all.filter(i => (AREA_OF_FILE[ed.file] || []).includes(i.area));
+}
+// Where to fix a problem.
+function linkFor(i) {
+  if (i.area === 'Destinations') {
+    const d = S.content.destinations.find(x => x.name === i.item);
+    if (!d) return '#destinations';
+    const f = i.field || '';
+    const tab = /^show\./.test(f) ? 'where' : /^hero/.test(f) ? 'hero' : /^facts/.test(f) ? 'facts' : /^official/.test(f) ? 'sources'
+      : /^(gallery|glance|pageHeader)/.test(f) ? 'photos' : /^seo/.test(f) ? 'search' : /^(page|visa|cities|currency|askBeforeApply)/.test(f) ? 'page' : 'basics';
+    return `#dest/${d.key}/${tab}`;
+  }
+  return {'Home page': '#home', FAQ: '#faq', 'Planning tools': '#tools', 'Student stories': '#stories', 'Booking and contact': '#contact', 'Site settings': '#settings'}[i.area] || '#publish';
+}
+function problemList(list, {links = true, limit = 50} = {}) {
+  if (!list.length) return '';
+  const sorted = list.slice().sort((a, b) => (a.level === 'warning') - (b.level === 'warning'));
+  return `<ul class="adm-problems">${sorted.slice(0, limit).map(i => `<li class="${i.level === 'warning' ? 'is-warning' : ''}"><span><span class="where">${esc([i.area, i.item].filter(Boolean).join(' › '))}${i.level === 'warning' ? ' · worth a look' : ' · blocks publishing'}</span>${esc(i.message)}${links ? ` <a href="${linkFor(i)}">Fix this</a>` : ''}</span></li>`).join('')}</ul>${sorted.length > limit ? `<p class="note">And ${sorted.length - limit} more.</p>` : ''}`;
+}
+
+/* ---------- Form pieces (rendered as HTML, bound by data-bind paths) ---------- */
+let uid = 0;
+const fmt = (v, kind) => kind === 'csv' ? (v || []).join(', ') : kind === 'paras' ? (v || []).join('\n\n') : kind === 'lines' ? (v || []).join('\n') : v ?? '';
+function field(path, label, o = {}) {
+  const id = 'f' + (++uid), v = fmt(getAt(ed.draft, path), o.kind);
+  const max = o.max ? ` data-max="${o.max}"` : '';
+  const desc = [o.hint ? `${id}-h` : '', `${id}-e`].filter(Boolean).join(' ');
+  const attrs = `id="${id}" data-bind="${path}" data-kind="${o.kind || 'text'}"${max} aria-describedby="${desc}"${o.placeholder ? ` placeholder="${esc(o.placeholder)}"` : ''}${o.readonly ? ' readonly' : ''}${o.required ? ' aria-required="true"' : ''}`;
+  const control = o.area ? `<textarea ${attrs} rows="${o.rows || 4}">${esc(v)}</textarea>`
+    : o.options ? `<select ${attrs}>${o.options.map(([val, lab]) => `<option value="${esc(val)}"${String(val) === String(v) ? ' selected' : ''}>${esc(lab)}</option>`).join('')}</select>`
+    : `<input ${attrs} type="${o.type || 'text'}" value="${esc(v)}"${o.step ? ` step="${o.step}"` : ''}${o.min != null ? ` min="${o.min}"` : ''}${o.maxv != null ? ` max="${o.maxv}"` : ''}${o.type === 'url' ? ' inputmode="url"' : ''}>`;
+  return `<div class="field${o.wide ? ' wide' : ''}"><span class="adm-label-row"><label for="${id}">${esc(label)}</label>${o.max ? `<span class="adm-count" data-count-for="${id}" aria-hidden="true">${String(v).length}/${o.max}</span>` : ''}</span>${control}${o.hint ? `<p class="adm-hint" id="${id}-h">${o.hint}</p>` : ''}<p class="adm-err" id="${id}-e" data-err-for="${path}"></p></div>`;
+}
+function swBtn(attrs, on, label, reason, showText = true) {
+  const id = 'r' + (++uid);
+  return `<button type="button" class="adm-switch" role="switch" aria-checked="${on}" ${attrs}${reason ? ` aria-disabled="true" aria-describedby="${id}"` : ''}><span class="sw" aria-hidden="true"></span><span class="sw-text">${esc(label)}${showText ? `: ${on ? 'On' : 'Off'}` : ''}</span><span class="sw-state" aria-hidden="true">${on ? 'On' : 'Off'}</span></button>${reason ? `<span class="adm-reason" id="${id}">${esc(reason)}</span>` : ''}`;
+}
+const toggle = (path, label, reason) => swBtn(`data-switch="${path}"`, !!getAt(ed.draft, path), label, reason);
+function months(path, label) {
+  const sel = getAt(ed.draft, path) || [];
+  return `<fieldset class="adm-fieldset"><legend>${esc(label)}</legend><div class="adm-months">${MON.map((m, i) => `<button type="button" class="pill" aria-pressed="${sel.includes(i + 1)}" data-month-path="${path}" data-month="${i + 1}" aria-label="${MONTHS[i]}">${m}</button>`).join('')}</div><p class="adm-err" data-err-for="${path}"></p></fieldset>`;
+}
+const listTools = (path, i, n, min = 0) => `<div class="adm-item-tools"><button type="button" class="button button-quiet adm-small" data-act="up" data-path="${path}" data-i="${i}"${i === 0 ? ' disabled' : ''}>Move up</button><button type="button" class="button button-quiet adm-small" data-act="down" data-path="${path}" data-i="${i}"${i === n - 1 ? ' disabled' : ''}>Move down</button>${n > min ? `<button type="button" class="button button-quiet adm-small" data-act="remove" data-path="${path}" data-i="${i}">Remove</button>` : ''}</div>`;
+function actionBar(extra = '') {
+  return `<div class="adm-actionbar"><p class="adm-dirty${ed.dirty ? ' is-dirty' : ''}" id="dirty" role="status">${ed.dirty ? 'Unsaved changes' : 'All changes saved as a draft'}</p>${extra}<button type="button" class="button button-quiet" data-revert${ed.dirty ? '' : ' disabled'}>Undo unsaved changes</button><button type="button" class="button" data-save>Save draft</button></div>`;
+}
+function head(eyebrow, title, lede = '', actions = '') {
+  return `<div class="adm-head"><div><p class="eyebrow">${esc(eyebrow)}</p><h1 tabindex="-1" id="page-title">${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</div>${actions ? `<div class="actions">${actions}</div>` : ''}</div>`;
+}
+
+/* ---------- Editing a file ---------- */
+function edit(file, data) {
+  if (ed && ed.file === file && (ed.dirty || ed.keep)) return;
+  ed = {file, draft: clone(data), base: S.hashes[file] || null, dirty: false};
+}
+function markDirty() {
+  if (!ed) return;
+  ed.dirty = true;
+  const d = $('#dirty'); if (d) { d.textContent = 'Unsaved changes'; d.classList.add('is-dirty'); }
+  const r = $('[data-revert]'); if (r) r.disabled = false;
+}
+async function save(force) {
+  if (!ed) return;
+  const btn = $('[data-save]'); if (btn) btn.setAttribute('aria-disabled', 'true');
+  try {
+    const r = await call('PUT', `/api/file?name=${encodeURIComponent(ed.file)}`, {data: ed.draft, base: ed.base, force: !!force});
+    take(r); ed.base = r.hash; ed.dirty = false;
+    toast('Saved as a draft. Visitors see it after you publish.');
+    render(true);
+  } catch (e) {
+    if (e.status === 409 && e.data.current) {
+      openDialog('Changed somewhere else', `<p>${esc(e.message)} Load the newer version (your unsaved changes here are lost), or keep your version and replace it.</p><div class="actions"><button type="button" class="button" data-c="load">Load the newer version</button><button type="button" class="button button-quiet" data-c="mine">Keep my version</button></div>`, box => {
+        box.addEventListener('click', ev => {
+          const c = ev.target.closest('[data-c]')?.dataset.c;
+          if (c === 'load') { closeDialog(); call('GET', '/api/state').then(st => { take(st); ed = null; render(); toast('The newer version is loaded.'); }).catch(err => toast(err.message)); }
+          if (c === 'mine') { closeDialog(); save(true); }
+        });
+      });
+    } else if (e.data && e.data.problems) {
+      const box = $('#ed-problems');
+      if (box) box.innerHTML = problemList(e.data.problems.map(p => ({level: 'error', area: 'This page', item: '', field: p.field, message: p.message})), {links: false});
+      toast(e.message);
+    } else toast(e.message);
+  } finally { if (btn) btn.removeAttribute('aria-disabled'); }
+}
+function showIssues() {
+  if (!ed) return;
+  const mine = issuesForEditor(check());
+  for (const p of $$('[data-err-for]')) {
+    const path = p.dataset.errFor;
+    const hits = mine.filter(i => i.field === path || (i.field && i.field.startsWith(path + '.')));
+    const hit = hits.find(i => i.level !== 'warning') || hits[0];
+    p.textContent = hits.map(i => i.message).join(' ');
+    p.classList.toggle('is-warning', !!hit && hit.level === 'warning');
+    const input = p.id ? $(`[aria-describedby~="${p.id}"]`) : null;
+    if (input) input.setAttribute('aria-invalid', String(!!hit && hit.level !== 'warning'));
+  }
+  const box = $('#ed-problems');
+  if (box) box.innerHTML = mine.length ? `<h2 class="sr-only">Problems on this page</h2>${problemList(mine)}` : '';
+}
+let checkTimer;
+const scheduleCheck = () => { clearTimeout(checkTimer); checkTimer = setTimeout(showIssues, 250); };
+
+/* ---------- Navigation ---------- */
+const NAV = [['overview', 'Overview'], ['destinations', 'Destinations'], ['home', 'Home page'], ['stories', 'Student stories'], ['faq', 'FAQ'], ['tools', 'Planning tools'], ['contact', 'Booking and contact'], ['photos', 'Photos'], ['settings', 'Settings'], ['preview', 'Preview'], ['publish', 'Publish and history']];
+function renderNav() {
+  const top = view.split('/')[0], sect = top === 'dest' || top === 'new' ? 'destinations' : top;
+  const errors = S.issues.filter(i => i.level !== 'warning').length;
+  $('#adm-nav').innerHTML = `<ol class="adm-route">${NAV.map(([id, label]) => `<li><a href="#${id}"${sect === id ? ' aria-current="page"' : ''}><span class="adm-node" aria-hidden="true"></span>${label}${id === 'publish' && S.changes.length ? `<small>${S.changes.length}<span class="sr-only"> unpublished</span></small>` : ''}${id === 'overview' && errors ? `<small>${errors}<span class="sr-only"> problems</span></small>` : ''}</a></li>`).join('')}</ol><p class="adm-nav-foot">Changes save as drafts. Visitors see them after you publish.</p>`;
+  const st = $('#adm-state'), n = S.changes.length;
+  st.textContent = n ? `${plural(n, 'change')} not published` : 'Everything is published';
+  st.classList.toggle('has-changes', !!n);
+}
+function render(keepFocus) {
+  uid = 0;
+  const [top, a, b] = view.split('/');
+  const V = VIEWS[top] || VIEWS.overview;
+  const active = document.activeElement, focusKey = active?.dataset?.focus || (active?.id && keepFocus ? active.id : null);
+  $('#view').innerHTML = V(a, b);
+  renderNav();
+  showIssues();
+  if (keepFocus && focusKey) { const el = $(`[data-focus="${focusKey}"]`) || document.getElementById(focusKey); if (el) el.focus({preventScroll: true}); }
+}
+function go() {
+  const next = location.hash.slice(1) || 'overview';
+  if (ed && ed.dirty && !ed.file.startsWith('wizard') && !sameEditor(view, next)) {
+    if (!confirm('You have unsaved changes on this page. Leave without saving them?')) { history.replaceState(null, '', '#' + view); return; }
+    ed = null;
+  }
+  if (!sameEditor(view, next)) ed = null;
+  view = next;
+  $('#adm-nav').classList.remove('is-open'); $('#adm-menu').setAttribute('aria-expanded', 'false');
+  render();
+  scrollTo(0, 0);
+  $('#page-title')?.focus({preventScroll: true});
+}
+// Moving between the tabs of one destination, or of the home page, keeps its unsaved changes.
+function sameEditor(a, b) { const x = a.split('/'), y = b.split('/'); return x[0] === y[0] && (x[0] !== 'dest' || x[1] === y[1]) && ['dest', 'home'].includes(x[0]); }
+
+/* ---------- Dialogs ---------- */
+let dlgReturn = null;
+function openDialog(title, html, bind) {
+  const d = $('#dlg'); dlgReturn = document.activeElement;
+  $('#dlg-title').textContent = title; $('#dlg-body').innerHTML = html;
+  if (bind) bind($('#dlg-body'));
+  d.showModal();
+  ($('#dlg-body [autofocus]') || $('#dlg-body input, #dlg-body button'))?.focus();
+}
+function closeDialog() { const d = $('#dlg'); if (d.open) d.close(); }
+$('#dlg').addEventListener('close', () => { $('#dlg-body').innerHTML = ''; dlgReturn?.focus?.(); });
+$('#dlg').addEventListener('click', e => { if (e.target.closest('[data-dlg-close]')) closeDialog(); });
+function confirmTyped(title, message, word, action) {
+  return new Promise(resolve => {
+    let done = false;
+    openDialog(title, `<p>${message}</p><div class="field"><label for="typed">Type <strong>${esc(word)}</strong> to confirm</label><input id="typed" autocomplete="off" autofocus></div><div class="actions"><button type="button" class="button" data-yes aria-disabled="true">${esc(action)}</button><button type="button" class="button button-quiet" data-dlg-close>Cancel</button></div>`, box => {
+      const inp = $('#typed', box), yes = $('[data-yes]', box);
+      inp.addEventListener('input', () => yes.setAttribute('aria-disabled', String(inp.value.trim() !== word)));
+      yes.addEventListener('click', () => { if (inp.value.trim() !== word) { inp.focus(); return; } done = true; closeDialog(); resolve(true); });
+    });
+    $('#dlg').addEventListener('close', () => { if (!done) resolve(false); }, {once: true});
+  });
+}
+
+/* ---------- Measuring people (head height: top of the hair to the chin) ---------- */
+function measure({src, w, h, basis, start, guide}) {
+  return new Promise(resolve => {
+    let top = start[0], chin = start[1], done = false;
+    const share = () => basis === 'width' ? ((chin - top) * h / w) : (chin - top);
+    const text = () => `Head height: ${(share() * 100).toFixed(1)}% of the photo’s ${basis}. ${guide}`;
+    openDialog('Measure the people in this photo', `<p>Pick the person whose head looks largest. Drag the two lines, or use the sliders, to the top of their hair and to their chin. The site uses this to draw people no larger than in the hero.</p>
+      <div class="adm-measure" id="ms"><img src="${esc(src)}" alt="The photo being measured"><div class="adm-line" id="l-top"><span>Top of hair</span></div><div class="adm-line is-chin" id="l-chin"><span>Chin</span></div></div>
+      <div class="adm-grid"><div class="field"><label for="ms-top">Top of the hair (from the top, %)</label><input id="ms-top" type="range" min="0" max="100" step="0.1"></div><div class="field"><label for="ms-chin">Chin (from the top, %)</label><input id="ms-chin" type="range" min="0" max="100" step="0.1"></div></div>
+      <p class="adm-measure-out" id="ms-out" role="status"></p>
+      <div class="actions"><button type="button" class="button" data-ok>Use this measurement</button><button type="button" class="button button-quiet" data-dlg-close>Cancel</button></div>`, box => {
+      const lt = $('#l-top', box), lc = $('#l-chin', box), it = $('#ms-top', box), ic = $('#ms-chin', box), out = $('#ms-out', box), area = $('#ms', box);
+      const draw = () => { lt.style.top = top * 100 + '%'; lc.style.top = chin * 100 + '%'; it.value = (top * 100).toFixed(1); ic.value = (chin * 100).toFixed(1); out.textContent = text(); };
+      it.addEventListener('input', () => { top = Math.min(+it.value / 100, chin - 0.01); draw(); });
+      ic.addEventListener('input', () => { chin = Math.max(+ic.value / 100, top + 0.01); draw(); });
+      let dragging = null;
+      const at = e => { const r = area.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)); };
+      area.addEventListener('pointerdown', e => { const y = at(e); dragging = Math.abs(y - top) < Math.abs(y - chin) ? 'top' : 'chin'; area.setPointerCapture(e.pointerId); move(e); });
+      const move = e => { if (!dragging) return; const y = at(e); if (dragging === 'top') top = Math.min(y, chin - 0.01); else chin = Math.max(y, top + 0.01); draw(); };
+      area.addEventListener('pointermove', move);
+      area.addEventListener('pointerup', () => { dragging = null; });
+      $('[data-ok]', box).addEventListener('click', () => { done = true; closeDialog(); resolve(+share().toFixed(3)); });
+      draw();
+    });
+    $('#dlg').addEventListener('close', () => { if (!done) resolve(null); }, {once: true});
+  });
+}
+
+/* ---------- Photos: upload, check and place in the draft ---------- */
+const asset = p => '../' + p;
+const exists = p => S.assets.includes(p);
+const heroBlank = d => ({title: d.name, cityLine: '', summary: '', landscape: null, students: null, mobileFocus: '50%', accent: '', secondary: {type: 'tool', tool: 'path', label: 'Find my study path'}});
+async function upload(input) {
+  const file = input.files[0]; input.value = '';
+  if (!file) return;
+  const {kind, n = ''} = input.dataset, d = ed.draft, key = d.key || ed.draft.country || 'student';
+  let replace = '';
+  if (input.dataset.existing === '1') {
+    const ok = await confirmTyped('Replace the hero images?', `The home page hero is the standard for the whole site, so its images change only when you decide to. The current files stay in Version history. Replacing the ${kind === 'hero-students' ? 'student cut-out' : 'landscape'} of ${esc(theName(d))}:`, d.name, 'Replace');
+    if (!ok) return;
+    replace = '&replace=1';
+  }
+  toast('Checking the photo…');
+  let r;
+  try { r = await call('POST', `/api/upload?kind=${kind}&key=${encodeURIComponent(input.dataset.key || key)}&n=${encodeURIComponent(n)}${replace}`, undefined, file); }
+  catch (e) { toast(e.message); return; }
+  S.assets = r.assets;
+  const bust = `?v=${Date.now()}`;
+  if (kind === 'hero-landscape') {
+    d.hero ||= heroBlank(d);
+    const old = d.hero.landscape || {};
+    d.hero.landscape = {file: r.file, w: r.w, h: r.h, alt: old.alt || '', night: old.night || null, placeholder: r.placeholder, placeholderNight: old.placeholderNight || null};
+  } else if (kind === 'hero-night') {
+    d.hero.landscape.night = r.file; d.hero.landscape.placeholderNight = r.placeholder;
+  } else if (kind === 'hero-students') {
+    d.hero ||= heroBlank(d);
+    const old = d.hero.students || {};
+    const top = r.top ?? 0.03;
+    const share = await measure({src: asset(`assets/${r.file}-1536w.webp`) + bust, w: r.w, h: r.h, basis: 'width', start: [top, Math.min(0.95, top + 0.25)], guide: `The hero standard is ${(R.HEAD_K * 100).toFixed(1)}% of the width.`});
+    d.hero.students = {file: r.file, w: r.w, h: r.h, large: r.large, alt: old.alt || '', headShare: share ?? old.headShare ?? R.HEAD_K};
+  } else if (kind === 'page-header') {
+    d.pageHeader = {file: r.file, w: r.w, h: r.h, alt: d.pageHeader?.alt || `${d.name} landscape`, night: null, placeholder: r.placeholder, placeholderNight: null};
+  } else if (kind === 'glance-light' || kind === 'glance-dark') {
+    const t = kind.split('-')[1];
+    d.glance ||= {light: null, dark: null};
+    const share = await measure({src: asset(r.src) + bust, w: r.w, h: r.h, basis: 'height', start: [0.32, 0.48], guide: '15 to 17% fills the section best.'});
+    d.glance[t] = {src: r.src, small: r.small, w: r.w, h: r.h, head: share ?? 0.16};
+  } else if (kind === 'gallery') {
+    const share = await measure({src: asset('assets/' + r.large) + bust, w: r.w, h: r.w * 9 / 16, basis: 'height', start: [0.3, 0.47], guide: '16 to 18% keeps people at the hero’s size in large views.'});
+    const old = d.gallery.find(g => g.n === r.n);
+    d.gallery = d.gallery.filter(g => g.n !== r.n).concat({n: r.n, alt: old?.alt || '', head: share ?? old?.head ?? 0.17, large: r.large, w: r.w}).sort((a, b) => a.n - b.n);
+  } else if (kind === 'story-photo') {
+    setAt(d, input.dataset.path, r.photo);
+  }
+  markDirty(); render(true);
+  toast(r.warnings?.length ? r.warnings.join(' ') : 'Photo added. Add its description, then save the draft.');
+}
+function slot({title, src, info, filled, cutout, upload: up, measureBtn, removeBtn, note, locked}) {
+  return `<div class="adm-slot${filled ? ' is-filled' : ''}"><h3>${esc(title)}</h3>
+    <div class="adm-thumb${cutout ? ' is-cutout' : ''}">${filled && src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="adm-empty">${locked ? 'Locked' : 'No photo yet'}</span>`}</div>
+    ${info ? `<p class="note">${info}</p>` : ''}${note ? `<p class="adm-hint">${note}</p>` : ''}
+    <div class="actions">${up && !locked ? `<label class="button button-quiet adm-small adm-file">${filled ? 'Replace' : 'Upload a photo'}<input type="file" accept="image/jpeg,image/png,image/webp" ${up}></label>` : ''}${measureBtn || ''}${removeBtn || ''}</div></div>`;
+}
+
+/* ---------- What each switch needs (the reason it is off-limits, or '') ---------- */
+function reasonFor(d, place, content = S.content) {
+  if (place === 'hero') {
+    if (d.group === 'europe') return 'Shown through the Europe scene';
+    if (!R.heroReady(d)) return 'Needs a landscape and a cut-out (Hero scene)';
+    if (!d.show.page) return 'Needs its page';
+    const n = R.heroScenes({...content, destinations: content.destinations.map(x => x.key === d.key ? {...x, status: 'live', show: {...x.show, hero: true}} : x)}).length;
+    if (!d.show.hero && n > R.MAX_SCENES) return `The hero already shows ${R.MAX_SCENES} scenes`;
+  }
+  if (place === 'menu' && !d.show.page) return 'Needs its page';
+  if (place === 'tools' && !d.currency.code) return 'Needs a currency code (Page)';
+  if (place === 'compare') { const f = d.facts; if (!f.ug.text || !f.pg.text || !f.intakes.text || !f.intakes.main.length) return 'Needs course lengths and intakes (Facts)'; }
+  if (place === 'page' && d.group !== 'europe' && !d.hero?.landscape && !d.pageHeader) return 'Needs a landscape (Hero scene)';
+  return '';
+}
+// Switching a place on or off, with what depends on it.
+function applySwitch(d, place, on) {
+  d.show[place] = on;
+  const notes = [];
+  if (place === 'page' && !on) { if (d.show.menu) { d.show.menu = false; notes.push('Destinations menu'); } if (d.show.hero) { d.show.hero = false; notes.push('Home hero'); } }
+  return notes.length ? `${notes.join(' and ')} switched off too, because they link to the page.` : '';
+}
+
+/* ---------- Screens ---------- */
+const VIEWS = {};
+
+VIEWS.overview = () => {
+  const c = S.content, live = c.destinations.filter(d => d.status === 'live');
+  const scenes = R.heroScenes(c).length, errors = S.issues.filter(i => i.level !== 'warning'), warnings = S.issues.filter(i => i.level === 'warning');
+  const st = c.stories, contact = c.site.contact;
+  const stale = live.some(d => d.official.some(o => R.monthsAgo(o.checkedOn, S.today) > 12));
+  const launch = [
+    [!!(contact.endpoint || contact.whatsapp || contact.email), 'The booking form is connected', 'Until then it tells visitors nothing was sent.', '#contact'],
+    [!st.showSamples || st.real.length > 0, 'Sample stories are switched off', 'They preview the section and are labelled as samples.', '#stories'],
+    [!!c.site.seo.domain, 'The site’s web address is set', 'Needed for search engines, once hosting is chosen.', '#settings'],
+    [!stale, 'Official sources checked in the last year', 'Open each one and confirm it is current.', '#destinations'],
+    [!errors.length, 'Nothing blocks publishing', 'Problems are listed below.', '#publish']
+  ];
+  return head('Overview', 'Your website at a glance', 'Switch destinations on and off, change the text and photos, preview, then publish. Everything you change is a draft until you publish it.')
+    + `<div class="adm-cards">
+      <div class="adm-card adm-stat"><span class="note">Live destinations</span><b>${live.length}</b><span class="note">${plural(scenes, 'scene')} in the home hero (at most ${R.MAX_SCENES})</span><a class="text-link" href="#destinations">Manage destinations <span aria-hidden="true">→</span></a></div>
+      <div class="adm-card adm-stat"><span class="note">Not published yet</span><b>${S.changes.length}</b><span class="note">${S.lastPublish ? `Last published ${fmtDate(S.lastPublish.date)}` : 'Not published from here yet'}</span><a class="text-link" href="#publish">Review and publish <span aria-hidden="true">→</span></a></div>
+      <div class="adm-card adm-stat"><span class="note">Problems to fix</span><b>${errors.length}</b><span class="note">${plural(warnings.length, 'thing')} worth a look</span><a class="text-link" href="#publish">See them all <span aria-hidden="true">→</span></a></div>
+    </div>
+    <section class="adm-card" aria-labelledby="launch-t"><h2 id="launch-t">Before the site goes public</h2><p class="note">These come from the owner’s rules for an honest site.</p>
+      <ul class="adm-problems">${launch.map(([ok, t, why, href]) => `<li class="${ok ? 'is-warning' : ''}"><span><strong>${ok ? 'Done: ' : 'To do: '}${t}.</strong> ${why} ${ok ? '' : `<a href="${href}">Go there</a>`}</span></li>`).join('')}</ul></section>
+    ${errors.length ? `<section class="adm-card" aria-labelledby="prob-t"><h2 id="prob-t">Problems that block publishing</h2><p class="note">Each one links to the field to fix.</p>${problemList(errors, {limit: 8})}</section>` : ''}`;
+};
+
+VIEWS.destinations = () => {
+  const rows = ordered();
+  const scenes = R.heroScenes(S.content).length;
+  const cell = (d, place, label) => {
+    if (place === 'hero' && d.group === 'europe') return `<td data-label="${label}"><span class="adm-via">Via Europe</span></td>`;
+    const reason = d.show[place] ? '' : reasonFor(d, place);
+    return `<td data-label="${label}">${swBtn(`data-dest-switch="${place}" data-key="${d.key}" data-focus="sw-${d.key}-${place}"`, d.show[place], `${label} for ${d.name}`, reason, true)}</td>`;
+  };
+  const groupOf = d => d.group === 'europe' ? 'europe' : 'main';
+  const siblings = d => rows.filter(x => groupOf(x) === groupOf(d));
+  return head('Destinations', 'Destinations', `Switch each destination on or off for every place it appears. European countries sit under Europe and are shown through the Europe scene. The hero shows ${plural(scenes, 'scene')} now (at most ${R.MAX_SCENES}).`, `<a class="button" href="#new">Add a destination</a>`)
+    + `<div class="adm-notice"><p>Changes here save as drafts straight away. Visitors see them after you publish, and the preview shows them now.</p></div>
+    <div class="adm-card"><table class="adm-matrix"><caption class="sr-only">Destinations and where each appears</caption><thead><tr><th scope="col">Destination</th><th scope="col">Live</th>${R.PLACES.map(p => `<th scope="col">${R.PLACE_NAMES[p].replace('Destinations menu', 'Menu').replace('Planning tools', 'Tools').replace('Destination page', 'Page')}</th>`).join('')}<th scope="col">Order</th></tr></thead><tbody>
+    ${rows.map(d => { const sib = siblings(d), i = sib.indexOf(d); return `<tr draggable="true" data-row="${d.key}" data-group="${groupOf(d)}">
+      <td><div class="adm-dest is-${d.status}${d.group === 'europe' ? ' is-child' : ''}"><span class="adm-node" aria-hidden="true"></span><span><a href="#dest/${d.key}/basics">${esc(d.name)}</a> <span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span><small>${d.kind === 'region' ? 'Region with its own countries' : d.group === 'europe' ? 'European country' : 'Destination'}</small></span></div></td>
+      <td data-label="Live">${swBtn(`data-dest-live data-key="${d.key}" data-focus="sw-${d.key}-live"`, d.status === 'live', `Live for ${d.name}`, '', true)}</td>
+      ${R.PLACES.map(p => cell(d, p, R.PLACE_NAMES[p])).join('')}
+      <td data-label="Order"><span class="adm-order"><button type="button" class="iconbtn" data-move="-1" data-key="${d.key}" data-focus="mv-${d.key}-up" aria-label="Move ${esc(d.name)} up"${i === 0 ? ' disabled' : ''}>↑</button><button type="button" class="iconbtn" data-move="1" data-key="${d.key}" data-focus="mv-${d.key}-down" aria-label="Move ${esc(d.name)} down"${i === sib.length - 1 ? ' disabled' : ''}>↓</button></span></td>
+    </tr>`; }).join('')}
+    </tbody></table></div>
+    <p class="note">Drag a row, or use the arrows, to change the order. The order is the same everywhere: hero scenes, menu, Compare, tools and the booking form. Live means visitors can see it once you publish; Paused hides it and keeps everything; Draft has never been live.</p>`;
+};
+
+const DEST_TABS = [['basics', 'Basics'], ['where', 'Where it shows'], ['hero', 'Hero scene'], ['page', 'Page text'], ['facts', 'Facts'], ['photos', 'Photos'], ['sources', 'Official sources'], ['search', 'Search']];
+VIEWS.dest = (key, tab = 'basics') => {
+  const src = destBy(key);
+  if (!src) return head('Destinations', 'Destination not found', 'It may have been removed.', '<a class="button" href="#destinations">Back to destinations</a>');
+  edit('destinations/' + key, src);
+  const d = ed.draft, mine = issuesForEditor(check());
+  const tabErr = t => mine.some(i => i.level !== 'warning' && linkFor(i).endsWith('/' + t));
+  const body = (DEST_TAB_VIEWS[tab] || DEST_TAB_VIEWS.basics)(d);
+  return head('Destinations', `${esc(d.name)} <span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span>`, '', `<a class="button button-quiet" href="../#country/${d.key}" target="_blank" rel="noopener">Preview page <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="#destinations">All destinations</a>`)
+    + `<nav class="adm-tabs" aria-label="Parts of ${esc(d.name)}">${DEST_TABS.map(([t, l]) => `<a class="pill" href="#dest/${key}/${t}"${t === tab ? ' aria-current="page"' : ''}>${tabErr(t) ? '<span class="dot" aria-hidden="true"></span>' : ''}${l}${tabErr(t) ? '<span class="sr-only"> (has problems)</span>' : ''}</a>`).join('')}</nav>
+    <div id="ed-problems"></div>${body}${actionBar()}`;
+};
+const DEST_TAB_VIEWS = {
+  basics: d => `<section class="adm-card" aria-labelledby="b-t"><h2 id="b-t">Basics</h2><p class="note">How the destination is named across the site.</p><div class="adm-grid">
+      ${field('name', 'Name', {max: 40, hint: 'For example: United Kingdom'})}${field('short', 'Short name', {max: 20, hint: 'Used where space is tight, for example UK.'})}
+      ${field('key', 'Web address name', {readonly: true, hint: `Part of its page address (#country/${esc(d.key)}). Set when it was added.`})}
+      <div class="field"><span>Written with “the”</span>${toggle('article', 'Write “the” before the name')}<p class="adm-hint">For names such as the United Kingdom or the Netherlands.</p></div>
+      ${field('menuQuestion', 'Menu question', {max: 60, wide: true, hint: 'Shown under the name in the menu and as the At a glance heading.'})}
+      ${field('intro', 'Introduction', {area: true, max: 240, wide: true, hint: 'The first lines of its page.'})}
+    </div></section>
+    <section class="adm-card" aria-labelledby="s-t"><h2 id="s-t">Status</h2><p class="note">Live: visitors see it after you publish. Paused: hidden everywhere, with its content kept. Draft: never been live.</p>
+      <div class="adm-months" role="group" aria-label="Status">${['draft', 'live', 'paused'].map(s => `<button type="button" class="pill" aria-pressed="${d.status === s}" data-status="${s}">${{draft: 'Draft', live: 'Live', paused: 'Paused'}[s]}</button>`).join('')}</div>
+      ${d.kind !== 'region' ? `<div class="adm-switch-row"><p><strong>Part of Europe</strong><span class="adm-reason">European countries sit under Europe and are shown through the Europe scene.${d.status !== 'draft' ? ' Can be changed while it is a draft.' : ''}</span></p>${swBtn('data-european', d.group === 'europe', 'Part of Europe', d.status !== 'draft' ? 'Only while a draft' : '')}</div>` : ''}
+    </section>
+    ${d.key !== 'europe' ? `<section class="adm-card" aria-labelledby="r-t"><h2 id="r-t">Remove for good</h2><p class="note">Pausing is usually better: it hides the destination and keeps everything. Removing deletes its content (photos stay in the files and in Version history).</p><button type="button" class="button button-quiet" data-remove${d.status === 'live' ? ' aria-disabled="true" aria-describedby="rm-why"' : ''}>Remove ${esc(d.name)}</button>${d.status === 'live' ? '<span class="adm-reason" id="rm-why">Pause it first.</span>' : ''}</section>` : ''}`,
+  where: d => `<section class="adm-card" aria-labelledby="w-t"><h2 id="w-t">Where ${esc(d.name)} appears</h2><p class="note">${d.status === 'live' ? 'It is live.' : `It is ${d.status === 'paused' ? 'paused' : 'a draft'}, so visitors see none of these until it is live and published.`}</p>
+    ${R.PLACES.map(p => { const europe = p === 'hero' && d.group === 'europe'; const reason = europe ? 'Shown through the Europe scene' : d.show[p] ? '' : reasonFor(d, p, contentNow()); return `<div class="adm-switch-row"><p><strong>${R.PLACE_NAMES[p]}</strong><span class="adm-reason">${PLACE_HELP[p]}</span></p>${europe ? '<span class="adm-via">Via Europe</span>' : toggle('show.' + p, R.PLACE_NAMES[p], reason)}</div><p class="adm-err" data-err-for="show.${p}"></p>`; }).join('')}</section>`,
+  hero: d => {
+    if (d.group === 'europe') return `<div class="adm-notice"><p>European countries are shown through the Europe scene in the home hero, so ${esc(d.name)} has no scene of its own. Its page header uses Europe’s landscape unless you add a page header photo under Photos.</p></div>`;
+    const h = d.hero, locked = d.key === 'europe', L = h?.landscape, C = h?.students;
+    const hasFiles = f => f && exists(`assets/${f}-2048w.webp`);
+    const preview = L && C ? `<div class="adm-hero-row"><div class="adm-hero-prev" aria-label="Preview of the scene"><img src="${asset(`assets/${L.file}-1600w.webp`)}" alt=""><div class="cut"><img src="${asset(`assets/${C.file}.webp`)}" alt=""></div><p style="color:#fff">${esc(h.title)}</p></div><div class="adm-hero-phone" aria-label="Phone crop"><img src="${asset(`assets/${L.file}-1600w.webp`)}" alt="" style="object-position:${esc(h.mobileFocus || '56%')} center"></div></div>` : '';
+    return `${locked ? '<div class="adm-notice"><p>Europe’s hero images are locked and stay as they are. Its words can change.</p></div>' : ''}
+    <section class="adm-card" aria-labelledby="h-t"><h2 id="h-t">Hero scene</h2><p class="note">The scene in the scroll-driven hero at the top of the home page. It shows once it has a landscape and a student cut-out and Home hero is on.</p>
+      ${preview}
+      <div class="adm-slots" style="margin-top:20px">
+        ${slot({title: 'Landscape', filled: !!L, src: L && asset(`assets/${L.file}-1600w.webp`), info: L ? `${L.w} × ${L.h} px` : '16:9, at least 2,048 px wide, no people (docs/image-prompts.md §6c).', locked, upload: `data-kind="hero-landscape" data-existing="${hasFiles(L?.file) ? 1 : 0}"`})}
+        ${slot({title: 'Night landscape (optional)', filled: !!L?.night, src: L?.night && asset(`assets/${L.night}-1600w.webp`), info: L?.night ? 'Shown in the dark theme.' : 'The same view at night, for the dark theme.', locked: locked || !L, upload: `data-kind="hero-night" data-existing="${hasFiles(L?.night) ? 1 : 0}"`})}
+        ${slot({title: 'Student cut-out', cutout: true, filled: !!C, src: C && asset(`assets/${C.file}.webp`), info: C ? `Head: ${(C.headShare * 100).toFixed(1)}% of the width (standard ${(R.HEAD_K * 100).toFixed(1)}%)` : 'Two students, transparent background, 3:2 (docs/image-prompts.md §6c).', locked, upload: `data-kind="hero-students" data-existing="${C && exists(`assets/${C.file}.webp`) ? 1 : 0}"`, measureBtn: C && !locked ? `<button type="button" class="button button-quiet adm-small" data-measure="students">Measure again</button>` : ''})}
+      </div>
+      <div class="adm-grid" style="margin-top:20px">
+        ${h ? field('hero.title', 'Title', {max: 32}) + field('hero.cityLine', 'City line', {max: 50, hint: 'For example: London · United Kingdom'}) + field('hero.summary', 'Summary', {area: true, rows: 3, max: 160, wide: true})
+          + (L ? field('hero.landscape.alt', 'Landscape description', {max: 150, wide: true, hint: 'What the photo shows, for people who cannot see it. Never say how an image was made.'}) : '')
+          + (C ? field('hero.students.alt', 'Cut-out description', {max: 150, wide: true}) : '')
+          + field('hero.accent', 'City line colour', {options: [['', 'Light lime (most scenes)'], ['#FFB6BF', 'Rose (warm scenes)']]})
+          + field('hero.mobileFocus', 'Phone crop focus', {options: Array.from({length: 21}, (_, i) => [`${i * 5}%`, `${i * 5}% from the left`]), hint: 'Which part of the landscape phones show. The phone preview follows.'})
+          + field('hero.secondary.type', 'Second button', {options: [['tool', 'Opens a planning tool'], ['link', 'Goes to a section']]})
+          + (h.secondary.type === 'tool' ? field('hero.secondary.tool', 'Tool it opens', {options: TOOLS}) : field('hero.secondary.href', 'Where it goes', {placeholder: '#europe-plan'}))
+          + field('hero.secondary.label', 'Second button text', {max: 30})
+          : '<p class="note wide">Upload the landscape first; the words follow.</p>'}
+      </div></section>`;
+  },
+  page: d => `<section class="adm-card" aria-labelledby="p-t"><h2 id="p-t">Page text</h2><p class="note">Shown on its page, in Compare and in the planning tools.</p><div class="adm-grid">
+      ${field('page.heading', 'Page heading', {max: 60, placeholder: `Study in ${theName(d)}.`, hint: 'Leave empty for the usual heading.'})}
+      ${field('cities', 'Student cities', {kind: 'csv', hint: 'Two to six, separated by commas.'})}
+      ${field('currency.label', 'Currency, as shown', {max: 60, hint: 'Usually the code, for example GBP.'})}
+      ${field('currency.code', 'Currency code', {max: 3, hint: 'Three capital letters. Needed for the planning tools.'})}
+      ${field('askBeforeApply', 'Question to ask before applying', {area: true, rows: 2, max: 140, wide: true})}
+      ${field('visa', 'Visa text', {area: true, max: 360, wide: true, hint: 'Point to the official sources; never promise an outcome.'})}
+      ${field('page.costCurrency', 'Cost step: currency words', {max: 40, placeholder: d.currency.label || 'GBP', hint: 'Leave empty to use the currency.'})}
+      ${field('page.officialStepText', 'Official step text', {area: true, rows: 2, max: 240, placeholder: `Use the official checklist for ${theName(d)} to see which documents apply to you.`, wide: true})}
+      ${field('page.officialStepLabel', 'Official step link text', {max: 40, placeholder: 'Open the official guidance'})}
+    </div></section>`,
+  facts: d => `<section class="adm-card" aria-labelledby="f-t"><h2 id="f-t">Typical course lengths and intakes</h2><p class="note">Shown as typical patterns, never promises. Enter them from a source you have checked.</p><div class="adm-grid">
+      ${field('facts.ug.text', 'Bachelor’s degree, in words', {max: 120, wide: true, placeholder: 'Usually 3 years, 4 in Scotland'})}
+      ${field('facts.ug.short', 'Bachelor’s, short', {max: 24, placeholder: '3 years'})}
+      ${field('facts.ug.years.0', 'Usual length (years)', {kind: 'number', type: 'number', step: '0.5', min: 0.5, maxv: 8})}
+      ${field('facts.ug.years.1', 'Longest length (years)', {kind: 'number', type: 'number', step: '0.5', min: 0.5, maxv: 8})}
+      ${field('facts.pg.text', 'Master’s degree, in words', {max: 120, wide: true, placeholder: 'Usually 1 year'})}
+      ${field('facts.pg.short', 'Master’s, short', {max: 24, placeholder: '1 year'})}
+      ${field('facts.pg.years.0', 'Usual length (years)', {kind: 'number', type: 'number', step: '0.5', min: 0.5, maxv: 8})}
+      ${field('facts.pg.years.1', 'Longest length (years)', {kind: 'number', type: 'number', step: '0.5', min: 0.5, maxv: 8})}
+      ${field('facts.intakes.text', 'Intakes, in words', {max: 120, wide: true, placeholder: 'September, with some courses in January'})}
+    </div>${months('facts.intakes.main', 'Main intakes')}${months('facts.intakes.some', 'Intakes only some courses offer')}
+    <div class="adm-grid">${field('facts.checkedOn', 'Last checked', {type: 'date'})}${field('facts.source', 'Source you checked', {type: 'url', placeholder: 'https://'})}</div>
+    <button type="button" class="button button-quiet adm-small" data-today="facts.checkedOn">Checked today</button></section>`,
+  photos: d => {
+    const g = d.glance || {}, gal = n => d.gallery.find(x => x.n === n);
+    return `<section class="adm-card" aria-labelledby="ph-t"><h2 id="ph-t">At a glance</h2><p class="note">A daytime photo (Lime Fusion) and its evening twin (Crimson × Midnight), 3:2, people in the right third, calm on the left (docs/image-prompts.md §6c). Without them the page uses its lead campus photo.</p>
+      <div class="adm-slots">${['light', 'dark'].map(t => slot({title: t === 'light' ? 'Daytime' : 'Evening', filled: !!g[t], src: g[t] && asset(g[t].src), info: g[t] ? `${g[t].w} × ${g[t].h} px · head ${(g[t].head * 100).toFixed(1)}% of the height` : '', upload: `data-kind="glance-${t}"`, measureBtn: g[t] ? `<button type="button" class="button button-quiet adm-small" data-measure="glance-${t}">Measure again</button>` : '', removeBtn: g[t] ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="glance-${t}">Remove</button>` : ''})).join('')}</div></section>
+      <section class="adm-card" aria-labelledby="cl-t"><h2 id="cl-t">Campus life</h2><p class="note">Three daytime photos, 16:9, people seen from the thighs up. The widest-framed one leads the page and the menu.</p>
+      <div class="adm-slots">${[1, 2, 3].map(n => { const x = gal(n); return slot({title: `Campus photo ${n}`, filled: !!x, src: x && asset(`assets/lf-${d.key}-${n}.webp`), info: x ? `${x.w} px wide · head ${(x.head * 100).toFixed(1)}% of the height` : '', upload: `data-kind="gallery" data-n="${n}"`, measureBtn: x ? `<button type="button" class="button button-quiet adm-small" data-measure="gallery-${n}">Measure again</button>` : '', removeBtn: x ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="gallery-${n}">Remove</button>` : ''}); }).join('')}</div>
+      <div class="adm-grid" style="margin-top:20px">${d.gallery.map((x, i) => field(`gallery.${i}.alt`, `Campus photo ${x.n} description`, {max: 150, wide: true})).join('')}</div></section>
+      ${d.group === 'europe' ? `<section class="adm-card" aria-labelledby="pg-t"><h2 id="pg-t">Page header (optional)</h2><p class="note">A landscape for the top of its page, 16:9, at least 2,048 px wide. Without one, the page uses Europe’s landscape.</p><div class="adm-slots">${slot({title: 'Page header', filled: !!d.pageHeader, src: d.pageHeader && asset(`assets/${d.pageHeader.file}-1600w.webp`), upload: `data-kind="page-header"`, removeBtn: d.pageHeader ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="page-header">Remove</button>` : ''})}</div>${d.pageHeader ? `<div class="adm-grid" style="margin-top:20px">${field('pageHeader.alt', 'Page header description', {max: 150, wide: true})}</div>` : ''}</section>` : ''}`;
+  },
+  sources: d => `<section class="adm-card" aria-labelledby="o-t"><h2 id="o-t">Official sources</h2><p class="note">Visa and study permit links must go to an official government or EU website (Settings lists the official domains). The first one is used in Compare and the route’s last step.</p>
+    <ol class="adm-list">${d.official.map((o, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(o.label || 'New source')}</h3>${listTools('official', i, d.official.length, 1)}</div><div class="adm-grid">
+      ${field(`official.${i}.label`, 'Link text', {max: 80})}${field(`official.${i}.url`, 'Address', {type: 'url', placeholder: 'https://'})}
+      ${field(`official.${i}.kind`, 'Kind', {options: [['visa', 'Visa or study permit'], ['guides', 'Study guides'], ['checklist', 'Document checklist'], ['other', 'Other official page']]})}
+      ${field(`official.${i}.checkedOn`, 'Last checked', {type: 'date'})}</div><button type="button" class="button button-quiet adm-small" data-today="official.${i}.checkedOn">Checked today</button></li>`).join('')}</ol>
+    ${d.official.length < 4 ? `<button type="button" class="button button-quiet" data-act="add" data-path="official">Add an official source</button>` : ''}</section>`,
+  search: d => `<section class="adm-card" aria-labelledby="se-t"><h2 id="se-t">Search engines</h2><p class="note">The title in the browser tab and in search results.</p><div class="adm-grid">${field('seo.title', 'Page title', {max: 70, placeholder: `Study in ${theName(d)} | edventure`, wide: true})}</div></section>`
+};
+
+/* ---------- Adding a destination ---------- */
+const WIZ_STEPS = ['Name and region', 'Typical facts', 'Page text', 'Photos', 'Check and create'];
+function blankDest(name, key, european) {
+  const order = Math.max(0, ...S.content.destinations.map(d => d.order)) + 1;
+  return {key, kind: 'country', group: european ? 'europe' : 'standalone', status: 'draft', order, name, short: name, article: '',
+    show: {hero: false, menu: true, compare: true, tools: true, booking: true, page: true},
+    menuQuestion: '', intro: '', cities: [], currency: {label: '', code: ''}, askBeforeApply: '', visa: '',
+    official: [{label: '', url: 'https://', kind: 'visa', checkedOn: S.today}],
+    facts: {ug: {text: '', short: '', years: [3, 4]}, pg: {text: '', short: '', years: [1, 2]}, intakes: {text: '', main: [], some: []}, checkedOn: S.today, source: ''},
+    page: {heading: '', officialStepText: '', officialStepLabel: '', costCurrency: ''}, hero: null, pageHeader: null, glance: null, gallery: [],
+    seo: {title: `Study in ${name} | edventure`}};
+}
+VIEWS.new = () => {
+  if (!wiz || !ed || ed.file !== 'wizard') { wiz = {step: 0}; ed = {file: 'wizard', draft: blankDest('', '', false), base: null, dirty: false}; }
+  const d = ed.draft, s = wiz.step;
+  const steps = `<ol class="adm-steps">${WIZ_STEPS.map((t, i) => `<li${i === s ? ' aria-current="step"' : ''} class="${i < s ? 'is-done' : ''}"><span>${String(i + 1).padStart(2, '0')}</span><em>${t}</em></li>`).join('')}</ol>`;
+  const bodies = [
+    () => `<div class="adm-grid">${field('name', 'Name', {max: 40, hint: 'For example: Ireland', required: true})}${field('key', 'Web address name', {max: 12, hint: 'Lowercase letters only, for example ie or ireland. It becomes #country/… and cannot change later.', required: true})}${field('short', 'Short name', {max: 20})}
+      <div class="field"><span>Written with “the”</span>${toggle('article', 'Write “the” before the name')}</div></div>
+      <div class="adm-switch-row"><p><strong>Part of Europe</strong><span class="adm-reason">European countries sit under Europe and are shown through the Europe scene in the hero. Every other destination gets its own hero scene once its photos are in.</span></p>${swBtn('data-european', d.group === 'europe', 'Part of Europe', '')}</div>`,
+    () => DEST_TAB_VIEWS.facts(d).replace(/<section[^>]*>|<\/section>/g, ''),
+    () => `<div class="adm-grid">${field('menuQuestion', 'Menu question', {max: 60, wide: true, placeholder: 'What would a week on campus look like?'})}${field('intro', 'Introduction', {area: true, max: 240, wide: true})}${field('cities', 'Student cities', {kind: 'csv', hint: 'Two to six, separated by commas.'})}${field('currency.label', 'Currency, as shown', {max: 60})}${field('currency.code', 'Currency code', {max: 3, hint: 'Three capital letters, for example EUR.'})}${field('askBeforeApply', 'Question to ask before applying', {area: true, rows: 2, max: 140, wide: true})}${field('visa', 'Visa text', {area: true, max: 360, wide: true})}${field('official.0.label', 'Official source: link text', {max: 80})}${field('official.0.url', 'Official source: address', {type: 'url', hint: 'A government or EU website.'})}</div>`,
+    () => `<div class="adm-notice"><p>${d.group === 'europe' ? 'A European country needs two At a glance photos (day and evening) and three campus photos; a page header landscape is optional.' : 'This destination needs a hero landscape and a student cut-out for its home hero scene, two At a glance photos (day and evening) and three campus photos.'}</p><p>Make them with the prompt in docs/image-prompts.md §6c. You can add them after creating the destination, under Hero scene and Photos; it stays a draft until you switch it live.</p></div>`,
+    () => { const issues = check().filter(i => i.area === 'Destinations' && i.item === d.name && i.level !== 'warning'); return `<p>${esc(d.name)} will be added as a <strong>draft</strong>: visitors see nothing until you switch it live and publish. It is set to appear in ${R.PLACES.filter(p => d.show[p]).map(p => R.PLACE_NAMES[p]).join(', ')}${d.group === 'europe' ? ' (and under Europe)' : ''}.</p>${issues.length ? `<p class="note">Still to do before it can go live (you can do these after creating it):</p>${problemList(issues, {links: false})}` : '<div class="adm-notice is-ok"><p>Everything needed is in.</p></div>'}`; }
+  ];
+  return head('Destinations', 'Add a destination', 'Five short steps. It is saved as a draft at the end.', '<a class="button button-quiet" href="#destinations">Cancel</a>') + steps
+    + `<section class="adm-card" aria-labelledby="wz-t"><h2 id="wz-t">${String(s + 1).padStart(2, '0')} · ${WIZ_STEPS[s]}</h2><div id="ed-problems"></div>${bodies[s]()}</section>
+    <div class="adm-actionbar"><p class="adm-dirty" id="wiz-msg" role="status"></p>${s ? '<button type="button" class="button button-quiet" data-wiz="-1">Back</button>' : ''}${s < 4 ? '<button type="button" class="button" data-wiz="1">Next</button>' : '<button type="button" class="button" data-wiz-create>Create as a draft</button>'}</div>`;
+};
+function wizardStepOk() {
+  const d = ed.draft, msg = $('#wiz-msg');
+  const say = m => { msg.textContent = m; msg.classList.add('is-dirty'); return false; };
+  if (wiz.step === 0) {
+    d.name = d.name.trim(); d.short = (d.short || d.name).trim();
+    if (d.name.length < 2) return say('Add the destination’s name.');
+    if (!/^[a-z]{2,12}$/.test(d.key)) return say('The web address name needs 2 to 12 lowercase letters.');
+    if (destBy(d.key)) return say('Another destination already uses that web address name.');
+    if (S.content.destinations.some(x => x.name.toLowerCase() === d.name.toLowerCase())) return say('A destination with that name already exists.');
+    d.seo.title = `Study in ${theName(d)} | edventure`; d.hero = null;
+  }
+  return true;
+}
+
+/* ---------- Home page, stories, FAQ, tools, contact, settings ---------- */
+VIEWS.home = (tab = 'sections') => {
+  edit('site', S.content.site);
+  const s = ed.draft, tabs = [['sections', 'Section text'], ['paths', 'Your starting point'], ['how', 'How it works'], ['parents', 'For parents'], ['hero', 'Hero order']];
+  const bodies = {
+    sections: () => Object.entries(R.SECTION_NAMES).map(([id, name]) => `<section class="adm-card" aria-labelledby="sec-${id}"><h2 id="sec-${id}">${name}</h2>${'show' in s.sections[id] ? `<div class="adm-switch-row"><p><strong>Show this section</strong><span class="adm-reason">Off hides the section and the menu links to it.</span></p>${toggle(`sections.${id}.show`, `Show ${name}`)}</div>` : ''}<div class="adm-grid">
+      ${field(`sections.${id}.eyebrow`, 'Small heading', {max: 40})}${field(`sections.${id}.heading`, 'Heading', {max: 90})}${field(`sections.${id}.accent`, 'Heading, coloured part', {max: 60, hint: 'Shown in the accent colour after the heading. Can be empty.'})}${field(`sections.${id}.lede`, 'Introduction', {area: true, rows: 3, max: 260, wide: true})}</div></section>`).join(''),
+    paths: () => s.paths.map((p, i) => `<section class="adm-card" aria-labelledby="pt-${i}"><h2 id="pt-${i}">Tab ${i + 1}: ${esc(p.tab)}</h2><div class="adm-grid">
+      ${field(`paths.${i}.tab`, 'Tab name', {max: 30})}${field(`paths.${i}.title`, 'Title', {max: 60})}${field(`paths.${i}.lead`, 'Introduction', {area: true, rows: 3, max: 240, wide: true})}
+      ${p.decisions.map((x, j) => field(`paths.${i}.decisions.${j}.q`, `Decision ${j + 1}`, {max: 70}) + field(`paths.${i}.decisions.${j}.a`, `Decision ${j + 1}: answer`, {area: true, rows: 2, max: 200})).join('')}
+      ${field(`paths.${i}.routes`, 'Routes to explore', {kind: 'csv', wide: true, hint: 'Separated by commas.'})}</div><p class="note">Its tools and background photo are fixed.</p></section>`).join(''),
+    how: () => s.how.map((h, i) => `<section class="adm-card" aria-labelledby="hw-${i}"><h2 id="hw-${i}">Step ${i + 1}</h2><div class="adm-grid">${field(`how.${i}.title`, 'Title', {max: 40})}${field(`how.${i}.label`, 'Link text', {max: 40})}${field(`how.${i}.body`, 'Text', {area: true, rows: 3, max: 240, wide: true})}${field(`how.${i}.get`, 'You leave with', {max: 80, wide: true})}</div></section>`).join(''),
+    parents: () => `<section class="adm-card" aria-labelledby="pa-t"><h2 id="pa-t">Questions parents ask first</h2><ol class="adm-list">${s.parents.map((p, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(p.q)}</h3>${listTools('parents', i, s.parents.length, 1)}</div><div class="adm-grid">
+      ${field(`parents.${i}.q`, 'Question', {max: 80, wide: true})}${field(`parents.${i}.a`, 'Answer', {area: true, rows: 3, max: 300, wide: true})}
+      ${field(`parents.${i}.action`, 'Its link opens', {options: [['#faq', 'The FAQ'], ['#book', 'Book a consultation'], ...TOOLS]})}${field(`parents.${i}.label`, 'Link text', {max: 40})}</div></li>`).join('')}</ol>${s.parents.length < 6 ? '<button type="button" class="button button-quiet" data-act="add" data-path="parents">Add a question</button>' : ''}</section>`,
+    hero: () => { const sc = R.heroScenes(contentNow()); return `<section class="adm-card" aria-labelledby="ho-t"><h2 id="ho-t">Hero scenes, in order</h2><p class="note">The order follows the destination list. European countries are shown through the Europe scene. At most ${R.MAX_SCENES} scenes.</p><ol class="adm-history">${sc.map((d, i) => `<li><span><b>${i + 1}. ${esc(d.hero.title)}</b><small>${esc(d.hero.cityLine)}</small></span><a class="text-link" href="#dest/${d.key}/hero">Edit scene <span aria-hidden="true">→</span></a></li>`).join('')}</ol><a class="button button-quiet" href="#destinations">Change the order</a></section>`; }
+  };
+  view = `home/${tab}`;
+  return head('Home page', 'Home page', 'Section headings and text, the Starting point tabs, How it works and the questions for parents.')
+    + `<nav class="adm-tabs" aria-label="Parts of the home page">${tabs.map(([t, l]) => `<a class="pill" href="#home/${t}"${t === tab ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav><div id="ed-problems"></div>${(bodies[tab] || bodies.sections)()}${tab === 'hero' ? '' : actionBar()}`;
+};
+VIEWS.stories = () => {
+  edit('stories', S.content.stories);
+  const st = ed.draft, options = S.content.destinations.map(d => [d.key, d.name]);
+  return head('Student stories', 'Student stories', 'Real stories only, in the student’s own words, each with the date they agreed to share it. Never invent, combine or polish a story.')
+    + `<div id="ed-problems"></div><section class="adm-card" aria-labelledby="sm-t"><h2 id="sm-t">Sample stories</h2><p class="note">Five labelled samples preview the section while there is no real story. Switch them off before the site goes public; the first real story replaces them anyway.</p>${toggle('showSamples', 'Show sample stories')}</section>
+    <section class="adm-card" aria-labelledby="rs-t"><h2 id="rs-t">Real stories</h2><p class="note">A photo is optional: the student’s own head-and-shoulders photo with the background removed, used with their permission. Never a generated face.</p>
+    <ol class="adm-list">${st.real.map((s, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(s.name || 'New story')}</h3>${listTools('real', i, st.real.length)}</div><div class="adm-grid">
+      ${field(`real.${i}.name`, 'Name, as the student agreed', {max: 50})}${field(`real.${i}.consent`, 'Date they agreed to share it', {type: 'date', hint: 'Required. A story without it is not shown.'})}
+      ${field(`real.${i}.consentHow`, 'How they agreed', {max: 120, placeholder: 'Signed form, email…', hint: 'Kept for your records, never shown.'})}
+      ${field(`real.${i}.from`, 'Home town', {max: 40})}${field(`real.${i}.city`, 'Study city', {max: 40})}${field(`real.${i}.country`, 'Destination', {options})}${field(`real.${i}.place`, 'Country, for a region such as Europe', {max: 40})}
+      ${field(`real.${i}.course`, 'Course', {max: 80})}${field(`real.${i}.university`, 'University', {max: 80})}${field(`real.${i}.intake`, 'Intake', {max: 30, placeholder: 'September 2026'})}
+      ${field(`real.${i}.quote`, 'Their own words', {area: true, rows: 5, max: 700, wide: true})}</div>
+      <div class="adm-slots" style="margin-top:12px">${slot({title: 'Their photo (optional)', cutout: true, filled: !!s.photo, src: s.photo && asset(s.photo), upload: `data-kind="story-photo" data-key="${esc(s.country || 'uk')}" data-n="${esc(s.name || 'student')}" data-path="real.${i}.photo"`, removeBtn: s.photo ? `<button type="button" class="button button-quiet adm-small" data-clear="real.${i}.photo">Remove</button>` : ''})}</div></li>`).join('')}</ol>
+    <button type="button" class="button button-quiet" data-act="add" data-path="real">Add a real story</button></section>
+    <section class="adm-card" aria-labelledby="sa-t"><h2 id="sa-t">The sample stories</h2><p class="note">Labelled “Sample” on the page, first names only, no real university, no outcome claimed, initials instead of photos. They cannot be edited to look real.</p><ul class="adm-history">${st.samples.map(s => `<li><span><b>${esc(s.name)} · ${esc(s.city)}</b><small>${esc(s.course)} · ${esc(s.university)}</small></span></li>`).join('')}</ul></section>${actionBar()}`;
+};
+VIEWS.faq = () => {
+  edit('faq', S.content.faq);
+  return head('FAQ', 'Frequently asked questions', 'Straight answers. Where the rules belong to a government or a university, say so and link to the official page.')
+    + `<div id="ed-problems"></div><section class="adm-card"><ol class="adm-list">${ed.draft.map((f, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(f.q || 'New question')}</h3>${listTools('', i, ed.draft.length, 1)}</div><div class="adm-grid">${field(`${i}.q`, 'Question', {max: 120, wide: true})}${field(`${i}.a`, 'Answer', {kind: 'paras', area: true, rows: 6, wide: true, hint: 'Leave an empty line between paragraphs. Write a link as [link text](https://address).'})}</div></li>`).join('')}</ol>
+    <button type="button" class="button button-quiet" data-act="add" data-path="">Add a question</button></section>${actionBar()}`;
+};
+VIEWS.tools = () => {
+  edit('tools', S.content.tools);
+  const t = ed.draft;
+  return head('Planning tools', 'Planning tools', 'The names and descriptions of the six tools, the document checklist and the readiness check. How the tools calculate stays fixed.')
+    + `<div id="ed-problems"></div><section class="adm-card" aria-labelledby="tl-t"><h2 id="tl-t">The tools</h2><div class="adm-grid">${t.tools.map((x, i) => field(`tools.${i}.title`, `Tool ${i + 1}: name`, {max: 40}) + field(`tools.${i}.desc`, `Tool ${i + 1}: description`, {max: 120})).join('')}</div></section>
+    <section class="adm-card" aria-labelledby="ck-t"><h2 id="ck-t">Document checklist</h2><ol class="adm-list">${t.checklist.map((c, i) => `<li class="adm-item"><div class="adm-item-head"><h3>Item ${i + 1}</h3>${listTools('checklist', i, t.checklist.length, 3)}</div>${field(`checklist.${i}`, 'Item', {max: 80})}</li>`).join('')}</ol>${t.checklist.length < 14 ? '<button type="button" class="button button-quiet" data-act="add" data-path="checklist">Add an item</button>' : ''}</section>
+    <section class="adm-card" aria-labelledby="rd-t"><h2 id="rd-t">Readiness check</h2><div class="adm-grid">${t.readiness.map((r, i) => field(`readiness.${i}`, `Area ${i + 1}`, {max: 60})).join('')}</div></section>${actionBar()}`;
+};
+VIEWS.contact = () => {
+  edit('site', S.content.site);
+  return head('Booking and contact', 'Where consultation requests go', 'Until one of these is set, the booking form prepares a summary the visitor can keep and says plainly that nothing was sent.')
+    + `<div id="ed-problems"></div><section class="adm-card"><div class="adm-grid">
+      ${field('contact.endpoint', 'Form service address', {type: 'url', placeholder: 'https://', hint: 'A form service that accepts a JSON POST.'})}
+      ${field('contact.whatsapp', 'WhatsApp number', {placeholder: '94XXXXXXXXX', hint: 'International format, digits only.'})}
+      ${field('contact.email', 'Email address', {type: 'email', hint: 'Opens the visitor’s mail app with the request written out.'})}</div></section>${actionBar()}`;
+};
+VIEWS.settings = () => {
+  edit('site', S.content.site);
+  const s = ed.draft;
+  return head('Settings', 'Settings', 'Search engines and the list of official domains that visa and study links may use.')
+    + `<div id="ed-problems"></div><section class="adm-card" aria-labelledby="seo-t"><h2 id="seo-t">Search engines</h2><div class="adm-grid">
+      ${field('seo.title', 'Site title', {max: 70, wide: true})}${field('seo.description', 'Description', {area: true, rows: 3, max: 300, wide: true, hint: '{destinations} becomes the list of live destinations.'})}
+      ${field('seo.domain', 'Web address', {placeholder: 'example.lk', hint: 'Without https://. Set once hosting is chosen; it turns on the sitemap.'})}</div></section>
+    <section class="adm-card" aria-labelledby="od-t"><h2 id="od-t">Official domains</h2><p class="note">Visa, study permit and work-rights links must go to one of these (or a page under it). Add a domain only after checking it belongs to a government or the EU.</p>
+      <ol class="adm-list">${s.officialDomains.map((o, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(o.domain || 'New domain')}</h3>${listTools('officialDomains', i, s.officialDomains.length, 1)}</div><div class="adm-grid">${field(`officialDomains.${i}.domain`, 'Domain', {placeholder: 'gov.ie'})}${field(`officialDomains.${i}.checkedBy`, 'Checked by', {max: 60})}${field(`officialDomains.${i}.checkedOn`, 'Checked on', {type: 'date'})}</div></li>`).join('')}</ol>
+      <button type="button" class="button button-quiet" data-act="add" data-path="officialDomains">Add an official domain</button></section>${actionBar()}`;
+};
+VIEWS.photos = () => {
+  const rows = ordered().map(d => {
+    const g = d.glance || {}, items = [
+      ...(d.group === 'europe' ? [['Page header (optional)', !!d.pageHeader, 'photos']] : [['Hero landscape', !!d.hero?.landscape, 'hero'], ['Hero cut-out', !!d.hero?.students, 'hero']]),
+      ['At a glance, day', !!g.light, 'photos'], ['At a glance, evening', !!g.dark, 'photos'],
+      ...(d.kind === 'region' ? [] : [1, 2, 3].map(n => [`Campus photo ${n}`, d.gallery.some(x => x.n === n), 'photos']))];
+    return `<li class="adm-item"><div class="adm-item-head"><h3>${esc(d.name)}</h3><a class="text-link" href="#dest/${d.key}/photos">Edit photos <span aria-hidden="true">→</span></a></div><ul class="chips">${items.map(([t, ok, tab]) => `<li class="chip" style="${ok ? '' : 'background:var(--inset);color:var(--muted)'}"><a href="#dest/${d.key}/${tab}">${ok ? 'Added' : 'Missing'}: ${t}</a></li>`).join('')}</ul></li>`;
+  });
+  return head('Photos', 'Photos', 'Every destination’s photo slots. Prompts for new photos: docs/image-prompts.md §6c. People are never shown larger than in the hero, so each photo with people is measured when you add it.')
+    + `<section class="adm-card"><ol class="adm-list">${rows.join('')}</ol></section>
+    <section class="adm-card" aria-labelledby="sp-t"><h2 id="sp-t">Section background photos</h2><p class="note">The home page’s section photos (Why edventure, Starting point, Student stories, For parents, Book a consultation) are not yet replaceable here; ask Claude Code to install new ones, which keeps each slot’s composition and fades as the owner decided.</p></section>`;
+};
+VIEWS.preview = (width = '1280') => {
+  const sizes = [['1280', 'Laptop'], ['820', 'Tablet'], ['390', 'Phone']];
+  view = `preview/${width}`;
+  return head('Preview', 'Preview your drafts', 'This is the site as it will look once you publish, drafts included.', `<a class="button button-quiet" href="../" target="_blank" rel="noopener">Open in a new tab <span aria-hidden="true">↗</span></a>`)
+    + `<nav class="adm-tabs" aria-label="Screen size">${sizes.map(([w, l]) => `<a class="pill" href="#preview/${w}"${w === width ? ' aria-current="page"' : ''}>${l}</a>`).join('')}<button type="button" class="pill" data-preview-theme>Switch the preview’s theme</button></nav>
+    <div class="adm-preview" id="pv"><iframe id="pv-frame" title="Site preview" src="../" width="${width}" height="${width === '390' ? 844 : 900}"></iframe></div>`;
+};
+VIEWS.publish = () => {
+  const errors = S.issues.filter(i => i.level !== 'warning'), warnings = S.issues.filter(i => i.level === 'warning');
+  const n = S.changes.length;
+  setTimeout(loadHistory, 0);
+  return head('Publish', 'Publish and history', 'Publishing makes your drafts the live site. Every published version is kept, and any one can be put back.')
+    + `<section class="adm-card" aria-labelledby="ch-t"><h2 id="ch-t">${n ? `${plural(n, 'change')} ready` : 'Nothing new to publish'}</h2>${n ? `<ul class="adm-changes">${S.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '<p class="note">Everything is published.</p>'}
+      ${errors.length ? `<div class="adm-notice"><p><strong>${plural(errors.length, 'problem')} to fix first.</strong> Each one links to its field.</p></div>${problemList(errors)}` : ''}
+      ${warnings.length ? `<details><summary class="text-link">${plural(warnings.length, 'thing')} worth a look (not blocking)</summary>${problemList(warnings)}</details>` : ''}
+      ${S.git ? `<div class="field" style="margin-top:16px"><label for="pub-sum">Summary for the version history</label><input id="pub-sum" value="${esc(S.changes[0] || '')}" maxlength="72"></div>
+      <div class="actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="button button-quiet" href="#preview">Preview first</a><button type="button" class="button" data-publish${!n || errors.length ? ' aria-disabled="true"' : ''}>Publish</button>${n ? '<button type="button" class="button button-quiet" data-discard>Throw away unpublished drafts</button>' : ''}</div>` : '<p class="note">Publishing and history need git on this computer.</p>'}
+      <p class="note" style="margin-top:12px">On this computer, publishing saves a version in the project’s history. Putting it on the public website comes with hosting, which the owner has not chosen yet.</p></section>
+    <section class="adm-card" aria-labelledby="hi-t"><h2 id="hi-t">Version history</h2><p class="note">“Put this version back” makes a draft with that version’s content; publish it to make it live.</p><div id="history"><p class="note">Loading…</p></div></section>`;
+};
+async function loadHistory() {
+  const box = $('#history'); if (!box) return;
+  try {
+    const {versions, note} = await call('GET', '/api/history');
+    box.innerHTML = versions.length ? `<ol class="adm-history">${versions.map((v, i) => `<li><span><b>${esc(v.subject.replace(/^Content: /, ''))}</b><small>${fmtDate(v.date)} · ${esc(v.author)}${i === 0 ? ' · current' : ''}</small></span>${i ? `<button type="button" class="button button-quiet adm-small" data-restore="${esc(v.hash)}">Put this version back</button>` : ''}</li>`).join('')}</ol>` : `<p class="note">${esc(note || 'No versions yet.')}</p>`;
+  } catch (e) { box.innerHTML = `<p class="note">${esc(e.message)}</p>`; }
+}
+
+/* ---------- Events ---------- */
+const view$ = $('#view');
+view$.addEventListener('input', e => {
+  const el = e.target.closest('[data-bind]'); if (!el || !ed || el.readOnly) return;
+  const kind = el.dataset.kind, raw = el.value;
+  const val = kind === 'number' ? (raw === '' ? 0 : Number(raw)) : kind === 'csv' ? raw.split(',').map(x => x.trim()).filter(Boolean)
+    : kind === 'paras' ? raw.split(/\n\s*\n/).map(x => x.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean) : kind === 'lines' ? raw.split('\n').map(x => x.trim()).filter(Boolean) : raw;
+  setAt(ed.draft, el.dataset.bind, val);
+  if (ed.file === 'wizard' && el.dataset.bind === 'name' && !ed.keyTouched) {
+    const k = raw.toLowerCase().replace(/[^a-z]/g, '').slice(0, 12); ed.draft.key = k; const kf = $('[data-bind="key"]'); if (kf) kf.value = k;
+  }
+  if (ed.file === 'wizard' && el.dataset.bind === 'key') ed.keyTouched = true;
+  const counter = $(`[data-count-for="${el.id}"]`); if (counter) counter.textContent = `${raw.length}/${el.dataset.max}`;
+  if (ed.file !== 'wizard') markDirty();
+  scheduleCheck();
+});
+view$.addEventListener('change', e => {
+  const f = e.target.closest('input[type=file][data-kind]'); if (f) { upload(f); return; }
+  const el = e.target.closest('select[data-bind]');
+  if (el && ed) { setAt(ed.draft, el.dataset.bind, el.value); if (ed.file !== 'wizard') markDirty(); render(true); }
+});
+view$.addEventListener('click', async e => {
+  const t = e.target.closest('button, a'); if (!t) return;
+  const d = ed?.draft;
+  if (t.matches('[aria-disabled=true]')) { e.preventDefault(); const why = t.getAttribute('aria-describedby'); if (why) toast($('#' + why)?.textContent || ''); return; }
+  if (t.dataset.switch && ed) {
+    const p = t.dataset.switch, cur = getAt(d, p);
+    if (p === 'article') d.article = d.article ? '' : 'the';
+    else if (p.startsWith('show.')) { const note = applySwitch(d, p.slice(5), !cur); if (note) toast(note); }
+    else setAt(d, p, !cur);
+    if (ed.file !== 'wizard') markDirty();
+    render(true); return;
+  }
+  if (t.dataset.monthPath && ed) {
+    const arr = getAt(d, t.dataset.monthPath) || [], m = +t.dataset.month;
+    setAt(d, t.dataset.monthPath, arr.includes(m) ? arr.filter(x => x !== m) : [...arr, m].sort((a, b) => a - b));
+    if (ed.file !== 'wizard') markDirty(); render(true); return;
+  }
+  if (t.dataset.status && ed) { d.status = t.dataset.status; markDirty(); render(true); return; }
+  if (t.hasAttribute('data-european') && ed) { d.group = d.group === 'europe' ? 'standalone' : 'europe'; if (d.group === 'europe') { d.show.hero = false; d.hero = null; } if (ed.file !== 'wizard') markDirty(); render(true); return; }
+  if (t.dataset.today && ed) { setAt(d, t.dataset.today, S.today); markDirty(); render(true); toast('Marked as checked today.'); return; }
+  if (t.dataset.clear && ed) { setAt(d, t.dataset.clear, ''); markDirty(); render(true); return; }
+  if (t.dataset.act && ed) {
+    const p = t.dataset.act === 'add' ? t.dataset.path : t.dataset.path, arr = p ? getAt(d, p) : d, i = +t.dataset.i;
+    if (t.dataset.act === 'add') arr.push(blankItem(p));
+    if (t.dataset.act === 'remove') { if (!confirm('Remove this item? You can undo with “Undo unsaved changes” until you save.')) return; arr.splice(i, 1); }
+    if (t.dataset.act === 'up' && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+    if (t.dataset.act === 'down' && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+    markDirty(); render(true); return;
+  }
+  if (t.hasAttribute('data-save')) { save(); return; }
+  if (t.hasAttribute('data-revert') && ed) { ed = null; render(); toast('Unsaved changes undone.'); return; }
+  if (t.dataset.measure && ed) { remeasure(t.dataset.measure); return; }
+  if (t.dataset.removePhoto && ed) {
+    const k = t.dataset.removePhoto;
+    if (k.startsWith('glance-')) { d.glance[k.split('-')[1]] = null; if (!d.glance.light && !d.glance.dark) d.glance = null; }
+    if (k.startsWith('gallery-')) d.gallery = d.gallery.filter(g => g.n !== +k.split('-')[1]);
+    if (k === 'page-header') d.pageHeader = null;
+    markDirty(); render(true); toast('Photo removed from this draft. Its file stays in the project.'); return;
+  }
+  if (t.hasAttribute('data-remove') && ed) {
+    const ok = await confirmTyped(`Remove ${d.name} for good?`, 'Its content is deleted from the drafts. Published versions stay in Version history.', d.name, 'Remove');
+    if (!ok) return;
+    try { take(await call('DELETE', `/api/file?name=${encodeURIComponent(ed.file)}&confirm=${encodeURIComponent(d.name)}`)); ed = null; location.hash = '#destinations'; toast(`${d.name} removed.`); } catch (err) { toast(err.message); }
+    return;
+  }
+  // Destination list: switches, live and order save straight away.
+  if (t.dataset.destSwitch || t.hasAttribute('data-dest-live')) {
+    const dd = clone(destBy(t.dataset.key)); let note = '';
+    if (t.hasAttribute('data-dest-live')) dd.status = dd.status === 'live' ? 'paused' : 'live';
+    else note = applySwitch(dd, t.dataset.destSwitch, !dd.show[t.dataset.destSwitch]);
+    await saveDest(dd, note); return;
+  }
+  if (t.dataset.move) { await move(t.dataset.key, +t.dataset.move); return; }
+  if (t.dataset.wiz) { if (+t.dataset.wiz > 0 && !wizardStepOk()) return; wiz.step += +t.dataset.wiz; render(); $('#wz-t')?.focus(); return; }
+  if (t.hasAttribute('data-wiz-create')) { createDest(); return; }
+  if (t.hasAttribute('data-publish')) { publish(); return; }
+  if (t.hasAttribute('data-discard')) {
+    if (!confirm('Throw away every unpublished draft? The live site stays as it is. New photo files stay in the project.')) return;
+    try { take(await call('POST', '/api/discard')); ed = null; render(); toast('Drafts thrown away.'); } catch (err) { toast(err.message); }
+    return;
+  }
+  if (t.dataset.restore) {
+    if (!confirm('Put this version back as a draft? Your current drafts are replaced; publish to make it live.')) return;
+    try { take(await call('POST', '/api/restore', {hash: t.dataset.restore})); ed = null; render(); toast('That version is back as a draft. Preview it, then publish.'); } catch (err) { toast(err.message); }
+    return;
+  }
+  if (t.hasAttribute('data-preview-theme')) {
+    const f = $('#pv-frame'); try { const w = f.contentWindow; const cur = w.document.documentElement.dataset.theme; w.localStorage.setItem('evtheme', cur === 'dark' ? 'light' : 'dark'); w.location.reload(); } catch {}
+  }
+});
+view$.addEventListener('focusin', e => { if (ed && ed.file === 'wizard' && e.target.matches?.('[data-bind="key"]')) ed.keyTouched = true; });
+function blankItem(p) {
+  if (p === 'official') return {label: '', url: 'https://', kind: 'visa', checkedOn: S.today};
+  if (p === 'parents') return {q: '', a: '', action: '#book', label: 'Book a consultation'};
+  if (p === 'real') return {name: '', from: '', city: '', country: (S.content.destinations[0] || {}).key || 'uk', place: '', course: '', university: '', intake: '', quote: '', consent: '', consentHow: '', photo: ''};
+  if (p === 'checklist') return '';
+  if (p === 'officialDomains') return {domain: '', checkedBy: '', checkedOn: S.today};
+  return {q: '', a: ['']};
+}
+async function remeasure(which) {
+  const d = ed.draft;
+  if (which === 'students') { const C = d.hero.students; const s = await measure({src: asset(`assets/${C.file}-1536w.webp`), w: C.w, h: C.h, basis: 'width', start: [0.03, 0.28], guide: `The hero standard is ${(R.HEAD_K * 100).toFixed(1)}% of the width.`}); if (s != null) C.headShare = s; }
+  else if (which.startsWith('glance-')) { const g = d.glance[which.split('-')[1]]; const s = await measure({src: asset(g.src), w: g.w, h: g.h, basis: 'height', start: [0.32, 0.48], guide: '15 to 17% fills the section best.'}); if (s != null) g.head = s; }
+  else { const g = d.gallery.find(x => x.n === +which.split('-')[1]); const s = await measure({src: asset('assets/' + g.large), w: g.w, h: g.w * 9 / 16, basis: 'height', start: [0.3, 0.47], guide: '16 to 18% keeps people at the hero’s size.'}); if (s != null) g.head = s; }
+  markDirty(); render(true);
+}
+async function saveDest(d, note) {
+  try {
+    const r = await call('PUT', `/api/file?name=${encodeURIComponent(fileOf(d))}`, {data: d, base: S.hashes[fileOf(d)]});
+    take(r); render(true); toast(note || 'Saved as a draft. Visitors see it after you publish.');
+  } catch (e) { toast(e.status === 409 ? 'This destination changed somewhere else. The list has been reloaded.' : e.message); if (e.status === 409) { take(await call('GET', '/api/state')); render(); } }
+}
+async function move(key, dir) {
+  const list = ordered(), d = list.find(x => x.key === key);
+  const group = list.filter(x => (x.group === 'europe') === (d.group === 'europe'));
+  const i = group.indexOf(d), j = i + dir;
+  if (j < 0 || j >= group.length) return;
+  [group[i], group[j]] = [group[j], group[i]];
+  await reorder(group);
+}
+async function reorder(group) {
+  // Keep the other group's positions; give this group's members the same set of order numbers in the new order.
+  const nums = group.map(x => x.order).sort((a, b) => a - b);
+  const changed = group.map((x, k) => ({...clone(x), order: nums[k]})).filter(x => x.order !== destBy(x.key).order);
+  try { for (const x of changed) take(await call('PUT', `/api/file?name=${encodeURIComponent(fileOf(x))}`, {data: x, base: S.hashes[fileOf(x)]})); render(true); toast('Order saved as a draft.'); }
+  catch (e) { toast(e.message); take(await call('GET', '/api/state')); render(); }
+}
+// Drag a row within its group (European countries move among themselves).
+let dragKey = null;
+view$.addEventListener('dragstart', e => { const tr = e.target.closest?.('tr[data-row]'); if (!tr) return; dragKey = tr.dataset.row; tr.classList.add('is-dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragKey); });
+view$.addEventListener('dragend', () => { $$('tr.is-dragging, tr.is-drop-target').forEach(r => r.classList.remove('is-dragging', 'is-drop-target')); dragKey = null; });
+view$.addEventListener('dragover', e => { const tr = e.target.closest?.('tr[data-row]'); if (!tr || !dragKey) return; const from = $(`tr[data-row="${dragKey}"]`); if (from && from.dataset.group === tr.dataset.group) { e.preventDefault(); $$('tr.is-drop-target').forEach(r => r.classList.remove('is-drop-target')); tr.classList.add('is-drop-target'); } });
+view$.addEventListener('drop', async e => {
+  const tr = e.target.closest?.('tr[data-row]'); if (!tr || !dragKey) return; e.preventDefault();
+  const list = ordered(), d = destBy(dragKey), target = destBy(tr.dataset.row);
+  const group = list.filter(x => (x.group === 'europe') === (d.group === 'europe')).filter(x => x.key !== d.key);
+  group.splice(group.indexOf(group.find(x => x.key === target.key)), 0, d);
+  await reorder(group);
+});
+async function createDest() {
+  const d = ed.draft;
+  d.short ||= d.name;
+  if (!d.official[0].label) d.official[0].label = `${d.name} official guidance`;
+  if (!d.currency.label) d.currency.label = d.currency.code;
+  if (!d.cities.length) d.cities = [d.name];
+  if (!d.menuQuestion) d.menuQuestion = `What would studying in ${theName(d)} be like?`;
+  if (!d.currency.code) d.show.tools = false;
+  if (!d.facts.ug.text || !d.facts.pg.text || !d.facts.intakes.text || !d.facts.intakes.main.length) d.show.compare = false;
+  try {
+    const r = await call('PUT', `/api/file?name=destinations/${d.key}`, {data: d, base: null});
+    take(r); wiz = null; ed = null;
+    location.hash = `#dest/${d.key}/${d.group === 'europe' ? 'photos' : 'hero'}`;
+    toast(`${d.name} added as a draft. Add its photos next.`);
+  } catch (e) {
+    const msg = $('#wiz-msg'); if (msg) { msg.textContent = e.data?.problems ? `${e.message} ${e.data.problems.map(p => p.message).join('; ')}` : e.message; msg.classList.add('is-dirty'); }
+  }
+}
+async function publish() {
+  const sum = $('#pub-sum')?.value || '';
+  try { take(await call('POST', '/api/publish', {summary: sum})); ed = null; render(); toast('Published. This version is saved in the history.'); }
+  catch (e) { toast(e.message); if (e.data?.issues) { take(await call('GET', '/api/state')); render(); } }
+}
+
+/* ---------- Theme, menu, leaving with unsaved changes ---------- */
+const themeBtn = $('#theme');
+const setTheme = dark => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; themeBtn.setAttribute('aria-checked', String(dark)); try { localStorage.setItem('edv-admin-theme', dark ? 'dark' : 'light'); } catch {} };
+themeBtn.setAttribute('aria-checked', String(document.documentElement.dataset.theme === 'dark'));
+themeBtn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme !== 'dark'));
+$('#adm-menu').addEventListener('click', () => { const nav = $('#adm-nav'), open = !nav.classList.contains('is-open'); nav.classList.toggle('is-open', open); $('#adm-menu').setAttribute('aria-expanded', String(open)); if (open) nav.querySelector('a')?.focus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#adm-nav').classList.contains('is-open')) { $('#adm-nav').classList.remove('is-open'); $('#adm-menu').setAttribute('aria-expanded', 'false'); $('#adm-menu').focus(); } });
+addEventListener('beforeunload', e => { if (ed && ed.dirty) { e.preventDefault(); e.returnValue = ''; } });
+addEventListener('hashchange', go);
+
+(async () => {
+  try { S = await call('GET', '/api/state'); go(); }
+  catch (e) { $('#view').innerHTML = `${head('Admin', 'The admin cannot start')}<div class="adm-notice"><p>${esc(e.message)}</p><p>Start it from the project folder with <code>node tools/admin-server.js</code>, then open http://localhost:8790/admin/.</p></div>`; }
+})();
+})();

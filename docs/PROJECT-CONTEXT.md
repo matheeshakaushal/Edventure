@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.17** (November 2026).
+Current version: **1.18** (November 2026).
 
 ## What this is
 
@@ -10,7 +10,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 
 - Legal company name: **Edventure (PVT) Ltd**, used only in the footer ("Edventure (PVT) Ltd · Sri Lanka"). Everywhere else the brand is lowercase **edventure**.
 - Source of truth for the look: *edventure Brand Guidelines, Edition 2.0* (PDF, supplied by the owner). `CLAUDE.md` holds the rules in short form.
-- Code: the private GitHub repository `matheeshakaushal/Edventure`, branch `main`. It is a static site with no build step.
+- Code: the private GitHub repository `matheeshakaushal/Edventure`, branch `main`. It is a static site. Since v1.18 its content lives in `content/` and `node tools/build.js` writes it into `index.html`; the output is committed, so the site still runs with no build step. The owner edits content in the admin (`admin/`, `node tools/admin-server.js`).
 - No public hosting has been set up yet.
 
 ## Owner's requests and decisions, in order
@@ -83,6 +83,19 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+23. **v1.18: the back end.** The owner asked to "run the back end prompt and develop accordingly". Phases 1 to 3 of `docs/backend-prompt.md` are built; Phase 4 (hosting and sign-in) waits for the owner's answers (open question 7).
+   - **Content and build.** Everything the owner may change now lives in `content/`: one file per destination, site settings and section text, FAQ, planning-tool lists and stories, described by `content/schema.json`. `tools/build.js` writes the hero scenes and the site data into `index.html`. `tools/content-rules.js` holds every check, shared with the admin.
+   - **No visible change from moving the data.** 24 full-page screenshots matched v1.17 pixel for pixel.
+   - **Destination switches.** Each destination has a status (draft, live, paused) and switches for Home hero, menu, Compare, tools, booking form and page. Each switch was tested on its own.
+   - **Europe and the hero.** Europe keeps its hero scene, with its images locked. European countries sit under Europe and never get a hero scene. Every other destination gets its own, with its own switch. The hero takes 1 to 7 scenes.
+   - **Admin.** `admin/`, served on the owner's computer by `tools/admin-server.js`. It matches the site (its own stylesheet, route-line navigation, light and dark modes) and gives:
+     - the switch list, and an add-a-destination wizard;
+     - destination editing, with photo upload and people-scale measuring;
+     - home page text, stories, FAQ, tools, contact and settings;
+     - preview, publish and version history.
+
+     Every screen meets AA contrast in both themes, works with the keyboard and fits 320 to 2560 px. Owner's guide: `docs/admin-guide.md`.
+   - **Not in the admin yet:** replacing the home page's section background photos (they keep their composition and fades, owner decisions), and the hosted version (Phase 4).
 21. **v1.16.** The owner asked to redesign the internal pages inspired by the home page, and for a prompt to make ultra-sharp images for them in one go. Done: `renderDestination` builds all five destination pages from the home page's parts (see `CLAUDE.md`, Destination pages). Ten new image slots, `dest-<k>-light` and `dest-<k>-dark`, with one prompt for all ten (`docs/image-prompts.md` §6b); until they arrive the pages use the lead gallery photo (Europe: its landscape).
 22. **v1.17.**
    - **Compare destinations was "a bit too packed".** The spacing was loosened, following the site's own panel and chip values:
@@ -117,13 +130,13 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 - **Hero:** five scenes (uk, au, nz, ca, europe; Europe has a night landscape in dark theme). Each scene has three layers: landscape, title and student cut-out. One shared `.stage-shade` sits above them. A minimal slide indicator (five nodes on a vertical hairline route, `#hero-rail`) sits at the right edge; each node is a button that travels to its scene. `parallax.js` runs it in compositor, script-fallback or static mode, and loads the scenes in order (first scene alone, then the rest one at a time).
 - **Smooth scrolling:** `smoothScroll` in `app.js` glides wheel and trackpad scrolling; `parallax.js` settles the hero once the glide ends.
 - **Image loading:** `imageLoading` in `app.js` fades section photos in once loaded, loads the rest in page order after the hero, and fetches theme, menu and destination-page photos when a visitor points at their controls.
-- **Routes** (hash): `#country/<uk|au|nz|ca>` destination pages with a photo gallery, `#europe` the Europe guide.
+- **Routes** (hash): `#country/<key>` for every destination page (Europe is `#country/europe`; the older `#europe` and `#europe-plan` still work). A paused destination's address shows an honest note and the destinations we cover.
 - **Planning tools** (dialogs, `toolInfo` in `app.js`): study path finder, fund estimator (rupees, uses only what the visitor enters), destination compare, intake planner, document checklist (saved on the device only) and readiness check.
 - **Compare destinations** (`compareDestinations` in `app.js`): a route-line picker for two destinations, a Bachelor's or Master's switch, a swap button, and one compact comparison table. The header carries each destination's name, its page link and its official guidance link. The rows are course length, start dates (with a slim start-month planner), currency and cities, and the question to ask. The planner shows the next typical intake after the month a student picks. The data is in `destFacts` and is labelled as typical patterns.
 - **People scale:** `--people-w` (the hero cut-out width) and `--head-k` (a head is 16.4% of it) on `:root`. `#why`, `#paths` and `#parents` set `--head` per theme, which gives each photo its drawn height `--ph` and box height `--bh`. On phones and tablets the photo bands take their height from it too.
 - **Section backgrounds:** `.bleed` components with static fades. They have scroll parallax and pointer depth, card tilt and magnetic buttons, all in the `sectionMotion` part of `app.js`. All of it is off with reduced motion or touch.
-- **Booking form:** `CONTACT = {endpoint, whatsapp, email}` in `app.js` is empty. Until one is set, the form shows a summary and says plainly that nothing was sent.
-- **Stories:** `const stories = []` in `app.js`, format in the comment above it. Each story needs the student's agreement and a `consent` date, or it is not shown. With no stories the section shows an honest "coming soon" panel.
+- **Booking form:** `contact` in `content/site.json` (Booking and contact in the admin) is empty. Until one is set, the form shows a summary and says plainly that nothing was sent.
+- **Stories:** `real` in `content/stories.json` (Student stories in the admin). Each story needs the student's agreement and a `consent` date, or it is not shown. Sample stories show while there is none and `showSamples` is on.
 
 ## Images
 
@@ -142,13 +155,23 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 
 ## Open questions for the owner
 
-1. **Booking destination:** where should consultation requests go? A form-service URL, a WhatsApp number or an email address. Set it in `CONTACT` in `app.js`.
+1. **Booking destination:** where should consultation requests go? A form-service URL, a WhatsApp number or an email address. Set it in the admin (Booking and contact), or `contact` in `content/site.json`.
 2. **Student stories:** sample stories are showing until real ones arrive; turn them off before launch (`SHOW_SAMPLE_STORIES`). Are there real stories, with consent, to show? For each: first name, home town, study city, destination, course, university, intake, their words, the date they agreed, and optionally their own photo. Photos for the sample stories are waiting for the owner (real stand-ins or students seen from behind).
 3. **Logo:** no official logo master was supplied, so the name is set as text in Sora. Replace it if a logo file arrives.
 4. **Optional:** AVIF copies, and higher-resolution images (the v1.7 set is 1,448 to 1,672 px wide).
 6. **Regenerate?** `lf-uk-2` (corner mark), `lf-nz-1` (red eye) and, optionally, the gallery at the brief's wider framing.
 5. **Hosting and domain:** not decided. The back-end prompt recommends Cloudflare Pages with Cloudflare Access sign-in (`docs/backend-prompt.md` §13).
-7. **Back end:** before its Phase 4, the owner chooses hosting, who signs in and how, whether European countries are compared one by one, what a paused destination's page shows, and which destinations come next.
+7. **Back end, before going online (Phase 4 of `docs/backend-prompt.md`, §13).** Phases 1 to 3 are built and run on the owner's computer. To put the admin online, the owner chooses:
+   - hosting and the domain (suggested: Cloudflare Pages);
+   - who signs in, and whether staff can save drafts without publishing;
+   - how people sign in (suggested: a one-time email code with Cloudflare Access).
+
+   Built with a default the owner can change:
+   - European countries are compared one by one;
+   - a paused destination's page shows an honest note;
+   - more than six stops on a route picker scroll sideways. The other design, European countries folded under a Europe node, is available on request.
+8. **Which destinations come next?** They make good first real uses of the admin.
+9. **Section photos in the admin?** Replacing the home page's section background photos is not in the admin yet; Claude Code installs them.
 
 ## How to check work
 
@@ -177,3 +200,4 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.15: nineteen 2,000 px enhanced photos (section and gallery); longer fades.
 - v1.16: destination pages redesigned in the home page's style; prompt for ten destination photos.
 - v1.17: roomier Compare destinations; back-end prompt (destination switches, Europe and hero rules); image prompt for new destinations.
+- v1.18: the back end, phases 1 to 3: content in `content/` with a build step and shared checks; destination switches, European countries under Europe, 1 to 7 hero scenes; a local admin that matches the site; owner's guide `docs/admin-guide.md`.
