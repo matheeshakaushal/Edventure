@@ -42,6 +42,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
    - The pack was imported with `tools/import-images.py`, and every stand-in was replaced.
    - The PNG originals are not in the repository. Keep that zip safe.
 9. **v1.4.1: the hero keeps the owner's original images.** The owner said the pack's hero images changed their hero and that was not wanted. The original landscapes and student cut-outs are back. **Do not replace the hero's images (`assets/scene-*`, `assets/students-*`) unless the owner asks.** The import script skips them unless run with `--hero`.
+10. **Logo prompts.** The owner asked for a prompt for a unique, striking logo that is simple and strong enough to become an international brand. `docs/logo-prompts.md` has three directions: A "the route e" (recommended), B "the rising v" and C "the horizon e", plus a logo sheet prompt, a review checklist, the steps from picture to vector files and the trademark checks. The owner has not chosen a direction yet.
 
 ## How the site is built
 
@@ -78,7 +79,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §13 a
 
 1. **Booking destination:** where should consultation requests go? A form-service URL, a WhatsApp number or an email address. Set it in `CONTACT` in `app.js`.
 2. **Student stories:** are there real stories, with consent, to show?
-3. **Logo:** no official logo master was supplied, so the name is set as text in Sora. Replace it if a logo file arrives.
+3. **Logo:** no official logo master was supplied, so the name is set as text in Sora. Which direction in `docs/logo-prompts.md` does the owner choose? Replace the text wordmark only once a vector master exists (§9 of that file).
 4. **Optional:** AVIF copies, and higher-resolution re-exports of the images.
 5. **Hosting and domain:** not decided.
 

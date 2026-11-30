@@ -21,6 +21,7 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 - Photos use the two brand styles: Lime Fusion (daylight, light theme and the destination gallery `assets/lf-*`) and Crimson × Midnight (evening, dark theme).
 - Section backgrounds (`assets/bg/`, each with a `-960w` copy for phones) are full-bleed photos that fade into the section colour (`--bg`). Light theme slots use Lime Fusion, dark theme slots and `book` use Crimson × Midnight. Theme-specific pictures use `<source data-dark media="not all">`, switched in `setTheme`. Keep text on the solid part of a fade or on a card. Prompts for every slot are in `docs/image-prompts.md`.
 - Make no claims about admissions, scholarships, partners, results or fees that are not verified. Visa and work-rights content links to official government pages.
+- Logo: none supplied yet, so the wordmark is text in Sora. Prompts for a new logo are in `docs/logo-prompts.md`.
 - Do not label or describe any image as AI-generated, in the site or in the docs.
 - Never invent testimonials, statistics or ratings. The stories section in `app.js` stays empty until real, consented stories are supplied.
 
