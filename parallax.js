@@ -1,13 +1,18 @@
-/* edventure hero · scroll-driven destination scenes
+/* edventure hero · destination scenes
 
-   Three ways to run, picked per browser and preference:
+   Four ways to run, picked per browser, preference and scene count:
    - css:    browsers with scroll-driven animations. The scroll position drives
              every scene on the compositor thread, so the motion stays in step
              with the page even when the main thread is busy.
    - js:     other browsers. A time-based spring eases the scenes toward the
              scroll position, writing only transform and opacity.
+   - auto:   more than AUTO_FROM scenes (owner decision 32). The hero is one screen,
+             not pinned to the scroll, and the scenes crossfade by themselves every
+             few seconds, with the same depth motion. It pauses while a visitor
+             points at or focuses it, when it is off screen or the tab is hidden,
+             and with its pause button (WCAG 2.2.2).
    - static: reduced motion. The hero is not pinned and the rail switches
-             scenes in place.
+             scenes in place. Nothing plays by itself.
 
    Per scene there are three moving layers: the landscape (with its grade
    painted into the same layer), the title and the students. One shared shade
@@ -38,6 +43,8 @@
   const A = .1, B = .9;
   const blendAt = f => f <= A ? 0 : f >= B ? 1 : smoother((f - A) / (B - A));
   const timelineSupport = CSS.supports('animation-timeline', '--a') && CSS.supports('view-timeline-name', '--a') && CSS.supports('animation-range', 'contain 0% contain 100%');
+  /* Self-playing hero: more scenes than this play by themselves instead of moving with the scroll. */
+  const AUTO_FROM = 5, HOLD = 6500, FADE = 1500;
 
   const layers = scenes.map(scene => ({
     scene,
@@ -77,12 +84,20 @@
       `<button class="rail-node" type="button" data-scene="${i}" aria-label="${l.title}"><span class="rail-label">${l.title}</span><span class="rail-dot"></span></button>`).join('')}</div>`;
   const railFill = rail.querySelector('.rail-line i');
   const railNodes = [...rail.querySelectorAll('.rail-node')];
+  /* The self-playing hero's pause button sits under the dots: the same size as a dot's target, no label on screen. */
+  const playToggle = document.createElement('button');
+  playToggle.type = 'button';
+  playToggle.className = 'rail-play';
+  playToggle.hidden = true;
+  playToggle.innerHTML = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path class="rp-pause" d="M3.5 2.5v7M8.5 2.5v7"/><path class="rp-play" d="M3.5 2.2v7.6L9.8 6z"/></svg>';
+  rail.append(playToggle);
   rail.addEventListener('click', e => {
+    if (e.target.closest('.rail-play')) { setPaused(!paused.user, 'user'); return; }
     const node = e.target.closest('.rail-node');
     if (node) go(+node.dataset.scene, {animate: true});
   });
   cue.addEventListener('click', () => {
-    if (current < last && mode !== 'static') go(current + 1, {animate: true});
+    if (current < last && mode !== 'static' && mode !== 'auto') go(current + 1, {animate: true});
     else document.getElementById('why').scrollIntoView({behavior: motionIsReduced() ? 'instant' : 'smooth'});
   });
 
@@ -205,7 +220,7 @@
     return {start: top, runway: track.offsetHeight - viewport};
   }
   function scrollPosition() {
-    if (mode === 'static') return current < 0 ? 0 : current;
+    if (mode === 'static' || mode === 'auto') return current < 0 ? 0 : current;
     const {start, runway} = geometry();
     return runway > 0 ? clamp((scrollY - start) / runway * last, 0, last) : 0;
   }
@@ -232,9 +247,10 @@
     railNodes.forEach((n, i) => {
       if (i === index) n.setAttribute('aria-current', 'step'); else n.removeAttribute('aria-current');
     });
-    cue.classList.toggle('at-end', index === last);
-    cueText.textContent = index === last ? 'Continue to your plan' : 'Scroll to travel';
-    cue.setAttribute('aria-label', index === last ? 'Continue to the next section' : `Next destination: ${layers[index + 1].title}`);
+    const toPlan = index === last || mode === 'auto';
+    cue.classList.toggle('at-end', toPlan);
+    cueText.textContent = toPlan ? 'Continue to your plan' : 'Scroll to travel';
+    cue.setAttribute('aria-label', toPlan ? 'Continue to the next section' : `Next destination: ${layers[index + 1].title}`);
     if (moveFocus) focusHeading(scene.querySelector('h2'));
   }
 
@@ -242,11 +258,14 @@
      has to decode or rasterise a large image mid-scroll, and scenes further
      away hold no graphics memory. */
   let nearCenter = -1;
-  function setNear(center, force) {
-    if (center === nearCenter && !force) return;
-    nearCenter = center;
+  function setNear(center, force, also = -1) {
+    const key = `${center}/${also}`;
+    if (key === nearCenter && !force) return;
+    nearCenter = key;
+    /* The self-playing hero goes round: the scene after the last is the first. */
+    const ring = (a, b) => mode === 'auto' ? Math.min(Math.abs(a - b), layers.length - Math.abs(a - b)) : Math.abs(a - b);
     layers.forEach((l, i) => {
-      const near = Math.abs(i - center) <= 1;
+      const near = ring(i, center) <= 1 || i === also;
       if (l.cache.near === near) return;
       l.cache.near = near;
       l.scene.dataset.near = String(near);
@@ -320,6 +339,69 @@
     railFill.style.removeProperty('transform');
   }
 
+  /* ---- Self-playing mode: crossfade one pair of scenes over time ---- */
+  let fade = null;            // {from, to, start} while a crossfade runs
+  let holdTimer = 0;
+  const paused = {user: false, hover: false, focus: false, hidden: document.hidden, away: false};
+  const isPaused = () => Object.values(paused).some(Boolean);
+  function paintPair(from, to, p) {
+    const blend = smoother(clamp(p, 0, 1));
+    const t = travel();
+    select(blend < .5 ? from : to);
+    setNear(blend < .5 ? from : to, false, blend < .5 ? to : from);
+    layers.forEach((l, i) => {
+      const isFrom = i === from, isTo = i === to && from !== to;
+      write(l, 'z', l.scene, 'zIndex', isTo ? '2' : isFrom ? '1' : '0');
+      if (!isFrom && !isTo) { write(l, 'o', l.scene, 'opacity', '0'); return; }
+      const alpha = isFrom ? 1 : blend;
+      const copy = isFrom ? (from === to ? 1 : 1 - clamp(blend * 2, 0, 1)) : clamp((blend - .5) * 2, 0, 1);
+      const slide = from === to ? 0 : clamp(isTo ? p - 1 : p, -.75, .75);
+      write(l, 'o', l.scene, 'opacity', alpha.toFixed(3));
+      write(l, 'mo', l.mast, 'opacity', copy.toFixed(3));
+      write(l, 'land', l.land, 'transform', `translate3d(0,${(slide * t.land).toFixed(1)}px,0)`);
+      write(l, 'people', l.people, 'transform', `translate3d(0,${(-slide * t.people).toFixed(1)}px,0)`);
+      write(l, 'mast', l.mast, 'transform', `translate3d(0,${(slide * t.title).toFixed(1)}px,0)`);
+    });
+    railFill.style.transform = `scaleY(${((blend < .5 ? from : to) / last).toFixed(4)})`;
+  }
+  let fadeToken = 0;
+  async function crossfade(to) {
+    to = ((to % layers.length) + layers.length) % layers.length;
+    const token = ++fadeToken;
+    clearTimeout(holdTimer);
+    // A new choice during a crossfade: finish on the scene that is showing, then go on from there.
+    if (fade) { fade = null; paintPair(Math.max(0, current), Math.max(0, current), 1); }
+    if (to === Math.max(0, current)) { schedule(); return; }
+    load(to);
+    await arrived(to, 4000);
+    if (mode !== 'auto' || token !== fadeToken) return;
+    fade = {from: Math.max(0, current), to, start: 0};
+    queue();
+  }
+  function schedule() {
+    clearTimeout(holdTimer);
+    if (mode !== 'auto' || isPaused() || fade) return;
+    holdTimer = setTimeout(() => { if (mode === 'auto' && !isPaused()) crossfade(current + 1); }, HOLD);
+  }
+  function setPaused(on, why) {
+    paused[why] = on;
+    if (why === 'user') {
+      playToggle.setAttribute('aria-label', on ? 'Play the destination slideshow' : 'Pause the destination slideshow');
+      playToggle.classList.toggle('is-paused', on);
+    }
+    if (isPaused()) clearTimeout(holdTimer); else schedule();
+  }
+  // A mouse over the hero pauses it (a touch does not: it has no way to leave).
+  const hoverPause = e => { if (mode === 'auto' && e.pointerType === 'mouse' && !paused.hover) setPaused(true, 'hover'); };
+  stage.addEventListener('pointerover', hoverPause);
+  stage.addEventListener('pointermove', hoverPause, {passive: true});
+  stage.addEventListener('pointerleave', () => setPaused(false, 'hover'));
+  // Keyboard focus pauses; a mouse click on a dot does not keep it paused once the pointer leaves.
+  stage.addEventListener('focusin', e => { if (mode === 'auto' && e.target.matches?.(':focus-visible')) setPaused(true, 'focus'); });
+  stage.addEventListener('focusout', e => { if (!stage.contains(e.relatedTarget)) setPaused(false, 'focus'); });
+  document.addEventListener('visibilitychange', () => setPaused(document.hidden, 'hidden'));
+  new IntersectionObserver(([e]) => setPaused(!e.isIntersecting, 'away'), {threshold: .25}).observe(stage);
+
   /* ---- Animation loop ---- */
   function tick(now) {
     frame = 0;
@@ -336,6 +418,13 @@
     } else if (mode === 'css') {
       painted = target;
       state(painted);
+    } else if (mode === 'auto') {
+      if (fade) {
+        fade.start ||= now;
+        const p = (now - fade.start) / FADE;
+        paintPair(fade.from, fade.to, p);
+        if (p >= 1) { fade = null; schedule(); } else moving = true;
+      } else paintPair(Math.max(0, current), Math.max(0, current), 1);
     } else paint(current < 0 ? 0 : current);
     const kp = 1 - Math.exp(-dt / 180);
     pointer.x += (pointer.tx - pointer.x) * kp;
@@ -358,6 +447,12 @@
     if (index === undefined || !track.getClientRects().length) return;
     clearTimeout(idleTimer);
     load(index);
+    if (mode === 'auto') {
+      if (animate) crossfade(index);
+      else { fade = null; select(index); paintPair(index, index, 1); schedule(); }
+      if (focus) { window.scrollTo({top: Math.max(0, geometry().start), behavior: 'instant'}); focusHeading(scenes[index].querySelector('h2')); }
+      return;
+    }
     const {runway, start} = geometry();
     if (mode !== 'static') {
       const y = Math.max(0, start + runway * index / last);
@@ -380,7 +475,7 @@
   /* Settle into a complete scene when scrolling stops between two scenes.
      While the page's smooth wheel scrolling is still gliding, wait for it to finish. */
   function settle() {
-    if (mode === 'static' || window.smoothScroll?.busy()) return;
+    if (mode === 'static' || mode === 'auto' || window.smoothScroll?.busy()) return;
     const {runway, start} = geometry();
     if (runway <= 0) return;
     const position = clamp((scrollY - start) / runway * last, -1, last + 1);
@@ -400,18 +495,22 @@
     previousScroll = y;
     if (change) moved = true;
     if (visible()) queue();
-    if (mode === 'static' || !change) return;
+    if (mode === 'static' || mode === 'auto' || !change) return;
     direction = Math.sign(change);
     if (!hasScrollEnd) { clearTimeout(idleTimer); idleTimer = setTimeout(settle, 180); }
   }
 
   function setMode(initial) {
-    const next = motionIsReduced() ? 'static' : timelineSupport ? 'css' : 'js';
+    const next = motionIsReduced() ? 'static' : layers.length > AUTO_FROM ? 'auto' : timelineSupport ? 'css' : 'js';
     if (next === mode && initial !== true) return;
     mode = next;
     timeline = null;
-    document.body.classList.toggle('destination-pinned', mode !== 'static');
+    document.body.classList.toggle('destination-pinned', mode === 'css' || mode === 'js');
     document.body.classList.toggle('hero-css', mode === 'css');
+    document.body.classList.toggle('hero-auto', mode === 'auto');
+    playToggle.hidden = mode !== 'auto';
+    rail.style.setProperty('--rail-n', layers.length + (mode === 'auto' ? 1.5 : 0));
+    if (mode === 'auto') setPaused(paused.user, 'user'); else { clearTimeout(holdTimer); fade = null; }
     clearTimeout(idleTimer);
     clearInline();
     if (mode === 'css') buildKeyframes();
@@ -425,7 +524,8 @@
     const index = Math.max(0, current);
     const r = track.getBoundingClientRect();
     painted = target = index;
-    if (r.top < 100 && r.bottom > 0) go(index);
+    if (mode === 'auto') { paintPair(index, index, 1); schedule(); }
+    else if (r.top < 100 && r.bottom > 0) go(index);
     else if (mode === 'css') state(index);
     else paint(index);
     queue();
@@ -463,7 +563,9 @@
   const startScene = clamp(Math.round(painted), 0, last);
   load(startScene);
   setNear(startScene, true);
-  if (mode === 'css') state(painted); else paint(mode === 'static' ? Math.max(0, current) : painted);
+  if (mode === 'css') state(painted);
+  else if (mode === 'auto') { paintPair(startScene, startScene, 1); schedule(); }
+  else paint(mode === 'static' ? Math.max(0, current) : painted);
   loadInOrder();
   if (mode !== 'static' && scrollY < 40 && !introDone) {
     introDone = true;

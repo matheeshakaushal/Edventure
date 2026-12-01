@@ -1327,3 +1327,14 @@ table a{text-decoration:underline;text-underline-offset:3px}
 .dest-unavailable h1{max-width:24ch;margin:0 0 12px;font-size:clamp(1.8rem,3.6vw,2.6rem)}
 .dest-unavailable .lede{max-width:60ch}
 .dest-unavailable .route-pick{max-width:760px;margin:clamp(28px,4vw,44px) 0}
+
+/* Self-playing hero (more than five scenes, decision 32): one screen, not pinned. Its pause button sits under the
+   rail's dots: a 24 px target with a small line icon, no label on screen and no progress indicator. */
+.rail-play{display:grid;place-items:center;width:24px;height:24px;margin:8px auto 0;padding:0;border-radius:50%;color:#fff;opacity:.75;transition:opacity .25s}
+.rail-play[hidden]{display:none}
+.rail-play:hover{opacity:1}
+.rail-play svg{display:block}
+.rail-play path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rail-play .rp-play{display:none;fill:currentColor;stroke:none}
+.rail-play.is-paused .rp-pause{display:none}
+.rail-play.is-paused .rp-play{display:inline}

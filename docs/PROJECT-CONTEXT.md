@@ -83,13 +83,20 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+32. **v1.20, continued: a self-playing hero.** The owner asked that with more than five hero scenes switched on, "hero will change automatically, not on mouse scroll".
+   - **More than 5 scenes.** The hero is one screen tall and is not tied to the scroll: a new scene every 6.5 seconds, a 1.5-second crossfade with the same gentle depth motion, and from India back to the United Kingdom.
+   - **5 or fewer.** It moves with the scroll, as before.
+   - **Pausing.** It pauses while a mouse is over it, while keyboard focus is in it, when it's scrolled off screen or the tab is hidden, and with a small pause button under the dots.
+     - The pause button is the only addition to the minimal slide indicator. The accessibility standard (WCAG 2.2.2) requires a way to pause anything that moves by itself.
+   - **Reduced motion.** Visitors who ask for reduced motion get a still hero, with the dots to change scenes.
+   - **Smoothness.** Under a 4× CPU slowdown on a 2× display, 9% of frames take over 33 ms during the crossfades, against 22 to 27% for the scroll-driven hero with 13 scenes.
 31. **v1.20, continued: every destination outside Europe in the hero.** Asked which new destinations should join the hero, the owner answered: "all except europe countries as a individual".
    - **13 scenes:** the United Kingdom, Australia, New Zealand, Canada and Europe, then the United States, Malaysia, Singapore, the United Arab Emirates, Japan, South Korea, China and India. European countries still sit under the Europe scene.
    - **The limit** of seven (from v1.9) is now 16, the most dots that fit beside the hero; the slide indicator itself is unchanged (one small dot per scene).
    - **A layering fix came with it.** From the eighth scene, scenes were drawn over the slide dots and the hero buttons, so those dots couldn't be pressed. The scenes now sit in their own stack, and every dot and button works on every scene, in all three hero modes.
    - **The new scenes' summaries** are two lines, condensed from each page's introduction, like the existing scenes'.
    - **The cost:**
-     - the hero is longer to scroll through: 4,752 px against 1,584 px on a 1440 × 900 laptop; the dots jump to any scene;
+     - the hero was longer to scroll through: 4,752 px against 1,584 px on a 1440 × 900 laptop (decision 32 made it self-playing, one screen tall);
      - under a 4× CPU slowdown on a 2× display, about 24% of frames take over 33 ms, against about 18% with five scenes, with the same worst frame;
      - on short laptop screens (720 px high) the second summary line can touch the students' hair, as Australia's already does.
 30. **v1.20, continued: the 138 photos as built-in photos.** The owner asked to send all 138 photos at once, not through the admin, so they become the site's default images ("these images should consider as default images and integrate to the back end").

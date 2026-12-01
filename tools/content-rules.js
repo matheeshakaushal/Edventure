@@ -13,6 +13,8 @@
   const PLACE_NAMES = {hero: 'Home hero', menu: 'Destinations menu', compare: 'Compare', tools: 'Planning tools', booking: 'Booking form', page: 'Destination page'};
   // Every destination outside Europe has its own scene (owner decision 31: 13 today). 16 dots still fit on the rail.
   const MAX_SCENES = 16;
+  // More scenes than this and the hero plays by itself instead of moving with the scroll (decision 32; AUTO_FROM in parallax.js).
+  const HERO_AUTO_FROM = 5;
   // Hero cut-outs: a head (top of hair to chin) as a share of the cut-out's width (CLAUDE.md, people scale).
   const HEAD_K = 0.167, HEAD_K_MIN = 0.155, HEAD_K_MAX = 0.18;
   const EUROPE_LOCK = {landscape: 'scene-europe', night: 'scene-europe-night', students: 'students-europe'};
@@ -316,5 +318,5 @@
   }
 
   return {validate, textIssues, describeChanges, SECTION_NAMES, heroReady, checkSchema, heroScenes, live, isEuropean, domainOk, monthsAgo, theName,
-    MONTHS, PLACES, PLACE_NAMES, MAX_SCENES, HEAD_K, HEAD_K_MIN, HEAD_K_MAX, EUROPE_LOCK};
+    MONTHS, PLACES, PLACE_NAMES, MAX_SCENES, HERO_AUTO_FROM, HEAD_K, HEAD_K_MIN, HEAD_K_MAX, EUROPE_LOCK};
 });

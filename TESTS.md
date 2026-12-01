@@ -15,6 +15,20 @@
 - **The hero.**
   - On a scratch copy with the United States and Japan switched on, the hero showed seven scenes with seven rail dots, and both new scenes with their landscape and cut-out.
 
+**The self-playing hero** (decision 32; Playwright, 13 scenes):
+
+- **Playing.**
+  - At 1440 × 900 the hero is one screen (900 px) and not pinned. It moved to Australia after 8.8 s and to New Zealand after 16.8 s, and the pause button showed.
+  - From India's dot it went on by itself to the United Kingdom.
+- **Pausing.**
+  - With the mouse over the hero, it stayed on New Zealand for 9.5 s.
+  - Pressing pause kept it on one scene for 9 s, the button's label changed to "Play the destination slideshow", and pressing again played on.
+  - Scrolled away, or with keyboard focus in the hero, it stayed put for 9 s.
+- **Reduced motion:** still for 9 s, with no pause button.
+- **Phone** (390 × 844, touch): it played by itself, and the rail with its pause button ends above the buttons (592 against 742 px).
+- **Five scenes** (a scratch copy): still the compositor mode, pinned (2,484 px of scroll), with no pause button. It didn't move by itself in 9 s and moved with the scroll.
+- **Smoothness:** three crossfades at 4× CPU slowdown and 2× density, with 9.2% of frames over 33 ms (worst 67 ms).
+
 **Every destination outside Europe in the hero** (decision 31):
 
 - **The dots and buttons.**
