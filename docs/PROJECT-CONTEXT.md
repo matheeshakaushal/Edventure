@@ -106,6 +106,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
      - **Nothing marked as checked:** like the links and facts in decision 27, each guide starts as "To check". Its checklist, the "To check" filter and the Overview list it until the owner presses "Checked today" on its Student guide tab.
    - **Kept light.** The guides are built into `guides.json` (97 KB, 23 KB compressed). It is fetched only when a destination page opens or a link to one is pointed at, so the home page is unchanged.
    - **The admin:** a Student guide tab on each destination: the eight topics, the parents' answers (emergency number, city and time zone), questions, and "Checked today". Official sources gain kinds for work, after-study, health and recognised-provider pages, up to ten links each.
+   - **Released.** The owner said "Do both": `main` was fast-forwarded to v1.21 (`653177f`, with the self-playing hero of decision 32), and the admin demo was republished (version 9, same address). The demo's content stamp changed, so a browser with older demo drafts starts afresh with the guides.
 32. **v1.20, continued: a self-playing hero.** The owner asked that with more than five hero scenes switched on, "hero will change automatically, not on mouse scroll".
    - **More than 5 scenes.** The hero is one screen tall and is not tied to the scroll: a new scene every 6.5 seconds, a 1.5-second crossfade with the same gentle depth motion, and from India back to the United Kingdom.
    - **5 or fewer.** It moves with the scroll, as before.
