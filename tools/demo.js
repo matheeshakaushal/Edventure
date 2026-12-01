@@ -14,7 +14,7 @@ if (r.changed.length || r.issues.some(i => i.level === 'fatal')) { console.error
 
 fs.rmSync(OUT, {recursive: true, force: true});
 const copy = (from, to = from) => fs.cpSync(path.join(ROOT, from), path.join(OUT, to), {recursive: true});
-['styles.css', 'app.js', 'parallax.js', 'assets', 'tools/content-rules.js', 'tools/site-build.js'].forEach(f => copy(f));
+['styles.css', 'app.js', 'parallax.js', 'assets', 'tools/content-rules.js', 'tools/site-build.js', 'tools/leads.js'].forEach(f => copy(f));
 ['admin.css', 'admin.js', 'theme.js', 'images.js'].forEach(f => copy(`admin/${f}`));
 ['demo.js', 'demo-store.js', 'preview-loader.js'].forEach(f => copy(`tools/demo/${f}`, `admin/${f}`));
 
@@ -32,7 +32,7 @@ const swaps = [
   ['href="../styles.css"', 'href="styles.css"'], ['href="admin.css"', 'href="admin/admin.css"'], ['src="theme.js"', 'src="admin/theme.js"'],
   ['<span class="adm-tag">admin</span>', '<span class="adm-tag">admin demo</span>'],
   ['href="../" target="_blank"', 'href="preview.html" target="_blank"'],
-  ['src="../tools/content-rules.js"', 'src="tools/content-rules.js"'], ['src="../tools/site-build.js"', 'src="tools/site-build.js"'],
+  ['src="../tools/content-rules.js"', 'src="tools/content-rules.js"'], ['src="../tools/site-build.js"', 'src="tools/site-build.js"'], ['src="../tools/leads.js"', 'src="tools/leads.js"'],
   ['<script src="images.js"></script>', '<script src="admin/images.js"></script>'],
   ['<script src="hosted.js"></script>', '<script src="admin/demo-content.js"></script>\n<script src="admin/demo-store.js"></script>\n<script src="admin/demo.js"></script>'],
   ['<script src="admin.js"></script>', '<script src="admin/admin.js"></script>']
@@ -55,6 +55,7 @@ fs.writeFileSync(path.join(OUT, 'preview.html'), `<!doctype html>
 <script src="tools/content-rules.js"></script>
 <script src="tools/site-build.js"></script>
 <script src="admin/demo-content.js"></script>
+<script src="tools/leads.js"></script>
 <script src="admin/demo-store.js"></script>
 <script src="admin/preview-loader.js"></script>
 </body>

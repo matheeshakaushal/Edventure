@@ -847,6 +847,8 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .check input{width:24px;height:24px;flex:none;accent-color:var(--fusion)}
 .form-error{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--deep-red) 10%,var(--panel));color:var(--accent-text);font-size:.9rem;font-weight:500}
 .book-form .button-block{margin-top:16px}
+.field-opt{font-weight:400;color:var(--muted)}
+.hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .form-note{margin:10px 0 0;font-size:.8rem;color:var(--muted);text-align:center}
 .book-done[hidden]{display:none}
 .book-done{display:grid;justify-items:center;gap:6px;padding:20px 8px;text-align:center;outline:none}

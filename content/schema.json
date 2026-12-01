@@ -111,6 +111,7 @@
       "type": "object", "required": ["contact", "seo", "sections", "paths", "how", "parents", "officialDomains"],
       "properties": {
         "contact": {"type": "object", "required": ["endpoint", "whatsapp", "email"], "properties": {
+          "collect": {"type": "boolean", "$comment": "Send each booking request to the admin's Inquiries screen (needs the host's INQUIRIES storage)."},
           "endpoint": {"type": "string", "pattern": "^(https://\\S+)?$"},
           "whatsapp": {"type": "string", "pattern": "^(\\d{8,15})?$"},
           "email": {"type": "string", "pattern": "^([^@\\s]+@[^@\\s]+\\.[^@\\s]+)?$"}

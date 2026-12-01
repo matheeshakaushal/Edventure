@@ -57,7 +57,15 @@ const ICON = {
   paused: '<circle cx="12" cy="12" r="8.5"/><path d="M10 9v6m4-6v6"/>',
   notes: '<path d="M6 3.5h12v17H6z"/><path d="M9 8h6m-6 4h6m-6 4h3"/>',
   world: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/>',
-  arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>'
+  arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
+  inquiries: '<path d="M4 13.5 6.5 5h11l2.5 8.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 13.5h4.5l1.5 2.5h4l1.5-2.5H20"/>',
+  phone: '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>',
+  chat: '<path d="M4 19.5 5.3 16A7.5 7.5 0 1 1 8 18.7z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 7.5 7.5 6 7.5-6"/>',
+  download: '<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/>',
+  plug: '<path d="M9 7V3.5M15 7V3.5M7 7h10v4a5 5 0 0 1-10 0z"/><path d="M12 16v4.5"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  trash: '<path d="M4.5 7h15M10 4h4M6.5 7l1 12.5h9l1-12.5"/>'
 };
 ICON.places = {hero: ICON.hero, menu: ICON.menu, compare: ICON.compare, tools: ICON.tools, booking: ICON.booking, page: ICON.page};
 const icon = (name, size = 20) => `<svg class="adm-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON[name] || ''}</svg>`;
@@ -134,9 +142,22 @@ const HELP = {
     'Leave an empty line between paragraphs. Write a link as [link text](https://address).',
     'Use <em>Move up</em> and <em>Move down</em> to change the order.']],
   tools: ['Planning tools', ['Change the names and descriptions of the planning tools. How they calculate stays the same.']],
-  contact: ['Booking and contact', [
-    'Until one of these is filled in, the booking form tells visitors that nothing was sent.',
-    'Fill in at least one: a form service address, a WhatsApp number or an email address.']],
+  contact: ['The booking form', [
+    'Switch on <strong>Collect inquiries here</strong> so each request reaches your Inquiries inbox. Then publish: this changes the website.',
+    'Optionally add a WhatsApp number or email address. They are used only if a request can’t reach the inbox.',
+    'With nothing switched on, the form tells visitors plainly that nothing was sent.']],
+  inquiries: ['Your inquiries', [
+    'Each request from the booking form arrives here, newest first, marked <em>New</em>.',
+    'Open one to call, WhatsApp or email the person, and to note what you discussed.',
+    'Move it along as you go: <em>Contacted</em>, <em>Consultation booked</em>, <em>Applying</em>, <em>Closed</em>. The filters show each group.',
+    '<em>Download as a spreadsheet</em> gives you every inquiry as a CSV file for Excel or Google Sheets.'],
+    'Set up <em>Where they go</em> to have each new request emailed to you, or added to your CRM as a lead.'],
+  'inq-forwarding': ['Sending inquiries on', [
+    'Pick a place below and open <em>How to set it up</em>: it lists the few steps in that service, usually copying one key or address.',
+    'Paste it here, switch the place on, and press <em>Save connections</em>.',
+    'Press <em>Send a test lead</em>. A test person called “Test Lead edventure” should appear there. Delete it afterwards.',
+    'From then on, every new request is sent there as it arrives. Each inquiry shows where it was sent, and can be sent again.'],
+    'Your CRM isn’t listed? Use <em>Any other tool</em> with Zapier, Make or n8n: they connect to thousands of CRMs. Keys and tokens you paste are kept encrypted on the host and are never shown again.'],
   photos: ['Adding photos', [
     '<strong>Many at once:</strong> name each file after its slot (for example <em>lf-us-1.png</em>; the name is under each slot), then drop them all on <em>Drop photos here</em>. Photos with other names wait for you to choose their slot.',
     '<strong>One at a time:</strong> drop a photo on its slot, or press <em>Add</em> under it.',
@@ -288,6 +309,8 @@ function crumbs() {
   if (top === 'dest' && destBy(a)) return [['#destinations', 'Destinations'], [`#dest/${a}/checklist`, destBy(a).name], [null, (DEST_TABS.find(t => t[0] === (b || 'checklist')) || DEST_TABS[0])[1]]];
   if (top === 'new') return [['#destinations', 'Destinations'], [null, 'Add a destination']];
   if (top === 'home') return [['#home', 'Home page'], [null, (HOME_TABS.find(t => t[0] === (a || 'sections')) || HOME_TABS[0])[1]]];
+  if (top === 'inquiries' && a && a !== 'inbox') return [['#inquiries', 'Inquiries'], [null, (INQ_TABS.find(t => t[0] === a) || INQ_TABS[0])[1]]];
+  if (top === 'inquiry') return [['#inquiries', 'Inquiries'], [null, INQ.detail[a]?.name || 'Inquiry']];
   return null;
 }
 function head(eyebrow, title, lede = '', actions = '') {
@@ -352,9 +375,9 @@ let checkTimer;
 const scheduleCheck = () => { clearTimeout(checkTimer); checkTimer = setTimeout(showIssues, 250); };
 
 /* ---------- Navigation ---------- */
-const NAV = [['overview', 'Overview'], ['destinations', 'Destinations'], ['home', 'Home page'], ['stories', 'Student stories'], ['faq', 'FAQ'], ['tools', 'Planning tools'], ['contact', 'Booking and contact'], ['photos', 'Photos'], ['site-settings', 'Settings'], ['preview', 'Preview'], ['publish', 'Publish and history']];
+const NAV = [['overview', 'Overview'], ['inquiries', 'Inquiries'], ['destinations', 'Destinations'], ['home', 'Home page'], ['stories', 'Student stories'], ['faq', 'FAQ'], ['tools', 'Planning tools'], ['contact', 'Booking form'], ['photos', 'Photos'], ['site-settings', 'Settings'], ['preview', 'Preview'], ['publish', 'Publish and history']];
 // The menu in five groups, in the order the work usually goes.
-const NAV_GROUPS = [['', ['overview']], ['Website content', ['destinations', 'home', 'stories', 'faq', 'tools']], ['Pictures', ['photos']], ['Setup', ['contact', 'site-settings']], ['Go live', ['preview', 'publish']]];
+const NAV_GROUPS = [['', ['overview', 'inquiries']], ['Website content', ['destinations', 'home', 'stories', 'faq', 'tools']], ['Pictures', ['photos']], ['Setup', ['site-settings']], ['Go live', ['preview', 'publish']]];
 const HOME_TABS = [['sections', 'Section text'], ['paths', 'Your starting point'], ['how', 'How it works'], ['parents', 'For parents'], ['hero', 'Hero order']];
 // Find: destinations (by name, short name, key or city), screens, home page parts and FAQ questions.
 function findResults(q) {
@@ -366,6 +389,7 @@ function findResults(q) {
   for (const [t, l] of HOME_TABS) if (has(l)) out.push([`#home/${t}`, l, 'Home page']);
   for (const [id, name] of Object.entries(R.SECTION_NAMES)) if (has(name)) out.push(['#home/sections', name, 'Home page section']);
   for (const f of S.content.faq) if (has(f.q)) out.push(['#faq', f.q, 'FAQ']);
+  for (const q of INQ.items || []) if ([q.name, q.phone, q.email].some(has)) out.push([`#inquiry/${q.id}`, q.name, 'Inquiry']);
   return out.slice(0, 8);
 }
 function showFind() {
@@ -374,13 +398,14 @@ function showFind() {
   list.innerHTML = res.length ? res.map(([href, label, kind]) => `<li><a href="${href}" data-find-go>${esc(label)}<small>${esc(kind)}</small></a></li>`).join('') : `<li class="adm-find-none">Nothing found for “${esc(q.trim())}”.</li>`;
 }
 function renderNav() {
-  const top = view.split('/')[0], sect = top === 'dest' || top === 'new' ? 'destinations' : top;
-  const errors = S.issues.filter(i => i.level !== 'warning').length, missing = photoStats().missing;
+  const top = view.split('/')[0], sect = top === 'dest' || top === 'new' ? 'destinations' : ['inquiry', 'contact'].includes(top) ? 'inquiries' : top;
+  const errors = S.issues.filter(i => i.level !== 'warning').length, missing = photoStats().missing, fresh = newCount();
   const nav = $('#adm-nav');
   if (!$('#adm-find')) nav.innerHTML = `<div class="adm-find" role="search">${icon('search', 18)}<label class="sr-only" for="adm-find">Find a destination, screen or question</label><input id="adm-find" type="search" placeholder="Find anything  ( / )" autocomplete="off"><ul class="adm-find-list" id="adm-find-list" hidden></ul></div><div id="adm-nav-list"></div>`;
   const badge = id => id === 'publish' && S.changes.length ? `<small>${S.changes.length}<span class="sr-only"> unpublished</span></small>`
     : id === 'overview' && errors ? `<small>${errors}<span class="sr-only"> problems</span></small>`
-    : id === 'photos' && missing ? `<small class="is-quiet">${missing}<span class="sr-only"> photos to add</span></small>` : '';
+    : id === 'photos' && missing ? `<small class="is-quiet">${missing}<span class="sr-only"> photos to add</span></small>`
+    : id === 'inquiries' && fresh ? `<small>${fresh}<span class="sr-only"> new</span></small>` : '';
   const link = id => { const label = NAV.find(n => n[0] === id)[1]; return `<li><a href="#${id}"${sect === id ? ' aria-current="page"' : ''}><span class="adm-node" aria-hidden="true"></span>${icon(id, 18)}<span class="adm-nav-label">${label}</span>${badge(id)}</a></li>`; };
   $('#adm-nav-list').innerHTML = NAV_GROUPS.map(([title, ids]) => `${title ? `<h2 class="adm-nav-h">${title}</h2>` : ''}<ol class="adm-route">${ids.map(link).join('')}</ol>`).join('') + `<p class="adm-nav-foot">${demo() ? '<strong>Demo:</strong> everything stays in this browser; nothing reaches GitHub or the website. <button type="button" class="text-link adm-signout" data-demo-reset>Start the demo again</button>' : 'Changes save as drafts. Visitors see them after you publish.'}${online() ? `<br>Signed in as <strong>${esc(MODE.user)}</strong>. <button type="button" class="text-link adm-signout" data-signout>Sign out</button>` : ''}</p>`;
   const st = $('#adm-state'), n = S.changes.length;
@@ -400,6 +425,14 @@ function render(keepFocus) {
 function go() {
   if (!S || document.body.classList.contains('adm-signed-out')) return;
   const next = location.hash.slice(1) || 'overview';
+  if (INQ.dirty && view === 'inquiries/forwarding' && next !== view) {
+    history.replaceState(null, '', '#' + view);
+    ask('Leave without saving?', 'You changed some connections. Leave without saving them, or cancel and press Save connections.', 'Leave without saving').then(yes => {
+      if (!yes) return;
+      INQ.dirty = false; INQ.edit = null; history.replaceState(null, '', '#' + next); go();
+    });
+    return;
+  }
   if (ed && ed.dirty && !ed.file.startsWith('wizard') && !sameEditor(view, next)) {
     // Stay here, and ask; leaving goes on only if they choose to.
     history.replaceState(null, '', '#' + view);
@@ -411,6 +444,7 @@ function go() {
   }
   if (!sameEditor(view, next)) ed = null;
   view = next;
+  if (inqWatched()) freshInq(3000);
   $('#adm-nav').classList.remove('is-open'); $('#adm-menu').setAttribute('aria-expanded', 'false');
   render();
   scrollTo(0, 0);
@@ -540,8 +574,8 @@ async function placePhoto(d, kind, r, o = {}) {
     setAt(d, o.path, r.photo);
   }
 }
-function slot({title, src, info, filled, cutout, upload: up, measureBtn, removeBtn, note, locked}) {
-  return `<div class="adm-slot${filled ? ' is-filled' : ''}"><h3>${esc(title)}</h3>
+function slot({title, src, info, filled, cutout, upload: up, measureBtn, removeBtn, note, locked, id, where}) {
+  return `<div class="adm-slot${filled ? ' is-filled' : ''}"${id ? ` data-slot-id="${id}"` : ''}><h3>${esc(title)}</h3>${where || ''}
     <div class="adm-thumb${cutout ? ' is-cutout' : ''}">${filled && src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="adm-empty">${locked ? 'Locked' : 'No photo yet'}</span>`}</div>
     ${info ? `<p class="note">${info}</p>` : ''}${note ? `<p class="adm-hint">${note}</p>` : ''}
     <div class="actions">${up && !locked ? `<label class="button button-quiet adm-small adm-file">${filled ? 'Replace' : 'Upload a photo'}<input type="file" accept="image/jpeg,image/png,image/webp" ${up}></label>` : ''}${measureBtn || ''}${removeBtn || ''}</div></div>`;
@@ -630,7 +664,7 @@ VIEWS.overview = () => {
   const st = c.stories, contact = c.site.contact;
   const stale = live.some(d => d.official.some(o => R.monthsAgo(o.checkedOn, S.today) > 12));
   const launch = [
-    [!!(contact.endpoint || contact.whatsapp || contact.email), 'The booking form is connected', 'Until then it tells visitors nothing was sent.', '#contact'],
+    [!!(contact.collect || contact.endpoint || contact.whatsapp || contact.email), 'The booking form is connected', 'Until then it tells visitors nothing was sent. Switch on “Collect inquiries here”.', '#inquiries/form'],
     [!st.showSamples || st.real.length > 0, 'Sample stories are switched off', 'They preview the section and are labelled as samples.', '#stories'],
     [!!c.site.seo.domain, 'The site’s web address is set', 'Needed for search engines, once hosting is chosen.', '#site-settings'],
     [!stale && !unchecked, 'Official sources and typical facts checked', unchecked ? `${plural(unchecked, 'live destination')} still to check. Each one’s checklist shows what.` : 'Open each official link once a year and confirm it is current.', '#destinations/check'],
@@ -638,7 +672,7 @@ VIEWS.overview = () => {
   ];
   const count = st2 => c.destinations.filter(d => d.status === st2).length;
   const readyDrafts = c.destinations.filter(d => d.status !== 'live' && checklist(d).ready).length;
-  const tasks = [['destinations', '#destinations', 'Switch a destination on or off'], ['plus', '#new', 'Add a new destination'], ['home', '#home', 'Change the home page words'],
+  const tasks = [['inquiries', '#inquiries', newCount() ? `See ${plural(newCount(), 'new inquiry', 'new inquiries')}` : 'See inquiries'], ['destinations', '#destinations', 'Switch a destination on or off'], ['plus', '#new', 'Add a new destination'], ['home', '#home', 'Change the home page words'],
     ['photos', '#photos', 'Add or replace photos'], ['preview', '#preview', 'See your changes'], ['publish', '#publish', 'Publish your changes']];
   return head('Overview', 'Your website at a glance', 'Switch destinations on and off, change the text and photos, preview, then publish. Everything you change is a draft until you publish it.')
     + help('overview')
@@ -646,6 +680,7 @@ VIEWS.overview = () => {
     + (demo() ? '<div class="adm-notice"><p><strong>This is a demo to try everything.</strong> It works like the real admin, with the same checks, but everything stays in this browser: nothing reaches GitHub or the real website. Preview shows the website with your changes. “Start the demo again” is under the menu.</p></div>' : '')
     + `<div class="adm-cards">
       <div class="adm-card adm-stat"><span class="note">Live destinations</span><b>${live.length}</b><span class="note">${plural(count('draft'), 'draft')} (${readyDrafts} ready to go live) · ${count('paused')} paused · ${plural(scenes, 'scene')} in the home hero</span><a class="text-link" href="#destinations">Manage destinations <span aria-hidden="true">→</span></a></div>
+      <div class="adm-card adm-stat"><span class="note">New inquiries</span><b>${INQ.items ? newCount() : '…'}</b><span class="note">${INQ.items ? `${plural(INQ.items.length, 'inquiry', 'inquiries')} in all` : 'Loading'}</span><a class="text-link" href="#inquiries">Open the inbox <span aria-hidden="true">→</span></a></div>
       <div class="adm-card adm-stat"><span class="note">Not published yet</span><b>${S.changes.length}</b><span class="note">${S.lastPublish ? `Last published ${fmtDate(S.lastPublish.date)}` : 'Not published from here yet'}</span><a class="text-link" href="#publish">Review and publish <span aria-hidden="true">→</span></a></div>
       <div class="adm-card adm-stat"><span class="note">Problems to fix</span><b>${errors.length}</b><span class="note">${plural(warnings.length, 'thing')} worth a look</span><a class="text-link" href="#publish">See them all <span aria-hidden="true">→</span></a></div>
     </div>
@@ -759,9 +794,9 @@ const DEST_TAB_VIEWS = {
     <section class="adm-card" aria-labelledby="h-t"><h2 id="h-t">Hero scene</h2><p class="note">The scene in the scroll-driven hero at the top of the home page. It shows once it has a landscape and a student cut-out and Home hero is on.</p>
       ${preview}
       <div class="adm-slots" style="margin-top:20px">
-        ${slot({title: 'Landscape', filled: !!L, src: L && asset(`assets/${L.file}-1600w.webp`), info: L ? `${L.w} × ${L.h} px` : '16:9, at least 2,048 px wide, no people (docs/image-prompts.md §6c).', locked, upload: `data-kind="hero-landscape" data-existing="${hasFiles(L?.file) ? 1 : 0}"`})}
-        ${slot({title: 'Night landscape (optional)', filled: !!L?.night, src: L?.night && asset(`assets/${L.night}-1600w.webp`), info: L?.night ? 'Shown in the dark theme.' : 'The same view at night, for the dark theme.', locked: locked || !L, upload: `data-kind="hero-night" data-existing="${hasFiles(L?.night) ? 1 : 0}"`})}
-        ${slot({title: 'Student cut-out', cutout: true, filled: !!C, src: C && asset(`assets/${C.file}.webp`), info: C ? `Head: ${(C.headShare * 100).toFixed(1)}% of the width (standard ${(R.HEAD_K * 100).toFixed(1)}%)` : 'Two students, transparent background, 3:2 (docs/image-prompts.md §6c).', locked, upload: `data-kind="hero-students" data-existing="${C && exists(`assets/${C.file}.webp`) ? 1 : 0}"`, measureBtn: C && !locked ? `<button type="button" class="button button-quiet adm-small" data-measure="students">Measure again</button>` : ''})}
+        ${slot({id: `scene-${d.key}`, where: whereMap(d, `scene-${d.key}`, shownAt(d, {kind: 'hero-landscape'})), title: 'Landscape', filled: !!L, src: L && asset(`assets/${L.file}-1600w.webp`), info: L ? `${L.w} × ${L.h} px` : '16:9, at least 2,048 px wide, no people (docs/image-prompts.md §6c).', locked, upload: `data-kind="hero-landscape" data-existing="${hasFiles(L?.file) ? 1 : 0}"`})}
+        ${slot({where: whereMap(d, `scene-${d.key}`, shownAt(d, {kind: 'hero-night'})), title: 'Night landscape (optional)', filled: !!L?.night, src: L?.night && asset(`assets/${L.night}-1600w.webp`), info: L?.night ? 'Shown in the dark theme.' : 'The same view at night, for the dark theme.', locked: locked || !L, upload: `data-kind="hero-night" data-existing="${hasFiles(L?.night) ? 1 : 0}"`})}
+        ${slot({id: `students-${d.key}`, where: whereMap(d, `students-${d.key}`, shownAt(d, {kind: 'hero-students'})), title: 'Student cut-out', cutout: true, filled: !!C, src: C && asset(`assets/${C.file}.webp`), info: C ? `Head: ${(C.headShare * 100).toFixed(1)}% of the width (standard ${(R.HEAD_K * 100).toFixed(1)}%)` : 'Two students, transparent background, 3:2 (docs/image-prompts.md §6c).', locked, upload: `data-kind="hero-students" data-existing="${C && exists(`assets/${C.file}.webp`) ? 1 : 0}"`, measureBtn: C && !locked ? `<button type="button" class="button button-quiet adm-small" data-measure="students">Measure again</button>` : ''})}
       </div>
       <div class="adm-grid" style="margin-top:20px">
         ${h ? field('hero.title', 'Title', {max: 32}) + field('hero.cityLine', 'City line', {max: 50, hint: 'For example: London · United Kingdom'}) + field('hero.summary', 'Summary', {area: true, rows: 3, max: 160, wide: true})
@@ -801,12 +836,13 @@ const DEST_TAB_VIEWS = {
     <button type="button" class="button button-quiet adm-small" data-today="facts.checkedOn">Checked today</button></section>`,
   photos: d => {
     const g = d.glance || {}, gal = n => d.gallery.find(x => x.n === n);
-    return `<section class="adm-card" aria-labelledby="ph-t"><h2 id="ph-t">At a glance</h2><p class="note">A daytime photo (Lime Fusion) and its evening twin (Crimson × Midnight), 3:2, people in the right third, calm on the left (docs/image-prompts.md §6c). Without them the page uses its lead campus photo.</p>
-      <div class="adm-slots">${['light', 'dark'].map(t => slot({title: t === 'light' ? 'Daytime' : 'Evening', filled: !!g[t], src: g[t] && asset(g[t].src), info: g[t] ? `${g[t].w} × ${g[t].h} px · head ${(g[t].head * 100).toFixed(1)}% of the height` : '', upload: `data-kind="glance-${t}"`, measureBtn: g[t] ? `<button type="button" class="button button-quiet adm-small" data-measure="glance-${t}">Measure again</button>` : '', removeBtn: g[t] ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="glance-${t}">Remove</button>` : ''})).join('')}</div></section>
+    return `<section class="adm-card" aria-labelledby="pv-t"><h2 id="pv-t">Where these photos appear</h2><p class="note">Point at a photo slot below to see its place.</p>${pageMini(d)}</section>
+      <section class="adm-card" aria-labelledby="ph-t"><h2 id="ph-t">At a glance</h2><p class="note">A daytime photo (Lime Fusion) and its evening twin (Crimson × Midnight), 3:2, people in the right third, calm on the left (docs/image-prompts.md §6c). Without them the page uses its lead campus photo.</p>
+      <div class="adm-slots">${['light', 'dark'].map(t => slot({id: `dest-${d.key}-${t}`, where: whereMap(d, `dest-${d.key}-${t}`, shownAt(d, {kind: `glance-${t}`})), title: t === 'light' ? 'Daytime' : 'Evening', filled: !!g[t], src: g[t] && asset(g[t].src), info: g[t] ? `${g[t].w} × ${g[t].h} px · head ${(g[t].head * 100).toFixed(1)}% of the height` : '', upload: `data-kind="glance-${t}"`, measureBtn: g[t] ? `<button type="button" class="button button-quiet adm-small" data-measure="glance-${t}">Measure again</button>` : '', removeBtn: g[t] ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="glance-${t}">Remove</button>` : ''})).join('')}</div></section>
       <section class="adm-card" aria-labelledby="cl-t"><h2 id="cl-t">Campus life</h2><p class="note">Three daytime photos, 16:9, people seen from the thighs up. The widest-framed one leads the page and the menu.</p>
-      <div class="adm-slots">${[1, 2, 3].map(n => { const x = gal(n); return slot({title: `Campus photo ${n}`, filled: !!x, src: x && asset(`assets/lf-${d.key}-${n}.webp`), info: x ? `${x.w} px wide · head ${(x.head * 100).toFixed(1)}% of the height` : '', upload: `data-kind="gallery" data-n="${n}"`, measureBtn: x ? `<button type="button" class="button button-quiet adm-small" data-measure="gallery-${n}">Measure again</button>` : '', removeBtn: x ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="gallery-${n}">Remove</button>` : ''}); }).join('')}</div>
+      <div class="adm-slots">${[1, 2, 3].map(n => { const x = gal(n); return slot({id: `lf-${d.key}-${n}`, where: whereMap(d, `lf-${d.key}-${n}`, shownAt(d, {kind: 'gallery', n})), title: `Campus photo ${n}`, filled: !!x, src: x && asset(`assets/lf-${d.key}-${n}.webp`), info: x ? `${x.w} px wide · head ${(x.head * 100).toFixed(1)}% of the height` : '', upload: `data-kind="gallery" data-n="${n}"`, measureBtn: x ? `<button type="button" class="button button-quiet adm-small" data-measure="gallery-${n}">Measure again</button>` : '', removeBtn: x ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="gallery-${n}">Remove</button>` : ''}); }).join('')}</div>
       <div class="adm-grid" style="margin-top:20px">${d.gallery.map((x, i) => field(`gallery.${i}.alt`, `Campus photo ${x.n} description`, {max: 150, wide: true})).join('')}</div></section>
-      ${d.group === 'europe' ? `<section class="adm-card" aria-labelledby="pg-t"><h2 id="pg-t">Page header (optional)</h2><p class="note">A landscape for the top of its page, 16:9, at least 2,048 px wide. Without one, the page uses Europe’s landscape.</p><div class="adm-slots">${slot({title: 'Page header', filled: !!d.pageHeader, src: d.pageHeader && asset(`assets/${d.pageHeader.file}-1600w.webp`), upload: `data-kind="page-header"`, removeBtn: d.pageHeader ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="page-header">Remove</button>` : ''})}</div>${d.pageHeader ? `<div class="adm-grid" style="margin-top:20px">${field('pageHeader.alt', 'Page header description', {max: 150, wide: true})}</div>` : ''}</section>` : ''}`;
+      ${d.group === 'europe' ? `<section class="adm-card" aria-labelledby="pg-t"><h2 id="pg-t">Page header (optional)</h2><p class="note">A landscape for the top of its page, 16:9, at least 2,048 px wide. Without one, the page uses Europe’s landscape.</p><div class="adm-slots">${slot({id: `page-${d.key}`, where: whereMap(d, `page-${d.key}`, shownAt(d, {kind: 'page-header'})), title: 'Page header', filled: !!d.pageHeader, src: d.pageHeader && asset(`assets/${d.pageHeader.file}-1600w.webp`), upload: `data-kind="page-header"`, removeBtn: d.pageHeader ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="page-header">Remove</button>` : ''})}</div>${d.pageHeader ? `<div class="adm-grid" style="margin-top:20px">${field('pageHeader.alt', 'Page header description', {max: 150, wide: true})}</div>` : ''}</section>` : ''}`;
   },
   sources: d => `<section class="adm-card" aria-labelledby="o-t"><h2 id="o-t">Official sources</h2><p class="note">Visa and study permit links must go to an official government or EU website (Settings lists the official domains). The first one is used in Compare and the route’s last step.</p>
     <ol class="adm-list">${d.official.map((o, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(o.label || 'New source')}</h3>${listTools('official', i, d.official.length, 1)}</div><div class="adm-grid">
@@ -911,14 +947,7 @@ VIEWS.tools = () => {
     <section class="adm-card" aria-labelledby="ck-t"><h2 id="ck-t">Document checklist</h2><ol class="adm-list">${t.checklist.map((c, i) => `<li class="adm-item"><div class="adm-item-head"><h3>Item ${i + 1}</h3>${listTools('checklist', i, t.checklist.length, 3)}</div>${field(`checklist.${i}`, 'Item', {max: 80})}</li>`).join('')}</ol>${t.checklist.length < 14 ? '<button type="button" class="button button-quiet" data-act="add" data-path="checklist">Add an item</button>' : ''}</section>
     <section class="adm-card" aria-labelledby="rd-t"><h2 id="rd-t">Readiness check</h2><div class="adm-grid">${t.readiness.map((r, i) => field(`readiness.${i}`, `Area ${i + 1}`, {max: 60})).join('')}</div></section>${actionBar()}`;
 };
-VIEWS.contact = () => {
-  edit('site', S.content.site);
-  return head('Booking and contact', 'Where consultation requests go', 'Until one of these is set, the booking form prepares a summary the visitor can keep and says plainly that nothing was sent.')
-    + help('contact') + `<div id="ed-problems"></div><section class="adm-card"><div class="adm-grid">
-      ${field('contact.endpoint', 'Form service address', {type: 'url', placeholder: 'https://', hint: 'A form service that accepts a JSON POST.'})}
-      ${field('contact.whatsapp', 'WhatsApp number', {placeholder: '94XXXXXXXXX', hint: 'International format, digits only.'})}
-      ${field('contact.email', 'Email address', {type: 'email', hint: 'Opens the visitor’s mail app with the request written out.'})}</div></section>${actionBar()}`;
-};
+VIEWS.contact = () => { view = 'inquiries/form'; history.replaceState(null, '', '#inquiries/form'); return VIEWS.inquiries('form'); };
 VIEWS['site-settings'] = () => {
   edit('site', S.content.site);
   const s = ed.draft;
@@ -930,6 +959,163 @@ VIEWS['site-settings'] = () => {
       <ol class="adm-list">${s.officialDomains.map((o, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(o.domain || 'New domain')}</h3>${listTools('officialDomains', i, s.officialDomains.length, 1)}</div><div class="adm-grid">${field(`officialDomains.${i}.domain`, 'Domain', {placeholder: 'gov.ie'})}${field(`officialDomains.${i}.checkedBy`, 'Checked by', {max: 60})}${field(`officialDomains.${i}.checkedOn`, 'Checked on', {type: 'date'})}</div></li>`).join('')}</ol>
       <button type="button" class="button button-quiet" data-act="add" data-path="officialDomains">Add an official domain</button></section>${actionBar()}`;
 };
+/* ---------- Inquiries: the inbox, where requests go, and the booking form ----------
+   Requests from the website's booking form live on the host (online), in data/ (on a computer) or in this browser
+   (the demo), never in the content files or git. tools/leads.js knows the connectors; secrets are saved on the host
+   and the admin only learns that one is saved. */
+const L = window.EdvLeads;
+const INQ = {items: null, at: 0, loading: false, ready: true, setup: '', local: false, demo: false, detail: {}, settings: null, edit: null, dirty: false, status: 'all', q: ''};
+const INQ_TABS = [['inbox', 'Inbox', 'inquiries'], ['forwarding', 'Where they go', 'plug'], ['form', 'Booking form', 'booking']];
+const statusName = st => (L.STATUSES.find(x => x[0] === st) || [, st])[1];
+const newCount = () => (INQ.items || []).filter(q => q.status === 'new').length;
+async function loadInq() {
+  try { const r = await call('GET', '/api/inquiries'); Object.assign(INQ, {items: r.items || [], ready: r.ready !== false, setup: r.setup || '', local: !!r.local, demo: !!r.demo, at: Date.now(), error: ''}); }
+  catch (e) { INQ.items ||= []; INQ.at = Date.now(); INQ.error = e.message; }
+}
+// Refresh in the background when the list is older than maxAge, then draw again. After the first load, only the inbox
+// and the overview are redrawn, only when something changed, and never while the owner is typing there.
+function freshInq(maxAge = 20000) {
+  if (INQ.loading || (INQ.items && Date.now() - INQ.at < maxAge)) return;
+  INQ.loading = true;
+  const first = !INQ.items, before = JSON.stringify(INQ.items);
+  loadInq().finally(() => {
+    INQ.loading = false;
+    const top = view.split('/')[0], typing = document.activeElement?.matches?.('#view input, #view textarea, #view select');
+    if (first ? ['inquiries', 'inquiry', 'overview'].includes(top) : (view === 'inquiries' || top === 'overview') && !typing && JSON.stringify(INQ.items) !== before) render(true);
+    else renderNav();
+  });
+}
+// New requests show up without reloading: when the inbox or overview opens, every minute while one is open, and when
+// the owner comes back to this tab.
+const inqWatched = () => view === 'inquiries' || view === 'overview';
+setInterval(() => { if (!document.hidden && S && inqWatched()) freshInq(50000); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S) freshInq(inqWatched() ? 5000 : 60000); });
+function ago(iso) {
+  const ms = Date.now() - new Date(iso).getTime(), m = Math.round(ms / 60000), h = Math.round(ms / 3600000), d = Math.round(ms / 86400000);
+  return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : h < 24 ? `${plural(h, 'hour')} ago` : d < 7 ? `${plural(d, 'day')} ago` : fmtDate(iso).replace(/,? \d{2}:\d{2}$/, '');
+}
+function inqRows() {
+  const q = INQ.q.trim().toLowerCase();
+  return (INQ.items || []).filter(x => (INQ.status === 'all' || x.status === INQ.status) && (!q || [x.name, x.phone, x.email, x.destinationName].some(v => String(v || '').toLowerCase().includes(q))));
+}
+function inqList() {
+  const rows = inqRows();
+  if (!INQ.items?.length) return `<div class="adm-card adm-empty-state"><p><strong>No inquiries yet.</strong></p><p class="note">${S.content.site.contact.collect ? 'Each request from the booking form appears here as it arrives.' : 'Switch on “Collect inquiries here” on the Booking form tab, then publish. Each request from the form then appears here.'}</p></div>`;
+  if (!rows.length) return `<div class="adm-card adm-empty-state"><p><strong>No inquiry matches.</strong></p><p class="note"><button type="button" class="text-link" data-inq-clear>Show every inquiry</button></p></div>`;
+  const sent = x => x.forwardFailed ? `<span class="adm-fwd is-bad">${icon('basics', 14)}Not sent to ${x.forwardFailed}</span>` : x.forwardOk ? `<span class="adm-fwd is-ok">${icon('check', 14)}Sent to ${x.forwardOk}</span>` : x.forwardDemo ? `<span class="adm-fwd">${icon('plug', 14)}Demo</span>` : '';
+  return `<ul class="adm-inq-list">${rows.map(x => `<li class="adm-inq is-${esc(x.status)}"><a href="#inquiry/${esc(x.id)}">
+      <span class="adm-inq-dot" aria-hidden="true"></span>
+      <span class="adm-inq-main"><b>${esc(x.name)}</b><small>${esc(x.destinationName)}${x.level ? ` · ${esc(x.level)}` : ''}${x.start ? ` · ${esc(x.start)}` : ''}${x.parent ? ' · parent or guardian' : ''}</small></span>
+      <span class="adm-inq-phone">${esc(x.phone)}</span>
+      <span class="adm-inq-when">${esc(ago(x.receivedAt))}</span>
+      <span class="adm-inq-status">${esc(statusName(x.status))}</span>${sent(x)}</a></li>`).join('')}</ul>`;
+}
+function inqTabs(tab) { return `<nav class="adm-tabs" aria-label="Parts of Inquiries">${INQ_TABS.map(([t, l, ic]) => `<a class="pill" href="#inquiries${t === 'inbox' ? '' : '/' + t}"${t === tab ? ' aria-current="page"' : ''}>${icon(ic, 16)}${l}</a>`).join('')}</nav>`; }
+function inqWhere() {
+  if (INQ.demo) return '<div class="adm-notice"><p><strong>Demo:</strong> send a request from the website in Preview (switch on “Collect inquiries here” on the Booking form tab first). It appears here. Nothing is sent anywhere from the demo: each connection shows what it would send.</p></div>';
+  if (INQ.local) return '<div class="adm-notice"><p><strong>On this computer:</strong> requests sent from this computer’s preview of the site (http://localhost:8790/) appear here. Requests from visitors arrive in the online admin.</p></div>';
+  if (!INQ.ready) return `<div class="adm-notice"><p><strong>One more step on the host.</strong> ${esc(INQ.setup)}</p></div>`;
+  return '';
+}
+VIEWS.inquiries = (tab = 'inbox') => {
+  freshInq();
+  if (tab === 'forwarding') return inqForwarding();
+  if (tab === 'form') return inqForm();
+  const items = INQ.items || [], week = items.filter(x => Date.now() - new Date(x.receivedAt) < 7 * 86400000).length;
+  const n = st => items.filter(x => x.status === st).length;
+  const seg = [['all', `All <small>${items.length}</small>`], ...L.STATUSES.map(([v, l]) => [v, `${l} <small>${n(v)}</small>`])];
+  return head('Inquiries', 'Inquiries', 'Consultation requests from the website’s booking form. Reply, keep track of each one, and send them on to your email, a spreadsheet or your CRM.', items.length ? `<button type="button" class="button button-quiet" data-inq-export>${icon('download', 18)}Download as a spreadsheet</button>` : '')
+    + help('inquiries') + inqTabs('inbox') + inqWhere()
+    + (!S.content.site.contact.collect && !INQ.demo ? `<div class="adm-notice"><p><strong>The booking form isn’t sending requests here yet.</strong> Switch on “Collect inquiries here” on the <a href="#inquiries/form">Booking form</a> tab, then publish.</p></div>` : '')
+    + (INQ.error ? `<div class="adm-notice"><p>${esc(INQ.error)}</p></div>` : '')
+    + (INQ.items === null ? '<p class="adm-loading" role="status">Loading the inquiries…</p>' : `<div class="adm-cards adm-inq-stats">
+        <div class="adm-card adm-stat"><span class="note">New</span><b>${n('new')}</b><span class="note">waiting for a reply</span></div>
+        <div class="adm-card adm-stat"><span class="note">This week</span><b>${week}</b><span class="note">in the last 7 days</span></div>
+        <div class="adm-card adm-stat"><span class="note">All</span><b>${items.length}</b><span class="note">${plural(n('booked'), 'consultation')} booked</span></div></div>
+      <div class="adm-filters"><div class="adm-seg" role="group" aria-label="Show by status">${seg.map(([v, l]) => `<button type="button" class="pill" aria-pressed="${INQ.status === v}" data-inq-filter="${v}">${l}</button>`).join('')}</div>
+        <div class="adm-search">${icon('search', 18)}<label class="sr-only" for="inq-q">Find an inquiry</label><input id="inq-q" type="search" placeholder="Find a name, phone or destination" value="${esc(INQ.q)}" autocomplete="off"></div></div>
+      <div id="inq-list">${inqList()}</div>`);
+};
+VIEWS.inquiry = id => {
+  const q = INQ.detail[id];
+  if (!q) {
+    call('GET', `/api/inquiries/${encodeURIComponent(id)}`).then(r => { INQ.detail[id] = r; if (view === `inquiry/${id}`) render(); }).catch(e => { INQ.detail[id] = {missing: e.message}; if (view === `inquiry/${id}`) render(); });
+    return head('Inquiries', 'Inquiry') + '<p class="adm-loading" role="status">Loading…</p>';
+  }
+  if (q.missing) return head('Inquiries', 'Inquiry not found', esc(q.missing), '<a class="button" href="#inquiries">Back to the inbox</a>');
+  const wa = L.whatsappNumber(q.phone), on = L.CONNECTORS.filter(c => INQ.settings?.channels?.[c.id]?.on);
+  if (!INQ.settings) call('GET', '/api/inquiries/settings').then(r => { INQ.settings = r; if (view === `inquiry/${id}`) render(true); }).catch(() => {});
+  const row = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : '';
+  const fwd = f => `<li class="${f.ok ? 'is-ok' : f.ok === false ? 'is-bad' : ''}"><span class="adm-fwd-mark" aria-hidden="true">${icon(f.ok ? 'check' : f.ok === false ? 'basics' : 'plug', 14)}</span><span><b>${esc(f.name || f.channel)}</b> · ${f.ok ? 'sent' : f.ok === false ? 'not sent' : 'demo'} · ${esc(fmtDate(f.at))}<pre class="adm-fwd-detail">${esc(f.detail || '')}</pre></span></li>`;
+  return head('Inquiries', `${esc(q.name)} <span class="adm-status is-inq">${esc(statusName(q.status))}</span>`, `Received ${esc(fmtDate(q.receivedAt))}${q.page ? ` · sent from ${esc(q.page)}` : ''}`,
+      `<a class="button" href="tel:${esc(q.phone.replace(/[^\d+]/g, ''))}">${icon('phone', 18)}Call</a><a class="button button-quiet" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${icon('chat', 18)}WhatsApp</a>${q.email ? `<a class="button button-quiet" href="mailto:${esc(q.email)}?subject=${encodeURIComponent('Your edventure consultation')}">${icon('mail', 18)}Email</a>` : ''}`)
+    + `<div class="adm-inq-detail">
+      <section class="adm-card" aria-labelledby="iq-d"><h2 id="iq-d">The request</h2><dl class="adm-dl">${row('Phone', q.phone)}${row('Email', q.email)}${row('Destination', q.destinationName)}${row('Study level', q.level)}${row('Hoping to start', q.start)}${row('Requested by', q.parent ? 'A parent or guardian' : 'The student')}${row('Received', fmtDate(q.receivedAt))}</dl>
+        <button type="button" class="button button-quiet adm-small" data-inq-copy>${icon('copy', 16)}Copy as text</button></section>
+      <section class="adm-card" aria-labelledby="iq-s"><h2 id="iq-s">Where it’s up to</h2><div class="adm-months" role="group" aria-label="Status">${L.STATUSES.map(([v, l]) => `<button type="button" class="pill" aria-pressed="${q.status === v}" data-inq-status="${v}">${l}</button>`).join('')}</div>
+        <div class="field" style="margin-top:16px"><label for="inq-notes">Notes</label><textarea id="inq-notes" rows="5" maxlength="4000" placeholder="Calls, what was discussed, next steps…">${esc(q.notes || '')}</textarea><p class="adm-hint" style="margin:6px 0 12px">Only you see notes.</p></div>
+        <button type="button" class="button adm-small" data-inq-notes>Save notes</button></section>
+      <section class="adm-card" aria-labelledby="iq-f"><h2 id="iq-f">Sent on to</h2>${q.forwards?.length ? `<ul class="adm-fwd-list">${q.forwards.map(fwd).join('')}</ul>` : `<p class="note">${on.length ? 'Not sent anywhere yet.' : 'No connection is switched on. Set them up on the <a href="#inquiries/forwarding">Where they go</a> tab.'}</p>`}
+        ${on.length ? `<div class="adm-inline"><label class="sr-only" for="inq-to">Send it to</label><select id="inq-to">${on.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><button type="button" class="button button-quiet adm-small" data-inq-forward>Send it again</button></div>` : ''}</section>
+      <section class="adm-card" aria-labelledby="iq-x"><h2 id="iq-x">Delete</h2><p class="note">Deleting removes this person’s details from the inbox for good. It does not remove them from your email or CRM.</p><button type="button" class="button button-quiet adm-small" data-inq-delete>${icon('trash', 16)}Delete this inquiry</button></section>
+    </div>`;
+};
+function inqForwarding() {
+  if (!INQ.edit) {
+    call('GET', '/api/inquiries/settings').then(r => { INQ.settings = r; INQ.edit = clone(r); INQ.dirty = false; if (view === 'inquiries/forwarding') render(); }).catch(e => { INQ.edit = {error: e.message}; if (view === 'inquiries/forwarding') render(); });
+    return head('Inquiries', 'Where inquiries go') + inqTabs('forwarding') + '<p class="adm-loading" role="status">Loading…</p>';
+  }
+  if (INQ.edit.error) return head('Inquiries', 'Where inquiries go') + inqTabs('forwarding') + `<div class="adm-notice"><p>${esc(INQ.edit.error)}</p></div>`;
+  const groups = [['Get told and keep a list', ['email', 'sheets']], ['Add them to your CRM as leads', ['hubspot', 'zoho', 'salesforce', 'pipedrive', 'bitrix']], ['Anything else', ['webhook']]];
+  const card = c => {
+    const st = INQ.edit.channels[c.id], last = st.last;
+    const fieldHtml = f => {
+      const id = `cf-${c.id}-${f.key}`, v = st[f.key];
+      if (f.secret && v && typeof v === 'object' && v.saved) return `<div class="field"><span>${esc(f.label)}</span><p class="adm-saved">${icon('check', 14)}Saved (${esc(v.hint)}) <button type="button" class="text-link" data-conn-replace="${c.id}:${f.key}">Replace</button></p></div>`;
+      return `<div class="field"><label for="${id}">${esc(f.label)}</label><input id="${id}" type="${f.secret ? 'password' : 'text'}" autocomplete="off" spellcheck="false" data-conn-field="${c.id}:${f.key}" value="${esc(typeof v === 'string' ? v : '')}"${f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : ''}>${f.help ? `<p class="adm-hint">${esc(f.help)}</p>` : ''}</div>`;
+    };
+    const lastLine = last ? `<p class="adm-conn-last ${last.ok ? 'is-ok' : last.ok === false ? 'is-bad' : ''}" role="status">${icon(last.ok ? 'check' : last.ok === false ? 'basics' : 'plug', 14)}<span>Test ${esc(fmtDate(last.at))}: ${last.ok ? 'worked.' : last.ok === false ? 'did not work.' : 'demo.'} <span class="adm-fwd-detail">${esc(last.detail || '')}</span></span></p>` : '';
+    return `<section class="adm-card adm-conn${st.on ? ' is-on' : ''}" aria-labelledby="cn-${c.id}">
+      <div class="adm-conn-head"><div><h3 id="cn-${c.id}">${esc(c.name)} <span class="adm-chip-kind">${esc(c.kind)}</span></h3><p class="note">${esc(c.what)}</p></div>${swBtn(`data-conn-on="${c.id}"`, !!st.on, `Send inquiries to ${c.name}`, '')}</div>
+      <div class="adm-grid">${c.fields.map(fieldHtml).join('')}</div>
+      <details class="adm-howto"${st.on && !c.fields.every(f => st[f.key] && (typeof st[f.key] !== 'object' || st[f.key].saved)) ? ' open' : ''}><summary>${icon('tip', 16)}How to set it up</summary><ol>${c.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${c.script ? `<pre class="adm-code" id="script-${c.id}">${esc(c.script)}</pre><button type="button" class="button button-quiet adm-small" data-copy="script-${c.id}">${icon('copy', 16)}Copy the script</button>` : ''}</details>
+      <div class="adm-conn-foot"><button type="button" class="button button-quiet adm-small" data-conn-test="${c.id}">${icon('arrow', 16)}Send a test lead</button>${lastLine}</div></section>`;
+  };
+  const probs = (INQ.settings?.problems || []).map(([id, msg]) => `<li>${esc((L.CONNECTORS.find(c => c.id === id) || {}).name || id)}: ${esc(msg)}</li>`).join('');
+  return head('Inquiries', 'Where inquiries go', 'Choose where each new request goes, as it arrives. Switch on as many as you like. These settings take effect straight away: they are not part of publishing.')
+    + help('inq-forwarding') + inqTabs('forwarding') + inqWhere()
+    + (probs ? `<div class="adm-notice"><p><strong>Switched on, but not ready yet:</strong></p><ul class="adm-changes">${probs}</ul></div>` : '')
+    + groups.map(([t, ids]) => `<h2 class="adm-sub adm-conn-group">${t}</h2><div class="adm-conns">${ids.map(id => card(L.CONNECTORS.find(c => c.id === id))).join('')}</div>`).join('')
+    + `<div class="adm-actionbar"><p class="adm-dirty${INQ.dirty ? ' is-dirty' : ''}" id="conn-dirty" role="status">${INQ.dirty ? 'Unsaved changes' : 'All connections saved'}</p><button type="button" class="button" data-conn-save>Save connections</button></div>`;
+}
+function inqForm() {
+  edit('site', S.content.site);
+  const c = ed.draft.contact;
+  return head('Inquiries', 'The booking form', 'Where the website’s “Request my consultation” form sends each request. This changes the website, so publish afterwards.')
+    + help('contact') + inqTabs('form') + `<div id="ed-problems"></div>
+    <section class="adm-card" aria-labelledby="bf-c"><h2 id="bf-c">Collect inquiries here</h2><p class="note">Each request goes to your Inquiries inbox, and on to the places you chose on <a href="#inquiries/forwarding">Where they go</a>. The visitor is told it was sent.</p>
+      <div class="adm-switch-row"><p class="adm-with-icon">${icon('inquiries', 20)}<span><strong>Collect inquiries here</strong><span class="adm-reason">${INQ.demo ? 'In the demo, requests from Preview arrive in the inbox.' : INQ.local ? 'On this computer, requests from its preview arrive in the inbox.' : INQ.ready ? 'The host is ready to keep them.' : 'The host needs one more step first: see the Inbox tab.'}</span></span></p>${toggle('contact.collect', 'Collect inquiries here')}</div></section>
+    <section class="adm-card" aria-labelledby="bf-o"><h2 id="bf-o">If a request can’t be sent (optional)</h2><p class="note">${c.collect ? 'Used only if sending to the inbox fails. Without any of these, the visitor keeps a summary and is told nothing was sent.' : 'Without collection or any of these, the form gives the visitor a summary and says plainly that nothing was sent.'}</p><div class="adm-grid">
+      ${field('contact.whatsapp', 'WhatsApp number', {placeholder: '94XXXXXXXXX', hint: 'International format, digits only. Opens WhatsApp with the request written out.'})}
+      ${field('contact.email', 'Email address', {type: 'email', hint: 'Opens the visitor’s mail app with the request written out.'})}
+      ${field('contact.endpoint', 'Form service address', {type: 'url', placeholder: 'https://', hint: 'A form service that accepts a JSON POST.'})}</div></section>${actionBar()}`;
+}
+async function saveConnections() {
+  const out = {channels: {}};
+  for (const c of L.CONNECTORS) {
+    const st = INQ.edit.channels[c.id], o = {on: !!st.on, clear: st.clear || []};
+    for (const f of c.fields) o[f.key] = st[f.key];
+    out.channels[c.id] = o;
+  }
+  const r = await call('PUT', '/api/inquiries/settings', out);
+  INQ.settings = r; INQ.edit = clone(r); INQ.dirty = false;
+  return r;
+}
+function downloadText(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name;
+  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
 /* ---------- Photos: every slot at a glance, and many photos at once ---------- */
 // A destination's photo slots, in page order: its header landscape, At a glance, campus life, then the optional cut-out.
 function photoSlots(d) {
@@ -943,6 +1129,66 @@ function photoSlots(d) {
   return out;
 }
 const counted = d => photoSlots(d).filter(x => !x.optional && !x.locked);
+// Where a photo shows on the site, in a few words, for each slot.
+function shownAt(d, sl) {
+  if (sl.kind === 'hero-landscape') return 'Top of its page, and its home hero scene';
+  if (sl.kind === 'page-header') return 'Top of its page';
+  if (sl.kind === 'glance-light') return 'At a glance, in light mode';
+  if (sl.kind === 'glance-dark') return 'At a glance, in dark mode';
+  if (sl.kind === 'hero-students') return 'Its home hero scene, in front of the landscape';
+  if (sl.kind === 'hero-night') return 'Its home hero scene and the top of its page, in dark mode';
+  return sl.n === leadOf(d) ? `Campus life (large) and the menu${glanceOwn(d) ? '' : ', and At a glance until its own photos are added'}` : 'Campus life';
+}
+// The site uses a destination's own At a glance photos once both are supplied.
+const glanceOwn = d => !!(d.glance?.light && d.glance?.dark);
+// Which slots show in each place on the site (the page preview and the small maps beside each slot use this).
+function zonesOf(d) {
+  const k = d.key, eu = d.group === 'europe', lead = leadOf(d), big = lead || 1;
+  const others = d.gallery.map(x => x.n).filter(n => n !== lead), rest = [1, 2, 3].filter(n => n !== big);
+  const small = others.concat(rest.filter(n => !others.includes(n)));
+  const header = eu ? [`page-${k}`] : [`scene-${k}`];
+  return {header, glance: [`dest-${k}-light`, `dest-${k}-dark`, ...(glanceOwn(d) ? [] : lead ? [`lf-${k}-${lead}`] : header)],
+    big: [`lf-${k}-${big}`], small1: [`lf-${k}-${small[0]}`], small2: [`lf-${k}-${small[1]}`], gallery: d.kind !== 'region',
+    hero: eu ? null : [`scene-${k}`, `students-${k}`], menu: lead ? [`lf-${k}-${lead}`] : header, lead, small};
+}
+// A small map beside a slot: its page (left), its home hero scene (top right) and its menu card (bottom right), with
+// the places this slot fills in colour. The words beside it say the same.
+function whereMap(d, id, text) {
+  const z = zonesOf(d), on = n => z[n] && z[n].includes(id) ? ' class="is-on"' : '';
+  const box = (n, x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2"${on(n)}/>`;
+  const bar = (x, y, w, h = 2) => `<rect class="bar" x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/>`;
+  return `<div class="adm-where"><svg viewBox="0 0 112 64" width="112" height="64" aria-hidden="true" focusable="false">
+    <rect class="frame" x=".5" y=".5" width="45" height="63" rx="4"/>${box('header', 3, 3, 40, 13)}${bar(3, 20, 16)}${bar(3, 24, 11)}${box('glance', 22, 19, 21, 11)}
+    ${[3, 13, 23, 33].map(x => bar(x, 33, 8.5, 4)).join('')}${z.gallery ? box('big', 3, 40, 23, 20) + box('small1', 28, 40, 15, 9.5) + box('small2', 28, 50.5, 15, 9.5) : ''}
+    ${z.hero ? `<rect class="frame" x="54.5" y=".5" width="57" height="32" rx="4"/>${box('hero', 57, 3, 52, 27)}` : ''}
+    <rect class="frame" x="54.5" y="40.5" width="57" height="15" rx="4"/>${box('menu', 57, 43, 13, 10)}${bar(73, 45, 30)}${bar(73, 49, 20)}
+  </svg><span><strong>Shows:</strong> ${esc(text)}</span></div>`;
+}
+// The campus photo that leads: the widest framing (the smallest heads), as the site picks it.
+const leadOf = d => (d.gallery.slice().sort((a, b) => a.head - b.head)[0] || {}).n || 0;
+// A small drawing of the destination's page, its menu card and (outside Europe) its home hero scene, with each photo
+// in its place. Empty places show the route lines the site shows instead. data-zone names the slots shown there.
+function pageMini(d) {
+  const eu = d.group === 'europe', k = d.key, g = d.glance || {}, europe = destBy('europe');
+  const z = zonesOf(d), lead = z.lead;
+  const landSrc = d.hero?.landscape ? `assets/${d.hero.landscape.file}-1600w.webp` : d.pageHeader ? `assets/${d.pageHeader.file}-1600w.webp` : eu && europe?.hero?.landscape ? `assets/${europe.hero.landscape.file}-1600w.webp` : '';
+  const campus = n => n && d.gallery.some(x => x.n === n) ? `assets/lf-${k}-${n}.webp` : '';
+  const glanceSrc = glanceOwn(d) ? g.light.small : campus(lead) || landSrc;
+  const img = src => src ? `<img src="${esc(asset(src))}" alt="" loading="lazy">` : `<span class="mini-route" aria-hidden="true"></span>`;
+  const zone = (ids, cls, inner, label) => `<div class="mini-zone ${cls}" data-zone="${ids.join(' ')}"><span class="mini-label">${esc(label)}</span>${inner}</div>`;
+  const heroCut = d.hero?.students ? `<img class="mini-cut" src="${esc(asset(`assets/${d.hero.students.file}.webp`))}" alt="" loading="lazy">` : '';
+  return `<div class="adm-mini" aria-label="Where ${esc(d.name)}’s photos appear on the site">
+    <div class="mini-col"><p class="mini-h">Its page</p><div class="mini-page">
+      ${zone(z.header, 'mini-header', `${img(landSrc)}<span class="mini-title">Study in ${esc(theName(d))}.</span>`, eu && !d.pageHeader ? 'Page header (Europe’s until added)' : eu ? 'Page header' : 'Landscape')}
+      <div class="mini-glance"><div class="mini-copy" aria-hidden="true"><i></i><i></i><i></i></div>${zone(z.glance, 'mini-glance-photo', img(glanceSrc), glanceOwn(d) ? 'At a glance' : `At a glance (${lead ? 'lead campus photo' : 'landscape'} until added)`)}</div>
+      <div class="mini-cards" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      ${d.kind === 'region' ? '' : `<div class="mini-gallery">${zone(z.big, 'mini-big', img(campus(lead)), 'Campus life, large')}${zone(z.small1, '', img(campus(z.small[0])), 'Campus life')}${zone(z.small2, '', img(campus(z.small[1])), 'Campus life')}</div>`}
+    </div></div>
+    <div class="mini-col">
+      ${eu ? '' : `<p class="mini-h">Home page hero</p>${zone(z.hero, 'mini-hero', `${img(d.hero?.landscape ? landSrc : '')}${heroCut}<span class="mini-title">${esc(d.hero?.title || d.name)}</span>`, d.show.hero ? 'Hero scene' : 'Hero scene (Home hero is off)')}`}
+      <p class="mini-h">Destinations menu</p><div class="mini-menu">${zone(z.menu, 'mini-thumb', img(campus(lead) || landSrc), 'Menu picture')}<b>${esc(d.name)}</b><small>${esc(d.menuQuestion)}</small></div>
+    </div></div>`;
+}
 function photoStats() {
   let missing = 0, complete = 0;
   for (const d of S.content.destinations) { const c = counted(d), done = c.filter(x => x.filled).length; missing += c.length - done; if (done === c.length) complete++; }
@@ -959,6 +1205,7 @@ function slotFromName(name) {
   return '';
 }
 const bulk = {tray: [], busy: false, status: ''};
+const PREV = new Set();   // destinations whose page preview is open on the Photos screen
 const PF = {show: (() => { try { return sessionStorage.getItem('edv-admin-photo-filter') || 'all'; } catch { return 'all'; } })()};
 const isImage = f => /^image\/(png|jpeg|webp)$/.test(f.type) || /\.(png|jpe?g|webp)$/i.test(f.name);
 // Files dropped or chosen: named ones go to their slots, the rest wait in the tray.
@@ -1019,7 +1266,7 @@ VIEWS.photos = () => {
   const shown = all.filter(d => { const [a, b] = done(d); return PF.show === 'all' || (PF.show === 'missing' ? a < b : a === b); });
   const tile = (d, sl) => `<li class="adm-tile${sl.filled ? ' is-filled' : ''}${sl.locked ? ' is-locked' : ''}" data-tile="${sl.id}">
       <div class="adm-thumb${sl.cut ? ' is-cutout' : ''}">${sl.filled && sl.src ? `<img src="${esc(asset(sl.src))}" alt="" loading="lazy">` : `<span class="adm-empty">${sl.locked ? 'Locked' : 'Drop a photo'}</span>`}${sl.filled ? `<span class="adm-tile-dot" aria-hidden="true">${icon('check', 12)}</span>` : ''}</div>
-      <b>${esc(sl.title)}${sl.optional ? ' <span class="adm-opt">optional</span>' : ''}</b><code>${sl.id}</code>
+      <b>${esc(sl.title)}${sl.optional ? ' <span class="adm-opt">optional</span>' : ''}</b><code>${sl.id}</code><span class="adm-tile-where">${esc(shownAt(d, sl))}</span>
       <span class="adm-tile-acts">${sl.locked ? '' : sl.filled ? `<a class="text-link" href="#dest/${d.key}/${sl.tab}">Open<span class="sr-only"> ${esc(d.name)} ${esc(sl.title)}</span></a>` : `<label class="button button-quiet adm-small adm-file">Add<span class="sr-only"> ${esc(d.name)} ${esc(sl.title)}</span><input type="file" accept="image/jpeg,image/png,image/webp" data-bulk-one="${sl.id}"></label>`}</span></li>`;
   const options = all.map(d => `<optgroup label="${esc(d.name)}">${photoSlots(d).filter(x => !x.locked && !(x.hero && x.filled)).map(x => `<option value="${x.id}">${esc(x.title)}${x.filled ? ' (replace)' : ''} · ${x.id}</option>`).join('')}</optgroup>`).join('');
   const tray = bulk.tray.length ? `<h3 class="adm-sub">Waiting for a slot</h3><ul class="adm-tray">${bulk.tray.map((t, i) => `<li><div class="adm-thumb"><img src="${t.url}" alt=""></div><span class="adm-tray-name">${esc(t.file.name)}</span><span class="adm-hint">${esc(t.note)}</span>
@@ -1033,7 +1280,7 @@ VIEWS.photos = () => {
       <div class="adm-drop${bulk.busy ? ' is-busy' : ''}" id="bulk-drop"><p><strong>Drop photos here</strong><br><span class="adm-hint">PNG, JPG or WebP. As many as you like.</span></p><label class="button adm-file">Choose photos<input type="file" id="bulk-pick" accept="image/jpeg,image/png,image/webp" multiple${bulk.busy ? ' disabled' : ''}></label></div>
       <p class="adm-bulk-status" id="bulk-status" role="status">${esc(bulk.status)}</p>${tray}</section>
     <div class="adm-filters"><div class="adm-seg" role="group" aria-label="Show">${seg.map(([v, l]) => `<button type="button" class="pill" aria-pressed="${PF.show === v}" data-photo-filter="${v}">${l}</button>`).join('')}</div><p class="note">${st.missing ? `${plural(st.missing, 'photo')} still to add across the site.` : 'Every slot has its photo.'}</p></div>
-    <ul class="adm-sheet">${shown.map(d => { const [a, b] = done(d); return `<li class="adm-sheet-row${d.group === 'europe' ? ' is-child' : ''}"><div class="adm-sheet-name"><h3><a href="#dest/${d.key}/photos">${esc(d.name)}</a></h3><span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span><small class="${a === b ? 'is-done' : ''}">${a === b ? `${icon('check', 14)}All ${b} photos` : `${a} of ${b} photos`}</small></div><ul class="adm-tiles">${photoSlots(d).map(sl => tile(d, sl)).join('')}</ul></li>`; }).join('') || '<li class="adm-empty-state"><p class="note">No destination matches.</p></li>'}</ul>
+    <ul class="adm-sheet">${shown.map(d => { const [a, b] = done(d); return `<li class="adm-sheet-row${d.group === 'europe' ? ' is-child' : ''}"><div class="adm-sheet-name"><h3><a href="#dest/${d.key}/photos">${esc(d.name)}</a></h3><span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span><small class="${a === b ? 'is-done' : ''}">${a === b ? `${icon('check', 14)}All ${b} photos` : `${a} of ${b} photos`}</small><button type="button" class="adm-fold" data-mini="${d.key}" aria-expanded="${PREV.has(d.key)}">${icon('preview', 14)}${PREV.has(d.key) ? 'Hide where they go' : 'See where they go'}</button></div>${PREV.has(d.key) ? pageMini(d) : ''}<ul class="adm-tiles">${photoSlots(d).map(sl => tile(d, sl)).join('')}</ul></li>`; }).join('') || '<li class="adm-empty-state"><p class="note">No destination matches.</p></li>'}</ul>
     <section class="adm-card" aria-labelledby="sp-t"><h2 id="sp-t">Section background photos</h2><p class="note">The home page’s section photos (Why edventure, Starting point, Student stories, For parents, Book a consultation) are not replaceable here yet. Ask Claude Code to install new ones, so each keeps its composition and fades.</p></section>`;
 };
 VIEWS.preview = (width = '1280') => {
@@ -1073,6 +1320,12 @@ async function loadHistory() {
 const view$ = $('#view');
 view$.addEventListener('input', e => {
   if (e.target.id === 'dest-q') { DF.q = e.target.value; saveDF(); $('#dest-list').innerHTML = destTable(); return; }
+  if (e.target.id === 'inq-q') { INQ.q = e.target.value; $('#inq-list').innerHTML = inqList(); return; }
+  if (e.target.dataset.connField) {
+    const [id, k] = e.target.dataset.connField.split(':'); INQ.edit.channels[id][k] = e.target.value; INQ.dirty = true;
+    const dd = $('#conn-dirty'); if (dd) { dd.textContent = 'Unsaved changes'; dd.classList.add('is-dirty'); }
+    return;
+  }
   const el = e.target.closest('[data-bind]'); if (!el || !ed || el.readOnly) return;
   const kind = el.dataset.kind, raw = el.value;
   const val = kind === 'number' ? (raw === '' ? 0 : Number(raw)) : kind === 'csv' ? raw.split(',').map(x => x.trim()).filter(Boolean)
@@ -1098,6 +1351,51 @@ view$.addEventListener('click', async e => {
   const d = ed?.draft;
   if (t.matches('[aria-disabled=true]')) { e.preventDefault(); const why = t.getAttribute('aria-describedby'); if (why) toast($('#' + why)?.textContent || ''); return; }
   if (t.dataset.filter) { DF[t.dataset.filter] = t.dataset.value; saveDF(); render(true); return; }
+  if (t.dataset.inqFilter) { INQ.status = t.dataset.inqFilter; render(true); return; }
+  if (t.hasAttribute('data-inq-clear')) { INQ.status = 'all'; INQ.q = ''; render(); return; }
+  if (t.hasAttribute('data-inq-export')) {
+    try { const r = await call('GET', '/api/inquiries/export'); downloadText(`edventure-inquiries-${S.today}.csv`, '\ufeff' + r.csv, 'text/csv'); toast('Spreadsheet downloaded.'); } catch (err) { toast(err.message); }
+    return;
+  }
+  const inqId = view.startsWith('inquiry/') ? view.slice(8) : '';
+  if (inqId && t.dataset.inqStatus) {
+    try { INQ.detail[inqId] = await call('PATCH', `/api/inquiries/${inqId}`, {status: t.dataset.inqStatus}); const it = (INQ.items || []).find(x => x.id === inqId); if (it) it.status = t.dataset.inqStatus; render(true); toast(`Marked “${statusName(t.dataset.inqStatus)}”.`); } catch (err) { toast(err.message); }
+    return;
+  }
+  if (inqId && t.hasAttribute('data-inq-notes')) {
+    try { INQ.detail[inqId] = await call('PATCH', `/api/inquiries/${inqId}`, {notes: $('#inq-notes').value}); toast('Notes saved.'); } catch (err) { toast(err.message); }
+    return;
+  }
+  if (inqId && t.hasAttribute('data-inq-forward')) {
+    const ch = $('#inq-to').value; toast('Sending…');
+    try { INQ.detail[inqId] = await call('POST', `/api/inquiries/${inqId}/forward`, {channel: ch}); render(true); const f = INQ.detail[inqId].forwards.find(x => x.channel === ch); toast(f?.ok ? 'Sent.' : f?.ok === false ? 'It did not send: see below.' : 'Demo: see what would be sent below.'); } catch (err) { toast(err.message); }
+    return;
+  }
+  if (inqId && t.hasAttribute('data-inq-copy')) {
+    try { await navigator.clipboard.writeText(L.summary(INQ.detail[inqId])); toast('Copied.'); } catch { toast('Copying isn’t allowed here. Select the details and copy them.'); }
+    return;
+  }
+  if (inqId && t.hasAttribute('data-inq-delete')) {
+    const q = INQ.detail[inqId];
+    if (!await ask('Delete this inquiry?', `${q.name}’s request is removed from the inbox for good. Copies in your email or CRM stay.`, 'Delete it')) return;
+    try { await call('DELETE', `/api/inquiries/${inqId}`); delete INQ.detail[inqId]; INQ.items = (INQ.items || []).filter(x => x.id !== inqId); location.hash = '#inquiries'; toast('Inquiry deleted.'); } catch (err) { toast(err.message); }
+    return;
+  }
+  if (t.dataset.connOn) { const st = INQ.edit.channels[t.dataset.connOn]; st.on = !st.on; INQ.dirty = true; render(true); return; }
+  if (t.dataset.connReplace) { const [id, k] = t.dataset.connReplace.split(':'); INQ.edit.channels[id][k] = ''; INQ.dirty = true; render(true); $(`#cf-${id}-${k}`)?.focus(); return; }
+  if (t.hasAttribute('data-conn-save')) { try { await saveConnections(); render(true); toast('Connections saved.'); } catch (err) { toast(err.message); } return; }
+  if (t.dataset.connTest) {
+    try {
+      if (INQ.dirty) await saveConnections();
+      toast('Sending a test lead…');
+      const r = await call('POST', '/api/inquiries/test', {channel: t.dataset.connTest});
+      INQ.edit.channels[t.dataset.connTest].last = r; render(true);
+      toast(r.ok ? 'The test lead was sent.' : r.ok === false ? 'The test lead did not send: see the card.' : 'Demo: see what would be sent on the card.');
+    } catch (err) { toast(err.message); }
+    return;
+  }
+  if (t.dataset.copy) { try { await navigator.clipboard.writeText($('#' + t.dataset.copy).textContent); toast('Copied.'); } catch { toast('Copying isn’t allowed here. Select the text and copy it.'); } return; }
+  if (t.dataset.mini) { const k = t.dataset.mini; if (PREV.has(k)) PREV.delete(k); else PREV.add(k); render(true); return; }
   if (t.dataset.photoFilter) { PF.show = t.dataset.photoFilter; store.set('edv-admin-photo-filter', PF.show, true); render(true); return; }
   if (t.dataset.trayAdd != null && t.dataset.trayAdd !== '') {
     const i = +t.dataset.trayAdd, item = bulk.tray[i], id = $(`[data-tray="${i}"]`)?.value;
@@ -1225,6 +1523,16 @@ async function reorder(group) {
   try { for (const x of changed) take(await call('PUT', `/api/file?name=${encodeURIComponent(fileOf(x))}`, {data: x, base: S.hashes[fileOf(x)]})); render(true); toast('Order saved as a draft.'); }
   catch (e) { toast(e.message); take(await call('GET', '/api/state')); render(); }
 }
+// Photos: pointing at (or focusing) a slot lights up its place in the page preview.
+function lightZone(e) {
+  const off = e.type === 'mouseout' || e.type === 'focusout', tile = e.target.closest?.('[data-tile], [data-slot-id]');
+  if (!tile && !off) return;
+  $$('.mini-zone.is-lit').forEach(z => z.classList.toggle('is-lit', false));
+  if (!tile || off) return;
+  const id = tile.dataset.tile || tile.dataset.slotId, scope = tile.closest('.adm-sheet-row') || document;
+  for (const z of scope.querySelectorAll('.mini-zone')) if (z.dataset.zone.split(' ').includes(id)) z.classList.add('is-lit');
+}
+for (const ev of ['mouseover', 'focusin', 'mouseout', 'focusout']) view$.addEventListener(ev, lightZone);
 // Photos: drop many on the drop zone, or one on a slot.
 view$.addEventListener('dragover', e => {
   const z = e.target.closest?.('#bulk-drop, .adm-tile:not(.is-locked)'); if (!z || !e.dataTransfer?.types?.includes('Files')) return;
@@ -1351,6 +1659,7 @@ async function start() {
   try { kept = JSON.parse(sessionStorage.getItem('edv-unsaved') || 'null'); sessionStorage.removeItem('edv-unsaved'); } catch {}
   if (kept && kept.view) { history.replaceState(null, '', '#' + kept.view); view = kept.view; ed = {file: kept.file, draft: kept.draft, base: kept.base, dirty: true}; render(); toast('Your unsaved changes are back. Save them now.'); return; }
   go();
+  freshInq();
 }
 $('#adm-nav').addEventListener('input', e => { if (e.target.id === 'adm-find') showFind(); });
 $('#adm-nav').addEventListener('keydown', e => {

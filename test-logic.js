@@ -145,3 +145,108 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   assert.equal(await status(req(sealed, undefined, {method: 'POST', body: '{}', headers: {'X-Edv-Admin': '1', Origin: 'https://evil.test'}}), 'repos/owner/site/git/refs'), 403, 'A change from another site');
   console.log('PASS Repository guard: owner only, this repository only, changes only from the admin');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });
+
+/* ---------- Inquiries: checking, forwarding to each place, settings, and the host's functions (v1.20) ---------- */
+(async () => {
+  const L = require('./tools/leads.js');
+  const now = Date.UTC(2026, 11, 1, 9, 30);
+  const form = {name: 'Nimal Perera', phone: '077 123 4567', email: 'Nimal@Example.com', destination: 'uk', destinationName: 'United Kingdom', level: 'Master’s degree', start: '6–12 months', parent: true, website: '', t: now - 60000, page: '/#book'};
+  const q = L.normalize(form, now).inquiry;
+  assert.equal(q.firstName, 'Nimal'); assert.equal(q.lastName, 'Perera'); assert.equal(q.email, 'nimal@example.com'); assert.equal(q.status, 'new'); assert.ok(q.parent);
+  assert.ok(L.normalize({...form, website: 'http://spam.test'}, now).spam, 'The hidden field filled in: spam');
+  assert.ok(L.normalize({...form, t: now - 800}, now).spam, 'Sent faster than a person can: spam');
+  assert.equal(L.normalize({...form, name: ' '}, now).field, 'name');
+  assert.equal(L.normalize({...form, phone: '12345'}, now).field, 'phone');
+  assert.equal(L.normalize({...form, phone: '077 123 4567; DROP'}, now).field, 'phone');
+  assert.equal(L.normalize({...form, email: 'not-an-email'}, now).field, 'email');
+  assert.equal(L.normalize({...form, destination: '../x'}, now).inquiry.destination, 'unsure', 'Odd destinations become “not sure”');
+  assert.equal(L.normalize({...form, name: 'Madonna'}, now).inquiry.lastName, 'Madonna', 'One name goes in the last name, which CRMs require');
+  assert.equal(L.whatsappNumber('077 123 4567'), '94771234567'); assert.equal(L.whatsappNumber('+44 7700 900123'), '447700900123');
+  assert.match(L.csv([{...q, name: '=HYPERLINK("x")'}]), /"'=HYPERLINK\(""x""\)"/, 'Spreadsheet formulas are neutralised in the CSV');
+  q.id = '8235000000000-abc';
+  // Each connector, with a stand-in for fetch that records what would be sent.
+  const fake = (...answers) => { const calls = []; const f = async (url, o = {}) => { calls.push({url, ...o}); const [status, body] = answers[Math.min(calls.length - 1, answers.length - 1)]; return new Response(status === 302 || status === 204 ? null : typeof body === 'string' ? body : JSON.stringify(body), {status, headers: status === 302 ? {Location: 'https://x.test'} : {}}); }; f.calls = calls; return f; };
+  let f = fake([200, {id: 'e1'}]), r = await L.send('email', q, {apiKey: 're_secret', to: 'a@x.lk, b@x.lk'}, f);
+  assert.ok(r.ok); assert.equal(f.calls[0].url, 'https://api.resend.com/emails'); assert.equal(f.calls[0].headers.Authorization, 'Bearer re_secret');
+  let body = JSON.parse(f.calls[0].body); assert.deepEqual(body.to, ['a@x.lk', 'b@x.lk']); assert.equal(body.reply_to, 'nimal@example.com'); assert.match(body.text, /Requested by: a parent or guardian/);
+  f = fake([302]); r = await L.send('sheets', q, {url: 'https://script.google.com/macros/s/AKfy/exec'}, f);
+  assert.ok(r.ok, 'Google’s redirect means the row was added'); assert.equal(f.calls[0].redirect, 'manual'); assert.equal(JSON.parse(f.calls[0].body).whatsapp, '94771234567');
+  r = await L.send('sheets', q, {url: 'https://script.google.com/macros/s/AKfy/exec'}, fake([500, 'Script error']));
+  assert.ok(!r.ok); assert.match(r.detail, /Script error/);
+  f = fake([409, {message: 'Contact already exists. Existing ID: 551'}], [200, {id: '551'}], [201, {id: 'n1'}]);
+  r = await L.send('hubspot', q, {token: 'pat-1'}, f);
+  assert.ok(r.ok && /Contact 551, with the request as a note/.test(r.detail), 'HubSpot: an existing contact is updated, with a note');
+  assert.equal(f.calls[1].method, 'PATCH'); assert.match(f.calls[1].url, /contacts\/551$/); assert.equal(JSON.parse(f.calls[0].body).properties.lifecyclestage, 'lead');
+  assert.equal(JSON.parse(f.calls[2].body).associations[0].to.id, '551');
+  f = fake([201, {id: '9'}], [201, {id: 'n'}]); r = await L.send('hubspot', q, {token: 'pat-1'}, f); assert.ok(r.ok && f.calls.length === 2, 'HubSpot: a new contact and its note');
+  r = await L.send('hubspot', q, {token: 'bad'}, fake([401, {message: 'Authentication credentials not found.'}])); assert.ok(!r.ok && r.status === 401 && /credentials/.test(r.detail));
+  f = fake([200, '']); r = await L.send('salesforce', q, {orgId: '00D5g000004ABCD'}, f);
+  const sf = new URLSearchParams(f.calls[0].body); assert.ok(r.ok); assert.equal(sf.get('oid'), '00D5g000004ABCD'); assert.equal(sf.get('last_name'), 'Perera'); assert.equal(sf.get('lead_source'), 'Web');
+  f = fake([201, {data: {id: 7}}], [201, {data: {id: 'lead-1'}}], [201, {data: {id: 3}}]); r = await L.send('pipedrive', q, {apiToken: 'tok en'}, f);
+  assert.ok(r.ok); assert.deepEqual(f.calls.map(c => c.url.split('?')[0].split('/').pop()), ['persons', 'leads', 'notes']); assert.match(f.calls[0].url, /api_token=tok%20en/);
+  assert.equal(JSON.parse(f.calls[1].body).person_id, 7); assert.equal(JSON.parse(f.calls[2].body).lead_id, 'lead-1');
+  f = fake([200, {result: 12}]); r = await L.send('bitrix', q, {url: 'https://co.bitrix24.com/rest/1/abc123'}, f);
+  assert.ok(r.ok); assert.equal(f.calls[0].url, 'https://co.bitrix24.com/rest/1/abc123/crm.lead.add.json'); assert.equal(JSON.parse(f.calls[0].body).fields.LAST_NAME, 'Perera');
+  f = fake([200, 'ok']); r = await L.send('webhook', q, {url: 'https://hooks.zapier.com/hooks/catch/1/x', secret: 's3'}, f);
+  assert.ok(r.ok); assert.equal(f.calls[0].headers['X-Edventure-Secret'], 's3'); assert.equal(JSON.parse(f.calls[0].body).destinationName, 'United Kingdom');
+  f = fake([200, 'ok']); assert.ok((await L.send('zoho', q, {url: 'https://flow.zoho.com/123/flow/webhook/incoming?zapikey=x'}, f)).ok);
+  f = fake([200, 'ok']); r = await L.send('zoho', q, {url: 'https://example.com/hook'}, f); assert.ok(!r.ok && f.calls.length === 0, 'A setting that cannot work is not sent');
+  r = await L.send('webhook', q, {url: 'https://hooks.test/x'}, async () => { throw new Error('getaddrinfo ENOTFOUND'); }); assert.ok(!r.ok && /Could not reach/.test(r.detail), 'Never throws');
+  const sent = await L.forward(q, {channels: {webhook: {on: true, url: 'https://hooks.test/x'}, email: {on: false, apiKey: 'k', to: 'a@x.lk'}}}, fake([200, 'ok']));
+  assert.deepEqual(sent.map(x => [x.channel, x.ok]), [['webhook', true]], 'Only places switched on');
+  assert.ok(!L.describe('webhook', q, {url: 'https://hooks.test/x', secret: 'shh'}).includes('shh') && !L.describe('bitrix', q, {url: 'https://co.bitrix24.com/rest/1/abc123'}).includes('abc123'), 'The demo’s description hides secrets');
+  // Settings: secrets are kept and never sent back.
+  const stored = {channels: {hubspot: {on: true, token: 'pat-na1-secret-9z8y', last: {ok: true}}, webhook: {on: true, url: 'https://hooks.test/x', secret: 'abc'}}};
+  const masked = L.mask(stored);
+  assert.deepEqual(masked.channels.hubspot.token, {saved: true, hint: '…9z8y'}); assert.ok(!JSON.stringify(masked).includes('secret-9z8y'));
+  const merged = L.merge(stored, {channels: {hubspot: {on: true, token: {saved: true}}, webhook: {on: false, url: 'https://hooks.test/y', secret: '', clear: ['secret']}, email: {on: true, apiKey: 're_new', to: 'x'}}});
+  assert.equal(merged.channels.hubspot.token, 'pat-na1-secret-9z8y', 'A saved secret is kept'); assert.ok(merged.channels.hubspot.last, 'The last test result is kept');
+  assert.equal(merged.channels.webhook.secret, '', 'A secret can be removed'); assert.equal(merged.channels.webhook.url, 'https://hooks.test/y');
+  assert.deepEqual(L.problems(merged).map(p => p[0]), ['email'], 'Places switched on that cannot work are listed');
+  console.log('PASS Inquiries: checked, spam kept out, sent to email, Sheets and each CRM, secrets kept');
+
+  // The host's functions, with a stand-in for its storage.
+  const S = await import('./edge/session.js');
+  const post = (await import('./functions/api/inquiry.js')).onRequestPost;
+  const admin = (await import('./functions/api/inquiries/[[path]].js')).onRequest;
+  const kvMap = new Map(), kv = {
+    async get(k) { return kvMap.get(k)?.v ?? null; }, async put(k, v, o = {}) { kvMap.set(k, {v: String(v), m: o.metadata}); }, async delete(k) { kvMap.delete(k); },
+    async list({prefix}) { return {keys: [...kvMap.keys()].filter(k => k.startsWith(prefix)).sort().map(name => ({name, metadata: kvMap.get(name).m})), list_complete: true}; }
+  };
+  const env = {GITHUB_CLIENT_ID: 'id', GITHUB_CLIENT_SECRET: 'secret', GITHUB_REPO: 'owner/site', SESSION_SECRET: 'z'.repeat(40), ADMIN_GITHUB_LOGIN: 'owner', INQUIRIES: kv};
+  const site = 'https://site.test';
+  const visitor = (b, h = {}) => new Request(site + '/api/inquiry', {method: 'POST', headers: {'Content-Type': 'application/json', Origin: site, ...h}, body: JSON.stringify({...b, t: Date.now() - 60000})});
+  const waits = [], ctx = request => ({request, env, waitUntil: p => waits.push(p)});
+  assert.equal((await post({request: visitor(form), env: {}})).status, 503, 'Without storage the form is told, and falls back');
+  assert.equal((await post(ctx(visitor(form, {Origin: 'https://evil.test'})))).status, 403, 'Only from this site');
+  assert.equal((await post(ctx(visitor({...form, website: 'x'})))).status, 200); assert.equal([...kvMap.keys()].filter(k => k.startsWith('q:')).length, 0, 'Spam is answered politely and not kept');
+  const bad = await post(ctx(visitor({...form, phone: '1'}))); assert.equal(bad.status, 400); assert.equal((await bad.json()).field, 'phone');
+  const cookie = await S.seal({t: 'token', l: 'owner', e: Date.now() + 60000}, env.SESSION_SECRET);
+  const call = (method, p, b, h = {}) => admin({request: new Request(`${site}/api/inquiries/${p}`, {method, headers: {Cookie: `${S.COOKIE}=${cookie}`, 'Content-Type': 'application/json', ...h}, body: b ? JSON.stringify(b) : undefined}), env, params: {path: p ? p.split('/') : undefined}});
+  const ok = (method, p, b) => call(method, p, b, {'X-Edv-Admin': '1', Origin: site}).then(x => x.json());
+  await ok('PUT', 'settings', {channels: {webhook: {on: true, url: 'https://hooks.test/lead', secret: 'shared-secret-1'}}});
+  assert.ok(!kvMap.get('settings').v.includes('shared-secret-1') && !kvMap.get('settings').v.includes('hooks.test'), 'Settings are stored encrypted');
+  const realFetch = globalThis.fetch, hook = fake([200, 'ok']); globalThis.fetch = hook;
+  try {
+    assert.equal((await post(ctx(visitor(form)))).status, 200); await Promise.all(waits);
+    assert.equal(hook.calls.length, 1, 'Forwarded after answering'); assert.equal(hook.calls[0].headers['X-Edventure-Secret'], 'shared-secret-1');
+    const inbox = await ok('GET', '');
+    assert.equal(inbox.items.length, 1); assert.equal(inbox.items[0].name, 'Nimal Perera'); assert.equal(inbox.items[0].forwardOk, 1);
+    const id = inbox.items[0].id;
+    assert.equal((await admin({request: new Request(`${site}/api/inquiries/`), env, params: {}})).status, 401, 'Signed out');
+    assert.equal((await call('PATCH', id, {status: 'contacted'})).status, 403, 'A change without the admin header');
+    assert.equal((await ok('PATCH', id, {status: 'booked', notes: 'Called on Monday'})).status, 'booked');
+    assert.equal((await ok('PATCH', id, {status: 'hacked'})).status, 'booked', 'Unknown statuses are ignored');
+    assert.match((await call('GET', 'export').then(x => x.text())), /Nimal Perera,.*Consultation booked,Called on Monday/);
+    assert.equal((await ok('GET', 'settings')).channels.webhook.secret.hint, '…et-1');
+    assert.ok((await ok('POST', 'test', {channel: 'webhook'})).ok); assert.equal(JSON.parse(hook.calls[1].body).name, 'Test Lead edventure');
+    assert.ok((await ok('GET', 'settings')).channels.webhook.last.ok, 'The test result is kept');
+    assert.equal((await ok('POST', `${id}/forward`, {channel: 'webhook'})).forwards.length, 1, 'Sending again replaces the earlier result');
+    assert.equal((await call('GET', '../settings')).status, 404, 'Odd addresses are refused');
+    await ok('DELETE', id); assert.equal((await ok('GET', '')).items.length, 0, 'Deleted for good');
+    for (let i = 0; i < 6; i++) await post(ctx(visitor({...form, name: 'Flood ' + i})));
+    assert.equal((await post(ctx(visitor(form)))).status, 429, 'At most eight requests in ten minutes from one address');
+  } finally { globalThis.fetch = realFetch; }
+  assert.deepEqual(await admin({request: new Request(`${site}/api/inquiries`, {headers: {Cookie: `${S.COOKIE}=${cookie}`}}), env: {...env, INQUIRIES: undefined}, params: {}}).then(x => x.json()).then(x => [x.ready, x.items.length]), [false, 0], 'Without storage the admin explains how to add it');
+  console.log('PASS Inquiries online: kept, forwarded, owner only, encrypted settings, flood limit');
+})().catch(e => { console.error('FAIL', e.message, e.stack); process.exit(1); });

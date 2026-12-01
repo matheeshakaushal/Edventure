@@ -83,6 +83,15 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+29. **v1.20, continued: where each photo goes, and an Inquiries section with CRM connections.** The owner asked that the image section "show preview where will each will be added", for "inquiries section which will collect all the inquiries from the front end", and for "an option to where to forward these inquiries and also link with any kind of CRM systems to identify as leads", with an integration "very easier".
+   - **Photos.** Every slot says where it shows. **See where they go** draws a destination's page, home hero scene and menu card with its photos in place; pointing at a slot lights its place. A small map sits beside every slot on a destination's Photos and Hero scene tabs.
+   - **Inquiries.** Requests from the booking form arrive in **Inquiries**, newest first, marked New. The owner can call, WhatsApp or email in one press, move each one along (New, Contacted, Consultation booked, Applying, Closed), keep private notes, download a CSV, and delete for good.
+   - **Where they go.** Requests can go on to: Email (through Resend), Google Sheets, HubSpot, Zoho CRM (through Zoho Flow), Salesforce (Web-to-Lead), Pipedrive, Bitrix24, or any other tool through a webhook (Zapier, Make, n8n). Each place has short set-up steps, one thing to paste, and a **Send a test lead** button. A test lead is called "Test Lead edventure"; delete it in the CRM afterwards. CRMs mark each request as a lead.
+   - **Where they are kept, built with defaults the owner can change:**
+     - online, in Cloudflare KV (one more hosting step, `docs/hosting-setup.md` step 3b), never in git;
+     - keys sealed with `SESSION_SECRET`;
+     - spam and floods kept out (a hidden field, a minimum time, 8 requests in 10 minutes per address).
+   - **Collection is off** (`contact.collect: false`) until the owner switches it on and publishes. Until then, the form still says plainly that nothing was sent.
 28. **v1.20, continued: an organized, convenient admin, and an upload page.**
    - **Uploading the 78 photos.** The owner asked for "an option to upload 78 images here". A private upload page takes them all at once: https://claude.ai/artifact/MWpbDhD4EH1tbdbevyo3Yg. Named files go straight to their slots, the rest wait for the owner to choose. Claude Code collects them from there ("collect the photos") and installs them.
    - **The admin**, after the owner asked for it to be "very user friendly, convenient and very organized":
@@ -203,7 +212,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 
 ## Open questions for the owner
 
-1. **Booking destination:** where should consultation requests go? A form-service URL, a WhatsApp number or an email address. Set it in the admin (Booking and contact), or `contact` in `content/site.json`.
+1. **Booking destination:** answered in v1.20 (decision 29): requests go to the admin's Inquiries inbox once the owner switches on **Collect inquiries here** (Inquiries › Booking form) and adds the hosting storage step. Which places should they go on to (email, Google Sheet, which CRM)? The owner sets these up under **Inquiries › Where they go**.
 2. **Student stories:** sample stories are showing until real ones arrive; turn them off before launch (`SHOW_SAMPLE_STORIES`). Are there real stories, with consent, to show? For each: first name, home town, study city, destination, course, university, intake, their words, the date they agreed, and optionally their own photo. Photos for the sample stories are waiting for the owner (real stand-ins or students seen from behind).
 3. **Logo:** no official logo master was supplied, so the name is set as text in Sora. Replace it if a logo file arrives.
 4. **Optional:** AVIF copies, and higher-resolution images (the v1.7 set is 1,448 to 1,672 px wide).
@@ -223,10 +232,11 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
    - **Photos:** ChatGPT prompts are in `docs/image-prompts-chatgpt.md`.
    - **The hero:** which two worldwide destinations, if any, get the free hero places? The hero shows at most seven scenes.
 9. **Section photos in the admin?** Replacing the home page's section background photos is not in the admin yet; Claude Code installs them.
+10. **A privacy notice (v1.20).** The booking form now collects names, phone numbers and emails, kept online and sent to the places the owner chooses. The form says the details are used only to arrange the consultation. Does the owner want a privacy notice page (who keeps the details, for how long, and how to ask for them to be deleted)? Sri Lanka's Personal Data Protection Act may apply; the owner should check with an adviser. Nothing has been claimed on the site.
 
 ## How to check work
 
-- `node test-logic.js`: 19 logic and content tests.
+- `node test-logic.js`: 21 logic and content tests (19 before v1.20's inquiries).
 - Serve with `python3 -m http.server 8765` and check in a browser at desktop and phone widths, in light and dark themes, with reduced motion and with touch.
 - After any hero or animation change, test all three `parallax.js` modes. Measure smoothness at 2× pixel density with a 4× CPU slowdown, for example with Playwright and Chrome tracing. Count frames over 33 ms in one pass through all scenes, and compare against the previous version in alternating runs.
 - `TESTS.md` lists what was checked for each version.
@@ -251,6 +261,6 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.15: nineteen 2,000 px enhanced photos (section and gallery); longer fades.
 - v1.16: destination pages redesigned in the home page's style; prompt for ten destination photos.
 - v1.17: roomier Compare destinations; back-end prompt (destination switches, Europe and hero rules); image prompt for new destinations.
-- v1.20: 26 researched destinations as drafts; pages that work before photos arrive; a beginner-friendly admin with help on every screen, a checklist per destination, filters and icons.
+- v1.20: 26 researched destinations (all live); pages that work before photos arrive; a beginner-friendly, organized admin (help on every screen, a checklist per destination, filters, icons, a find box, a Photos contact sheet); where each photo goes; an Inquiries inbox with email, Google Sheets and CRM connections.
 - v1.19: the admin online: GitHub sign-in for the owner only, drafts and publishing through GitHub, photos processed in the browser; setup steps in `docs/hosting-setup.md`.
 - v1.18: the back end, phases 1 to 3: content in `content/` with a build step and shared checks; destination switches, European countries under Europe, 1 to 7 hero scenes; a local admin that matches the site; owner's guide `docs/admin-guide.md`.

@@ -8,3 +8,5 @@ node_modules/
 # Admin demo (node tools/demo.js)
 /demo/
 __pycache__/
+# Inquiries and forwarding settings kept by the admin on a computer (people's details and API keys)
+/data/

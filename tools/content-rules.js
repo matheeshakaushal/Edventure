@@ -249,7 +249,7 @@
       if (s.photo) add('error', 'Student stories', s.name, `samples.${i}.photo`, 'Sample stories show initials, never a photo.');
     });
     if (st.showSamples && !st.real.length) add('warning', 'Student stories', '', 'showSamples', 'Sample stories are showing. Switch them off before the site goes public.');
-    if (!site.contact.endpoint && !site.contact.whatsapp && !site.contact.email) add('warning', 'Booking and contact', '', 'contact', 'The booking form is not connected yet: it tells visitors nothing was sent.');
+    if (!site.contact.collect && !site.contact.endpoint && !site.contact.whatsapp && !site.contact.email) add('warning', 'Booking and contact', '', 'contact', 'The booking form is not connected yet: it tells visitors nothing was sent. Switch on “Collect inquiries here” (Inquiries › Booking form).');
     return issues;
   }
 

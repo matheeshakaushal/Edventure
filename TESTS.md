@@ -1,5 +1,51 @@
 # edventure v1.20 verification
 
+**Inquiries and where each photo goes** (Playwright, on a scratch copy; a stand-in catches what would go to a CRM):
+
+1. **On a computer** (`tools/admin-server.js`):
+   - **Set-up.** Collect inquiries switched on and saved. **Any other tool** set up with a webhook address and a shared secret; after saving, the secret is not in the page, only its last characters.
+   - **Test lead.** **Send a test lead** worked, and the webhook got "Test Lead edventure" with the secret header.
+   - **A visitor's request.** A booking from the site's preview (name, phone, email, destination, level, start, parent) said "Thank you, Ishara." It arrived in the inbox as New, with the nav badge "1 new" and "Sent to 1"; the webhook got it with the secret.
+   - **Working on it.** Status set to Contacted; notes saved.
+2. **The demo.**
+   - **Booking.** With collection on and HubSpot set up, a booking from Preview arrived in the demo inbox.
+   - **Nothing sent.** Its "Sent on to" shows what HubSpot would have been sent ("Demo: nothing was sent"); the token appears nowhere on the page.
+3. **Online** (`tools/dev/` stand-ins, with a stand-in KV):
+   - **Forwarding.** The test lead and a visitor's request reached the webhook with the secret.
+   - **Inbox.** The request showed in the inbox; status set to Consultation booked; the CSV export has the row.
+   - **Access.** Signed out, the inbox answers 401.
+   - **Without the storage**, the admin says "One more step on the host" with the hosting step.
+4. **New requests show without reloading:** opening the inbox fetched the request that had just arrived. A refresh never redraws over typing.
+5. **Photos.**
+   - **Contact sheet.** On the Photos screen, **See where they go** on the United Kingdom draws its page, home hero and menu card. Pointing at the landscape lights its two places, and pointing at the lead campus photo lights Campus life (large), At a glance and the menu picture.
+   - **Destination tabs.** Every slot on a destination's Photos and Hero scene tabs has its small map and its words.
+6. **Checks.**
+   - **Contrast.** The new screens pass WCAG AA in both themes at desktop and phone sizes (lowest 4.70).
+   - **Phone width.** No screen scrolls sideways at 390 px. The inbox counters stay in one row on phones.
+7. **`node test-logic.js`:** 21 checks pass. New:
+   - **"Inquiries: checked, spam kept out, sent to email, Sheets and each CRM, secrets kept":**
+     - the hidden field and too-fast requests are spam; bad names, phones and emails name their field;
+     - each connector's requests, checked with a stand-in fetch:
+       - Resend;
+       - a Sheets redirect counts as added;
+       - HubSpot: an existing contact (409) is updated, with a note;
+       - Salesforce's form;
+       - Pipedrive: person, then lead, then note;
+       - Bitrix24;
+       - the webhook's secret header;
+     - a setting that cannot work is never sent; a network error never throws;
+     - secrets are masked, kept and removable;
+     - spreadsheet formulas are neutralised in the CSV.
+   - **"Inquiries online: kept, forwarded, owner only, encrypted settings, flood limit":**
+     - the functions with a stand-in KV;
+     - no storage → 503 and the set-up note;
+     - other origins → 403; spam is not kept;
+     - settings are stored encrypted;
+     - forwarding after answering;
+     - signed out → 401; changes without the admin header → 403;
+     - statuses, the CSV, test leads, sending again, delete;
+     - the ninth request in ten minutes → 429.
+
 **The organized admin** (Playwright, on a scratch copy):
 
 1. **The menu** has four labelled groups, and Photos shows how many photos are still to add.

@@ -17,7 +17,7 @@ if (r.changed.length) { console.error(`Out of date with content/: ${r.changed.jo
 
 fs.rmSync(OUT, {recursive: true, force: true});
 const copy = rel => { const from = path.join(ROOT, rel); if (!fs.existsSync(from)) return; fs.cpSync(from, path.join(OUT, rel), {recursive: true}); };
-['index.html', 'styles.css', 'app.js', 'parallax.js', 'robots.txt', 'sitemap.xml', 'assets', 'admin', 'tools/content-rules.js', 'tools/site-build.js'].forEach(copy);
+['index.html', 'styles.css', 'app.js', 'parallax.js', 'robots.txt', 'sitemap.xml', 'assets', 'admin', 'tools/content-rules.js', 'tools/site-build.js', 'tools/leads.js'].forEach(copy);
 // The admin: never indexed, never framed by another site, scripts from this site only. The drafts preview (another
 // *.pages.dev address) may be shown in its preview frame and photos.
 const csp = "default-src 'self'; img-src 'self' data: blob: https://*.pages.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-src 'self' https://*.pages.dev; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";

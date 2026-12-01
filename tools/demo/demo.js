@@ -113,6 +113,39 @@
     if (route === 'POST /api/publish') return publish(body.summary);
     if (route === 'POST /api/restore') return restore(body.hash);
     if (route === 'POST /api/discard') return discard();
+    const path = u.pathname.replace(/^.*\/api\//, '/api/');
+    if (path === '/api/inquiries' || path.startsWith('/api/inquiries/')) return inquiries(method, path.split('/').slice(3), body || {});
+    throw err(404, 'Unknown request.');
+  }
+  // Inquiries in the demo: kept in this browser; forwarding and test leads show what would be sent, and send nothing.
+  function inquiries(method, [a, b], body) {
+    const L = root.EdvLeads, v = Store.inq(), m = method;
+    const brief = q => ({id: q.id, name: q.name, phone: q.phone, email: q.email, destinationName: q.destinationName, level: q.level, start: q.start, parent: q.parent, status: q.status, receivedAt: q.receivedAt,
+      forwardOk: 0, forwardFailed: 0, forwardDemo: q.forwards.length});
+    if (!a && m === 'GET') return {ready: true, demo: true, items: v.items.map(brief)};
+    if (a === 'export' && m === 'GET') return {csv: L.csv(v.items)};
+    if (a === 'settings') {
+      if (m === 'PUT') { v.settings = L.merge(v.settings, body); Store.saveInq(v); }
+      return {...L.mask(v.settings), problems: L.problems(v.settings)};
+    }
+    if (a === 'test' && m === 'POST') {
+      const ch = v.settings.channels?.[body.channel];
+      if (!ch) throw err(400, 'Save this connection first.');
+      const problem = (L.CONNECTORS.find(c => c.id === body.channel) || {check: () => 'Unknown.'}).check(ch);
+      const r = problem ? {ok: false, detail: problem, at: new Date().toISOString()} : {ok: null, simulated: true, at: new Date().toISOString(), detail: 'Demo: nothing was sent. Online, the test lead would go:\n' + L.describe(body.channel, L.testInquiry(), ch)};
+      ch.last = r; Store.saveInq(v); return r;
+    }
+    const q = v.items.find(x => x.id === a);
+    if (!q) throw err(404, 'This inquiry was deleted.');
+    if (!b && m === 'GET') return q;
+    if (!b && m === 'PATCH') { if (body.status) q.status = body.status; if (typeof body.notes === 'string') q.notes = body.notes.slice(0, 4000); Store.saveInq(v); return q; }
+    if (!b && m === 'DELETE') { v.items = v.items.filter(x => x.id !== a); Store.saveInq(v); return {deleted: true}; }
+    if (b === 'forward' && m === 'POST') {
+      const ch = v.settings.channels?.[body.channel], c = L.CONNECTORS.find(x => x.id === body.channel);
+      if (!ch || !c) throw err(400, 'Set up this connection first.');
+      q.forwards = [...q.forwards.filter(f => f.channel !== body.channel), {channel: c.id, name: c.name, ok: null, simulated: true, at: new Date().toISOString(), detail: 'Demo: nothing was sent. Online, this would go:\n' + L.describe(c.id, q, ch)}];
+      Store.saveInq(v); return q;
+    }
     throw err(404, 'Unknown request.');
   }
   // For the preview page, when it is shown inside the admin: the drafts and this visit's photos.

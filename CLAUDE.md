@@ -65,6 +65,7 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
   - **Icons** are line icons in the site's style (`ICON` in `admin.js`: 24 px grid, 1.7 px stroke, round ends), always beside words, never instead of them.
   - **Organized and convenient (owner's request, v1.20).** The menu is grouped (`NAV_GROUPS`). A find box (`/`) reaches destinations, screens, sections and FAQ questions. Breadcrumbs show the way back inside a destination or the home page. Ctrl/⌘+S saves. Switches on the Destinations list can be undone. Europe's countries fold under Europe there.
   - **The Photos screen** shows every destination's slots as a contact sheet (`photoSlots`) and adds many photos at once (`bulkAdd`, `bulkPlace`). Files named after their slot (`lf-us-1`, `scene-us`, `dest-us-light`, `students-us`, `page-de`) go to their place; others wait in a tray. Each photo goes through the same upload, checks and measuring as a single photo (`placePhoto`), and each destination is saved as one draft.
+  - **Where each photo goes (owner's request, decision 29).** Every slot says where it shows (`shownAt`). `pageMini` draws a destination's page, home hero scene and menu card with its photos in place, lighting a place when its slot is pointed at or focused. `whereMap` puts a small map beside each slot on a destination's Photos and Hero scene tabs. `zonesOf` is the one map from slots to places: keep it in step with `renderDestination` and the menu in `app.js` (lead photo, At a glance fallback, Europe's landscape).
   - Saving makes a draft; Publish runs every check and records a version (locally: a git commit, never a push). Version history can put any version back as a draft.
 - **The admin online (v1.19; owner decision: only the owner signs in, with GitHub).** Setup steps for the owner: `docs/hosting-setup.md`. Hosting is Cloudflare Pages: build command `node tools/dist.js`, output folder `dist/`, with only the public files and the `_headers` and `_routes.json` files.
   - **Sign-in** runs in `functions/api/` (Pages Functions), with `edge/session.js` shared between them.
@@ -81,9 +82,28 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
   - **The demo** (`node tools/demo.js` builds `demo/`, not committed; the code is in `tools/demo/`) is the whole admin working in the browser only, for the owner to try things safely. It uses the same checks, the same photo processing and the same site build, keeps everything in localStorage and IndexedDB, and uses `preview.html` to show the site with the drafts. Rebuild and republish it after changing the admin.
   - **Test online changes** with `tools/dev/mock-github.js` (a git-backed stand-in for GitHub, including sign-in) and `tools/dev/hosted-server.js` (serves `dist/` and runs the functions). Rebuild `dist/` after changing the admin.
 
-## Booking form
+## Booking form and inquiries (v1.20)
 
-The consultation form posts nowhere until `contact` in `content/site.json` (Booking and contact in the admin) has an `endpoint`, `whatsapp` number or `email`. Until then it shows a summary and says nothing was sent. Keep that honesty if you change it.
+- **Honesty.** The consultation form sends nothing until `contact` in `content/site.json` (Inquiries › Booking form in the admin) has `collect` switched on, or an `endpoint`, `whatsapp` number or `email`. Until then it shows a summary and says nothing was sent. With `collect`, it posts to `/api/inquiry` and says "Thank you" only when that succeeded; otherwise it falls back to the others, or says plainly that nothing was sent. Keep that honesty if you change it.
+- **The Inquiries screen** (owner's request, decision 29) has three tabs:
+  - **Inbox:** statuses New, Contacted, Consultation booked, Applying and Closed; private notes; Call, WhatsApp and Email buttons; CSV export; delete for good.
+  - **Where they go:** the connectors.
+  - **Booking form.**
+- **People's details never go in git or `content/`.** Online they live in Cloudflare KV (binding `INQUIRIES`, `edge/inquiries.js`, `docs/hosting-setup.md` step 3b). On a computer they live in `data/` (ignored by git), and in the demo in localStorage. Screenshots in the docs use made-up sample requests only.
+- **`tools/leads.js`** is the one place for:
+  - checking a request (`normalize`: the hidden `website` field, the time `t`, phone and email);
+  - the CSV, with spreadsheet formulas neutralised;
+  - every connector: Email (Resend), Google Sheets, HubSpot, Zoho CRM (through Zoho Flow), Salesforce (Web-to-Lead), Pipedrive, Bitrix24 and any webhook (Zapier, Make, n8n).
+
+  The functions, `tools/admin-server.js`, the admin and the demo share it. Add or change a connector there, with plain set-up steps, a `check` and a test in `test-logic.js` (with a stand-in fetch). Services are called only from the server side, never from the browser.
+- **Secrets** (API keys, tokens and webhook addresses that contain a key) are saved only on the host, sealed with `SESSION_SECRET`. The admin gets back only `{saved, hint}` (`mask`, `merge`). Never return, log or commit a secret.
+- **The public endpoint** (`functions/api/inquiry.js`):
+  - refuses other sites' origins, bodies over 8,000 characters, and more than 8 requests in 10 minutes from one address;
+  - answers spam with "ok" without keeping it;
+  - forwards after answering (`waitUntil`).
+
+  `/api/inquiries/` is owner only, like the rest of the admin, and changes need the admin header. Test both with `tools/dev/hosted-server.js`, which has a stand-in KV; `NO_INQUIRIES=1` tests the missing-storage note.
+- **New requests show without reloading:** when the inbox or Overview opens, every minute while either is open, and when the tab comes back into view. A refresh never redraws over typing.
 
 ## Smooth scrolling
 

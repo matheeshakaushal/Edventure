@@ -32,10 +32,24 @@
     });
   }
   async function clear() {
-    mem = null; memFiles.clear();
-    try { localStorage.removeItem(KEY); } catch {}
+    mem = null; memFiles.clear(); imem = null;
+    try { localStorage.removeItem(KEY); localStorage.removeItem(IKEY); } catch {}
     const d = await db();
     if (d) await new Promise(ok => { try { const t = d.transaction('files', 'readwrite'); t.objectStore('files').clear(); t.oncomplete = ok; t.onerror = ok; } catch { ok(); } });
   }
-  root.EdvDemoStore = {load, save, putFile, allFiles, clear};
+  // Inquiries sent from the demo's preview, and where they would go. Nothing is ever sent from the demo.
+  const IKEY = 'edv-demo-inquiries-v1';
+  let imem = null;
+  function inq() { try { return JSON.parse(localStorage.getItem(IKEY) || 'null') || imem || {items: [], settings: {channels: {}}}; } catch { return imem || {items: [], settings: {channels: {}}}; } }
+  function saveInq(v) { imem = v; try { localStorage.setItem(IKEY, JSON.stringify(v)); } catch {} }
+  // A request from the preview's booking form: kept, with what each switched-on connection would have been sent.
+  function addInquiry(q) {
+    const L = root.EdvLeads, v = inq(), now = Date.now();
+    q.id = `${String(1e13 - now).padStart(13, '0')}-${Math.random().toString(36).slice(2, 8)}`;
+    q.forwards = L.CONNECTORS.filter(c => v.settings.channels?.[c.id]?.on).map(c => ({channel: c.id, name: c.name, ok: null, simulated: true, at: new Date(now).toISOString(),
+      detail: 'Demo: nothing was sent. Online, this would go:\n' + L.describe(c.id, q, v.settings.channels[c.id])}));
+    v.items.push(q); v.items.sort((a, b) => a.id.localeCompare(b.id)); saveInq(v);
+    return q;
+  }
+  root.EdvDemoStore = {load, save, putFile, allFiles, clear, inq, saveInq, addInquiry};
 })(self);

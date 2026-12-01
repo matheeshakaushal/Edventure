@@ -15,7 +15,11 @@ Open `index.html` in a desktop browser, or serve the folder as a static site (fo
 
 ## Make the booking form live
 
-The consultation form works without a server. Until it is connected, it prepares a summary the visitor can save and says plainly that nothing was sent. To receive requests, set one value in the admin (Booking and contact), or in `contact` in `content/site.json`:
+The consultation form works without a server. Until it is connected, it prepares a summary the visitor can save and says plainly that nothing was sent.
+
+**Recommended (v1.20): collect requests in the admin.** Switch on **Collect inquiries here** (Inquiries › Booking form), and publish. Online, add the storage first (`docs/hosting-setup.md`, step 3b). Each request then arrives in **Inquiries**, and can go on to your email, a Google Sheet or your CRM as a lead (**Inquiries › Where they go**: Email, Google Sheets, HubSpot, Zoho CRM, Salesforce, Pipedrive, Bitrix24, or any tool through Zapier, Make or n8n). People's details are never stored in the repository.
+
+**Fallbacks**, used without collection or if sending fails. Set them in the same tab, or in `contact` in `content/site.json`:
 
 - `endpoint`: a form service URL that accepts a JSON POST (the request includes every field plus a ready-to-read `message`).
 - `whatsapp`: your number in international format, digits only. The form opens WhatsApp with the request written out.
@@ -59,6 +63,13 @@ On phones, a call-to-action bar appears after the hero and hides near the bookin
 - **A more organized admin:**
   - a grouped menu, a find box (`/`), breadcrumbs, Ctrl/⌘+S to save, Undo for switches and Europe's countries folded;
   - a Photos screen that shows every slot and adds many photos at once.
+- **Where each photo goes.** Every slot says where it shows. **See where they go** draws the destination's page, home hero and menu card with its photos in place, and a small map sits beside each slot.
+- **Inquiries.** The booking form's requests arrive in the admin:
+  - an inbox with statuses, notes, one-press Call, WhatsApp and Email, a CSV download, and delete;
+  - forwarding to Email, Google Sheets, HubSpot, Zoho CRM, Salesforce, Pipedrive, Bitrix24 or any webhook, each with short steps and a test lead;
+  - spam and flood protection.
+
+  Collection is off until the owner switches it on. The form gained an optional email field.
 
 ## v1.19 changes
 

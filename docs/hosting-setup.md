@@ -71,6 +71,21 @@ The live site is published from `main`. It got all the work up to v1.19 on 30 No
 5. In the project's **Settings › Builds › Branch control**, set preview branches to **Custom** and include only `content-drafts`. Then only your drafts get a preview, and nothing else does.
 6. If the address differs from the one you put in the GitHub App, go back to the app and update its Homepage URL and Callback URL.
 
+## Step 3b: a place to keep inquiries (v1.20)
+
+The admin's **Inquiries** screen keeps the requests from the website's booking form. Online, they are kept in Cloudflare's key-value storage (KV), never in the repository, so people's details stay out of git. Until this step is done, the Inquiries screen says "One more step on the host", and the booking form falls back to WhatsApp, email or a plain summary.
+
+1. In Cloudflare, open **Storage & Databases › KV** (older dashboards: **Workers & Pages › KV**) and press **Create**. Name it `edventure-inquiries`.
+2. In the Pages project, open **Settings › Bindings** (older dashboards: **Settings › Functions › KV namespace bindings**) and press **Add › KV namespace**.
+   - **Variable name:** `INQUIRIES` (exactly this).
+   - **KV namespace:** `edventure-inquiries`.
+   - Add it for **Production** only. The drafts preview then has no inbox, so test bookings there never mix with real ones.
+3. Deploy again: **Deployments › Retry deployment**.
+4. In the admin, open **Inquiries**. The "One more step" note is gone. Then open **Inquiries › Booking form**, switch on **Collect inquiries here**, and publish.
+5. Optional: open **Inquiries › Where they go** to have each request emailed to you, added to a Google Sheet, or added to your CRM as a lead. Each place has its own short steps there, and a **Send a test lead** button.
+
+Keys and tokens you paste for those places are saved in the same storage, encrypted with `SESSION_SECRET`. The admin shows only that one is saved and its last four characters. If you ever change `SESSION_SECRET`, paste them again.
+
 ## Step 4: sign in
 
 1. Open `https://<project>.pages.dev/admin/` and press **Sign in with GitHub**.
@@ -96,4 +111,5 @@ A sign-in lasts 8 hours. If it runs out while you are editing, sign in again: yo
 - **Who can see drafts.** The drafts preview address works for anyone who has it. To keep drafts private, turn on the **access policy for preview deployments** in the Pages project's settings (Cloudflare Access, sign-in with an email code). The admin's Preview frame may then ask you to open the preview in its own tab.
 - **What the admin can reach.** Only the website's own repository. The GitHub App's permission is limited to that repository's files, and the admin's server refuses any other request.
 - **Changing host later.** Everything except the files in `functions/` and `edge/` runs in the browser and on GitHub. Moving to another host means rewriting only those few small files.
+- **Inquiries and people's details.** Requests are kept in the `INQUIRIES` storage until you delete them in the admin (deleting there does not remove a copy already sent to your email or CRM). The booking form accepts at most eight requests in ten minutes from one address, ignores requests from other sites, and quietly drops spam that fills in a hidden field or is sent faster than a person can type. Each request uses about three storage writes; Cloudflare's KV pricing page lists the free plan's daily limits.
 - **Working on a computer.** The admin still runs on a computer with `node tools/admin-server.js` (see `docs/admin-guide.md`). It edits that computer's copy; push it to GitHub to publish.

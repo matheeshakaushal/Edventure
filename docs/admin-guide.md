@@ -8,7 +8,7 @@ Everything you change is a **draft** until you **publish** it. The preview alway
 
 **Getting around**
 
-- **The menu** is in groups, in the order the work usually goes: **Website content**, **Pictures**, **Setup** and **Go live**. A number beside a screen says how many things wait there: problems on Overview, photos to add on Photos, changes not yet published on Publish.
+- **The menu** is in groups, in the order the work usually goes: **Overview** and **Inquiries** first, then **Website content**, **Pictures**, **Setup** and **Go live**. A number beside a screen says how many things wait there: new inquiries, problems on Overview, photos to add on Photos, changes not yet published on Publish.
 - **Find anything:** type in the box at the top of the menu, or press **/**. It finds destinations (by name or city), screens, home page sections and FAQ questions. Press **Enter** to open the first result.
 - **Where you are:** inside a destination, the line above the title shows the way back, for example *Destinations › Japan › Photos*.
 - **Save:** **Ctrl+S** (**⌘S** on a Mac) saves the screen you are on, like the **Save draft** button.
@@ -53,12 +53,13 @@ The admin only answers on your own computer.
 
 ## The screens
 
-- **Overview:** a "What would you like to do?" list, what is live, how many changes are waiting, problems to fix, and the "Before the site goes public" list.
+- **Overview:** a "What would you like to do?" list, new inquiries, what is live, how many changes are waiting, problems to fix, and the "Before the site goes public" list.
+- **Inquiries:** the consultation requests from the website's booking form, where each one is sent (your email, a Google Sheet, your CRM), and the booking form's settings. See below.
 - **Destinations:** every destination, its switches and its order, with filters (Live, Drafts, Paused, To check; outside Europe or Europe) and a search. Europe's countries fold under Europe; **Show its countries** opens them. Open a destination to see its checklist and edit it.
 - **Home page:** section headings and text, the Starting point tabs, How it works, the questions for parents, and the hero order.
 - **Student stories:** real stories (with the date each student agreed) and the sample stories switch.
-- **FAQ**, **Planning tools**, **Booking and contact**, **Settings:** the rest of the site's words and settings.
-- **Photos:** every destination's photos in rows, with the empty slots marked. Add many photos at once, or drop one on its slot (see below).
+- **FAQ**, **Planning tools**, **Settings:** the rest of the site's words and settings.
+- **Photos:** every destination's photos in rows, with the empty slots marked. Add many photos at once, or drop one on its slot (see below). **See where they go** shows each destination's page, home hero and menu card with its photos in place.
 - **Preview:** the site with your drafts, at laptop, tablet or phone size, in light or dark.
 - **Publish and history:** what changed, the Publish button, and every earlier version.
 
@@ -136,6 +137,47 @@ On a phone each destination becomes a card with its switches in a list.
 
 It is created as a **draft** and opens on its checklist. Visitors see nothing until you switch it **Live** and publish.
 
+## Inquiries: the booking form's requests
+
+![The Inquiries inbox](admin-guide/inquiries.jpg)
+
+When a visitor presses **Request my consultation**, the request arrives in **Inquiries**, marked **New**, and goes on to the places you chose.
+
+**Switch it on (once)**
+
+1. Open **Inquiries › Booking form** and switch on **Collect inquiries here**. Save, then publish.
+2. Online, the host needs one extra step first: `docs/hosting-setup.md`, step 3b. The Inquiries screen says so until it is done.
+3. Until collection is on, the form gives the visitor a summary and says plainly that nothing was sent. If sending ever fails, the form uses the WhatsApp number or email address on the same tab, if you added one.
+
+**Working through them**
+
+- **Inbox:** newest first, with the counts of new requests and of this week's. The filters show each stage; the search finds a name, phone number or destination. New requests appear by themselves, so there's no need to reload.
+- **Open one** to **Call**, **WhatsApp** or **Email** the person (one press each), copy the request as text, and write notes only you see.
+- **Where it's up to:** move it along: **New › Contacted › Consultation booked › Applying › Closed**.
+- **Download as a spreadsheet** saves every request as a CSV file for Excel or Google Sheets.
+- **Delete** removes a person's details for good, for example when they ask you to. It does not remove a copy already sent to your email or CRM.
+
+**Sending them on: Where they go**
+
+![Where inquiries go](admin-guide/inquiries-where.jpg)
+
+Each place has a card. Open **How to set it up**: it lists the few steps in that service, usually copying one key or address. Paste it, switch the place on, press **Save connections**, then **Send a test lead**. A test person called "Test Lead edventure" should appear there; delete it afterwards.
+
+| Place | What you get | What you paste |
+|---|---|---|
+| **Email** | An email for each request | A Resend API key (free plan) and your address |
+| **Google Sheets** | A new row for each request | The address of a small script (copy it from the card) |
+| **HubSpot** | A contact marked as a lead, with the request as a note | A private app's access token |
+| **Zoho CRM** | A lead, through Zoho Flow | A Zoho Flow webhook address |
+| **Salesforce** | A lead, through Web-to-Lead | Your Organization ID |
+| **Pipedrive** | A person and a lead, with a note | Your personal API token |
+| **Bitrix24** | A lead | An inbound webhook address |
+| **Any other tool** | Zapier, Make or n8n connect it to thousands of CRMs and apps | A webhook address |
+
+Switch on as many as you like. Each request then shows where it was sent and whether it worked; **Send it again** retries one place. Keys and tokens are kept encrypted on the host and never shown again (only their last four characters). These settings take effect at once: they are not part of publishing.
+
+On your computer, the Inquiries screen shows requests sent from that computer's preview of the site, and keeps them in the project's `data/` folder, which is never published. Real visitors' requests arrive in the online admin. In the demo, a request sent from Preview arrives in the demo's inbox, and each place shows what it would send, without sending anything.
+
 ## Adding many photos at once
 
 ![The Photos screen](admin-guide/photos.jpg)
@@ -145,6 +187,8 @@ It is created as a **draft** and opens on its checklist. Visitors see nothing un
 3. **Measure the people.** For each photo with people, the measuring window opens and says which photo it is, for example *3 of 12 · lf-us-1*. Drag the lines if they need it, then press **Use this measurement**.
 4. **Each destination is saved as a draft** as soon as its photos are in. The campus photos get a starting description: check it on the destination's **Photos** tab.
 5. **Photos with other names** wait under **Waiting for a slot**. Choose each one's slot and press **Add**.
+
+**Where each photo goes.** Each slot says where it shows, for example *Campus life (large) and the menu*. Press **See where they go** on a destination's row to see a small copy of its page, its home hero scene and its menu card with its photos in place; point at a slot and its place lights up. A destination's own **Photos** and **Hero scene** tabs show the same, with a small map beside every slot. Places still without a photo show the route lines the website shows instead.
 
 **Good to know**
 
@@ -194,7 +238,7 @@ Online, publishing updates the live site. On your computer, publishing saves a v
 
 The Overview lists these:
 
-1. **Connect the booking form** (Booking and contact). Until then it tells visitors nothing was sent.
+1. **Connect the booking form** (Inquiries › Booking form). Until then it tells visitors nothing was sent.
 2. **Switch the sample stories off** (Student stories), or add real ones.
 3. **Set the web address** (Settings), once hosting is chosen.
 4. **Check every official source** in the last year.

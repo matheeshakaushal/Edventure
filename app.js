@@ -882,19 +882,22 @@ const sampleStories = SITE.stories.samples;
 /* ---------- Book a consultation ----------
    Set one of these to receive requests. Until then, the form prepares a
    summary the visitor can save, and says plainly that nothing was sent.
+   collect:  send each request to the admin's Inquiries screen (/api/inquiry on the host), which keeps it and
+             forwards it to the owner's email, sheet or CRM (tools/leads.js). If that fails, the options below are
+             tried, and failing those the visitor keeps a summary and is told nothing was sent.
    endpoint: a form service URL that accepts a JSON POST
    whatsapp: the number in international format, digits only (for example 94XXXXXXXXX)
    email:    the address that should receive requests */
-const CONTACT = SITE.contact || {endpoint: '', whatsapp: '', email: ''};
+const CONTACT = SITE.contact || {endpoint: '', whatsapp: '', email: '', collect: false};
 (function booking() {
-  const formEl = $('book-form'), done = $('book-done'), error = $('book-error');
+  const formEl = $('book-form'), done = $('book-done'), error = $('book-error'), opened = Date.now();
   const destinations = [...placed('booking').map(d => [d.key, esc(d.name)]), ['unsure', 'Not sure yet']];
   $('book-destination').innerHTML = destinations.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
   $('book-level').innerHTML = options([...levels, 'Not sure yet'], 'Bachelor’s degree');
   $('book-start').innerHTML = options(['Within 6 months', '6–12 months', 'More than 12 months', 'Not sure yet'], '6–12 months');
   function summary(v) {
     const dest = destinations.find(([k]) => k === v.destination)?.[1] || 'Not sure yet';
-    return `Consultation request\nName: ${v.name}\nPhone: ${v.phone}\nDestination: ${dest}\nStudy level: ${v.level}\nHoping to start: ${v.start}${v.parent ? '\nRequested by a parent or guardian' : ''}`;
+    return `Consultation request\nName: ${v.name}\nPhone: ${v.phone}${v.email ? `\nEmail: ${v.email}` : ''}\nDestination: ${dest}\nStudy level: ${v.level}\nHoping to start: ${v.start}${v.parent ? '\nRequested by a parent or guardian' : ''}`;
   }
   function finish(html) {
     formEl.hidden = true;
@@ -904,13 +907,16 @@ const CONTACT = SITE.contact || {endpoint: '', whatsapp: '', email: ''};
   }
   formEl.addEventListener('submit', async e => {
     e.preventDefault();
+    if (formEl.querySelector('[type=submit]').getAttribute('aria-disabled') === 'true') return;   // already sending
     const v = Object.fromEntries(new FormData(formEl));
     v.name = (v.name || '').trim();
     v.phone = (v.phone || '').trim();
+    v.email = (v.email || '').trim();
     const digits = v.phone.replace(/\D/g, '');
     const problems = [];
     if (!v.name) problems.push(['name', 'Add your name.']);
     if (digits.length < 9 || digits.length > 15 || /[^\d\s+()-]/.test(v.phone)) problems.push(['phone', 'Add a phone number we can call or message, with at least 9 digits.']);
+    if (v.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) problems.push(['email', 'Check your email address, or leave it empty.']);
     for (const field of formEl.querySelectorAll('input')) field.removeAttribute('aria-invalid');
     if (problems.length) {
       error.textContent = problems.map(p => p[1]).join(' ');
@@ -922,6 +928,36 @@ const CONTACT = SITE.contact || {endpoint: '', whatsapp: '', email: ''};
     error.hidden = true;
     const text = summary(v);
     const first = esc(v.name.split(/\s+/)[0]);
+    if (CONTACT.collect) {
+      const button = formEl.querySelector('[type=submit]');
+      button.setAttribute('aria-disabled', 'true');
+      button.textContent = 'Sending…';
+      let sent = false;
+      try {
+        const res = await fetch('/api/inquiry', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+          body: JSON.stringify({name: v.name, phone: v.phone, email: v.email, destination: v.destination, destinationName: D[v.destination]?.name || 'Not sure yet', level: v.level, start: v.start,
+            parent: !!v.parent, website: v.website || '', t: opened, page: location.hash || '#home'})});
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) sent = true;
+        else if (res.status === 400 && data.field && formEl.elements[data.field]) {
+          error.textContent = data.error; error.hidden = false;
+          formEl.elements[data.field].setAttribute('aria-invalid', 'true'); formEl.elements[data.field].focus();
+          return;
+        }
+      } catch {}
+      finally { button.removeAttribute('aria-disabled'); button.textContent = 'Request my consultation'; }
+      if (sent) {
+        finish(`<span class="done-mark" aria-hidden="true"></span><h3>Thank you, ${first}.</h3><p>Your request has been sent. We’ll contact you on ${esc(v.phone)} to arrange a time.</p>`);
+        return;
+      }
+      // Not sent: the other ways below, if the owner set any; otherwise the summary, and an honest note.
+      if (!CONTACT.endpoint && !CONTACT.whatsapp && !CONTACT.email) {
+        exportText = text;
+        currentTool = 'consultation-request';
+        finish(`<span class="done-mark" aria-hidden="true"></span><h3>Your request is ready, ${first}.</h3><p>It couldn’t be sent just now, so nothing has been sent. Save your summary and share it when you contact edventure, or try again later.</p><button class="button button-quiet" type="button" id="exportresult">Save my summary</button>`);
+        return;
+      }
+    }
     if (CONTACT.endpoint) {
       const button = formEl.querySelector('[type=submit]');
       button.setAttribute('aria-disabled', 'true');

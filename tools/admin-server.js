@@ -9,6 +9,9 @@
      POST   /api/publish          run every check, then commit the drafts (never pushes)
      POST   /api/restore          make a draft that puts an earlier version back
      POST   /api/discard          throw away unpublished drafts
+     POST   /api/inquiry          the site's booking form (from this computer's preview), when collection is on
+     .../api/inquiries/...        the Inquiries screen: the inbox, forwarding settings, test leads (as online)
+   Inquiries and forwarding settings are kept in data/ (never committed: people's details stay off git).
    It listens on 127.0.0.1 only. The hosted adapter (sign-in, drafts branch, merge to main) comes in phase 4.
    Usage: node tools/admin-server.js [port]   then open http://localhost:8790/admin/ */
 'use strict';
@@ -20,6 +23,7 @@ const crypto = require('node:crypto');
 const {execFileSync, execFile} = require('node:child_process');
 const {build, readContent} = require('./build.js');
 const rules = require('./content-rules.js');
+const Leads = require('./leads.js');
 
 const ROOT = path.resolve(process.env.EDV_ROOT || path.join(__dirname, '..'));
 const PORT = Number(process.argv[2] || process.env.EDV_ADMIN_PORT || 8790);
@@ -101,7 +105,66 @@ function serveStatic(req, res, url) {
   });
 }
 
+/* ---------- Inquiries on this computer ---------- */
+const DATA = path.join(ROOT, 'data'), INQ = path.join(DATA, 'inquiries.json'), LEADS = path.join(DATA, 'leads-settings.json');
+const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
+const writeJson = (f, v) => { fs.mkdirSync(DATA, {recursive: true}); fs.writeFileSync(f, JSON.stringify(v, null, 2) + '\n'); };
+const allInq = () => readJson(INQ, []);
+const saveInq = q => { const list = allInq().filter(x => x.id !== q.id); list.push(q); list.sort((a, b) => a.id.localeCompare(b.id)); writeJson(INQ, list); };
+const brief = q => ({id: q.id, name: q.name, phone: q.phone, email: q.email, destinationName: q.destinationName, level: q.level, start: q.start, parent: q.parent, status: q.status, receivedAt: q.receivedAt,
+  forwardOk: q.forwards.filter(f => f.ok).length, forwardFailed: q.forwards.filter(f => f.ok === false).length});
+async function publicInquiry(req, res) {
+  const origin = req.headers.origin;
+  if (origin && new URL(origin).host !== req.headers.host) return send(res, 403, {error: 'Requests come from this site’s own form.'});
+  const r = Leads.normalize(await json(req));
+  if (r.spam) return send(res, 200, {ok: true});
+  if (r.error) return send(res, 400, {error: r.error, field: r.field});
+  const q = r.inquiry, now = Date.now();
+  q.id = `${String(1e13 - now).padStart(13, '0')}-${crypto.randomBytes(3).toString('hex')}`;
+  saveInq(q);
+  send(res, 200, {ok: true});
+  const results = await Leads.forward(q, readJson(LEADS, {channels: {}}));
+  if (results.length) { q.forwards = results; saveInq(q); }
+}
+async function inquiries(req, res, url) {
+  const [a, b] = url.pathname.split('/').slice(3), m = req.method;
+  const body = m === 'GET' || m === 'DELETE' ? {} : await json(req);
+  if (!a && m === 'GET') return send(res, 200, {ready: true, local: true, items: allInq().map(brief)});
+  if (a === 'export' && m === 'GET') return send(res, 200, {csv: Leads.csv(allInq())});
+  if (a === 'settings') {
+    const s = readJson(LEADS, {channels: {}});
+    if (m === 'GET') return send(res, 200, {...Leads.mask(s), problems: Leads.problems(s)});
+    if (m === 'PUT') { const next = Leads.merge(s, body); writeJson(LEADS, next); return send(res, 200, {...Leads.mask(next), problems: Leads.problems(next)}); }
+  }
+  if (a === 'test' && m === 'POST') {
+    const s = readJson(LEADS, {channels: {}}), ch = s.channels?.[body.channel];
+    if (!ch) return send(res, 400, {error: 'Save this connection first.'});
+    const r = {...await Leads.send(body.channel, Leads.testInquiry(), ch), at: new Date().toISOString()};
+    ch.last = r; writeJson(LEADS, s);
+    return send(res, 200, r);
+  }
+  const q = allInq().find(x => x.id === a);
+  if (!q) return send(res, 404, {error: 'This inquiry was deleted.'});
+  if (!b && m === 'GET') return send(res, 200, q);
+  if (!b && m === 'PATCH') {
+    if (body.status && Leads.STATUSES.some(([st]) => st === body.status)) q.status = body.status;
+    if (typeof body.notes === 'string') q.notes = body.notes.slice(0, 4000);
+    saveInq(q); return send(res, 200, q);
+  }
+  if (!b && m === 'DELETE') { writeJson(INQ, allInq().filter(x => x.id !== a)); return send(res, 200, {deleted: true}); }
+  if (b === 'forward' && m === 'POST') {
+    const s = readJson(LEADS, {channels: {}}), ch = s.channels?.[body.channel];
+    if (!ch) return send(res, 400, {error: 'Set up this connection first.'});
+    const r = {channel: body.channel, name: (Leads.CONNECTORS.find(c => c.id === body.channel) || {}).name, ...await Leads.send(body.channel, q, ch), at: new Date().toISOString()};
+    q.forwards = [...q.forwards.filter(f => f.channel !== body.channel), r]; saveInq(q);
+    return send(res, 200, q);
+  }
+  return send(res, 404, {error: 'Unknown request.'});
+}
+
 async function api(req, res, url) {
+  // The booking form on this computer's preview of the site (anyone who can open the preview may send one).
+  if (req.method === 'POST' && url.pathname === '/api/inquiry') return publicInquiry(req, res);
   // Only the admin page on this computer may change anything: a custom header (which other sites cannot send
   // without a preflight this server never answers) and a matching Origin when the browser sends one.
   if (req.method !== 'GET') {
@@ -111,6 +174,7 @@ async function api(req, res, url) {
   const route = `${req.method} ${url.pathname}`;
   if (route === 'GET /api/mode') return send(res, 200, {mode: 'local'});
   if (route === 'GET /api/state') return send(res, 200, state());
+  if (url.pathname === '/api/inquiries' || url.pathname.startsWith('/api/inquiries/')) return inquiries(req, res, url);
 
   if (route === 'PUT /api/file') {
     const name = url.searchParams.get('name') || '';
