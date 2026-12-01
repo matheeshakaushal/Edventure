@@ -83,6 +83,13 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+30. **v1.20, continued: the 138 photos as built-in photos.** The owner asked to send all 138 photos at once, not through the admin, so they become the site's default images ("these images should consider as default images and integrate to the back end").
+   - **Two ways to send them:**
+     - the upload page (https://claude.ai/artifact/MWpbDhD4EH1tbdbevyo3Yg), which now saves large PNG files as high-quality WebP so all 138 fit in its 1 GB;
+     - or a GitHub branch `photo-inbox` that the owner creates, uploading up to 100 files at a time. It is never merged, and can be deleted once the photos are installed.
+   - **Installing.** Claude Code installs them with `tools/install-photos.js`: the admin's checks and files, content updated as the admin does, 3:2 photos cropped to 16:9, nothing enlarged unless decided, and existing hero images untouched.
+   - **People sizes** are measured before installing, so nothing is left for the owner to do in the admin.
+   - **Afterwards,** the admin shows them as the current photos, and the owner can replace any of them there.
 29. **v1.20, continued: where each photo goes, and an Inquiries section with CRM connections.** The owner asked that the image section "show preview where will each will be added", for "inquiries section which will collect all the inquiries from the front end", and for "an option to where to forward these inquiries and also link with any kind of CRM systems to identify as leads", with an integration "very easier".
    - **Photos.** Every slot says where it shows. **See where they go** draws a destination's page, home hero scene and menu card with its photos in place; pointing at a slot lights its place. A small map sits beside every slot on a destination's Photos and Hero scene tabs.
    - **Inquiries.** Requests from the booking form arrive in **Inquiries**, newest first, marked New. The owner can call, WhatsApp or email in one press, move each one along (New, Contacted, Consultation booked, Applying, Closed), keep private notes, download a CSV, and delete for good.

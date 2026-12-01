@@ -1,5 +1,19 @@
 # edventure v1.20 verification
 
+**Installing photos sent in one go** (`tools/install-photos.js`, on a scratch copy, 12 sample files):
+
+- **Into their slots by name.** Seven went in, including "12_138 - lf-jp-2.jpg" and "IMG lf_sg_2 (upscaled).png". Each destination's file was updated as the admin does it (campus descriptions filled in, given head sizes used), and `index.html` was rebuilt.
+- **Shapes and sizes.**
+  - A 3:2 photo for a 16:9 slot was cropped around its middle.
+  - A 1,536 px ChatGPT-size photo was refused with the size it needs.
+  - With `--enlarge`, the same photo was enlarged to 1,672 px.
+- **Refused, each with its reason:**
+  - a file with no slot in its name;
+  - a page header for a destination outside Europe;
+  - a replacement for the United Kingdom's hero landscape (hero images are replaced only on request).
+- **Measuring.** Photos without a measured head size are listed.
+- **The upload page** now saves PNG files over 6 MB as WebP at quality 0.95, keeping transparency, so 138 upscaled photos fit in its 1 GB.
+
 **Inquiries and where each photo goes** (Playwright, on a scratch copy; a stand-in catches what would go to a CRM):
 
 1. **On a computer** (`tools/admin-server.js`):

@@ -12,6 +12,7 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 - Admin (local): `node tools/admin-server.js`, then open http://localhost:8790/admin/ (the site preview is at http://localhost:8790/)
 - Deploy folder for the host: `node tools/dist.js` (writes `dist/`, not committed; fails if `index.html` is out of date with `content/`)
 - Standalone preview: `node build-preview.js out.html` (not committed)
+- Install photos sent in one go as the built-in photos: `node tools/install-photos.js <folder> [--heads=heads.json] [--enlarge] [--dry-run]`. Slots come from the file names (`lf-us-1`, `dest-de-light`, `scene-jp`, `students-jp`, `page-de`). It uses the admin's checks and files (`tools/images.py`) and updates `content/destinations/` as the admin does. It crops 3:2 photos to 16:9 around the middle, enlarges only with `--enlarge`, and never replaces existing hero images (only with `--replace-hero=<key>`, when the owner asks). Give measured head sizes in `heads.json`; unmeasured photos are listed. Then run `node tools/build.js --check`.
 - Import an image pack: `python3 -I tools/import-images.py <pack folder>` (PNG files named by slot, see `docs/image-prompts.md` §11). It never touches hero images.
 - Photo prompts for ChatGPT: `python3 -I tools/photo-prompts/build.py . <page.html>` writes `docs/image-prompts-chatgpt.md` and the copy-and-paste page (republish it to its claude.ai page; the URL is in the script).
 

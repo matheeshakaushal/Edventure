@@ -10,6 +10,7 @@ Open `index.html` in a desktop browser, or serve the folder as a static site (fo
 - **The admin.** Online at `/admin/` once hosted (`docs/hosting-setup.md`), or on a computer: run `node tools/admin-server.js` and open http://localhost:8790/admin/. It needs Node.js 20 or later, git, and Python 3 with Pillow for photos. The owner's guide is `docs/admin-guide.md`.
 - `node test-logic.js` runs the planning-tool logic checks and the content, build and switch checks.
 - `node build-preview.js <output.html>` builds a single self-contained preview file with every image embedded. The output is ignored by git.
+- `node tools/install-photos.js <folder>` installs photos sent in one go (named by slot, for example `lf-us-1.png`) as the site's built-in photos, with the admin's checks. See the notes at the top of the script.
 - `python3 -I tools/import-images.py <pack folder>` turns an image pack (PNG files named by slot) into the WebP files the site uses, with smaller copies for phones (needs Pillow). It skips hero images, which are fixed. The pack layout is in `docs/image-prompts.md` §11.
 - `docs/image-prompts.md` (Edition 2, ultra quality) holds a complete prompt for each photo style and a scene for every image slot, with people-scale framing, tool settings for 4K results, a quality workflow and a review checklist.
 
