@@ -8,7 +8,8 @@ Checks one uploaded photo and writes the files the site serves, following the ru
 - hero cut-outs must be transparent; their figures are made fully opaque (alpha 245 or more becomes 255).
 
 Usage: python3 -I tools/images.py <kind> <uploaded file> <key> [number] [--replace]
-Kinds: hero-landscape, hero-night, hero-students, page-header, glance-light, glance-dark, gallery, story-photo
+Kinds: hero-landscape, hero-night, hero-students, page-header, glance-light, glance-dark, life-light, life-dark,
+family-light, family-dark, gallery, story-photo
 Prints one line of JSON: {"ok": true, ...details} or {"ok": false, "error": "..."}; exit code 1 on error.
 """
 import json
@@ -128,18 +129,21 @@ def main():
         small = save_webp(rgba, os.path.join(ASSETS, f'{base}.webp'), 1296, 86)
         bbox = alpha.point(lambda v: 255 if v > 128 else 0).getbbox()
         out.update(file=base, w=small[0], h=small[1], large=1536, top=round(bbox[1] / h, 3) if bbox else None)
-    elif kind in ('glance-light', 'glance-dark'):
-        theme = kind.split('-')[1]
+    elif re.fullmatch(r'(glance|life|family)-(light|dark)', kind or ''):
+        # Section photos on a destination's page (v1.22: life and family as well as At a glance), 3:2, day and evening.
+        part, theme = kind.split('-')
+        slot_name = {'glance': 'At a glance', 'life': 'Student guide', 'family': 'For parents'}[part]
+        base = {'glance': 'dest', 'life': 'life', 'family': 'family'}[part]
         os.makedirs(os.path.join(ASSETS, 'dest'), exist_ok=True)
         if w < 1600:
             fail(f'The photo is {w} px wide. It needs at least 2,000 px to look sharp across the section.')
         if w < 2000:
             out['warnings'].append(f'The photo is {w} px wide; 2,000 px or more looks sharper.')
         if not ratio_ok(w, h, 3 / 2, 0.06):
-            out['warnings'].append(f'The photo is {w} × {h}; the At a glance slot is 3:2.')
-        name, big = keep_or_convert(src, im, f'dest/dest-{key}-{theme}', fmt)
-        save_webp(im.convert('RGB'), os.path.join(ASSETS, f'dest/dest-{key}-{theme}-960w.webp'), 960, 80)
-        out.update(src=f'assets/{name}', small=f'assets/dest/dest-{key}-{theme}-960w.webp', w=big, h=round(h * big / w))
+            out['warnings'].append(f'The photo is {w} × {h}; the {slot_name} slot is 3:2.')
+        name, big = keep_or_convert(src, im, f'dest/{base}-{key}-{theme}', fmt)
+        save_webp(im.convert('RGB'), os.path.join(ASSETS, f'dest/{base}-{key}-{theme}-960w.webp'), 960, 80)
+        out.update(src=f'assets/{name}', small=f'assets/dest/{base}-{key}-{theme}-960w.webp', w=big, h=round(h * big / w))
     elif kind == 'gallery':
         if n not in ('1', '2', '3'):
             fail('Campus photos are numbered 1 to 3.')

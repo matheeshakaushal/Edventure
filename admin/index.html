@@ -6,9 +6,6 @@
 <meta name="robots" content="noindex,nofollow">
 <title>edventure admin</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23252B31'/%3E%3Ccircle cx='10' cy='21' r='3' fill='%23B8D856'/%3E%3Ccircle cx='22' cy='11' r='3' fill='%23E7474B'/%3E%3Cpath d='M10 21c4-1 4-9 12-10' stroke='%23FAFAF6' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Sora:wght@500;600;700&display=swap">
 <!-- The admin uses the website's own stylesheet (tokens, buttons, pills, fields, dialogs), then its own layout. -->
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="admin.css">
@@ -37,7 +34,7 @@
 <div class="adm-shell">
   <nav class="adm-nav" id="adm-nav" aria-label="Admin sections"></nav>
   <main class="adm-main" id="main" tabindex="-1">
-    <div id="view"><p class="adm-loading">Loading…</p></div>
+    <div id="view"><div class="adm-loading" role="status"><svg viewBox="0 0 120 64" width="96" height="52" aria-hidden="true" focusable="false"><path class="pl-line" d="M14 50 C 44 46, 46 16, 106 14"/><circle class="pl-from" cx="14" cy="50" r="6"/><circle class="pl-ring" cx="106" cy="14" r="11"/><circle class="pl-to" cx="106" cy="14" r="6"/></svg><span>Loading the admin…</span></div></div>
   </main>
 </div>
 <p class="adm-toast" id="toast" role="status" aria-live="polite"></p>

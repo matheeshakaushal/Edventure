@@ -99,7 +99,7 @@ function serveStatic(req, res, url) {
     if (err || !st.isFile()) return send(res, 404, 'Not found', 'text/plain');
     const headers = {'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff'};
     if (rel.startsWith('/admin/')) Object.assign(headers, {'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'SAMEORIGIN',
-      'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'"});
+      'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'"});
     res.writeHead(200, headers);
     fs.createReadStream(file).pipe(res);
   });

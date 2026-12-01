@@ -10,7 +10,14 @@ const SITE = (() => { try { return JSON.parse(document.getElementById('site-data
 const DESTS = SITE.destinations;
 const D = Object.fromEntries(DESTS.map(d => [d.key, d]));
 const placed = where => DESTS.filter(d => d.show[where]);
-const destHref = k => `#country/${k}`;
+// On the host (tools/dist.js), each destination has its own page at /<slug>/ and globalThis.EDV_PATHS lists them, so
+// links use those addresses (crawlable, shareable). Everywhere else (a computer, the admin's preview, the demo),
+// destination pages are #country/<key> (v1.22).
+const PATHS = globalThis.EDV_PATHS || null;
+const PATH_KEYS = PATHS ? Object.fromEntries(Object.entries(PATHS).map(([k, sl]) => [`/${sl}/`, k])) : {};
+const destHref = k => PATHS && PATHS[k] ? `/${PATHS[k]}/` : `#country/${k}`;
+// Marketing events for track.js (v1.22): never a name, phone number or email.
+const track = (name, params = {}) => document.dispatchEvent(new CustomEvent('edv:track', {detail: {name, params}}));
 
 const $ = id => document.getElementById(id);
 const keys = placed('tools').map(d => d.key); // destinations offered in the planning tools
@@ -58,7 +65,7 @@ function photoSrcset(country, number) {
 }
 function photo(x, i, index = 0, sizes = '(max-width:680px) 100vw, (max-width:960px) 50vw, 34vw') {
   const id = `${x}-${i}`;
-  return `<figure style="--i:${index}"><button class="gallery-photo" type="button" data-photo="${id}" aria-label="Open image: ${esc(photoAlt[id])}"><img data-country="${x}" src="${photoSource(x,i)}" srcset="${photoSrcset(x,i)}" sizes="${sizes}" width="828" height="466" loading="lazy" decoding="async" alt=""><span class="gallery-cap" aria-hidden="true"><b>${D[x].name}</b><span>${photoAlt[id]}</span></span><span class="gallery-zoom" aria-hidden="true">+</span></button></figure>`;
+  return `<figure style="--i:${index}"><button class="gallery-photo" type="button" data-photo="${id}"><img data-country="${x}" src="${photoSource(x,i)}" srcset="${photoSrcset(x,i)}" sizes="${sizes}" width="828" height="466" loading="lazy" decoding="async" alt=""><span class="gallery-cap"><span class="sr-only">Open image: </span><b>${esc(D[x].name)}</b><span class="sr-only">, </span><span>${esc(photoAlt[id])}</span></span><span class="gallery-zoom" aria-hidden="true">+</span></button></figure>`;
 }
 /* ---------- Destination pages ----------
    Built from the home page's parts: a full-bleed landscape hero (the destination's hero landscape; European
@@ -92,7 +99,9 @@ function routeArt(cls, small) {
     : `<svg class="${cls}" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="ra-line ra-faint" d="M-40 230 C 240 280, 560 130, 860 260 S 1220 330, 1500 250"/><path class="ra-line ra-faint" d="M620 960 C 780 800, 1020 760, 1220 820 S 1420 900, 1500 860"/><path class="ra-line" d="M1500 700 C 1300 640, 1180 560, 1120 470 S 940 300, 860 260 S 640 60, 520 -40"/><circle class="ra-node ra-from" cx="1120" cy="470" r="7"/><circle class="ra-ring" cx="860" cy="260" r="24"/><circle class="ra-node ra-to" cx="860" cy="260" r="9"/></svg>`;
 }
 const host = u => new URL(u).hostname.replace(/^www\./, '');
-function destSwitch(k, label, bare) {
+// The route of destinations, as a picker (the page for a destination we no longer cover). Destination pages had it
+// under their header until v1.22, when the owner asked to remove it.
+function destSwitch(k, label) {
   const here = destStops.findIndex(([x]) => x === k);
   const pick = `<div class="route-pick${destStops.length > 6 ? ' is-long' : ''}">
         <p class="cmp-step" id="dest-switch-label">${label}</p>
@@ -100,11 +109,7 @@ function destSwitch(k, label, bare) {
           <div class="route-stops">${destStops.map(([x, href, name]) => `<a class="route-stop" href="${href}"${x === k ? ' aria-current="page" data-slot="0"' : ''}><span class="route-node" aria-hidden="true"></span><span class="route-name">${esc(name)}</span></a>`).join('')}</div>
         </div></div>
       </div>`;
-  return bare ? pick : `<nav class="dest-switch" aria-labelledby="dest-switch-label">
-    <div class="wrap">
-      ${pick}
-    </div>
-  </nav>`;
+  return pick;
 }
 function renderDestination(k) {
   const d = D[k], f = d.facts, pg = d.page || {}, L = d.landscape;
@@ -148,6 +153,7 @@ function renderDestination(k) {
   const parent = d.group !== 'standalone' && D[d.group]?.show.page ? D[d.group] : null;
   const content = $('countrycontent');
   content.dataset.dest = k;
+  track('view_destination', {destination: k, name: d.name});
   content.innerHTML = `
   <section class="dest-hero${L ? '' : ' no-photo'}" data-destination="${k}" aria-labelledby="dest-title">
     <div class="dest-hero-media" aria-hidden="true">${heroPicture}</div>
@@ -159,7 +165,6 @@ function renderDestination(k) {
       ${parent ? `<p class="dest-parent"><a class="text-link" href="${destHref(parent.key)}">Part of ${esc(parent.the + parent.name)}: see every country <span aria-hidden="true">→</span></a></p>` : ''}
     </div>
   </section>
-  ${destSwitch(k, 'Explore another destination')}
   <section class="section dest-glance${glancePic ? ' has-bleed' : ' no-photo'}${people ? '' : ' no-people'}${own ? ' own-glance' : ''}" style="${head}--ar:${ar.toFixed(3)}" aria-labelledby="dest-glance-title">
     <div class="wrap">
       <div class="why-copy">
@@ -269,6 +274,11 @@ function timeAnswer(g) {
     return `${first} Right now, 8 pm in Colombo is ${clock}${day} in ${city}.`;
   } catch { return ''; }
 }
+// A destination's section photo, day and evening (v1.22: the Student guide's and For parents' backgrounds).
+function sectionPic(p, sizes) {
+  const set = x => `${x.small} 960w, ${x.src} ${x.w}w`;
+  return `<picture><source data-dark media="${darkMedia()}" srcset="${set(p.dark)}" sizes="${sizes}"><img src="${p.light.src}" srcset="${set(p.light)}" sizes="${sizes}" width="${p.light.w}" height="${p.light.h}" alt="" loading="lazy" decoding="async"></picture>`;
+}
 function guideSections(k, g) {
   const d = D[k], name = esc(d.the + d.name), short = esc(d.the + d.short);
   const linkList = kinds => d.official.filter(o => kinds.includes(o.kind)).map(o => `<li><a class="text-link guide-link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(o.label)}&nbsp;<span aria-hidden="true">↗</span></span><small>${host(o.url)}</small></a></li>`).join('');
@@ -276,9 +286,15 @@ function guideSections(k, g) {
     const links = linkList(kinds);
     return `<li class="promise guide-card" data-spot><span class="promise-icon" aria-hidden="true">${destIcon[t]}</span><h3>${title}</h3><p>${esc(g[t])}</p>${links ? `<ul class="guide-links" role="list">${links}</ul>` : ''}</li>`;
   });
-  const topics = cards.length ? `<section class="section" id="dest-guide" aria-labelledby="dest-guide-title">
+  // With its own photo (v1.22), the guide opens like Student stories: a still life at the top right, the heading on
+  // the calm left, and the cards over the photo's faded lower edge.
+  const life = d.life;
+  const lede = 'What students ask before they apply, in plain words. Rules on visas, work and staying on change, so each rule links to the official page.';
+  const topics = cards.length ? `<section class="section${life ? ' has-bleed guide-photo' : ''}" id="dest-guide" aria-labelledby="dest-guide-title">
     <div class="wrap">
-      <div class="section-head split"><div><p class="eyebrow">Student guide</p><h2 id="dest-guide-title">Studying in ${short}, <span class="accent">topic by topic.</span></h2></div><p class="lede">What students ask before they apply, in plain words. Rules on visas, work and staying on change, so each rule links to the official page.</p></div>
+      ${life ? `<div class="section-head stories-head"><p class="eyebrow">Student guide</p><h2 id="dest-guide-title">Studying in ${short}, <span class="accent">topic by topic.</span></h2><p class="lede">${lede}</p></div>
+      <div class="bleed bleed-right stories-bleed guide-bleed" aria-hidden="true"><div class="bleed-media"><div class="bleed-layer" data-depth="1">${sectionPic(life, '(max-width:960px) 140vw, 150vw')}</div></div></div>`
+        : `<div class="section-head split"><div><p class="eyebrow">Student guide</p><h2 id="dest-guide-title">Studying in ${short}, <span class="accent">topic by topic.</span></h2></div><p class="lede">${lede}</p></div>`}
       <ul class="promises guide-grid" role="list" style="--gcols:${cards.length % 4 && cards.length % 3 === 0 ? 3 : 4}">${cards.join('')}</ul>
       <p class="note dest-note">A guide to typical patterns, not advice on your own case. Your offer letter and the official pages set what applies to you.</p>
     </div>
@@ -292,15 +308,25 @@ function guideSections(k, g) {
     g.timeZone && g.timeCity && ['When can we call?', `<p>${timeAnswer(g)}</p>`],
     g.money && ['How should we pay the fees?', `<p>${esc(g.money)}</p>`]
   ].filter(x => x && x[1] !== '<p></p>');
-  const family = concerns.length ? `<section class="section section-inset" id="dest-parents" aria-labelledby="dest-parents-title">
-    <div class="wrap dest-parents">
-      <div class="dest-parents-copy"><p class="eyebrow">For parents and guardians</p><h2 id="dest-parents-title">What families ask about ${name}.</h2><p class="lede">The same plan, the same numbers and the same official sources for everyone deciding.</p>
-        <div class="actions"><a class="button" href="#book" data-parent data-dest="${k}">Book a family consultation</a></div></div>
-      <div class="concerns dest-concerns">${concerns.map(([q, a], i) => `<div class="concern" style="--i:${i}">
+  const answers = `<div class="concerns dest-concerns">${concerns.map(([q, a], i) => `<div class="concern" style="--i:${i}">
         <h3><button type="button" class="concern-q" aria-expanded="${i === 0}" aria-controls="dc-${k}-${i}" id="dc-q-${k}-${i}">${q}<i aria-hidden="true"></i></button></h3>
-        <div class="concern-a" id="dc-${k}-${i}" role="region" aria-labelledby="dc-q-${k}-${i}"${i === 0 ? '' : ' hidden'}><div>${a}</div></div></div>`).join('')}</div>
+        <div class="concern-a" id="dc-${k}-${i}" role="region" aria-labelledby="dc-q-${k}-${i}"${i === 0 ? '' : ' hidden'}><div>${a}</div></div></div>`).join('')}</div>`;
+  const head = `<p class="eyebrow">For parents and guardians</p><h2 id="dest-parents-title">What families ask about ${name}.</h2><p class="lede">The same plan, the same numbers and the same official sources for everyone deciding.</p>`;
+  const book = `<div class="actions"><a class="button" href="#book" data-parent data-dest="${k}">Book a family consultation</a></div>`;
+  // With its own photo (v1.22), the home page's For parents layout: the family on the left, the answers on the right.
+  const fam = d.family;
+  const family = !concerns.length ? '' : fam ? `<section class="section section-inset has-bleed dest-family" id="dest-parents" aria-labelledby="dest-parents-title" style="--head:${fam.light.head};--head-dark:${fam.dark.head};--ar:${(fam.light.w / fam.light.h).toFixed(3)}">
+    <div class="wrap parents">
+      <div class="bleed bleed-left bleed-people parents-bleed" aria-hidden="true"><div class="bleed-media"><div class="bleed-layer" data-depth="1">${sectionPic(fam, '(max-width:960px) 175vw, 100vw')}</div></div></div>
+      <div class="parents-aside"></div>
+      <div class="parents-copy">${head}${answers}${book}</div>
     </div>
-  </section>` : '';
+  </section>` : `<section class="section section-inset" id="dest-parents" aria-labelledby="dest-parents-title">
+    <div class="wrap dest-parents">
+      <div class="dest-parents-copy">${head}${book}</div>
+      ${answers}
+    </div>
+  </section>`;
   const faq = g.faq?.length ? `<section class="section" id="dest-faq" aria-labelledby="dest-faq-title">
     <div class="wrap faq">
       <div class="faq-intro"><p class="eyebrow">Questions</p><h2 id="dest-faq-title">Questions about studying in ${short}.</h2><p class="lede">Straight answers to what students and families ask us about ${name}. Where the rules belong to a government or a university, we say so.</p><a class="button button-quiet" href="#book" data-dest="${k}">Ask us your question</a></div>
@@ -319,6 +345,7 @@ async function fillGuide(k) {
   const box = content.querySelector('.dest-concerns'), list = content.querySelector('#dest-faq .faq-list');
   if (box) concernToggle(box);
   if (list) faqMotion(list);
+  imageLoading.watch(content);
   markReveals();
 }
 // A destination the owner has paused (or a link to one we no longer cover): say so plainly and offer the others.
@@ -331,14 +358,14 @@ function renderUnavailable(k) {
       <p class="eyebrow">Destinations</p>
       <h1 id="dest-title">${p ? `We’re not advising on study in ${esc(p.the + p.name)} at the moment.` : 'We don’t have a page for that destination.'}</h1>
       <p class="lede">The destinations we cover change over time. These are the ones we can help you with today.</p>
-      ${destStops.length ? destSwitch('', 'Choose a destination', true) : ''}
+      ${destStops.length ? destSwitch('', 'Choose a destination') : ''}
       <div class="actions"><a class="button" href="#book">Book a consultation</a><a class="button button-quiet" href="#home">Back to the home page</a></div>
     </div>
   </section>`;
 }
 
 function route() {
-  let hash = location.hash.slice(1) || 'home';
+  let hash = location.hash.slice(1) || (PATH_KEYS[location.pathname] ? `country/${PATH_KEYS[location.pathname]}` : '') || globalThis.EDV_ROUTE || 'home';
   // Earlier addresses for Europe still work.
   if (hash === 'europe') hash = 'country/europe';
   if (hash === 'europe-plan') hash = 'country/europe/plan';
@@ -411,6 +438,7 @@ let currentTool = '';
 
 function openTool(t) {
   currentTool = t;
+  track('use_tool', {tool: t});
   let title = '', html = '';
   if (t === 'path') {
     title = 'Find my study path';
@@ -782,7 +810,7 @@ const destFacts = Object.fromEntries(DESTS.map(d => [d.key, d.facts]));
       <div class="plan-grid${start ? ' has-pick' : ''}" style="--col:${start || 1}">
         <span class="plan-band" aria-hidden="true"></span>
         <span class="plan-lane" aria-hidden="true">${dots(a, 0)}</span>
-        <span class="plan-months" role="group" aria-labelledby="plan-label">${monthShort.map((m, i) => `<button class="plan-month" type="button" data-month="${i + 1}" aria-pressed="${start === i + 1}" aria-label="${monthName[i]}" style="grid-column:${i + 1}">${m}</button>`).join('')}</span>
+        <span class="plan-months" role="group" aria-labelledby="plan-label">${monthShort.map((m, i) => `<button class="plan-month" type="button" data-month="${i + 1}" aria-pressed="${start === i + 1}" style="grid-column:${i + 1}">${m}<span class="sr-only">${monthName[i].slice(m.length)}</span></button>`).join('')}</span>
         <span class="plan-lane" aria-hidden="true">${dots(b, 1)}</span>
       </div>
     </div></div>`;
@@ -1064,6 +1092,7 @@ const CONTACT = SITE.contact || {endpoint: '', whatsapp: '', email: '', collect:
       } catch {}
       finally { button.removeAttribute('aria-disabled'); button.textContent = 'Request my consultation'; }
       if (sent) {
+        track('lead', {destination: v.destination || ''});
         finish(`<span class="done-mark" aria-hidden="true"></span><h3>Thank you, ${first}.</h3><p>Your request has been sent. We’ll contact you on ${esc(v.phone)} to arrange a time.</p>`);
         return;
       }
@@ -1082,6 +1111,7 @@ const CONTACT = SITE.contact || {endpoint: '', whatsapp: '', email: '', collect:
       try {
         const res = await fetch(CONTACT.endpoint, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify({...v, message: text})});
         if (!res.ok) throw new Error(res.status);
+        track('lead', {destination: v.destination || ''});
         finish(`<span class="done-mark" aria-hidden="true"></span><h3>Thank you, ${first}.</h3><p>Your request has been sent. We’ll contact you on ${esc(v.phone)} to arrange a time.</p>`);
       } catch {
         error.textContent = 'Your request didn’t send. Check your connection and try again.';
@@ -1093,11 +1123,13 @@ const CONTACT = SITE.contact || {endpoint: '', whatsapp: '', email: '', collect:
       return;
     }
     if (CONTACT.whatsapp) {
+      track('contact', {method: 'whatsapp'});
       open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
       finish(`<span class="done-mark" aria-hidden="true"></span><h3>Nearly done, ${first}.</h3><p>Your message is ready in WhatsApp. Press send there to finish your request.</p>`);
       return;
     }
     if (CONTACT.email) {
+      track('contact', {method: 'email'});
       location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Consultation request')}&body=${encodeURIComponent(text)}`;
       finish(`<span class="done-mark" aria-hidden="true"></span><h3>Nearly done, ${first}.</h3><p>Your email is ready. Send it from your mail app to finish your request.</p>`);
       return;
@@ -1111,6 +1143,7 @@ const CONTACT = SITE.contact || {endpoint: '', whatsapp: '', email: '', collect:
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href="#book"]');
     if (!link) return;
+    track('book_click', {from: link.closest('section[id], [id^="dest-"], .site-header, #sticky-cta')?.id || (document.body.classList.contains('on-subpage') ? 'destination page' : 'page'), destination: link.dataset.dest || ''});
     if (link.hasAttribute('data-parent')) $('book-parent').checked = true;
     if (link.dataset.dest) $('book-destination').value = link.dataset.dest;
   });
@@ -1635,7 +1668,7 @@ function markReveals() {
     ['.how', null], ['.how-foot', null], ['.cmp-tools', null], ['.cmp-board', 'scale'], ['.bento-feature', 'scale'], ['.tools-side', null],
     ['.story-filter', null], ['.story-stage', 'scale'], ['.story-empty', 'scale'],
     ['.bleed', 'fade'], ['.parents-chip', null], ['.parents-copy', null], ['.faq-intro', null], ['.book', 'scale'],
-    ['.dest-switch .route-pick', null], ['.dest-gallery', 'scale'], ['.dest-official', null], ['.dest-cta', 'scale']
+    ['.dest-gallery', 'scale'], ['.dest-official', null], ['.dest-cta', 'scale']
   ];
   for (const [sel, kind] of groups) document.querySelectorAll(sel).forEach((el, i) => {
     if (!el.hasAttribute('data-reveal') && !el.classList.contains('is-in')) { el.setAttribute('data-reveal', kind || ''); el.style.setProperty('--d', el.style.getPropertyValue('--d') || i % 4); }
@@ -1646,13 +1679,52 @@ function markReveals() {
 
 /* ---------- Start ---------- */
 let routed = false;
+/* ---------- Page loader (v1.22) ----------
+   Lifted when the first hero scene has its photos (parallax.js: hero-first), when the page has loaded, or after
+   1.8 s, whichever comes first, and not shown again in this visit. */
+(function pageLoader() {
+  const el = $('page-loader'), root = document.documentElement;
+  if (!el || !root.classList.contains('is-loading')) return;
+  let done = false;
+  const lift = () => {
+    if (done) return; done = true;
+    try { sessionStorage.setItem('edv-seen', '1'); } catch {}
+    // Fade from wherever it is (never seen if the page was quick), then take it away.
+    const now = getComputedStyle(el).opacity;
+    el.style.animation = 'none'; el.style.opacity = now;
+    requestAnimationFrame(() => { el.style.transition = 'opacity .45s ease-in'; el.style.opacity = '0'; });
+    setTimeout(() => root.classList.remove('is-loading'), now > 0 ? 500 : 0);
+  };
+  document.addEventListener('hero-first', lift, {once: true});
+  addEventListener('load', lift, {once: true});
+  setTimeout(lift, Math.max(0, 1800 - performance.now()));
+})();
 function renderLocation() {
+  // On the host, an old #country/<key> link moves to the destination's own address (v1.22).
+  const old = PATHS && /^#country\/([a-z]+)$/.exec(location.hash);
+  if (old && PATHS[old[1]]) history.replaceState(null, '', `/${PATHS[old[1]]}/`);
   route();
   routed = true;
+  document.documentElement.classList.remove('route-sub');
+  track('page_view', {page_path: location.pathname + location.hash});
   markReveals();
   updateHeader(true);
 }
 addEventListener('hashchange', renderLocation);
+if (PATHS) {
+  // A destination page's address, or a section of the home page, opens in place (no reload); Back and Forward too.
+  addEventListener('popstate', renderLocation);
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest?.('a[href]');
+    if (!a || a.target || a.hasAttribute('download')) return;
+    const u = new URL(a.getAttribute('href'), document.baseURI);
+    if (u.origin !== location.origin || u.pathname === location.pathname || !(u.pathname === '/' || PATH_KEYS[u.pathname])) return;
+    e.preventDefault();
+    history.pushState(null, '', u.pathname + u.hash);
+    renderLocation();
+  });
+}
 reducedMotion.addEventListener('change', syncMotionPreference);
 syncMotionPreference();
 document.addEventListener('DOMContentLoaded', () => {

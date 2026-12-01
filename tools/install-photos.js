@@ -43,6 +43,8 @@ const heroBlank = d => ({title: d.name, cityLine: '', summary: '', landscape: nu
 // Slot -> what tools/images.py calls it, the shape it needs (0: any), and the narrowest photo it takes.
 function slotOf(file) {
   const n = file.toLowerCase().replace(/\.(png|jpe?g|webp)$/, '').replace(/[\s_]+/g, '-');
+  const sec = n.match(/(?<![a-z0-9])((life|family)-([a-z]{2,12})-(light|dark))(?![a-z0-9])/);
+  if (sec) return {slot: sec[1], key: sec[3], kind: `${sec[2]}-${sec[4]}`, ratio: 0, min: 2000};
   const m = n.match(/(?<![a-z0-9])(lf-([a-z]{2,12})-([1-3])|scene-([a-z]{2,12})|dest-([a-z]{2,12})-(light|dark)|students-([a-z]{2,12})|page-([a-z]{2,12}))(?![a-z0-9])/);
   if (!m) return null;
   const [, slot, lfK, lfN, sceneK, destK, theme, stuK, pageK] = m;
@@ -101,7 +103,7 @@ for (const f of files) {
   if (prep.done.length) report.changed.push(`${s.slot}: ${prep.done.join(', ')}`);
   for (const w of r.warnings || []) report.warnings.push(`${s.slot}: ${w}`);
   const head = heads[s.slot];
-  if (s.kind !== 'hero-landscape' && s.kind !== 'page-header' && !(head > 0)) report.measure.push(s.slot);
+  if (s.kind !== 'hero-landscape' && s.kind !== 'page-header' && !s.kind.startsWith('life-') && !(head > 0)) report.measure.push(s.slot);
   if (s.kind === 'hero-landscape') {
     d.hero ||= heroBlank(d);
     const old = d.hero.landscape || {};
@@ -112,6 +114,11 @@ for (const f of files) {
     d.hero.students = {file: r.file, w: r.w, h: r.h, large: r.large, alt: old.alt || 'Two students walking and talking', headShare: head > 0 ? head : old.headShare ?? rules.HEAD_K};
   } else if (s.kind === 'page-header') {
     d.pageHeader = {file: r.file, w: r.w, h: r.h, alt: d.pageHeader?.alt || `${d.name} landscape`, night: null, placeholder: r.placeholder, placeholderNight: null};
+  } else if (/^(life|family)-/.test(s.kind)) {
+    // v1.22: the Student guide's background (no people) and For parents (people: measured head share).
+    const [part, t] = s.kind.split('-');
+    d[part] ||= {light: null, dark: null};
+    d[part][t] = {src: r.src, small: r.small, w: r.w, h: r.h, ...(part === 'family' ? {head: head > 0 ? head : d[part][t]?.head ?? 0.16} : {})};
   } else if (s.kind.startsWith('glance-')) {
     const t = s.kind.split('-')[1];
     d.glance ||= {light: null, dark: null};

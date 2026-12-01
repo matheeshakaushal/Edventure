@@ -1,4 +1,4 @@
-# edventure website v1.21
+# edventure website v1.22
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -42,7 +42,7 @@ The homepage follows the order families usually need when deciding: why trust us
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
 
-Each destination has its own page (`#country/<key>`), in the same style. In order:
+Each destination has its own page (`#country/<key>`; on the host, `/study-in-<name>/`), in the same style. In order:
 - the page header;
 - At a glance;
 - the four-step route;
@@ -52,6 +52,26 @@ Each destination has its own page (`#country/<key>`), in the same style. In orde
 - **for parents and guardians**: whether the university is genuine, under-18s, emergencies, when to call, paying fees;
 - **questions**;
 - planning tools and booking.
+
+## v1.22 changes
+
+**Faster, measurable and ready for search engines.**
+
+- **Audit and fixes.** Lighthouse, accessibility checks and a sweep of every page and admin screen at 16 screen sizes, from 320 px phones to 2,560 px screens and phones held sideways. On phones:
+  - the home page downloads 3.0 MB instead of 7.8 MB, because the hero loads only the next scene;
+  - the first paint comes at 1.2 s instead of 2.8 s, because the fonts are served from the site;
+  - destination pages download 1.1 MB instead of 8.4 MB, with no layout shift;
+  - accessibility, best practice and SEO stay at 100.
+- **A page loader** in the brand's route mark: brief, once per visit, and never with reduced motion.
+- **Marketing and SEO** in the admin:
+  - Google Tag Manager, Analytics, Ads, Meta, TikTok, LinkedIn and Clarity, asking visitors first;
+  - Search Console, Bing, Meta and Pinterest verification;
+  - social profiles;
+  - events for page views, destination views, booking clicks, tools and leads, with no personal details.
+- **Search engines:**
+  - each destination's own page at /study-in-<name>/ on the host;
+  - a sitemap, a real "Page not found" page, structured data, share cards and caching rules.
+- **Destination pages:** "Explore another destination" removed. Two optional photo places each (Student guide and For parents) in the home page's style, with prompts in `docs/image-prompts-destination-sections.md`.
 
 ## v1.21 changes
 

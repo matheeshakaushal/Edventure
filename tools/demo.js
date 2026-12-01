@@ -14,7 +14,7 @@ if (r.changed.length || r.issues.some(i => i.level === 'fatal')) { console.error
 
 fs.rmSync(OUT, {recursive: true, force: true});
 const copy = (from, to = from) => fs.cpSync(path.join(ROOT, from), path.join(OUT, to), {recursive: true});
-['styles.css', 'app.js', 'parallax.js', 'assets', 'tools/content-rules.js', 'tools/site-build.js', 'tools/leads.js'].forEach(f => copy(f));
+['styles.css', 'app.js', 'parallax.js', 'track.js', 'assets', 'tools/content-rules.js', 'tools/site-build.js', 'tools/leads.js'].forEach(f => copy(f));
 ['admin.css', 'admin.js', 'theme.js', 'images.js'].forEach(f => copy(`admin/${f}`));
 ['demo.js', 'demo-store.js', 'preview-loader.js'].forEach(f => copy(`tools/demo/${f}`, `admin/${f}`));
 

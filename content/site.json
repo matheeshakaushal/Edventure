@@ -7,7 +7,7 @@
   },
   "seo": {
     "title": "edventure | Plan your study abroad journey from Sri Lanka",
-    "description": "Honest study abroad advice for students and families in Sri Lanka. Compare {destinations}, see the full first-year cost in rupees and book a consultation.",
+    "description": "Honest study abroad advice from Sri Lanka: compare {destinations}, with first-year costs in rupees.",
     "domain": ""
   },
   "sections": {
@@ -215,6 +215,32 @@
       "label": "Book a family consultation"
     }
   ],
+  "marketing": {
+    "gtm": "",
+    "ga4": "",
+    "googleAds": "",
+    "googleAdsLabel": "",
+    "metaPixel": "",
+    "tiktokPixel": "",
+    "linkedin": "",
+    "clarity": "",
+    "consent": true,
+    "consentText": "",
+    "verify": {
+      "google": "",
+      "bing": "",
+      "meta": "",
+      "pinterest": ""
+    },
+    "social": {
+      "facebook": "",
+      "instagram": "",
+      "linkedin": "",
+      "youtube": "",
+      "tiktok": "",
+      "x": ""
+    }
+  },
   "officialDomains": [
     {
       "domain": "gov.uk",

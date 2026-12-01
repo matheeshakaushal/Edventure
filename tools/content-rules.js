@@ -88,7 +88,7 @@
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) strings(x, path ? `${path}.${k}` : k, out);
     return out;
   }
-  const NOT_TEXT = /(\.|^)(url|src|small|file|large|night|key|kind|group|status|placeholder|placeholderNight|href|tool|bg|id|code|action|photo|consent|checkedOn|checkedBy|accent|mobileFocus|source|domain|endpoint|email|whatsapp|notes|timeZone)$/;
+  const NOT_TEXT = /(\.|^)(url|src|small|file|large|night|key|kind|group|status|placeholder|placeholderNight|href|tool|bg|id|code|action|photo|consent|checkedOn|checkedBy|accent|mobileFocus|source|domain|endpoint|email|whatsapp|notes|timeZone|slug|gtm|ga4|googleAds|googleAdsLabel|metaPixel|tiktokPixel|linkedin|clarity|google|bing|meta|pinterest|facebook|instagram|youtube|tiktok|x)$/;
 
   /* ---------- Helpers shared with the build and the admin ---------- */
   const byOrder = (a, b) => (a.order - b.order) || a.key.localeCompare(b.key);
@@ -113,6 +113,29 @@
   const GUIDE_TOPICS = ['apply', 'english', 'costs', 'work', 'after', 'health', 'housing', 'life'];
   const GUIDE_PARENTS = ['register', 'under18', 'money'];
   function validZone(z) { try { new Intl.DateTimeFormat('en', {timeZone: z}); return true; } catch { return false; } }
+  /* Marketing and SEO (v1.22). IDs are written into the page by the build, so each must match its exact format:
+     nothing else can reach a script. */
+  const TRACKERS = {
+    gtm: {name: 'Google Tag Manager container', re: /^GTM-[A-Z0-9]{4,12}$/, example: 'GTM-ABC1234'},
+    ga4: {name: 'Google Analytics 4 measurement ID', re: /^G-[A-Z0-9]{6,14}$/, example: 'G-ABCDE12345'},
+    googleAds: {name: 'Google Ads tag ID', re: /^AW-\d{6,14}$/, example: 'AW-123456789'},
+    googleAdsLabel: {name: 'Google Ads lead conversion label', re: /^[A-Za-z0-9_-]{6,40}$/, example: 'AbC-D_efG-h12_34-567'},
+    metaPixel: {name: 'Meta Pixel ID', re: /^\d{10,20}$/, example: '123456789012345'},
+    tiktokPixel: {name: 'TikTok Pixel ID', re: /^[A-Z0-9]{16,24}$/, example: 'C4ABCDEFGH12345678IJ'},
+    linkedin: {name: 'LinkedIn Insight Tag partner ID', re: /^\d{4,12}$/, example: '1234567'},
+    clarity: {name: 'Microsoft Clarity project ID', re: /^[a-z0-9]{8,14}$/, example: 'abcd1234ef'}
+  };
+  const VERIFY = {
+    google: {name: 'Google Search Console', meta: 'google-site-verification', re: /^[A-Za-z0-9_-]{20,80}$/},
+    bing: {name: 'Bing Webmaster Tools', meta: 'msvalidate.01', re: /^[A-Fa-f0-9]{32}$/},
+    meta: {name: 'Meta domain verification', meta: 'facebook-domain-verification', re: /^[a-z0-9]{20,40}$/},
+    pinterest: {name: 'Pinterest', meta: 'p:domain_verify', re: /^[a-f0-9]{32}$/}
+  };
+  const SOCIAL = {facebook: 'facebook.com', instagram: 'instagram.com', linkedin: 'linkedin.com', youtube: 'youtube.com', tiktok: 'tiktok.com', x: 'x.com'};
+  // A destination's own web address on the live site: /study-in-<name>/ unless the owner set another.
+  const kebab = t => String(t).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const slugOf = d => (d.seo && d.seo.slug) || 'study-in-' + kebab(d.name);
+  const tracking = m => !!m && Object.keys(TRACKERS).some(k => k !== 'googleAdsLabel' && m[k]);
 
   /* ---------- All checks ---------- */
   // content: {site, faq, tools, stories, destinations: [...], schema}. opts.fileExists(path) checks assets.
@@ -226,6 +249,19 @@
         else if (g.head < 0.1 || g.head > 0.22) at('warning', `glance.${t}.head`, `The ${t === 'light' ? 'daytime' : 'evening'} At a glance photo’s heads are ${g.head} of its height; 0.15 to 0.17 fills the section best.`);
         for (const f2 of [g.src, g.small]) if (!exists(f2)) at('error', `glance.${t}`, `Missing photo file ${f2}.`);
       }
+      // v1.22: the Student guide's background (no people) and For parents (people, measured), day and evening.
+      for (const part of ['life', 'family']) {
+        const sp = d[part], word = part === 'life' ? 'Student guide' : 'For parents';
+        if (!sp) continue;
+        if (!sp.light || !sp.dark) at('error', part, `Add both ${word} photos, the daytime one and its evening twin, or remove both.`);
+        for (const t of ['light', 'dark']) {
+          const g = sp[t];
+          if (!g) continue;
+          if (part === 'family' && !g.head) at('error', `${part}.${t}.head`, `Measure the heads in the ${t === 'light' ? 'daytime' : 'evening'} ${word} photo, so people are never shown larger than in the hero.`);
+          else if (part === 'family' && (g.head < 0.1 || g.head > 0.22)) at('warning', `${part}.${t}.head`, `The ${t === 'light' ? 'daytime' : 'evening'} ${word} photo’s heads are ${g.head} of its height; 0.14 to 0.18 suits the section.`);
+          for (const f2 of [g.src, g.small]) if (!exists(f2)) at('error', `${part}.${t}`, `Missing photo file ${f2}.`);
+        }
+      }
       const ns = new Set();
       for (const g of d.gallery) {
         if (ns.has(g.n)) at('error', 'gallery', `Two campus photos are numbered ${g.n}.`);
@@ -234,6 +270,15 @@
       }
       if (on && s.page && !isEuropean(d) && d.kind === 'country' && d.gallery.length && d.gallery.length < 3) at('warning', 'gallery', 'Campus life looks best with three photos.');
       if (!d.seo.title || !/edventure/.test(d.seo.title)) at('warning', 'seo.title', 'The page title should end with “| edventure”.');
+    }
+    // Web addresses of destination pages (v1.22): their own format, and no two alike.
+    const slugs = new Map();
+    for (const d of content.destinations) {
+      const sl = slugOf(d), at = (level, field, msg) => add(level, 'Destinations', d.name, field, msg, d.status !== 'live');
+      if (d.seo.slug && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.seo.slug)) at('error', 'seo.slug', 'The page address may use only small letters, numbers and single hyphens, for example study-in-japan.');
+      if (slugs.has(sl)) at('error', 'seo.slug', `${slugs.get(sl)} already uses the page address /${sl}/.`);
+      slugs.set(sl, d.name);
+      if (d.seo.description && d.seo.description.length < 70) at('warning', 'seo.description', 'Search engines show about 150 characters: a description under 70 says little.');
     }
     const scenes = heroScenes(content);
     if (!scenes.length) add('error', 'Home page', 'Hero', 'hero', 'The home page hero needs at least one scene.');
@@ -267,6 +312,24 @@
       if (s.photo) add('error', 'Student stories', s.name, `samples.${i}.photo`, 'Sample stories show initials, never a photo.');
     });
     if (st.showSamples && !st.real.length) add('warning', 'Student stories', '', 'showSamples', 'Sample stories are showing. Switch them off before the site goes public.');
+    // Marketing and SEO (v1.22).
+    const shown = site.seo.description.replace('{destinations}', 'the UK, Australia, New Zealand, Canada, Europe and 8 more destinations');
+    if (shown.length > 165) add('warning', 'Site settings', 'Search engines', 'seo.description', `Search results show about 155 characters; this description is about ${shown.length} with its list of destinations, so Google will cut it.`);
+    const m = site.marketing;
+    if (m) {
+      const at = (level, field, msg) => add(level, 'Marketing and SEO', '', field, msg);
+      for (const [k, t] of Object.entries(TRACKERS)) if (m[k] && !t.re.test(m[k])) at('error', `marketing.${k}`, `The ${t.name} “${m[k]}” is not in the usual format (for example ${t.example}).`);
+      for (const [k, v] of Object.entries(VERIFY)) if (m.verify && m.verify[k] && !v.re.test(m.verify[k])) at('error', `marketing.verify.${k}`, `The ${v.name} code looks wrong. Copy only the code inside content="…", not the whole tag.`);
+      for (const [k, host] of Object.entries(SOCIAL)) {
+        const u = m.social && m.social[k];
+        if (!u) continue;
+        let ok = false; try { const h = new URL(u).hostname; ok = /^https:/.test(u) && (h === host || h.endsWith('.' + host)); } catch {}
+        if (!ok) at('error', `marketing.social.${k}`, `The ${k} link must be a full https:// address on ${host}.`);
+      }
+      if (m.googleAdsLabel && !m.googleAds) at('error', 'marketing.googleAds', 'A lead conversion label needs the Google Ads tag ID (AW-…) too.');
+      if (tracking(m) && !site.seo.domain) at('warning', 'marketing', 'Tracking runs only on your web address, never in previews. Add the address under Settings › Search engines.');
+      if (tracking(m) && m.consent === false) at('warning', 'marketing.consent', 'Tracking starts without asking visitors. Many countries require consent for marketing cookies: check with an adviser before switching this off.');
+    }
     if (!site.contact.collect && !site.contact.endpoint && !site.contact.whatsapp && !site.contact.email) add('warning', 'Booking and contact', '', 'contact', 'The booking form is not connected yet: it tells visitors nothing was sent. Switch on “Collect inquiries here” (Inquiries › Booking form).');
     return issues;
   }
@@ -318,6 +381,7 @@
     if (!same(sa.contact, sb.contact)) out.push('The booking form connection changed.');
     if (!same(sa.seo, sb.seo)) out.push('Search engine settings changed.');
     if (!same(sa.officialDomains, sb.officialDomains)) out.push('The list of official domains changed.');
+    if (!same(sa.marketing, sb.marketing)) out.push('Marketing and SEO settings changed.');
     if (!same(after.faq, before.faq)) {
       const n = (after.faq || []).length - (before.faq || []).length;
       out.push(n > 0 ? `FAQ: ${n} question${n > 1 ? 's' : ''} added.` : n < 0 ? `FAQ: ${-n} question${n < -1 ? 's' : ''} removed.` : 'FAQ answers changed.');
@@ -332,6 +396,6 @@
     return out;
   }
 
-  return {validate, textIssues, describeChanges, SECTION_NAMES, GUIDE_TOPICS, GUIDE_PARENTS, heroReady, checkSchema, heroScenes, live, isEuropean, domainOk, monthsAgo, theName,
+  return {validate, textIssues, describeChanges, SECTION_NAMES, GUIDE_TOPICS, GUIDE_PARENTS, TRACKERS, VERIFY, SOCIAL, slugOf, kebab, tracking, heroReady, checkSchema, heroScenes, live, isEuropean, domainOk, monthsAgo, theName,
     MONTHS, PLACES, PLACE_NAMES, MAX_SCENES, HERO_AUTO_FROM, HEAD_K, HEAD_K_MIN, HEAD_K_MAX, EUROPE_LOCK};
 });

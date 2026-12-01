@@ -1,3 +1,76 @@
+# edventure v1.22 verification
+
+**The audit** (decision 34). The site was served from `dist/` by a host-like server, with compression and caching.
+
+| | Before | After |
+|---|---|---|
+| Home page, phone (Lighthouse): first paint | 2.8 s | 1.2 s |
+| Home page, phone: download | 7.8 MB | 3.0 MB |
+| Destination page, phone: largest element | 9.1 s | 3.8 s |
+| Destination page, phone: download | 8.4 MB | 1.1 MB |
+| Destination page, desktop: performance score | 87 | 99 |
+| Layout shift, laptops (home) | 0.054–0.062 | 0.003 or less |
+| Layout shift, destination page | 0.06 | 0 |
+| Accessibility, best practice, SEO | 100 | 100 |
+
+**Found and fixed:**
+- **Hero photos.** The hero loaded all 13 scenes' photos (26 files) at once. Now it loads the current and next scene, and one more with each crossfade. On destination pages, the home hero's photos wait until the home page is shown.
+- **Fonts.** Google Fonts blocked the first paint. The fonts are now served from `assets/fonts/` (variable Sora and DM Sans, Latin and Latin Extended, SIL OFL) and preloaded.
+- **Hero layout shift.** Before `parallax.js` ran, the first hero scene was drawn at 92% of the screen and its landscape at a different inset. Both now start at their final size, with `.hero-js` set in the head.
+- **Direct destination links.** These showed the home page first. The page's place is now kept in its header's colour (`.route-sub`).
+- **The desktop destination page shift** (0.751, found after the first round of fixes, before the place was kept): the footer showed first, then jumped. Fixed by keeping the page's place.
+- **axe-core** (site in both themes, and all 23 admin screens):
+  - month buttons and gallery buttons whose spoken name differed from their words (WCAG 2.5.3);
+  - the admin's hero preview boxes without a role;
+  - a skipped heading level on the FAQ screen;
+  - low-contrast words on locked photo tiles.
+
+  No other findings.
+- **Screen sizes:** 16 sizes from 320 × 640 to 2,560 × 1,440, plus phones held sideways, on 5 site pages and 7 admin screens. Fixed:
+  - "Back to top" and small admin links below 24 px;
+  - the admin's destination tabs running past the edge (they now wrap on wide screens and scroll on phones);
+  - the destination header not fitting a phone held sideways.
+
+  Now: no sideways scrolling, nothing past the edge, no clipped text and no script errors at any size. The tab rows scroll sideways on phones by design.
+- **HTML validator.** Only intended patterns remain: list roles kept for screen readers, and dialog titles and the lightbox photo filled in by script.
+
+**Destination switcher removed.** Destination pages go from the header straight to At a glance. The "Choose a destination" route stays on the page for a destination we no longer cover.
+
+**The page loader:**
+- On a slow first visit it showed, then lifted when the first scene was ready.
+- Not again in the same visit, never with reduced motion, and never without JavaScript.
+- Seen at 1440 × 900 and 390 × 844.
+
+**Marketing and SEO.** Tested with test IDs on a stand-in address (`edventure.test`), with every request to the tag services intercepted:
+- **Before a choice:** only Google Tag Manager and the Google tag loaded, with consent denied; the banner showed, with "Cookie settings" in the footer.
+- **After "Allow":** Meta, TikTok, LinkedIn and Clarity loaded, consent was granted, and the page view was counted once.
+- **A destination page and a lead:**
+  - Tag Manager received edv_view_destination, edv_page_view and edv_lead;
+  - GA4 received view_destination, generate_lead and the Google Ads conversion;
+  - Meta received ViewContent and Lead, and TikTok ViewContent and SubmitForm;
+  - no personal details in the data layer.
+- **Next visit:** no banner. **On another address** (a preview): nothing loaded.
+- **Clean addresses on the host:**
+  - /study-in-japan/ opens on Japan, with its title, description and guide;
+  - "Book a consultation" goes to the home page's form with Japan chosen, and Back returns;
+  - the hero's button goes to /study-in-united-kingdom/;
+  - an old /#country/de link moves to /study-in-germany/;
+  - an unknown address answers 404 with its own page.
+- **Share cards:** 32 cards, 1200 × 630, looked at for Japan, Germany and the site.
+
+**Destination section photos.** Checked with stand-in photos (the home page's Student stories and For parents photos) on Japan, at 1440 × 900 and 390 × 844, in both themes: the home page's layouts, photos loaded and faded in, and nothing past the edge.
+
+**Tests.** `node test-logic.js`: 23 pass. The new one covers:
+- IDs, codes and links in their formats, with malformed ones refused;
+- head tags with and without a web address, and the brand name in structured data;
+- a page per destination (its route, base, title and header preload), clean links, the 404 page and the sitemap;
+- two destinations refused on one address;
+- share cards for every destination, and the home page description length;
+- section photos: both themes, families measured;
+- track.js: live address only, consent first, no personal details.
+
+The self-playing hero test and the hero-button test (compositor and script modes) pass as before. `node tools/build.js --check` is clean. `node tools/dist.js` writes 454 files.
+
 # edventure v1.21 verification
 
 **The student guide on every destination page** (decision 33):

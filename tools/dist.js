@@ -17,10 +17,23 @@ if (r.changed.length) { console.error(`Out of date with content/: ${r.changed.jo
 
 fs.rmSync(OUT, {recursive: true, force: true});
 const copy = rel => { const from = path.join(ROOT, rel); if (!fs.existsSync(from)) return; fs.cpSync(from, path.join(OUT, rel), {recursive: true}); };
-['index.html', 'guides.json', 'styles.css', 'app.js', 'parallax.js', 'robots.txt', 'sitemap.xml', 'assets', 'admin', 'tools/content-rules.js', 'tools/site-build.js', 'tools/leads.js'].forEach(copy);
+['index.html', 'guides.json', 'styles.css', 'app.js', 'parallax.js', 'track.js', 'robots.txt', 'sitemap.xml', 'assets', 'admin', 'tools/content-rules.js', 'tools/site-build.js', 'tools/leads.js'].forEach(copy);
+// Search engines (v1.22): every destination gets its own page at /<slug>/, links use those addresses, and an unknown
+// address answers 404 with a page of its own (without 404.html, the host would answer every address with the home page).
+{
+  const site = require('./site-build.js'), {readContent} = require('./build.js'), content = readContent(ROOT);
+  const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const shareImage = d => fs.existsSync(path.join(ROOT, `assets/og/${d.key}.jpg`)) ? `assets/og/${d.key}.jpg` : null;
+  fs.writeFileSync(path.join(OUT, 'index.html'), site.withPaths(index, content));
+  for (const [file, html] of Object.entries(site.landingPages(index, content, {shareImage}))) {
+    fs.mkdirSync(path.join(OUT, path.dirname(file)), {recursive: true});
+    fs.writeFileSync(path.join(OUT, file), html);
+  }
+  fs.writeFileSync(path.join(OUT, '404.html'), site.notFound(content));
+}
 // The admin: never indexed, never framed by another site, scripts from this site only. The drafts preview (another
 // *.pages.dev address) may be shown in its preview frame and photos.
-const csp = "default-src 'self'; img-src 'self' data: blob: https://*.pages.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-src 'self' https://*.pages.dev; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";
+const csp = "default-src 'self'; img-src 'self' data: blob: https://*.pages.dev; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'self' https://*.pages.dev; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";
 fs.writeFileSync(path.join(OUT, '_headers'), `/admin/*
   X-Robots-Tag: noindex, nofollow
   Content-Security-Policy: ${csp}
@@ -30,10 +43,17 @@ fs.writeFileSync(path.join(OUT, '_headers'), `/admin/*
   Cache-Control: no-cache
 /tools/*
   X-Robots-Tag: noindex
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 `);
+// Photos keep their names when the owner replaces one, so they are cached for a day (and refreshed in the
+// background for a week), not for ever. Fonts never change, so they are cached for a year (v1.22).
 // Only /api/ runs functions; everything else is served as files.
 fs.writeFileSync(path.join(OUT, '_routes.json'), JSON.stringify({version: 1, include: ['/api/*'], exclude: []}, null, 2) + '\n');
 const count = dir => fs.readdirSync(dir, {withFileTypes: true}).reduce((n, e) => n + (e.isDirectory() ? count(path.join(dir, e.name)) : 1), 0);

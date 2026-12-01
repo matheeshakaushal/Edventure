@@ -173,7 +173,9 @@
     "source": ""
   },
   "seo": {
-    "title": "Study in China | edventure"
+    "title": "Study in China | edventure",
+    "description": "",
+    "slug": "study-in-china"
   },
   "notes": "Switched live on 30 November 2026, as the owner asked, before its sources and facts were checked. To do before the site goes public: open each official link, confirm it is the current official page and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab). Photos are optional: until they arrive, its page shows route lines (prompts: docs/image-prompts.md §6c and the ChatGPT prompt pack)."
 }

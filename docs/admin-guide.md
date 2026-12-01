@@ -86,6 +86,30 @@ Each researched destination has a note under **Your notes** saying the same. Onl
 
 **Without photos** its page still works: the header shows a route line from Sri Lanka, drawn in the brand colours. Add photos whenever you have them; the ChatGPT prompts are in `docs/image-prompts-chatgpt.md`. A destination outside Europe needs a landscape and a student cut-out for its own scene in the home hero.
 
+## Marketing and SEO
+
+Open **Marketing and SEO** (under Setup).
+
+1. **Set your web address first** (Settings › Search engines). Tracking runs only there, never in previews, the demo or on your computer, so your own test visits don't count.
+2. **Paste the IDs** of the tools you use. Leave the others empty:
+   - Google Tag Manager (GTM-…), Google Analytics 4 (G-…) and Google Ads (AW-… and the lead conversion label);
+   - Meta Pixel, TikTok Pixel, LinkedIn Insight Tag and Microsoft Clarity.
+
+   The admin checks each one's format.
+3. **Verify your site** with Google Search Console, Bing, Meta and Pinterest: paste only the code inside `content="…"`.
+4. **Keep "Ask before tracking" on.** Visitors see a small banner (Allow or No, thanks) and can change their mind under "Cookie settings" in the footer. Check with an adviser before switching it off, and add a privacy notice.
+5. **Save, then Publish.** Then test on your site with Google Tag Assistant and the Meta Pixel Helper.
+
+The tools never receive names, phone numbers or emails. A lead counts only when a booking request is actually sent. Each destination's **Search** tab sets its title, description and page address (`/study-in-<name>/`).
+
+## Photos for destination pages
+
+Each destination page has two optional photo places, in the home page's style. Each needs a daytime photo and its evening twin:
+- **Student guide background:** a still life with no people.
+- **For parents:** a family planning together. The admin asks you to measure the people.
+
+Prompts for ChatGPT: `docs/image-prompts-destination-sections.md`. Add them on the destination's Photos tab, or many at once on Photos with files named `life-jp-light.png`, `family-jp-dark.png` and so on.
+
 ## The student guide on each page
 
 Every destination page has a student guide (v1.21), researched for all 31 destinations. Edit it on the destination's **Student guide** tab:

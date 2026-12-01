@@ -95,6 +95,8 @@
         },
         "pageHeader": {"oneOf": [{"type": "null"}, {"$ref": "landscape"}]},
         "glance": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["light", "dark"], "properties": {"light": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}, "dark": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}}}]},
+        "life": {"$comment": "v1.22: the Student guide's background on its page (no people, top right), day and evening.", "oneOf": [{"type": "null"}, {"type": "object", "required": ["light", "dark"], "properties": {"light": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}, "dark": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}}}]},
+        "family": {"$comment": "v1.22: For parents and guardians on its page (a family on the left, measured for the people scale), day and evening.", "oneOf": [{"type": "null"}, {"type": "object", "required": ["light", "dark"], "properties": {"light": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}, "dark": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}}}]},
         "gallery": {
           "type": "array", "maxItems": 3,
           "items": {"type": "object", "required": ["n", "alt", "head", "large", "w"], "properties": {
@@ -121,7 +123,9 @@
             "source": {"type": "string", "maxLength": 300}
           }
         },
-        "seo": {"type": "object", "properties": {"title": {"type": "string", "maxLength": 70}}},
+        "seo": {"type": "object", "properties": {"title": {"type": "string", "maxLength": 70},
+          "description": {"type": "string", "maxLength": 170, "$comment": "The page's description in search results and when shared (v1.22). Empty: built from its name."},
+          "slug": {"type": "string", "maxLength": 60, "$comment": "Its address on the live site, /<slug>/ (v1.22). Empty: study-in-<name>. Changing it breaks old links."}}},
         "notes": {"type": "string", "maxLength": 800, "$comment": "The owner's own notes (for example what to check before switching it live). Never shown on the site."}
       }
     },
@@ -139,6 +143,14 @@
         "paths": {"type": "array", "minItems": 3, "maxItems": 3},
         "how": {"type": "array", "minItems": 4, "maxItems": 4},
         "parents": {"type": "array", "minItems": 1, "maxItems": 6},
+        "marketing": {"type": "object", "$comment": "Marketing and SEO (v1.22): tracking IDs, consent, verification codes and social profiles. Checked in content-rules.js; written into the page by the build; run only on site.seo.domain.",
+          "properties": {
+            "gtm": {"type": "string", "maxLength": 20}, "ga4": {"type": "string", "maxLength": 20}, "googleAds": {"type": "string", "maxLength": 20}, "googleAdsLabel": {"type": "string", "maxLength": 40},
+            "metaPixel": {"type": "string", "maxLength": 24}, "tiktokPixel": {"type": "string", "maxLength": 30}, "linkedin": {"type": "string", "maxLength": 14}, "clarity": {"type": "string", "maxLength": 16},
+            "consent": {"type": "boolean"}, "consentText": {"type": "string", "maxLength": 240},
+            "verify": {"type": "object", "properties": {"google": {"type": "string", "maxLength": 90}, "bing": {"type": "string", "maxLength": 40}, "meta": {"type": "string", "maxLength": 40}, "pinterest": {"type": "string", "maxLength": 40}}},
+            "social": {"type": "object", "properties": {"facebook": {"type": "string", "maxLength": 200}, "instagram": {"type": "string", "maxLength": 200}, "linkedin": {"type": "string", "maxLength": 200}, "youtube": {"type": "string", "maxLength": 200}, "tiktok": {"type": "string", "maxLength": 200}, "x": {"type": "string", "maxLength": 200}}}
+          }},
         "officialDomains": {"type": "array", "items": {"type": "object", "required": ["domain"], "properties": {"domain": {"type": "string", "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$"}, "checkedOn": {"$ref": "date"}, "checkedBy": {"type": "string"}}}}
       }
     },

@@ -36,6 +36,7 @@ const ICON = {
   tools: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h2m4 0h2m-8 4h2m4 0h2"/>',
   contact: '<rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 7.5 7.5 6 7.5-6"/>',
   photos: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/>',
+  marketing: '<path d="M4 10v4a1.5 1.5 0 0 0 1.5 1.5H8l6 4V4.5l-6 4H5.5A1.5 1.5 0 0 0 4 10z"/><path d="M17.5 9a4 4 0 0 1 0 6M8 15.5l1.2 4"/>',
   'site-settings': '<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
   preview: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
   publish: '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/>',
@@ -135,8 +136,10 @@ const HELP = {
     'The <strong>kind</strong> says where a link shows: visa, study guides, checklist and other pages under <em>Check the official requirements</em>; work, after-graduation, health and recognised-provider pages beside those topics in the student guide.',
     'Open each link, check it is still current, then press <em>Checked today</em>.',
     'Only official government or EU websites are allowed. <a href="#site-settings">Settings</a> lists them.']],
-  'dest-search': ['Search engines', [
-    'The page title shows in the browser tab and in search results. Keep it under 70 characters and end it with “| edventure”.']],
+  'dest-search': ['Search engines and sharing', [
+    'The <strong>page title</strong> shows in the browser tab and as the link in search results. Keep it under 60 characters and end it with “| edventure”.',
+    'The <strong>description</strong> is the text under it, and the text when someone shares the page. Leave it empty for the usual one.',
+    'The <strong>page address</strong> is set once. Change it only before the site is public.']],
   new: ['Adding a destination, step by step', [
     'Give it a name and a web address name (lowercase letters, for example <em>ie</em>). Say whether it is part of Europe.',
     'Fill in what you know. Anything missing is listed at the end, and you can add it later.',
@@ -175,6 +178,12 @@ const HELP = {
     'A window opens for each photo with people: drag the two lines to the top of the hair and the chin of the largest head, then press <em>Use this measurement</em>.',
     'Each destination is saved as a draft as soon as its photos are in. Check the photos’ descriptions on its Photos tab, then publish.'],
     'Use <em>Missing photos</em> to see only the destinations still waiting for photos.'],
+  marketing: ['Marketing and SEO, step by step', [
+    '<strong>Set your web address first</strong> (Settings › Search engines). Tracking runs only there, never in previews or on your computer, so test visits never count.',
+    '<strong>Paste each ID</strong> from its own account: Google Tag Manager (GTM-…), Google Analytics 4 (G-…), Google Ads (AW-… and the lead conversion label), Meta Pixel, TikTok Pixel, LinkedIn Insight Tag and Microsoft Clarity. Leave the ones you don’t use empty.',
+    '<strong>Verify your site</strong> with Google Search Console, Bing, Meta and Pinterest: paste only the code inside content="…".',
+    '<strong>Save, then Publish.</strong> After publishing, open your site and use each tool’s own test (Tag Assistant, Meta Pixel Helper) to see the tags arrive.'],
+    'Visitors are asked first (a small banner, Allow or No, thanks), and the tools never receive names, phone numbers or emails. Leads count only when a booking request is actually sent. Using Tag Manager? Then you don’t need the Analytics and Ads IDs here as well: set those up in Tag Manager instead, with its edv_ events.'],
   'site-settings': ['Settings', [
     '<strong>Search engines:</strong> the site’s title and description.',
     '<strong>Official domains:</strong> visa links must go to one of these. Add a domain only after checking that it belongs to a government or the EU.']],
@@ -277,10 +286,10 @@ function linkFor(i) {
     if (!d) return '#destinations';
     const f = i.field || '';
     const tab = f === 'notes' ? 'checklist' : /^show\./.test(f) ? 'where' : /^hero/.test(f) ? 'hero' : /^facts/.test(f) ? 'facts' : /^official/.test(f) ? 'sources'
-      : /^(gallery|glance|pageHeader)/.test(f) ? 'photos' : /^seo/.test(f) ? 'search' : /^guide/.test(f) ? 'guide' : /^(page|visa|cities|currency|askBeforeApply)/.test(f) ? 'page' : 'basics';
+      : /^(gallery|glance|life|family|pageHeader)/.test(f) ? 'photos' : /^seo/.test(f) ? 'search' : /^guide/.test(f) ? 'guide' : /^(page|visa|cities|currency|askBeforeApply)/.test(f) ? 'page' : 'basics';
     return `#dest/${d.key}/${tab}`;
   }
-  return {'Home page': '#home', FAQ: '#faq', 'Planning tools': '#tools', 'Student stories': '#stories', 'Booking and contact': '#contact', 'Site settings': '#site-settings'}[i.area] || '#publish';
+  return {'Home page': '#home', FAQ: '#faq', 'Planning tools': '#tools', 'Student stories': '#stories', 'Booking and contact': '#contact', 'Site settings': '#site-settings', 'Marketing and SEO': '#marketing'}[i.area] || '#publish';
 }
 function problemList(list, {links = true, limit = 50} = {}) {
   if (!list.length) return '';
@@ -308,7 +317,7 @@ function swBtn(attrs, on, label, reason, showText = true) {
 const toggle = (path, label, reason) => swBtn(`data-switch="${path}"`, !!getAt(ed.draft, path), label, reason);
 function months(path, label) {
   const sel = getAt(ed.draft, path) || [];
-  return `<fieldset class="adm-fieldset"><legend>${esc(label)}</legend><div class="adm-months">${MON.map((m, i) => `<button type="button" class="pill" aria-pressed="${sel.includes(i + 1)}" data-month-path="${path}" data-month="${i + 1}" aria-label="${MONTHS[i]}">${m}</button>`).join('')}</div><p class="adm-err" data-err-for="${path}"></p></fieldset>`;
+  return `<fieldset class="adm-fieldset"><legend>${esc(label)}</legend><div class="adm-months">${MON.map((m, i) => `<button type="button" class="pill" aria-pressed="${sel.includes(i + 1)}" data-month-path="${path}" data-month="${i + 1}" >${m}<span class="sr-only">${MONTHS[i].slice(m.length)}</span></button>`).join('')}</div><p class="adm-err" data-err-for="${path}"></p></fieldset>`;
 }
 const listTools = (path, i, n, min = 0) => `<div class="adm-item-tools"><button type="button" class="button button-quiet adm-small" data-act="up" data-path="${path}" data-i="${i}"${i === 0 ? ' disabled' : ''}>Move up</button><button type="button" class="button button-quiet adm-small" data-act="down" data-path="${path}" data-i="${i}"${i === n - 1 ? ' disabled' : ''}>Move down</button>${n > min ? `<button type="button" class="button button-quiet adm-small" data-act="remove" data-path="${path}" data-i="${i}">Remove</button>` : ''}</div>`;
 function actionBar(extra = '') {
@@ -386,9 +395,9 @@ let checkTimer;
 const scheduleCheck = () => { clearTimeout(checkTimer); checkTimer = setTimeout(showIssues, 250); };
 
 /* ---------- Navigation ---------- */
-const NAV = [['overview', 'Overview'], ['inquiries', 'Inquiries'], ['destinations', 'Destinations'], ['home', 'Home page'], ['stories', 'Student stories'], ['faq', 'FAQ'], ['tools', 'Planning tools'], ['contact', 'Booking form'], ['photos', 'Photos'], ['site-settings', 'Settings'], ['preview', 'Preview'], ['publish', 'Publish and history']];
+const NAV = [['overview', 'Overview'], ['inquiries', 'Inquiries'], ['destinations', 'Destinations'], ['home', 'Home page'], ['stories', 'Student stories'], ['faq', 'FAQ'], ['tools', 'Planning tools'], ['contact', 'Booking form'], ['photos', 'Photos'], ['site-settings', 'Settings'], ['marketing', 'Marketing and SEO'], ['preview', 'Preview'], ['publish', 'Publish and history']];
 // The menu in five groups, in the order the work usually goes.
-const NAV_GROUPS = [['', ['overview', 'inquiries']], ['Website content', ['destinations', 'home', 'stories', 'faq', 'tools']], ['Pictures', ['photos']], ['Setup', ['site-settings']], ['Go live', ['preview', 'publish']]];
+const NAV_GROUPS = [['', ['overview', 'inquiries']], ['Website content', ['destinations', 'home', 'stories', 'faq', 'tools']], ['Pictures', ['photos']], ['Setup', ['site-settings', 'marketing']], ['Go live', ['preview', 'publish']]];
 const HOME_TABS = [['sections', 'Section text'], ['paths', 'Your starting point'], ['how', 'How it works'], ['parents', 'For parents'], ['hero', 'Hero order']];
 // Find: destinations (by name, short name, key or city), screens, home page parts and FAQ questions.
 function findResults(q) {
@@ -572,6 +581,12 @@ async function placePhoto(d, kind, r, o = {}) {
     d.hero.students = {file: r.file, w: r.w, h: r.h, large: r.large, alt: old.alt || (o.bulk ? 'Two students walking and talking' : ''), headShare: share ?? old.headShare ?? R.HEAD_K};
   } else if (kind === 'page-header') {
     d.pageHeader = {file: r.file, w: r.w, h: r.h, alt: d.pageHeader?.alt || `${d.name} landscape`, night: null, placeholder: r.placeholder, placeholderNight: null};
+  } else if (/^(life|family)-(light|dark)$/.test(kind)) {
+    // v1.22: the Student guide's background (no people) and For parents (a family: measured, like At a glance).
+    const [part, t] = kind.split('-');
+    d[part] ||= {light: null, dark: null};
+    const share = part === 'family' ? await measure({src: fresh(asset(r.src)), w: r.w, h: r.h, basis: 'height', start: [0.3, 0.46], guide: '14 to 18% suits the section.', title}) : null;
+    d[part][t] = {src: r.src, small: r.small, w: r.w, h: r.h, ...(part === 'family' ? {head: share ?? d[part][t]?.head ?? 0.16} : {})};
   } else if (kind === 'glance-light' || kind === 'glance-dark') {
     const t = kind.split('-')[1];
     d.glance ||= {light: null, dark: null};
@@ -639,6 +654,8 @@ function checklist(d, issues) {
     eu ? {need: false, ok: !!d.pageHeader, title: 'Page header photo', why: 'Without one, its page uses Europe’s landscape.', tab: 'photos'}
       : {need: false, ok: !!(d.hero?.landscape || d.pageHeader), title: 'Landscape for its page header', why: 'Without one, its page header shows route-line artwork.', tab: 'hero'},
     ...(eu || d.kind === 'region' ? [] : [{need: false, ok: R.heroReady(d), title: 'Home hero scene (landscape and student cut-out)', why: 'Lets it have its own scene at the top of the home page.', tab: 'hero'}]),
+    {need: false, ok: !!(d.life?.light && d.life?.dark), title: 'Student guide background, day and evening', why: 'A still life behind the guide’s cards, like the home page’s sections.', tab: 'photos'},
+    {need: false, ok: !!(d.family?.light && d.family?.dark), title: 'For parents photo, day and evening', why: 'A family planning together, beside the answers for parents.', tab: 'photos'},
     {need: false, ok: !!(d.glance?.light && d.glance?.dark), title: 'At a glance photos, day and evening', why: 'Otherwise it uses a campus photo or its landscape.', tab: 'photos'},
     ...(d.kind === 'region' ? [] : [{need: false, ok: d.gallery.length >= 3, title: 'Three campus life photos', why: d.gallery.length ? `${d.gallery.length} of 3 added.` : 'Without them, its page has no campus life section.', tab: 'photos'}])
   ];
@@ -802,7 +819,7 @@ const DEST_TAB_VIEWS = {
     if (d.group === 'europe') return `<div class="adm-notice"><p>European countries are shown through the Europe scene in the home hero, so ${esc(d.name)} has no scene of its own. Its page header uses Europe’s landscape unless you add a page header photo under Photos.</p></div>`;
     const h = d.hero, locked = d.key === 'europe', L = h?.landscape, C = h?.students;
     const hasFiles = f => f && exists(`assets/${f}-2048w.webp`);
-    const preview = L && C ? `<div class="adm-hero-row"><div class="adm-hero-prev" aria-label="Preview of the scene"><img src="${asset(`assets/${L.file}-1600w.webp`)}" alt=""><div class="cut"><img src="${asset(`assets/${C.file}.webp`)}" alt=""></div><p style="color:#fff">${esc(h.title)}</p></div><div class="adm-hero-phone" aria-label="Phone crop"><img src="${asset(`assets/${L.file}-1600w.webp`)}" alt="" style="object-position:${esc(h.mobileFocus || '56%')} center"></div></div>` : '';
+    const preview = L && C ? `<div class="adm-hero-row"><div class="adm-hero-prev" role="img" aria-label="Preview of the scene"><img src="${asset(`assets/${L.file}-1600w.webp`)}" alt=""><div class="cut"><img src="${asset(`assets/${C.file}.webp`)}" alt=""></div><p style="color:#fff">${esc(h.title)}</p></div><div class="adm-hero-phone" role="img" aria-label="Phone crop"><img src="${asset(`assets/${L.file}-1600w.webp`)}" alt="" style="object-position:${esc(h.mobileFocus || '56%')} center"></div></div>` : '';
     return `${locked ? '<div class="adm-notice"><p>Europe’s hero images are locked and stay as they are. Its words can change.</p></div>' : ''}
     <section class="adm-card" aria-labelledby="h-t"><h2 id="h-t">Hero scene</h2><p class="note">The scene in the scroll-driven hero at the top of the home page. It shows once it has a landscape and a student cut-out and Home hero is on.</p>
       ${preview}
@@ -852,6 +869,8 @@ const DEST_TAB_VIEWS = {
     return `<section class="adm-card" aria-labelledby="pv-t"><h2 id="pv-t">Where these photos appear</h2><p class="note">Point at a photo slot below to see its place.</p>${pageMini(d)}</section>
       <section class="adm-card" aria-labelledby="ph-t"><h2 id="ph-t">At a glance</h2><p class="note">A daytime photo (Lime Fusion) and its evening twin (Crimson × Midnight), 3:2, people in the right third, calm on the left (docs/image-prompts.md §6c). Without them the page uses its lead campus photo.</p>
       <div class="adm-slots">${['light', 'dark'].map(t => slot({id: `dest-${d.key}-${t}`, where: whereMap(d, `dest-${d.key}-${t}`, shownAt(d, {kind: `glance-${t}`})), title: t === 'light' ? 'Daytime' : 'Evening', filled: !!g[t], src: g[t] && asset(g[t].src), info: g[t] ? `${g[t].w} × ${g[t].h} px · head ${(g[t].head * 100).toFixed(1)}% of the height` : '', upload: `data-kind="glance-${t}"`, measureBtn: g[t] ? `<button type="button" class="button button-quiet adm-small" data-measure="glance-${t}">Measure again</button>` : '', removeBtn: g[t] ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="glance-${t}">Remove</button>` : ''})).join('')}</div></section>
+      ${[['life', 'Student guide background', 'A calm still life with no people (Lime Fusion by day, Crimson × Midnight by evening), 3:2: a desk or windowsill with a few things that say the destination. It sits at the top right of the Student guide, behind the cards; the heading stays on the calm left (docs/image-prompts-destination-sections.md).'], ['family', 'For parents background', 'A Sri Lankan family planning together at home, on the left of a 3:2 photo, with the right side calm (it fades under the answers). People are measured so no one looks larger than in the hero.']].map(([part, title, note]) => `<section class="adm-card" aria-labelledby="${part}-t"><h2 id="${part}-t">${title} <span class="adm-opt">optional</span></h2><p class="note">${note}</p>
+      <div class="adm-slots">${['light', 'dark'].map(t => { const x = d[part]?.[t]; return slot({id: `${part}-${d.key}-${t}`, where: whereMap(d, `${part}-${d.key}-${t}`, shownAt(d, {kind: `${part}-${t}`})), title: t === 'light' ? 'Daytime' : 'Evening', filled: !!x, src: x && asset(x.small), info: x ? `${x.w} × ${x.h} px${x.head ? ` · head ${(x.head * 100).toFixed(1)}% of the height` : ''}` : '', upload: `data-kind="${part}-${t}"`, measureBtn: x && part === 'family' ? `<button type="button" class="button button-quiet adm-small" data-measure="${part}-${t}">Measure again</button>` : '', removeBtn: x ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="${part}-${t}">Remove</button>` : ''}); }).join('')}</div></section>`).join('')}
       <section class="adm-card" aria-labelledby="cl-t"><h2 id="cl-t">Campus life</h2><p class="note">Three daytime photos, 16:9, people seen from the thighs up. The widest-framed one leads the page and the menu.</p>
       <div class="adm-slots">${[1, 2, 3].map(n => { const x = gal(n); return slot({id: `lf-${d.key}-${n}`, where: whereMap(d, `lf-${d.key}-${n}`, shownAt(d, {kind: 'gallery', n})), title: `Campus photo ${n}`, filled: !!x, src: x && asset(`assets/lf-${d.key}-${n}.webp`), info: x ? `${x.w} px wide · head ${(x.head * 100).toFixed(1)}% of the height` : '', upload: `data-kind="gallery" data-n="${n}"`, measureBtn: x ? `<button type="button" class="button button-quiet adm-small" data-measure="gallery-${n}">Measure again</button>` : '', removeBtn: x ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="gallery-${n}">Remove</button>` : ''}); }).join('')}</div>
       <div class="adm-grid" style="margin-top:20px">${d.gallery.map((x, i) => field(`gallery.${i}.alt`, `Campus photo ${x.n} description`, {max: 150, wide: true})).join('')}</div></section>
@@ -892,7 +911,10 @@ const DEST_TAB_VIEWS = {
       <div class="adm-grid">${field('guide.checkedOn', 'Last checked', {type: 'date'})}${field('guide.source', 'How you checked it', {max: 300, placeholder: 'For example: the official pages linked, January 2027', hint: 'For your records. Never shown on the website.'})}</div>
       <button type="button" class="button button-quiet adm-small" data-today="guide.checkedOn">Checked today</button></section>`;
   },
-  search: d => `<section class="adm-card" aria-labelledby="se-t"><h2 id="se-t">Search engines</h2><p class="note">The title in the browser tab and in search results.</p><div class="adm-grid">${field('seo.title', 'Page title', {max: 70, placeholder: `Study in ${theName(d)} | edventure`, wide: true})}</div></section>`
+  search: d => `<section class="adm-card" aria-labelledby="se-t"><h2 id="se-t">Search engines and sharing</h2><p class="note">How its page appears in Google and when someone shares it.</p><div class="adm-grid">${field('seo.title', 'Page title', {max: 70, placeholder: `Study in ${theName(d)} | edventure`, wide: true, hint: 'In the browser tab and as the blue link in search results. Keep it under 60 characters.'})}
+      ${field('seo.description', 'Description', {area: true, rows: 3, max: 170, wide: true, placeholder: `Study in ${theName(d)} from Sri Lanka: how to apply, typical course lengths and intakes, costs to plan, work rules and the official visa pages.`, hint: 'The grey text under the link in search results, and when shared. About 150 characters. Leave empty for the usual one.'})}
+      ${field('seo.slug', 'Page address', {max: 60, hint: `Its own address on your site: /${esc(R.slugOf(d))}/. Small letters, numbers and hyphens. Changing it after the site is public breaks links people saved.`})}</div>
+      ${S.content.site.seo.domain ? `<div class="adm-serp" aria-label="How it may look in Google"><cite>${esc(S.content.site.seo.domain)} › ${esc(R.slugOf(d))}</cite><b>${esc(d.seo.title || `Study in ${theName(d)} | edventure`)}</b><span>${esc(d.seo.description || `Study in ${theName(d)} from Sri Lanka: how to apply, typical course lengths and intakes, costs to plan, work rules and the official visa pages.`)}</span></div>` : '<p class="note">Add your web address under Settings to see how it may look in Google.</p>'}</section>`
 };
 
 /* ---------- Adding a destination ---------- */
@@ -978,7 +1000,7 @@ VIEWS.stories = () => {
 VIEWS.faq = () => {
   edit('faq', S.content.faq);
   return head('FAQ', 'Frequently asked questions', 'Straight answers. Where the rules belong to a government or a university, say so and link to the official page.')
-    + help('faq') + `<div id="ed-problems"></div><section class="adm-card"><ol class="adm-list">${ed.draft.map((f, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(f.q || 'New question')}</h3>${listTools('', i, ed.draft.length, 1)}</div><div class="adm-grid">${field(`${i}.q`, 'Question', {max: 120, wide: true})}${field(`${i}.a`, 'Answer', {kind: 'paras', area: true, rows: 6, wide: true, hint: 'Leave an empty line between paragraphs. Write a link as [link text](https://address).'})}</div></li>`).join('')}</ol>
+    + help('faq') + `<div id="ed-problems"></div><section class="adm-card" aria-labelledby="fq-t"><h2 id="fq-t">Questions, in order</h2><ol class="adm-list">${ed.draft.map((f, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(f.q || 'New question')}</h3>${listTools('', i, ed.draft.length, 1)}</div><div class="adm-grid">${field(`${i}.q`, 'Question', {max: 120, wide: true})}${field(`${i}.a`, 'Answer', {kind: 'paras', area: true, rows: 6, wide: true, hint: 'Leave an empty line between paragraphs. Write a link as [link text](https://address).'})}</div></li>`).join('')}</ol>
     <button type="button" class="button button-quiet" data-act="add" data-path="">Add a question</button></section>${actionBar()}`;
 };
 VIEWS.tools = () => {
@@ -1001,6 +1023,41 @@ VIEWS['site-settings'] = () => {
       <ol class="adm-list">${s.officialDomains.map((o, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(o.domain || 'New domain')}</h3>${listTools('officialDomains', i, s.officialDomains.length, 1)}</div><div class="adm-grid">${field(`officialDomains.${i}.domain`, 'Domain', {placeholder: 'gov.ie'})}${field(`officialDomains.${i}.checkedBy`, 'Checked by', {max: 60})}${field(`officialDomains.${i}.checkedOn`, 'Checked on', {type: 'date'})}</div></li>`).join('')}</ol>
       <button type="button" class="button button-quiet" data-act="add" data-path="officialDomains">Add an official domain</button></section>${actionBar()}`;
 };
+/* ---------- Marketing and SEO (v1.22) ----------
+   Tracking IDs, consent, verification codes and social profiles, in site.json › marketing. The build writes them
+   into the page head (tools/site-build.js › headTags) and track.js runs them, only on the live web address. */
+VIEWS.marketing = () => {
+  edit('site', S.content.site);
+  const s = ed.draft;
+  if (!s.marketing) s.marketing = {consent: true, verify: {}, social: {}};
+  const m = s.marketing, T = R.TRACKERS, domain = s.seo.domain;
+  const id = (k, extra = '') => field(`marketing.${k}`, T[k].name, {placeholder: T[k].example, hint: extra});
+  const on = R.tracking(m);
+  return head('Marketing and SEO', 'Marketing and SEO', 'Measure visits and leads, verify your site with search engines, and link your social profiles.')
+    + help('marketing') + `<div id="ed-problems"></div>
+    <div class="adm-notice${domain ? ' is-ok' : ''}"><p>${domain ? `<strong>Tracking runs only on ${esc(domain)}</strong>, never in previews, the demo or on your computer.` : '<strong>Add your web address first</strong> (<a href="#site-settings">Settings › Search engines</a>). Until then no tracking runs anywhere, so you can fill this in safely.'} ${on ? 'Tags are set: they start after you publish.' : 'No tracking ID is set yet.'}</p></div>
+    <section class="adm-card" aria-labelledby="mk-g"><h2 id="mk-g">${icon('marketing', 20)}Google</h2><p class="note">With Tag Manager you can manage every other tag there instead; then leave the IDs below it empty.</p><div class="adm-grid">
+      ${id('gtm', 'From tagmanager.google.com. Receives the events listed at the end of this page.')}${id('ga4', 'From Google Analytics › Admin › Data streams.')}
+      ${id('googleAds', 'From Google Ads › Goals › Conversions › Tag setup.')}${id('googleAdsLabel', 'Counts a lead each time a booking request is sent.')}
+      ${field('marketing.verify.google', 'Search Console verification code', {placeholder: 'abc123…', hint: 'Search Console › Add property › HTML tag: the code inside content="…".'})}</div></section>
+    <section class="adm-card" aria-labelledby="mk-s"><h2 id="mk-s">Social and other tools</h2><div class="adm-grid">
+      ${id('metaPixel', 'Facebook and Instagram ads: Events Manager › Data sources.')}${field('marketing.verify.meta', 'Meta domain verification code', {hint: 'Business settings › Brand safety › Domains › Meta tag.'})}
+      ${id('tiktokPixel', 'TikTok Ads Manager › Assets › Events.')}${id('linkedin', 'LinkedIn Campaign Manager › Analyze › Insight Tag.')}
+      ${id('clarity', 'clarity.microsoft.com: free heatmaps and session recordings. Recordings hide what people type.')}
+      ${field('marketing.verify.bing', 'Bing Webmaster Tools code', {hint: 'The code inside content="…" of the msvalidate.01 tag.'})}${field('marketing.verify.pinterest', 'Pinterest verification code', {hint: 'The code inside content="…" of the p:domain_verify tag.'})}</div></section>
+    <section class="adm-card" aria-labelledby="mk-c"><h2 id="mk-c">Asking visitors first</h2>
+      <div class="adm-switch-row"><p><strong>Ask before tracking</strong><span class="adm-reason">A small banner asks visitors to allow cookies for measuring visits and ads. Google tags wait in “consent mode” until they say yes; the other tools load only after a yes. Recommended.</span></p>${toggle('marketing.consent', 'Ask before tracking')}</div>
+      <div class="adm-grid">${field('marketing.consentText', 'Banner text', {area: true, rows: 2, max: 240, wide: true, placeholder: 'We’d like to use cookies to see how visitors use this site and to measure our advertising. We never share your name or contact details with these tools.', hint: 'Leave empty for the usual text. A “Cookie settings” link in the footer lets visitors change their mind.'})}</div></section>
+    <section class="adm-card" aria-labelledby="mk-p"><h2 id="mk-p">Social profiles</h2><p class="note">Search engines link these to your business (structured data). Full addresses, starting https://.</p><div class="adm-grid">
+      ${Object.entries(R.SOCIAL).map(([k, h]) => field(`marketing.social.${k}`, {facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', youtube: 'YouTube', tiktok: 'TikTok', x: 'X (Twitter)'}[k], {type: 'url', placeholder: `https://www.${h}/…`})).join('')}</div></section>
+    <section class="adm-card" aria-labelledby="mk-e"><h2 id="mk-e">What is measured</h2><p class="note">These events reach Tag Manager (as edv_…) and the tools you set. None of them carries a name, phone number or email.</p>
+      <ul class="adm-places adm-events">${[['page_view', 'Each page and destination page a visitor opens'], ['view_destination', 'A destination page, with its name: build audiences per destination'], ['book_click', 'A button that goes to the booking form, and where it was'], ['use_tool', 'A planning tool opened (budget, timeline and others)'], ['lead', 'A booking request actually sent: Google Ads conversion, Meta Lead, TikTok SubmitForm'], ['contact', 'A hand-over to WhatsApp or email']].map(([e, t]) => `<li><code>${e}</code>${t}</li>`).join('')}</ul></section>
+    <section class="adm-card" aria-labelledby="mk-x"><h2 id="mk-x">Already working for search engines</h2><ul class="adm-list adm-plain">
+      <li>Each destination has its own page address on your site (set on its Search tab), listed in the sitemap.</li>
+      <li>Every page has its own title, description and share picture (from assets/og), and structured data for your business and its questions.</li>
+      <li>Unknown addresses answer “Page not found”, and the admin is hidden from search engines.</li></ul></section>${actionBar()}`;
+};
+
 /* ---------- Inquiries: the inbox, where requests go, and the booking form ----------
    Requests from the website's booking form live on the host (online), in data/ (on a computer) or in this browser
    (the demo), never in the content files or git. tools/leads.js knows the connectors; secrets are saved on the host
@@ -1166,6 +1223,9 @@ function photoSlots(d) {
   else out.push({id: `scene-${d.key}`, kind: 'hero-landscape', title: 'Landscape', tab: 'hero', hero: true, locked, src: d.hero?.landscape && `assets/${d.hero.landscape.file}-1600w.webp`, filled: !!d.hero?.landscape});
   out.push({id: `dest-${d.key}-light`, kind: 'glance-light', title: 'At a glance, day', tab: 'photos', src: g.light?.small, filled: !!g.light});
   out.push({id: `dest-${d.key}-dark`, kind: 'glance-dark', title: 'At a glance, evening', tab: 'photos', src: g.dark?.small, filled: !!g.dark});
+  // v1.22: the Student guide's background and For parents, both optional.
+  for (const [part, word] of [['life', 'Student guide'], ['family', 'For parents']]) for (const t of ['light', 'dark'])
+    out.push({id: `${part}-${d.key}-${t}`, kind: `${part}-${t}`, title: `${word}, ${t === 'light' ? 'day' : 'evening'}`, tab: 'photos', optional: true, src: d[part]?.[t]?.small, filled: !!d[part]?.[t]});
   if (d.kind !== 'region') for (const n of [1, 2, 3]) { const has = d.gallery.some(x => x.n === n); out.push({id: `lf-${d.key}-${n}`, kind: 'gallery', n, title: n === 3 ? 'City life' : `Campus life ${n}`, tab: 'photos', src: has ? `assets/lf-${d.key}-${n}.webp` : '', filled: has}); }
   if (!eu) out.push({id: `students-${d.key}`, kind: 'hero-students', title: 'Hero cut-out', optional: true, cut: true, tab: 'hero', hero: true, locked, src: d.hero?.students && `assets/${d.hero.students.file}.webp`, filled: !!d.hero?.students});
   return out;
@@ -1175,6 +1235,8 @@ const counted = d => photoSlots(d).filter(x => !x.optional && !x.locked);
 function shownAt(d, sl) {
   if (sl.kind === 'hero-landscape') return 'Top of its page, and its home hero scene';
   if (sl.kind === 'page-header') return 'Top of its page';
+  if (/^life-/.test(sl.kind)) return `Student guide on its page, in ${sl.kind.endsWith('light') ? 'light' : 'dark'} mode`;
+  if (/^family-/.test(sl.kind)) return `For parents and guardians on its page, in ${sl.kind.endsWith('light') ? 'light' : 'dark'} mode`;
   if (sl.kind === 'glance-light') return 'At a glance, in light mode';
   if (sl.kind === 'glance-dark') return 'At a glance, in dark mode';
   if (sl.kind === 'hero-students') return 'Its home hero scene, in front of the landscape';
@@ -1191,7 +1253,8 @@ function zonesOf(d) {
   const header = eu ? [`page-${k}`] : [`scene-${k}`];
   return {header, glance: [`dest-${k}-light`, `dest-${k}-dark`, ...(glanceOwn(d) ? [] : lead ? [`lf-${k}-${lead}`] : header)],
     big: [`lf-${k}-${big}`], small1: [`lf-${k}-${small[0]}`], small2: [`lf-${k}-${small[1]}`], gallery: d.kind !== 'region',
-    hero: eu ? null : [`scene-${k}`, `students-${k}`], menu: lead ? [`lf-${k}-${lead}`] : header, lead, small};
+    hero: eu ? null : [`scene-${k}`, `students-${k}`], menu: lead ? [`lf-${k}-${lead}`] : header, lead, small,
+    life: [`life-${k}-light`, `life-${k}-dark`], family: [`family-${k}-light`, `family-${k}-dark`]};
 }
 // A small map beside a slot: its page (left), its home hero scene (top right) and its menu card (bottom right), with
 // the places this slot fills in colour. The words beside it say the same.
@@ -1201,7 +1264,7 @@ function whereMap(d, id, text) {
   const bar = (x, y, w, h = 2) => `<rect class="bar" x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/>`;
   return `<div class="adm-where"><svg viewBox="0 0 112 64" width="112" height="64" aria-hidden="true" focusable="false">
     <rect class="frame" x=".5" y=".5" width="45" height="63" rx="4"/>${box('header', 3, 3, 40, 13)}${bar(3, 20, 16)}${bar(3, 24, 11)}${box('glance', 22, 19, 21, 11)}
-    ${[3, 13, 23, 33].map(x => bar(x, 33, 8.5, 4)).join('')}${z.gallery ? box('big', 3, 40, 23, 20) + box('small1', 28, 40, 15, 9.5) + box('small2', 28, 50.5, 15, 9.5) : ''}
+    ${box('life', 3, 32.5, 40, 6)}${z.gallery ? box('big', 3, 41, 23, 13) + box('small1', 28, 41, 15, 6) + box('small2', 28, 48, 15, 6) : ''}${box('family', 3, 56, 40, 5)}
     ${z.hero ? `<rect class="frame" x="54.5" y=".5" width="57" height="32" rx="4"/>${box('hero', 57, 3, 52, 27)}` : ''}
     <rect class="frame" x="54.5" y="40.5" width="57" height="15" rx="4"/>${box('menu', 57, 43, 13, 10)}${bar(73, 45, 30)}${bar(73, 49, 20)}
   </svg><span><strong>Shows:</strong> ${esc(text)}</span></div>`;
@@ -1224,7 +1287,9 @@ function pageMini(d) {
       ${zone(z.header, 'mini-header', `${img(landSrc)}<span class="mini-title">Study in ${esc(theName(d))}.</span>`, eu && !d.pageHeader ? 'Page header (Europe’s until added)' : eu ? 'Page header' : 'Landscape')}
       <div class="mini-glance"><div class="mini-copy" aria-hidden="true"><i></i><i></i><i></i></div>${zone(z.glance, 'mini-glance-photo', img(glanceSrc), glanceOwn(d) ? 'At a glance' : `At a glance (${lead ? 'lead campus photo' : 'landscape'} until added)`)}</div>
       <div class="mini-cards" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      ${zone(z.life, 'mini-band', img(d.life?.light?.small || ''), d.life ? 'Student guide' : 'Student guide (cards only until added)')}
       ${d.kind === 'region' ? '' : `<div class="mini-gallery">${zone(z.big, 'mini-big', img(campus(lead)), 'Campus life, large')}${zone(z.small1, '', img(campus(z.small[0])), 'Campus life')}${zone(z.small2, '', img(campus(z.small[1])), 'Campus life')}</div>`}
+      ${zone(z.family, 'mini-band', img(d.family?.light?.small || ''), d.family ? 'For parents' : 'For parents (answers only until added)')}
     </div></div>
     <div class="mini-col">
       ${eu ? '' : `<p class="mini-h">Home page hero</p>${zone(z.hero, 'mini-hero', `${img(d.hero?.landscape ? landSrc : '')}${heroCut}<span class="mini-title">${esc(d.hero?.title || d.name)}</span>`, d.show.hero ? 'Hero scene' : 'Hero scene (Home hero is off)')}`}
@@ -1243,7 +1308,7 @@ function slotInfo(id) {
 // A slot named anywhere in a file name: "lf-us-1.png", "12-138 · lf-us-1.png" or "dest_de_light.PNG".
 function slotFromName(name) {
   const n = name.toLowerCase().replace(/\.(png|jpe?g|webp)$/, '').replace(/[\s_]+/g, '-');
-  for (const m of n.matchAll(/(lf-[a-z]{2,12}-[1-3]|scene-[a-z]{2,12}|dest-[a-z]{2,12}-(?:light|dark)|students-[a-z]{2,12}|page-[a-z]{2,12})(?![a-z0-9])/g)) if (slotInfo(m[1])) return m[1];
+  for (const m of n.matchAll(/((?:lf-[a-z]{2,12}-[1-3])|scene-[a-z]{2,12}|(?:dest|life|family)-[a-z]{2,12}-(?:light|dark)|students-[a-z]{2,12}|page-[a-z]{2,12})(?![a-z0-9])/g)) if (slotInfo(m[1])) return m[1];
   return '';
 }
 const bulk = {tray: [], busy: false, status: ''};
@@ -1486,7 +1551,7 @@ view$.addEventListener('click', async e => {
   if (t.dataset.measure && ed) { remeasure(t.dataset.measure); return; }
   if (t.dataset.removePhoto && ed) {
     const k = t.dataset.removePhoto;
-    if (k.startsWith('glance-')) { d.glance[k.split('-')[1]] = null; if (!d.glance.light && !d.glance.dark) d.glance = null; }
+    for (const part of ['glance', 'life', 'family']) if (k.startsWith(part + '-')) { d[part][k.split('-')[1]] = null; if (!d[part].light && !d[part].dark) d[part] = null; }
     if (k.startsWith('gallery-')) d.gallery = d.gallery.filter(g => g.n !== +k.split('-')[1]);
     if (k === 'page-header') d.pageHeader = null;
     markDirty(); render(true); toast('Photo removed from this draft. Its file stays in the project.'); return;
@@ -1542,6 +1607,7 @@ function blankItem(p) {
 async function remeasure(which) {
   const d = ed.draft;
   if (which === 'students') { const C = d.hero.students; const s = await measure({src: asset(`assets/${C.file}-1536w.webp`), w: C.w, h: C.h, basis: 'width', start: [0.03, 0.28], guide: `The hero standard is ${(R.HEAD_K * 100).toFixed(1)}% of the width.`}); if (s != null) C.headShare = s; }
+  else if (which.startsWith('family-')) { const g = d.family[which.split('-')[1]]; const s = await measure({src: asset(g.src), w: g.w, h: g.h, basis: 'height', start: [0.3, 0.46], guide: '14 to 18% suits the section.'}); if (s != null) g.head = s; }
   else if (which.startsWith('glance-')) { const g = d.glance[which.split('-')[1]]; const s = await measure({src: asset(g.src), w: g.w, h: g.h, basis: 'height', start: [0.32, 0.48], guide: '15 to 17% fills the section best.'}); if (s != null) g.head = s; }
   else { const g = d.gallery.find(x => x.n === +which.split('-')[1]); const s = await measure({src: asset('assets/' + g.large), w: g.w, h: g.w * 9 / 16, basis: 'height', start: [0.3, 0.47], guide: '16 to 18% keeps people at the hero’s size.'}); if (s != null) g.head = s; }
   markDirty(); render(true);

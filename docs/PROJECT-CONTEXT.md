@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.21** (December 2026).
+Current version: **1.22** (December 2026).
 
 ## What this is
 
@@ -83,6 +83,24 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+34. **v1.22: an audit, speed, a page loader, marketing and SEO, and photos for destination pages.** The owner asked to check "all types of errors across both back end and front end including design consistencies, SEO, layout shifts, load delays", for a matching page loader, for "SEO integrations such as google tag manager meta pixel and all other" in the back end, to remove "Explore another destination" from each destination page, to make the site responsive on every screen, to make each destination "attractive with images as in home page", with a prompt to make them, and to think like an expert digital marketer.
+   - **The audit** (Lighthouse, axe, an HTML validator, a sweep of every page and admin screen at 16 screen sizes): no script errors or failed requests anywhere; accessibility, best practice and SEO already at 100. Found and fixed:
+     - **The hero downloaded all 13 scenes at once** (about 6.5 MB on a phone). It now loads the next scene only, just in time. Phone page weight: 7.8 MB → 3.0 MB on the home page, 8.4 MB → 1.1 MB on a destination page.
+     - **Google Fonts blocked the first paint** (about 0.8 s on a phone). The fonts are now served from the site, preloaded (also: no visitor IP addresses sent to Google). First paint on a phone: 2.8 s → 1.2 s.
+     - **A layout shift on laptops** (0.054 to 0.062) when the hero script took over. The first scene is now drawn at its final size from the start: 0.003 or less.
+     - **Opening a destination link showed the home page first**, then swapped. Now its place is kept, in its header's colour, and the home hero's photos wait. A destination page's largest element on a phone: 9.1 s → 3.8 s; layout shift 0.
+     - Accessibility details: month and photo buttons whose spoken name differed from their words (WCAG 2.5.3), an unlabelled preview box, a skipped heading level and low-contrast text on locked photo tiles in the admin, small "Back to top" and admin links (now 24 px or more), the admin's destination tabs running past the edge on wide screens (now they wrap), and a destination header that didn't fit a phone held sideways.
+   - **Removed:** "Explore another destination" from destination pages.
+   - **The page loader:** the brand's route mark on Midnight, once per visit, only if loading takes longer than 0.2 s, never with reduced motion, gone by 1.8 s at the latest. The admin shows the same mark.
+   - **Marketing and SEO** (a new admin screen):
+     - Google Tag Manager, Google Analytics 4, Google Ads (with a lead conversion), Meta Pixel, TikTok Pixel, LinkedIn Insight Tag and Microsoft Clarity, checked to their exact formats;
+     - verification codes for Google Search Console, Bing, Meta and Pinterest, and social profiles;
+     - **consent first** (Google Consent Mode v2, the other tools only after "Allow", a "Cookie settings" link in the footer);
+     - tracking only on the live web address, never in previews;
+     - events without personal details: page views (the site changes pages without reloading), destination views (for audiences per destination), booking clicks, tools used, leads (only when a request is actually sent) and hand-overs to WhatsApp or email.
+   - **Search engines:** each destination now has its own page on the host at /study-in-<name>/, with its own title, description, canonical address, share card and structured data (Organization, WebSite, FAQPage, BreadcrumbList); a sitemap of every page once the address is set; a real "Page not found" page; a home page description that fits search results (155 characters); share cards for the site and each destination (`assets/og/`); and caching rules for the host.
+   - **Photos for destination pages, as on the home page:** two optional pairs per destination, the Student guide's background (a still life, like Student stories) and For parents (a Sri Lankan family planning together, like For parents), day and evening. Until they arrive the page looks as before. The prompts are in `docs/image-prompts-destination-sections.md`.
+   - **Not changed, for the owner to decide:** hero landscapes have no copy smaller than 1,600 px, so phones download the 1,600 px one (making smaller copies would mean re-exporting hero images, which needs the owner's word). The tracking itself waits for the owner's IDs and web address. A privacy notice page (open question 10) matters more now that tags can be switched on.
 33. **v1.21: a student guide on every destination page.** The owner asked to "develop relevant default pages for all destination researching as before with matching our other destination pages", following "other international study abroad site[s]" on "what information to deliver for student and parents".
    - **What study-abroad sites cover.** Research on 1 December 2026 looked at agency country guides (IDP, Studyportals and others), universities' pages for parents, and government study portals (Study Australia, EducationUSA, EduCanada, Study in Sweden and others). They cover: how to apply, entry and English, costs, work during study, staying on after study, health cover, housing and daily life. For parents: whether the provider is genuine, care for under-18s, emergencies, keeping in touch and paying fees.
    - **On every destination page (all 31), built from the home page's parts:**
@@ -292,13 +310,16 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
    - **Before the site goes public:** check each one's official links and typical facts. Its checklist, the "To check" filter and the Overview list them.
    - **Photos:** ChatGPT prompts are in `docs/image-prompts-chatgpt.md`.
    - **The hero:** answered by decision 31: every destination outside Europe has its own scene (13).
+8c. **Marketing tags (decision 34).** Which tools does the owner use? Paste their IDs in Marketing and SEO after setting the web address. Keep "Ask before tracking" on unless an adviser says otherwise, and publish a privacy notice first (question 10).
+8d. **Destination section photos (decision 34).** 124 optional photos (two pairs for each of 31 destinations): make them with `docs/image-prompts-destination-sections.md`, starting with the destinations promoted most.
+8e. **Smaller hero landscape copies?** Phones would load destination pages faster with an 828 px copy of each landscape. That re-exports hero images, so it needs the owner's yes.
 8b. **The student guides (decision 33).** Before the site goes public, read each destination's guide against the official pages it links to and press "Checked today" (Student guide tab). Work and after-study rules change often; recheck them at least once a year.
 9. **Section photos in the admin?** Replacing the home page's section background photos is not in the admin yet; Claude Code installs them.
 10. **A privacy notice (v1.20).** The booking form now collects names, phone numbers and emails, kept online and sent to the places the owner chooses. The form says the details are used only to arrange the consultation. Does the owner want a privacy notice page (who keeps the details, for how long, and how to ask for them to be deleted)? Sri Lanka's Personal Data Protection Act may apply; the owner should check with an adviser. Nothing has been claimed on the site.
 
 ## How to check work
 
-- `node test-logic.js`: 22 logic and content tests (21 before v1.21's student guides).
+- `node test-logic.js`: 23 logic and content tests (22 before v1.22's marketing and SEO).
 - Serve with `python3 -m http.server 8765` and check in a browser at desktop and phone widths, in light and dark themes, with reduced motion and with touch.
 - After any hero or animation change, test all three `parallax.js` modes. Measure smoothness at 2× pixel density with a 4× CPU slowdown, for example with Playwright and Chrome tracing. Count frames over 33 ms in one pass through all scenes, and compare against the previous version in alternating runs.
 - `TESTS.md` lists what was checked for each version.
@@ -323,6 +344,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.15: nineteen 2,000 px enhanced photos (section and gallery); longer fades.
 - v1.16: destination pages redesigned in the home page's style; prompt for ten destination photos.
 - v1.17: roomier Compare destinations; back-end prompt (destination switches, Europe and hero rules); image prompt for new destinations.
+- v1.22: an audit and its fixes (hero loads just in time, fonts from the site, no layout shift), a page loader, Marketing and SEO in the admin (tags with consent, verification, a page per destination for search engines, 404, sitemap, share cards), photo places for destination pages with their prompts, and no destination switcher on destination pages.
 - v1.21: a student guide on every destination page (eight topics, answers for parents, questions), researched from official sources and fetched only when a page opens; a Student guide tab in the admin. Also the self-playing hero (decision 32).
 - v1.20: 26 researched destinations (all live); pages that work before photos arrive; a beginner-friendly, organized admin (help on every screen, a checklist per destination, filters, icons, a find box, a Photos contact sheet); where each photo goes; an Inquiries inbox with email, Google Sheets and CRM connections.
 - v1.19: the admin online: GitHub sign-in for the owner only, drafts and publishing through GitHub, photos processed in the browser; setup steps in `docs/hosting-setup.md`.

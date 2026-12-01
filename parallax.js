@@ -91,6 +91,8 @@
   playToggle.hidden = true;
   playToggle.innerHTML = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path class="rp-pause" d="M3.5 2.5v7M8.5 2.5v7"/><path class="rp-play" d="M3.5 2.2v7.6L9.8 6z"/></svg>';
   rail.append(playToggle);
+  // Pointing at or focusing a dot fetches its scene, so a click finds it ready.
+  for (const type of ['pointerover', 'focusin']) rail.addEventListener(type, e => { const node = e.target.closest('.rail-node'); if (node) load(+node.dataset.scene); }, {passive: true});
   rail.addEventListener('click', e => {
     if (e.target.closest('.rail-play')) { setPaused(!paused.user, 'user'); return; }
     const node = e.target.closest('.rail-node');
@@ -187,6 +189,16 @@
     load(start);
     await arrived(start, 6000);
     firstReady = true;
+    document.dispatchEvent(new Event('hero-first'));
+    // Self-playing (v1.22): only the next scene comes now, and each crossfade fetches the one after it. Fetching all
+    // 13 at once cost about 6.5 MB, mostly on phones, before anyone saw the second scene.
+    if (mode === 'auto') {
+      const next = (start + 1) % layers.length;
+      load(next);
+      await arrived(next, 8000);
+      document.dispatchEvent(new Event('hero-loaded'));
+      return;
+    }
     const order = layers.map((_, i) => i).sort((a, b) => Math.abs(a - start) - Math.abs(b - start) || a - b);
     for (const i of order) {
       if (layers[i].scene.dataset.load === 'true' && i !== start) { await arrived(i, 8000); continue; }
@@ -375,6 +387,7 @@
     load(to);
     await arrived(to, 4000);
     if (mode !== 'auto' || token !== fadeToken) return;
+    load((to + 1) % layers.length);
     fade = {from: Math.max(0, current), to, start: 0};
     queue();
   }
@@ -566,7 +579,14 @@
   if (mode === 'css') state(painted);
   else if (mode === 'auto') { paintPair(startScene, startScene, 1); schedule(); }
   else paint(mode === 'static' ? Math.max(0, current) : painted);
-  loadInOrder();
+  // Opened on a destination page (v1.22): the home hero's photos wait until the home page is shown.
+  const home = document.getElementById('homepage');
+  const onHome = () => !home || !home.classList.contains('hide');
+  if (onHome()) loadInOrder();
+  else {
+    const wait = () => { if (onHome()) { document.removeEventListener('page-change', wait); loadInOrder(); } };
+    document.addEventListener('page-change', wait);
+  }
   if (mode !== 'static' && scrollY < 40 && !introDone) {
     introDone = true;
     document.body.classList.add('hero-intro');

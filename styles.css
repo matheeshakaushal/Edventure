@@ -4,6 +4,14 @@
    Crimson #E7474B · Lime #B8D856 · Slate #252B31
    Sora (headings) · DM Sans (body)
    ========================================================= */
+/* Fonts, served from this site (v1.22): no third-party request before the first paint, and no visitor IP addresses
+   sent to Google. Variable fonts, Latin and Latin Extended (for names such as Kraków, Tromsø and Klaipėda).
+   SIL Open Font License 1.1 (assets/fonts/OFL-*.txt). index.html preloads the two Latin files. */
+@font-face{font-family:'Sora';font-style:normal;font-weight:500 700;font-display:swap;src:url(assets/fonts/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sora';font-style:normal;font-weight:500 700;font-display:swap;src:url(assets/fonts/sora-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/dm-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/dm-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
 
 /* ---------- 1. Tokens ---------- */
 :root{
@@ -50,6 +58,30 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .sr-only,.skip:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 .skip:focus{position:fixed;z-index:100;left:1rem;top:1rem;background:var(--panel);padding:.75rem 1rem;border-radius:12px;box-shadow:var(--shadow-lg)}
 .hide{display:none!important}
+/* Page loader (v1.22): the brand's route line, drawn once from Sri Lanka (lime) to the destination (crimson), over
+   Midnight. It never delays the page: it fades in only after 0.2 s, app.js lifts it once the first scene is ready
+   (at most 1.8 s), and the 4 s animation below removes it even if no script runs. Only transform and opacity move,
+   and nothing repeats for ever. */
+.page-loader{display:none}
+.is-loading .page-loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--midnight);color:#FAFAF6;pointer-events:none;
+  opacity:0;animation:pl-in .3s .2s ease-out forwards,pl-out .4s 4s ease-in forwards}
+.pl-mark{display:grid;justify-items:center;gap:14px}
+.pl-route{overflow:visible;fill:none}
+.pl-line{stroke:rgba(250,250,246,.55);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:110;stroke-dashoffset:110;animation:pl-draw 1.1s .25s cubic-bezier(.65,0,.35,1) forwards}
+.pl-from{fill:#B8D856}
+.pl-to{fill:#E7474B;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pl-pop .5s 1.2s cubic-bezier(.34,1.56,.64,1) forwards}
+.pl-ring{stroke:rgba(231,71,75,.45);stroke-width:1.5;transform-box:fill-box;transform-origin:center;transform:scale(.4);opacity:0;animation:pl-ring 1.4s 1.3s ease-out 2}
+.pl-word{font:700 1.6rem/1 var(--font-head);letter-spacing:-.04em}
+@keyframes pl-in{to{opacity:1}}
+@keyframes pl-out{from{opacity:1}to{opacity:0;visibility:hidden}}
+@keyframes pl-draw{to{stroke-dashoffset:0}}
+@keyframes pl-pop{to{transform:scale(1)}}
+@keyframes pl-ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.is-loading .page-loader{display:none}}
+/* Opened straight on a destination page: the home page stays hidden until the router has drawn it, and the page's
+   place is kept (its header's colour, a screen tall), so the footer never shows first and then jumps (v1.22). */
+.route-sub #homepage{display:none}
+.route-sub #countrypage.hide{display:block!important;min-height:100svh;background:linear-gradient(var(--midnight),var(--midnight)) top/100% clamp(540px,84svh,800px) no-repeat}
 .wrap{width:min(100% - 48px,1240px);margin-inline:auto}
 .note{font-size:.85rem;color:var(--muted)}
 .accent{color:var(--accent-text)}
@@ -252,6 +284,11 @@ p{margin:0 0 1rem;text-wrap:pretty}
    itself, so a scene never shows an empty frame. parallax.js loads the first scene alone, then the others in
    order: until a scene's turn its photos are not displayed (lazy images stacked in one frame would otherwise all
    load at once). Each photo fades in once it has fully arrived, so it never draws in half-loaded. */
+/* Until parallax.js takes over, the first scene is drawn at the stage's final size and the others wait, so nothing
+   moves when it does (v1.22: this removed a 0.054 layout shift on laptops). hero-js is dropped after 4 s if the
+   script never runs, and every scene then shows as before. */
+.hero-js body:not(.destination-enhanced) .destination-scene{min-height:max(520px,100svh)}
+.hero-js body:not(.destination-enhanced) .destination-scene ~ .destination-scene{display:none}
 /* Colour placeholders sampled from each landscape (built from content/ as --ph-day and --ph-night on the scene). */
 .destination-scene{--scene-ph:var(--ph-day)}
 [data-theme=dark] .destination-scene{--scene-ph:var(--ph-night,var(--ph-day))}
@@ -307,7 +344,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .destination-enhanced .destination-scene{position:absolute;inset:0;min-height:0;visibility:hidden;opacity:0;pointer-events:none;contain:layout paint}
 .destination-enhanced .destination-scene[data-paint=true]{visibility:visible}
 .destination-enhanced .destination-scene:not([inert]){pointer-events:auto}
-.destination-enhanced .scene-landscape{--land-pad:110px;inset:calc(-1 * var(--land-pad)) -24px}
+:is(.destination-enhanced,.hero-js) .scene-landscape{--land-pad:110px;inset:calc(-1 * var(--land-pad)) -24px}
 .destination-enhanced .destination-scene .scene-copy{display:none}
 .destination-enhanced .destination-scene .scene-shade{display:none}
 .destination-enhanced .stage-shade{display:block;z-index:5}
@@ -972,7 +1009,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .footer-nav a{width:fit-content;min-height:32px;display:inline-flex;align-items:center;transition:color .2s}
 .footer-nav a:hover{color:var(--accent-text)}
 .footer-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:.85rem}
-.to-top{display:inline-flex;gap:6px;align-items:center;font-weight:600;color:var(--ink)}
+.to-top{display:inline-flex;gap:6px;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}
 .to-top span{transition:transform .3s var(--ease-out)}
 .to-top:hover span{transform:translateY(-3px)}
 
@@ -1012,10 +1049,6 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .dest-hero-routes .ra-to{fill:var(--lime)}
 .dest-hero-routes .ra-ring{stroke:rgba(184,216,86,.5)}
 /* Destination switcher: the Compare route line, the current destination as its crimson node. */
-.dest-switch{padding:18px 0 14px;background:var(--inset);border-bottom:1px solid var(--line)}
-.dest-switch .route-pick{max-width:760px;margin-inline:auto}
-.dest-switch .route-pick.is-long{max-width:1100px}
-.dest-switch .cmp-step{text-align:center}
 .route-stop[aria-current=page]{cursor:default}
 .route-stop[aria-current=page] .route-name{color:var(--accent-text)}
 /* At a glance: the Why edventure layout (copy, photo on the right at people scale, four cards). */
@@ -1041,6 +1074,15 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .dest-parents-copy .lede{margin:16px 0 20px}
 .dest-concerns .concern-a p{margin:0 0 6px}
 .dest-concerns .guide-links{padding-top:4px}
+/* Destination section photos (v1.22), in the home page's layouts: the guide like Student stories, the parents'
+   answers like For parents, with the family measured to the hero's people scale (--head per theme). */
+.guide-photo .stories-head{max-width:min(560px,44%)}
+.guide-photo .stories-head .lede{margin:14px 0 0}
+.guide-photo .guide-grid{position:relative;z-index:1}
+.guide-bleed{--pos:80% 45%}
+.dest-family{--ph:calc(var(--head-k) * var(--people-w) / var(--head));--bh:calc((var(--ph) - 36px) / 1.18)}
+[data-theme=dark] .dest-family{--head:var(--head-dark,.16)}
+.dest-family .parents-copy .concerns{margin-bottom:24px}
 .dest-glance.no-photo .wrap{position:relative}
 .dest-glance.no-photo .why-copy{min-height:0}
 .dest-glance-routes{position:absolute;top:0;right:0;width:min(46%,560px);height:auto}
@@ -1159,7 +1201,9 @@ table a{text-decoration:underline;text-underline-offset:3px}
     linear-gradient(180deg,var(--k0) 0px,var(--k1) calc(0px + var(--ft) * 0.125),var(--k2) calc(0px + var(--ft) * 0.250),var(--k3) calc(0px + var(--ft) * 0.375),var(--k4) calc(0px + var(--ft) * 0.500),var(--k5) calc(0px + var(--ft) * 0.625),var(--k6) calc(0px + var(--ft) * 0.750),var(--k7) calc(0px + var(--ft) * 0.875),var(--k8) calc(0px + var(--ft) * 1.000)),
     linear-gradient(0deg,var(--k0) 0px,var(--k1) calc(0px + var(--fb) * 0.125),var(--k2) calc(0px + var(--fb) * 0.250),var(--k3) calc(0px + var(--fb) * 0.375),var(--k4) calc(0px + var(--fb) * 0.500),var(--k5) calc(0px + var(--fb) * 0.625),var(--k6) calc(0px + var(--fb) * 0.750),var(--k7) calc(0px + var(--fb) * 0.875),var(--k8) calc(0px + var(--fb) * 1.000))}
   .why-copy{min-height:0}
-  #why,#paths,#parents,.dest-glance{--band:max(170px,var(--bh))}
+  #why,#paths,#parents,.dest-glance,.dest-family{--band:max(170px,var(--bh))}
+  .guide-photo{--band:clamp(220px,52vw,360px)}
+  .guide-photo .stories-head{max-width:none}
   .dest-glance{--band:var(--bh)}
   .dest-glance.no-people{--band:clamp(200px,52vw,340px)}
   .dest-bleed{--ft:18%;--fb:30%;margin-top:4px;margin-bottom:calc(var(--band) * -.16)}
@@ -1251,7 +1295,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .scene-city{font-size:.82rem}
   .destination-enhanced .destination-scene .scene-students{bottom:calc(12% - var(--people-w) * .078)}
   :root{--people-w:min(799px,112vw)}
-  .destination-enhanced .scene-landscape{--land-pad:72px;inset:calc(-1 * var(--land-pad)) -16px}
+  :is(.destination-enhanced,.hero-js) .scene-landscape{--land-pad:72px;inset:calc(-1 * var(--land-pad)) -16px}
   .scene-landscape img{object-position:var(--scene-mobile,56%) center}
   .scene-copy{padding-bottom:56px}
   .scene-copy .button{min-height:46px;padding-inline:18px;font-size:.9rem}
@@ -1315,6 +1359,11 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .hero-cue{display:none!important}
   .hero-rail{top:0;bottom:0;margin-block:auto}
   .scene-copy,.destination-enhanced .hero-actions{padding-bottom:12px}
+  /* A destination page's header fits one sideways screen, so its title, words and buttons are all in view (v1.22). */
+  .dest-hero{min-height:100svh;padding:calc(var(--nav-gap) + var(--nav-shell-height) + 10px) 0 14px}
+  .dest-hero h1{margin-block:8px 6px;font-size:clamp(1.6rem,9svh,2.4rem)}
+  .dest-hero .dest-lede{margin:0 0 10px;font-size:.9rem;line-height:1.35}
+  .dest-hero .story-journey{margin-bottom:4px}
 }
 
 /* ---------- 19. Reduced motion ---------- */
@@ -1352,3 +1401,26 @@ table a{text-decoration:underline;text-underline-offset:3px}
 .rail-play .rp-play{display:none;fill:currentColor;stroke:none}
 .rail-play.is-paused .rp-pause{display:none}
 .rail-play.is-paused .rp-play{display:inline}
+
+/* ---------- Cookie choice (v1.22, track.js) ----------
+   Shown only on the live address when a tracking ID is set and the owner asks visitors first. A card, never a wall:
+   the page stays usable, and nothing that needs consent runs until "Allow". */
+.consent{position:fixed;z-index:150;left:16px;bottom:16px;width:min(420px,calc(100vw - 32px));padding:18px 18px 16px;border-radius:var(--r-panel);background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);box-shadow:var(--shadow-lg);animation:consent-in .4s var(--ease-out)}
+.consent p{margin:0 0 14px;font-size:.9rem;line-height:1.5;color:var(--muted)}
+.consent strong{color:var(--ink)}
+.consent-actions{display:flex;flex-wrap:wrap;gap:8px}
+.consent-link{min-height:44px;padding:0;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@keyframes consent-in{from{opacity:0;transform:translateY(12px)}}
+@media (max-width:680px){.consent{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto}}
+@media (prefers-reduced-motion:reduce){.consent{animation:none}}
+
+/* ---------- Page not found (v1.22, 404.html on the host) ---------- */
+.not-found{min-height:100svh;display:grid;align-items:center}
+.not-found .wordmark{margin-bottom:clamp(32px,6vh,64px);color:var(--ink)}
+.not-found h1{max-width:18ch;margin:0 0 14px;font-size:clamp(2rem,4.4vw,3.2rem)}
+.not-found .lede{max-width:56ch;margin:0 0 24px}
+.nf-route{display:block;margin:0 0 20px;overflow:visible;fill:none}
+.nf-route path{stroke:var(--line-strong);stroke-width:2;stroke-linecap:round}
+.nf-route .nf-from{fill:#B8D856}
+.nf-route .nf-to{fill:#E7474B}
+.nf-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 20px;margin:32px 0 0;padding:0;list-style:none}

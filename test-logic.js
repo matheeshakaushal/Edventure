@@ -157,6 +157,41 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   assert.match(timeAnswer({timeZone: 'Pacific/Auckland', timeCity: 'Auckland'}), /the next day in Auckland\.$/);
   assert.match(timeAnswer({timeZone: 'Asia/Kolkata', timeCity: 'New Delhi'}), /^New Delhi keeps the same time as Sri Lanka/);
   console.log('PASS Student guides: every destination, kept out of the home page, official pages beside the rules, to check');
+
+  // Marketing and SEO (v1.22, decision 34): IDs in their exact format, tags only with consent and on the live address,
+  // each destination's own page for search engines, a real 404, and share cards.
+  const mk = copy(); Object.assign(mk.site.marketing, {gtm: 'GTM-ABC1234', ga4: 'G-ABCDE12345', metaPixel: '123456789012345'});
+  assert.ok(!blocking(mk).length, 'Well-formed IDs pass');
+  assert.ok(rules.validate(mk, {today: '2026-12-01', fileExists: exists}).some(i => i.field === 'marketing' && /web address/.test(i.message)), 'Tracking without a web address is flagged');
+  const bad = copy(); Object.assign(bad.site.marketing, {gtm: 'GTM-123"><script>', metaPixel: 'abc'}); bad.site.marketing.verify.google = '<meta name=x>'; bad.site.marketing.social.facebook = 'http://evil.example/x';
+  assert.deepEqual(blocking(bad).map(i => i.field).sort(), ['marketing.gtm', 'marketing.metaPixel', 'marketing.social.facebook', 'marketing.verify.google'], 'Malformed IDs, codes and links are refused');
+  mk.site.seo.domain = 'edventure.example'; mk.site.marketing.verify.google = 'abcdefghijklmnopqrstuvwxyz0123';
+  const headHome = site.headTags(mk, null), jpD = dest(mk, 'jp'), headJp = site.headTags(mk, jpD, {shareImage: d => `assets/og/${d.key}.jpg`});
+  assert.ok(/rel="canonical" href="https:\/\/edventure\.example\/"/.test(headHome) && /og:image" content="https:\/\/edventure\.example\/assets\/og\/edventure\.jpg"/.test(headHome), 'Canonical address and share card on the home page');
+  assert.ok(/google-site-verification" content="abcdefghijklmnopqrstuvwxyz0123"/.test(headHome) && /"FAQPage"/.test(headHome) && /"WebSite"/.test(headHome) && /id="edv-track"/.test(headHome) && /src="track\.js" defer/.test(headHome), 'Verification, structured data and the tag settings');
+  assert.ok(/canonical" href="https:\/\/edventure\.example\/study-in-japan\/"/.test(headJp) && /assets\/og\/jp\.jpg/.test(headJp) && /"BreadcrumbList"/.test(headJp), 'A destination has its own address, card and breadcrumbs');
+  assert.ok(!/edv-track/.test(site.headTags(base, null)) && !/canonical/.test(site.headTags(base, null)), 'No tags and no canonical address until they are set');
+  assert.ok(!/Edventure \(PVT\)/.test(headHome), 'Structured data uses the brand name, not the legal name');
+  const pagesOut = site.landingPages(index, mk);
+  assert.equal(Object.keys(pagesOut).length, runtime(mk).destinations.filter(d => d.show.page).length, 'One page per destination with a page');
+  const jpPage = pagesOut['study-in-japan/index.html'];
+  assert.ok(jpPage.includes('<base href="/">') && jpPage.includes('window.EDV_ROUTE="country/jp"') && /<title>Study in Japan \| edventure<\/title>/.test(jpPage) && /rel="preload" as="image" href="assets\/scene-jp-1600w\.webp"/.test(jpPage), 'Its page opens on the destination, with its title and header photo first');
+  assert.ok(!/href="#country\//.test(site.withPaths(index, base)), 'Links use the clean addresses on the host');
+  assert.ok(/noindex/.test(site.notFound(base)) && /Page not found/.test(site.notFound(base)), 'A real page for unknown addresses');
+  assert.ok(site.sitemap(mk).includes('https://edventure.example/study-in-japan/') && site.sitemap(base) === null, 'The sitemap lists every destination page once there is an address');
+  const twin = copy(); dest(twin, 'jp').seo.slug = 'study-in-china';
+  assert.ok(blocking(twin).some(i => i.field === 'seo.slug'), 'Two destinations cannot share an address');
+  assert.ok(base.destinations.every(d => fs.existsSync(path.join(__dirname, `assets/og/${d.key}.jpg`))) && fs.existsSync(path.join(__dirname, 'assets/og/edventure.jpg')), 'Every destination has a share card');
+  assert.ok(site.metaDescription(base).length <= 160, 'The home page description fits search results');
+  // Destination section photos (v1.22): both themes or neither, and families measured.
+  const half = copy(); dest(half, 'jp').family = {light: {src: 'assets/bg/parents-light.webp', small: 'assets/bg/parents-light-960w.webp', w: 1448, h: 1086, head: 0.18}, dark: null};
+  assert.ok(blocking(half).some(i => i.field === 'family'), 'A section photo needs its evening twin');
+  half.destinations.find(d => d.key === 'jp').family.dark = {src: 'assets/bg/parents-dark.webp', small: 'assets/bg/parents-dark-960w.webp', w: 1448, h: 1086};
+  assert.ok(blocking(half).some(i => i.field === 'family.dark.head'), 'Families are measured');
+  // The tag script: never runs away from the live address, and sends no personal details.
+  const trackJs = fs.readFileSync(path.join(__dirname, 'track.js'), 'utf8');
+  assert.ok(/host !== String\(C\.domain\)/.test(trackJs) && /consent', 'default'/.test(trackJs) && !/(phone|email|name)\s*:/.test(trackJs.replace(/content_name|destination_name/g, '')), 'Tags run only on the live address, consent first, without personal details');
+  console.log('PASS Marketing and SEO: IDs checked, consent first, a page per destination, 404, sitemap, share cards');
 }
 
 /* ---------- Online admin: sign-in session and the repository guard (v1.19) ---------- */

@@ -125,14 +125,15 @@
       const small = solidify(resized(src, 1296));
       await put(`assets/${base}.webp`, small, 0.86);
       Object.assign(meta, {file: base, w: small.width, h: small.height, large: 1536, top: a.top});
-    } else if (kind === 'glance-light' || kind === 'glance-dark') {
-      const theme = kind.split('-')[1];
+    } else if (/^(glance|life|family)-(light|dark)$/.test(kind)) {
+      // Section photos on a destination's page (v1.22: life and family as well as At a glance), 3:2, day and evening.
+      const [part, theme] = kind.split('-'), title = {glance: 'At a glance', life: 'Student guide', family: 'For parents'}[part], base = {glance: 'dest', life: 'life', family: 'family'}[part];
       if (w < 1600) fail(`The photo is ${w} px wide. It needs at least 2,000 px to look sharp across the section.`);
       if (w < 2000) warnings.push(`The photo is ${w} px wide; 2,000 px or more looks sharper.`);
-      if (!ratioOk(w, h, 3 / 2, 0.06)) warnings.push(`The photo is ${w} × ${h}; the At a glance slot is 3:2.`);
-      const name = await large(`dest/dest-${key}-${theme}`);
-      await put(`assets/dest/dest-${key}-${theme}-960w.webp`, resized(src, 960), 0.8);
-      Object.assign(meta, {src: `assets/${name}`, small: `assets/dest/dest-${key}-${theme}-960w.webp`, w, h});
+      if (!ratioOk(w, h, 3 / 2, 0.06)) warnings.push(`The photo is ${w} × ${h}; the ${title} slot is 3:2.`);
+      const name = await large(`dest/${base}-${key}-${theme}`);
+      await put(`assets/dest/${base}-${key}-${theme}-960w.webp`, resized(src, 960), 0.8);
+      Object.assign(meta, {src: `assets/${name}`, small: `assets/dest/${base}-${key}-${theme}-960w.webp`, w, h});
     } else if (kind === 'gallery') {
       if (!['1', '2', '3'].includes(String(n))) fail('Campus photos are numbered 1 to 3.');
       if (w < 1672) fail(`The photo is ${w} px wide. It needs at least 1,672 px (2,000 px looks sharper).`);
