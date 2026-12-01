@@ -1,5 +1,21 @@
 # edventure v1.20 verification
 
+**The owner's 146 photos, installed** (decision 30):
+
+- **Downloaded and checked.** All 146 came from the upload page with their slots: 78 campus, 52 At a glance, 8 landscapes and 8 cut-outs. Contact sheets were checked by eye: every photo shows its destination and fits its slot, and every cut-out is transparent.
+- **Measured.** A face detector (MTCNN), calibrated against the hand-measured photos, found faces in all 138 photos with people. On the five existing hero cut-outs it gives 0.156 to 0.174 against the hand value of 0.167.
+- **Installed** with `node tools/install-photos.js <folder> --heads=… --enlarge`: 146 of 146. The 52 At a glance photos and 8 landscapes were enlarged; nothing else was.
+- **Checks.**
+  - `node tools/build.js --check`: no errors. New warnings are the two cut-outs above 0.18 (the United Arab Emirates and China) and the small heads in Germany's and Norway's At a glance photos.
+  - `node test-logic.js`: 21 checks pass. The researched-destinations test now strips the photos from a copy to test pages without photos, and checks that the eight worldwide destinations have every photo.
+- **Every destination page** (26 of them, at 1440 px, in light and dark): photos show in the header, At a glance and Campus life, with no route-line stand-ins, broken images, failed requests or script errors.
+  - **At a glance.** At first the 3:2 photos were cropped to about 56% of their width, which cut off the second person. With the new cap, the whole photo shows on laptops (880 × 587 px) and phones (390 × 296 px).
+  - **The UK page** (no At a glance photos of its own) measures exactly as before.
+- **The Destinations menu** shows a photo for all 13 entries.
+- **The hero.**
+  - On a scratch copy with the United States and Japan switched on, the hero showed seven scenes with seven rail dots, and both new scenes with their landscape and cut-out.
+  - In the admin, all 26 destinations show every photo slot filled, and the Japan Hero scene tab shows the scene.
+
 **Installing photos sent in one go** (`tools/install-photos.js`, on a scratch copy, 12 sample files):
 
 - **Into their slots by name.** Seven went in, including "12_138 - lf-jp-2.jpg" and "IMG lf_sg_2 (upscaled).png". Each destination's file was updated as the admin does it (campus descriptions filled in, given head sizes used), and `index.html` was rebuilt.

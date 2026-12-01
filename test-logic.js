@@ -111,8 +111,16 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   u.official.forEach(o => { o.checkedOn = '2026-11-30'; }); u.facts.checkedOn = '2026-11-30';
   assert.ok(!rules.validate(us, {today: '2026-11-30', fileExists: exists}).some(i => i.toCheck && i.item === 'United States'), 'Checked, nothing is left to check');
   const pu = places(base);
-  assert.ok(['menu', 'compare', 'tools', 'booking', 'page'].every(v => pu[v].includes('us')) && !pu.hero.includes('us'), 'Live: menu, Compare, tools, booking and page; no hero scene without photos');
-  assert.equal(runtime(base).destinations.find(d => d.key === 'us').landscape, null, 'Its page draws route lines instead of a photo');
+  assert.ok(['menu', 'compare', 'tools', 'booking', 'page'].every(v => pu[v].includes('us')) && !pu.hero.includes('us'), 'Live: menu, Compare, tools, booking and page; no hero scene until its Home hero switch is on');
+  // A destination switched on before its photos arrive (v1.20): route lines instead of a photo, and no hero scene.
+  const bare = copy(), bu = dest(bare, 'us');
+  bu.hero = null; bu.gallery = []; bu.glance = null; bu.show.hero = false;
+  assert.ok(!rules.validate(bare, {today: '2026-11-30', fileExists: exists}).some(i => i.item === 'United States' && i.level !== 'warning'), 'Live without photos is allowed');
+  assert.equal(runtime(bare).destinations.find(d => d.key === 'us').landscape, null, 'Its page draws route lines instead of a photo');
+  assert.ok(!places(bare).hero.includes('us'), 'No hero scene without photos');
+  // With the owner's photos (decision 30), the worldwide destinations have a landscape and a cut-out, ready for a hero scene.
+  const ready = base.destinations.filter(d => ['us', 'my', 'sg', 'ae', 'jp', 'kr', 'cn', 'in'].includes(d.key));
+  assert.ok(ready.every(d => rules.heroReady(d) && d.gallery.length === 3 && d.glance?.light && d.glance?.dark), 'The eight worldwide destinations have every photo');
   const draft = copy(); dest(draft, 'jp').status = 'draft'; dest(draft, 'jp').visa = 'Edventure guarantees a visa.';
   assert.ok(!blocking(draft).some(i => i.item === 'Japan') && rules.validate(draft, {today: '2026-11-30'}).some(i => i.item === 'Japan' && i.beforeLive), 'A draft’s problems wait until it goes live');
   assert.match(require('./tools/site-build.js').metaDescription(base), /and \d+ more destinations/, 'A long list of destinations is shortened in the description');

@@ -75,8 +75,45 @@
   },
   "hero": null,
   "pageHeader": null,
-  "glance": null,
-  "gallery": [],
+  "glance": {
+    "light": {
+      "src": "assets/dest/dest-nl-light-2000w.webp",
+      "small": "assets/dest/dest-nl-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.123
+    },
+    "dark": {
+      "src": "assets/dest/dest-nl-dark-2000w.webp",
+      "small": "assets/dest/dest-nl-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.126
+    }
+  },
+  "gallery": [
+    {
+      "n": 1,
+      "alt": "Students walking and talking on campus",
+      "head": 0.185,
+      "large": "lf-nl-1-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 2,
+      "alt": "A small group studying together at a table",
+      "head": 0.226,
+      "large": "lf-nl-2-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 3,
+      "alt": "Two students in a street in Amsterdam",
+      "head": 0.225,
+      "large": "lf-nl-3-1672w.webp",
+      "w": 1672
+    }
+  ],
   "seo": {
     "title": "Study in the Netherlands | edventure"
   },

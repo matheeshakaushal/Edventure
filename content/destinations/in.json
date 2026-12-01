@@ -78,10 +78,75 @@
     "officialStepLabel": "",
     "costCurrency": ""
   },
-  "hero": null,
+  "hero": {
+    "title": "India",
+    "cityLine": "Mumbai · India",
+    "summary": "Check whether the university is recognised for your course, how it is assessed and what hostel places are available before you apply.",
+    "landscape": {
+      "file": "scene-in",
+      "w": 2048,
+      "h": 1153,
+      "alt": "The curve of Marine Drive in Mumbai across the bay",
+      "night": null,
+      "placeholder": "linear-gradient(180deg,#7695a9,#9ebad2 25%,#989285 50%,#7c878f 75%,#495458)",
+      "placeholderNight": null
+    },
+    "students": {
+      "file": "students-in",
+      "w": 1296,
+      "h": 864,
+      "large": 1536,
+      "alt": "Two students talking as they walk, one carrying a notebook",
+      "headShare": 0.178
+    },
+    "mobileFocus": "66%",
+    "accent": "",
+    "secondary": {
+      "type": "tool",
+      "tool": "path",
+      "label": "Find my study path"
+    }
+  },
   "pageHeader": null,
-  "glance": null,
-  "gallery": [],
+  "glance": {
+    "light": {
+      "src": "assets/dest/dest-in-light-2000w.webp",
+      "small": "assets/dest/dest-in-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.114
+    },
+    "dark": {
+      "src": "assets/dest/dest-in-dark-2000w.webp",
+      "small": "assets/dest/dest-in-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.119
+    }
+  },
+  "gallery": [
+    {
+      "n": 1,
+      "alt": "Students walking and talking on campus",
+      "head": 0.196,
+      "large": "lf-in-1-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 2,
+      "alt": "A small group studying together at a table",
+      "head": 0.311,
+      "large": "lf-in-2-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 3,
+      "alt": "Two students in a street in Bengaluru",
+      "head": 0.205,
+      "large": "lf-in-3-1672w.webp",
+      "w": 1672
+    }
+  ],
   "seo": {
     "title": "Study in India | edventure"
   },

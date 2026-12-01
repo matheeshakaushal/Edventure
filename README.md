@@ -64,6 +64,7 @@ On phones, a call-to-action bar appears after the hero and hides near the bookin
 - **A more organized admin:**
   - a grouped menu, a find box (`/`), breadcrumbs, Ctrl/⌘+S to save, Undo for switches and Europe's countries folded;
   - a Photos screen that shows every slot and adds many photos at once.
+- **Every new destination's photos (decision 30).** 146 photos installed as the built-in photos: three campus photos and the At a glance pair for all 26, plus a landscape and a hero cut-out for the eight worldwide destinations. People sizes were measured automatically, and each can be replaced in the admin.
 - **Where each photo goes.** Every slot says where it shows. **See where they go** draws the destination's page, home hero and menu card with its photos in place, and a small map sits beside each slot.
 - **Inquiries.** The booking form's requests arrive in the admin:
   - an inbox with statuses, notes, one-press Call, WhatsApp and Email, a CSV download, and delete;

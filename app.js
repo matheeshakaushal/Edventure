@@ -151,7 +151,7 @@ function renderDestination(k) {
     </div>
   </section>
   ${destSwitch(k, 'Explore another destination')}
-  <section class="section dest-glance${glancePic ? ' has-bleed' : ' no-photo'}${people ? '' : ' no-people'}" style="${head}--ar:${ar.toFixed(3)}" aria-labelledby="dest-glance-title">
+  <section class="section dest-glance${glancePic ? ' has-bleed' : ' no-photo'}${people ? '' : ' no-people'}${own ? ' own-glance' : ''}" style="${head}--ar:${ar.toFixed(3)}" aria-labelledby="dest-glance-title">
     <div class="wrap">
       <div class="why-copy">
         <p class="eyebrow">Course and campus fit</p>

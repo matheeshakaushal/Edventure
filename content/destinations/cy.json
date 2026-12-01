@@ -76,8 +76,45 @@
   },
   "hero": null,
   "pageHeader": null,
-  "glance": null,
-  "gallery": [],
+  "glance": {
+    "light": {
+      "src": "assets/dest/dest-cy-light-2000w.webp",
+      "small": "assets/dest/dest-cy-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.151
+    },
+    "dark": {
+      "src": "assets/dest/dest-cy-dark-2000w.webp",
+      "small": "assets/dest/dest-cy-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.151
+    }
+  },
+  "gallery": [
+    {
+      "n": 1,
+      "alt": "Students walking and talking on campus",
+      "head": 0.198,
+      "large": "lf-cy-1-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 2,
+      "alt": "A small group studying together at a table",
+      "head": 0.278,
+      "large": "lf-cy-2-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 3,
+      "alt": "Two students in a street in Nicosia",
+      "head": 0.249,
+      "large": "lf-cy-3-1672w.webp",
+      "w": 1672
+    }
+  ],
   "seo": {
     "title": "Study in Cyprus | edventure"
   },

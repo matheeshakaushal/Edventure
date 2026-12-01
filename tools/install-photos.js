@@ -10,7 +10,8 @@
    - Campus, landscape and page header photos are 16:9. A 3:2 photo (as ChatGPT makes them) is cropped to 16:9 around
      its middle, which the prompts keep clear (docs/image-prompts-chatgpt.md).
    - A photo narrower than its slot needs is refused, unless --enlarge is given: then it is enlarged to the minimum
-     width (Lanczos). An upscaler made for photos does better; the summary lists every enlarged photo.
+     width (Lanczos with a light unsharp mask). An upscaler made for photos does better; the summary lists every
+     enlarged photo.
    - A destination's existing hero images are never replaced, unless --replace-hero=<key> names it (CLAUDE.md:
      hero images change only when the owner asks). Europe's hero images are locked.
    - People size: --heads=<file.json> gives each photo's measured head size, {"lf-us-1": 0.31, ...}: a head (top of
@@ -54,7 +55,7 @@ function slotOf(file) {
 // Crop to the slot's shape around the middle, and enlarge if asked; writes a lossless copy only when it changed.
 const PREP = `
 import json, sys
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageFilter
 src, dst, ratio, minw, grow = sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5] == '1'
 im = Image.open(src); fmt = im.format; im = ImageOps.exif_transpose(im)
 w, h = im.size; done = []
@@ -65,7 +66,8 @@ if ratio and abs(w / h - ratio) / ratio > 0.04:
         nw = round(h * ratio); l = (w - nw) // 2; im = im.crop((l, 0, l + nw, h))
     done.append('cropped to 16:9')
 if im.width < minw and grow:
-    im = im.resize((minw, round(im.height * minw / im.width)), Image.LANCZOS); done.append(f'enlarged from {w} px')
+    # Lanczos, then a light unsharp mask so the enlarged photo keeps its crispness (no halos at this strength).
+    im = im.resize((minw, round(im.height * minw / im.width)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=1.1, percent=35, threshold=2)); done.append(f'enlarged from {w} px')
 if done:
     im.save(dst, 'PNG')
 print(json.dumps({'w': w, 'h': h, 'out': im.size, 'done': done, 'path': dst if done else src}))

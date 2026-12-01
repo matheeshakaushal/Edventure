@@ -71,10 +71,75 @@
     "officialStepLabel": "",
     "costCurrency": ""
   },
-  "hero": null,
+  "hero": {
+    "title": "United Arab Emirates",
+    "cityLine": "Dubai · United Arab Emirates",
+    "summary": "Several universities from other countries have campuses in the UAE. Check who awards the degree, how it is accredited and what living costs add to tuition.",
+    "landscape": {
+      "file": "scene-ae",
+      "w": 2048,
+      "h": 1153,
+      "alt": "The Dubai skyline across the Dubai Water Canal",
+      "night": null,
+      "placeholder": "linear-gradient(180deg,#7091a9,#92b1cf 25%,#a2a8af 50%,#7a7b76 75%,#6f7467)",
+      "placeholderNight": null
+    },
+    "students": {
+      "file": "students-ae",
+      "w": 1296,
+      "h": 864,
+      "large": 1536,
+      "alt": "Two students talking as they walk, one in a headscarf",
+      "headShare": 0.184
+    },
+    "mobileFocus": "66%",
+    "accent": "",
+    "secondary": {
+      "type": "tool",
+      "tool": "path",
+      "label": "Find my study path"
+    }
+  },
   "pageHeader": null,
-  "glance": null,
-  "gallery": [],
+  "glance": {
+    "light": {
+      "src": "assets/dest/dest-ae-light-2000w.webp",
+      "small": "assets/dest/dest-ae-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.134
+    },
+    "dark": {
+      "src": "assets/dest/dest-ae-dark-2000w.webp",
+      "small": "assets/dest/dest-ae-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.135
+    }
+  },
+  "gallery": [
+    {
+      "n": 1,
+      "alt": "Students walking and talking on campus",
+      "head": 0.209,
+      "large": "lf-ae-1-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 2,
+      "alt": "A small group studying together at a table",
+      "head": 0.256,
+      "large": "lf-ae-2-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 3,
+      "alt": "Two students in a street in Dubai",
+      "head": 0.198,
+      "large": "lf-ae-3-1672w.webp",
+      "w": 1672
+    }
+  ],
   "seo": {
     "title": "Study in the United Arab Emirates | edventure"
   },

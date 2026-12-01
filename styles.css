@@ -1020,6 +1020,9 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .dest-glance{--ph:calc(var(--head-k) * var(--people-w) / var(--head,.2));--bh:calc((var(--ph) - 36px) / 1.18);--bleed-w:calc(100vw - max(24px,(100vw - 1240px) / 2) - 460px);--solid:12%;--fs:68%;--ft:26%;--fb:42%;padding-top:clamp(72px,9vw,128px)}
 [data-theme=dark] .dest-glance{--head:var(--head-dark,.2)}
 .dest-bleed{--pos:72% 35%;--my:.45;width:min(var(--bleed-w),calc(var(--ph) * var(--ar,1.79) - 36px))}
+/* Its own At a glance photos (3:2, people in the right third): never taller than the box's width allows, so the photo
+   is not cropped at the sides and the people on the right stay whole (v1.20). */
+.dest-glance.own-glance .dest-bleed{--h:min(var(--bh),var(--span,100%),calc(var(--bleed-w) / var(--ar,1.5)));--pos:92% 40%}
 .dest-glance.no-people .dest-bleed{--pos:62% 50%;width:var(--bleed-w)}
 .dest-note{margin:16px 0 0}
 .dest-glance.no-photo .wrap{position:relative}
@@ -1148,6 +1151,8 @@ table a{text-decoration:underline;text-underline-offset:3px}
      the screen and its people stay at the hero's size. */
   .dest-bleed .bleed-layer{inset:-18px 0}
   .dest-glance.no-people .dest-bleed{width:auto}
+  /* Its own At a glance photos: the band is no taller than the screen's width allows, so both people stay in view. */
+  .dest-glance.own-glance{--band:min(var(--bh),calc(100vw / var(--ar,1.5) + 36px))}
   .why-bleed{margin-top:4px;margin-bottom:calc(var(--band) * -.38)}
   /* Student stories: a band under the heading; the filter pills (cards) overlap its faded lower edge. */
   #stories{--band:clamp(220px,52vw,360px)}

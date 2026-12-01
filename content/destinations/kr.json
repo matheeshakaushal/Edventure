@@ -71,10 +71,75 @@
     "officialStepLabel": "",
     "costCurrency": ""
   },
-  "hero": null,
+  "hero": {
+    "title": "South Korea",
+    "cityLine": "Seoul · South Korea",
+    "summary": "Check which courses are taught in English, whether Korean classes come with them and what dormitory places are available before you apply.",
+    "landscape": {
+      "file": "scene-kr",
+      "w": 2048,
+      "h": 1153,
+      "alt": "The Seoul skyline with the tower on Namsan, across the Han River",
+      "night": null,
+      "placeholder": "linear-gradient(180deg,#7d8d93,#9fb2c6 25%,#747570 50%,#868d90 75%,#727362)",
+      "placeholderNight": null
+    },
+    "students": {
+      "file": "students-kr",
+      "w": 1296,
+      "h": 864,
+      "large": 1536,
+      "alt": "Two students talking as they walk, one carrying a notebook",
+      "headShare": 0.178
+    },
+    "mobileFocus": "64%",
+    "accent": "",
+    "secondary": {
+      "type": "tool",
+      "tool": "path",
+      "label": "Find my study path"
+    }
+  },
   "pageHeader": null,
-  "glance": null,
-  "gallery": [],
+  "glance": {
+    "light": {
+      "src": "assets/dest/dest-kr-light-2000w.webp",
+      "small": "assets/dest/dest-kr-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.101
+    },
+    "dark": {
+      "src": "assets/dest/dest-kr-dark-2000w.webp",
+      "small": "assets/dest/dest-kr-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.104
+    }
+  },
+  "gallery": [
+    {
+      "n": 1,
+      "alt": "Students walking and talking on campus",
+      "head": 0.205,
+      "large": "lf-kr-1-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 2,
+      "alt": "A small group studying together at a table",
+      "head": 0.301,
+      "large": "lf-kr-2-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 3,
+      "alt": "Two students in a street in Seoul",
+      "head": 0.164,
+      "large": "lf-kr-3-1672w.webp",
+      "w": 1672
+    }
+  ],
   "seo": {
     "title": "Study in South Korea | edventure"
   },

@@ -90,6 +90,20 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
    - **Installing.** Claude Code installs them with `tools/install-photos.js`: the admin's checks and files, content updated as the admin does, 3:2 photos cropped to 16:9, nothing enlarged unless decided, and existing hero images untouched.
    - **People sizes** are measured before installing, so nothing is left for the owner to do in the admin.
    - **Afterwards,** the admin shows them as the current photos, and the owner can replace any of them there.
+   - **Installed (1 December 2026).** 146 photos arrived on the upload page, every one named by its slot.
+     - **What they were:** 78 campus photos, 52 At a glance photos, 8 landscapes, and 8 hero cut-outs for the worldwide destinations (made with the one-prompt cut-out pack).
+     - **Sizes.** The photos were ChatGPT's own size, not upscaled. When the owner said "proceed":
+       - the At a glance photos (1,536 px) were enlarged to 2,000 px and the landscapes (1,672 px) to 2,048 px, with Lanczos and a light sharpen (`install-photos.js --enlarge`);
+       - campus photos (1,672 px) and cut-outs (1,536 px) were used at their own size.
+
+       Upscaled replacements can be added in the admin at any time and will look crisper.
+     - **People sizes** were measured automatically: a face detector, calibrated on the photos the owner measured by hand (head ≈ 1.33 × the face box), found a face in all 138 photos with people.
+       - Two cut-outs are a little above the hero standard of 0.167: the United Arab Emirates (0.184) and China (0.195).
+       - Germany's and Norway's At a glance photos frame people smaller (0.09), which is allowed.
+       - Any of them can be measured again in the admin.
+     - **Hero text.** The eight worldwide destinations got their hero text from their own content: the landscape's city and the country, and the page's introduction as the summary (Malaysia's trimmed to 160 characters).
+     - **Hero scenes off.** Their Home hero switches stay off until the owner chooses (open question 8).
+     - **At a glance layout.** A page with its own At a glance photos now keeps the whole photo in view, so both people stay in frame on laptops and phones. Pages without their own photos are unchanged.
 29. **v1.20, continued: where each photo goes, and an Inquiries section with CRM connections.** The owner asked that the image section "show preview where will each will be added", for "inquiries section which will collect all the inquiries from the front end", and for "an option to where to forward these inquiries and also link with any kind of CRM systems to identify as leads", with an integration "very easier".
    - **Photos.** Every slot says where it shows. **See where they go** draws a destination's page, home hero scene and menu card with its photos in place; pointing at a slot lights its place. A small map sits beside every slot on a destination's Photos and Hero scene tabs.
    - **Inquiries.** Requests from the booking form arrive in **Inquiries**, newest first, marked New. The owner can call, WhatsApp or email in one press, move each one along (New, Contacted, Consultation booked, Applying, Closed), keep private notes, download a CSV, and delete for good.
@@ -237,7 +251,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 8. **The 26 new destinations (live since decision 27).**
    - **Before the site goes public:** check each one's official links and typical facts. Its checklist, the "To check" filter and the Overview list them.
    - **Photos:** ChatGPT prompts are in `docs/image-prompts-chatgpt.md`.
-   - **The hero:** which two worldwide destinations, if any, get the free hero places? The hero shows at most seven scenes.
+   - **The hero:** which two worldwide destinations, if any, get the free hero places? The hero shows at most seven scenes. Since decision 30, all eight have a landscape and a cut-out, so each is one switch away (Destinations › its name › Where it shows › Home hero).
 9. **Section photos in the admin?** Replacing the home page's section background photos is not in the admin yet; Claude Code installs them.
 10. **A privacy notice (v1.20).** The booking form now collects names, phone numbers and emails, kept online and sent to the places the owner chooses. The form says the details are used only to arrange the consultation. Does the owner want a privacy notice page (who keeps the details, for how long, and how to ask for them to be deleted)? Sri Lanka's Personal Data Protection Act may apply; the owner should check with an adviser. Nothing has been claimed on the site.
 

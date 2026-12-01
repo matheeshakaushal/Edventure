@@ -76,8 +76,45 @@
   },
   "hero": null,
   "pageHeader": null,
-  "glance": null,
-  "gallery": [],
+  "glance": {
+    "light": {
+      "src": "assets/dest/dest-it-light-2000w.webp",
+      "small": "assets/dest/dest-it-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.114
+    },
+    "dark": {
+      "src": "assets/dest/dest-it-dark-2000w.webp",
+      "small": "assets/dest/dest-it-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.114
+    }
+  },
+  "gallery": [
+    {
+      "n": 1,
+      "alt": "Students walking and talking on campus",
+      "head": 0.23,
+      "large": "lf-it-1-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 2,
+      "alt": "A small group studying together at a table",
+      "head": 0.267,
+      "large": "lf-it-2-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 3,
+      "alt": "Two students in a street in Milan",
+      "head": 0.254,
+      "large": "lf-it-3-1672w.webp",
+      "w": 1672
+    }
+  ],
   "seo": {
     "title": "Study in Italy | edventure"
   },

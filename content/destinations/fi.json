@@ -76,8 +76,45 @@
   },
   "hero": null,
   "pageHeader": null,
-  "glance": null,
-  "gallery": [],
+  "glance": {
+    "light": {
+      "src": "assets/dest/dest-fi-light-2000w.webp",
+      "small": "assets/dest/dest-fi-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.109
+    },
+    "dark": {
+      "src": "assets/dest/dest-fi-dark-2000w.webp",
+      "small": "assets/dest/dest-fi-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.11
+    }
+  },
+  "gallery": [
+    {
+      "n": 1,
+      "alt": "Students walking and talking on campus",
+      "head": 0.204,
+      "large": "lf-fi-1-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 2,
+      "alt": "A small group studying together at a table",
+      "head": 0.246,
+      "large": "lf-fi-2-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 3,
+      "alt": "Two students in a street in Helsinki",
+      "head": 0.25,
+      "large": "lf-fi-3-1672w.webp",
+      "w": 1672
+    }
+  ],
   "seo": {
     "title": "Study in Finland | edventure"
   },

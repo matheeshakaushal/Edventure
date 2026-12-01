@@ -80,10 +80,75 @@
     "officialStepLabel": "",
     "costCurrency": ""
   },
-  "hero": null,
+  "hero": {
+    "title": "Japan",
+    "cityLine": "Tokyo · Japan",
+    "summary": "Some degrees are taught fully in English and many in Japanese. Check the teaching language, any language study you’d need first and how the academic year runs.",
+    "landscape": {
+      "file": "scene-jp",
+      "w": 2048,
+      "h": 1153,
+      "alt": "The Sumida River in Tokyo, with the Skytree and cherry trees along the bank",
+      "night": null,
+      "placeholder": "linear-gradient(180deg,#8d9fc3,#9fb4d4 25%,#a9b2be 50%,#888c90 75%,#758188)",
+      "placeholderNight": null
+    },
+    "students": {
+      "file": "students-jp",
+      "w": 1296,
+      "h": 864,
+      "large": 1536,
+      "alt": "Two students talking as they walk, one carrying a notebook",
+      "headShare": 0.179
+    },
+    "mobileFocus": "70%",
+    "accent": "",
+    "secondary": {
+      "type": "tool",
+      "tool": "path",
+      "label": "Find my study path"
+    }
+  },
   "pageHeader": null,
-  "glance": null,
-  "gallery": [],
+  "glance": {
+    "light": {
+      "src": "assets/dest/dest-jp-light-2000w.webp",
+      "small": "assets/dest/dest-jp-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.126
+    },
+    "dark": {
+      "src": "assets/dest/dest-jp-dark-2000w.webp",
+      "small": "assets/dest/dest-jp-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.121
+    }
+  },
+  "gallery": [
+    {
+      "n": 1,
+      "alt": "Students walking and talking on campus",
+      "head": 0.205,
+      "large": "lf-jp-1-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 2,
+      "alt": "A small group studying together at a table",
+      "head": 0.256,
+      "large": "lf-jp-2-1672w.webp",
+      "w": 1672
+    },
+    {
+      "n": 3,
+      "alt": "Two students in a street in Tokyo",
+      "head": 0.213,
+      "large": "lf-jp-3-1672w.webp",
+      "w": 1672
+    }
+  ],
   "seo": {
     "title": "Study in Japan | edventure"
   },
