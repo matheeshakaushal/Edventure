@@ -35,6 +35,24 @@
       "url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Study/Higher-Education",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "Study in Denmark (Danish Agency for Higher Education and Science)",
+      "url": "https://studyindenmark.dk/",
+      "kind": "guides",
+      "checkedOn": ""
+    },
+    {
+      "label": "Work permits for students in higher education",
+      "url": "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Work-permits-for-students-in-higher-educational-programmes",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "Job-seeking permit after studies",
+      "url": "https://nyidanmark.dk/en-GB/You-want-to-apply/Study/Jobseeking-study",
+      "kind": "after",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -113,6 +131,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Bachelor’s applications go through Optagelse.dk, the national portal, with a deadline in March for qualifications from outside the EU. Master’s applications usually go to each university, with its own deadline.",
+    "english": "English-taught programmes ask for English at the level of the Danish English B, usually shown with IELTS Academic, TOEFL iBT or Cambridge English; some ask for English A. Check each programme’s scores.",
+    "costs": "Students from outside the EU pay tuition fees at Danish universities. For the residence permit you show funds for living costs; New to Denmark gives the amount and how to document it.",
+    "work": "Students on a residence permit for higher education have usually been allowed to work part-time, with full-time work in June, July and August. The rules changed in 2024 and 2025, so check New to Denmark for what applies to your permit.",
+    "after": "Graduates can apply for a residence permit to look for a job, keeping the right to work they had as students; to work full-time meanwhile, they apply for a separate work permit. New to Denmark explains the current schemes.",
+    "health": "Students staying longer than three months register in the Civil Registration System and get a CPR number and a health insurance card, which give access to public healthcare. You need your own insurance until then.",
+    "housing": "Rooms are hard to find in Copenhagen and Aarhus. Use the university’s housing service, apply early, and watch for scams that ask for a deposit before a viewing.",
+    "life": "The climate is mild but windy and wet, with dark winters. Most people cycle. English is widely spoken, though Danish helps with jobs.",
+    "register": "Check that the programme is state-approved and offered by a Danish university or academy under the Ministry of Higher Education and Science: residence permits for higher education depend on it.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Europe/Copenhagen",
+    "timeCity": "Copenhagen",
+    "faq": [
+      {
+        "q": "What is a CPR number?",
+        "a": "Your personal identification number in Denmark, used for healthcare, banking and almost every service. You register for it at the citizens’ service soon after you arrive."
+      },
+      {
+        "q": "What is English B?",
+        "a": "A Danish upper-secondary English level that many programmes require. Universities say which test scores count as equal to it."
+      },
+      {
+        "q": "Can my family come with me?",
+        "a": "Accompanying family members can sometimes apply for residence permits, but the rules have changed in recent years. Check New to Denmark before you plan."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Denmark | edventure"
   },

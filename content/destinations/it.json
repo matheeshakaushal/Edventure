@@ -36,6 +36,18 @@
       "url": "https://www.esteri.it/en/ministero/sportello_info/domandefrequenti/studiare-in-italia/",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "Study in Italy (Ministry of Foreign Affairs)",
+      "url": "https://studyinitaly.esteri.it/",
+      "kind": "guides",
+      "checkedOn": ""
+    },
+    {
+      "label": "EU Immigration Portal: student in Italy",
+      "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-italy_en",
+      "kind": "rules",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -115,6 +127,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "You usually apply to the university first, often through its own portal, then complete pre-enrolment on Universitaly, the ministry’s portal, which the embassy uses for the visa. Some programmes, such as medicine, have an entrance test.",
+    "english": "Programmes taught in English ask for IELTS Academic, TOEFL iBT or similar; programmes taught in Italian ask for an Italian certificate, often at level B2. Many universities also offer Italian courses for international students.",
+    "costs": "Public universities set fees that often depend on family income, and some set special rates for students from certain countries. Regional student support bodies run income-based grants; ask whether you can apply. The visa asks for proof of funds for living costs.",
+    "work": "A study residence permit allows work of up to 20 hours a week, up to 1,040 hours a year. To work more, you need to convert to a permit for work.",
+    "after": "Graduates of an Italian university can apply to stay and look for work for up to 12 months, then convert to a work permit once they find a job. Check the official pages for the current rules.",
+    "health": "Students need health insurance for the residence permit. Many choose to register with the national health service (SSN) for a yearly fee, which gives access to a family doctor.",
+    "housing": "Most students rent a room in a shared flat; university and regional residences are limited and often based on income. Contracts can run for a year, so read them carefully before you sign.",
+    "life": "Summers are hot and winters mild in the south, colder in the north. Within eight working days of arriving you apply for your residence permit (permesso di soggiorno), usually with a kit from the post office.",
+    "register": "Check that the university is recognised by the Ministry of University and Research (MUR) and that the programme leads to an official degree (laurea or laurea magistrale).",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Europe/Rome",
+    "timeCity": "Rome",
+    "faq": [
+      {
+        "q": "What is Universitaly?",
+        "a": "The Ministry of University and Research’s portal, where students from outside the EU complete pre-enrolment for their programme. The university validates it, and the embassy uses it when you apply for the study visa."
+      },
+      {
+        "q": "What is the codice fiscale?",
+        "a": "Italy’s tax code, needed for a lease, a phone contract and enrolment. You can get it from the Italian embassy before you travel or from the tax office in Italy."
+      },
+      {
+        "q": "Do I need to learn Italian?",
+        "a": "Not for a programme taught in English, but some Italian helps a great deal with daily life and part-time work in Italy. Many universities offer Italian classes for international students."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Italy | edventure"
   },

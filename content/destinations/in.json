@@ -147,6 +147,36 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university, or through the government’s Study in India portal, which lists participating institutions and supports applications. The admission letter is needed for the student visa.",
+    "english": "Most universities teach in English. Institutions set their own requirements and may accept school results in English instead of a test.",
+    "costs": "Plan for tuition, hostel fees, food, insurance and travel. Fees vary widely between public and private institutions, so compare the full cost of each programme.",
+    "health": "Ask the university whether health insurance is required and what its campus health service covers. Private hospitals in large cities expect payment or insurance.",
+    "housing": "Most universities have hostels for international students, often with meals. Others rent rooms or shared flats near campus.",
+    "life": "Climates range from very hot summers in the north to warm, humid weather in the south, with monsoon rains. Food, culture and festivals will feel close to home for many Sri Lankan students.",
+    "register": "Check that the university is recognised by the University Grants Commission (UGC) of India and, for professional degrees, approved by the relevant national council.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Asia/Kolkata",
+    "timeCity": "New Delhi",
+    "faq": [
+      {
+        "q": "What is Study in India?",
+        "a": "A Government of India programme that lists institutions open to international students and supports applications through its portal."
+      },
+      {
+        "q": "Do I need to register after I arrive?",
+        "a": "Students on long-term visas usually register online with the Foreigners Regional Registration Office (FRRO) within 14 days of arriving. Check the official pages for the current rule."
+      },
+      {
+        "q": "Can I apply with Sri Lankan qualifications?",
+        "a": "Indian universities accept many foreign school qualifications under the Association of Indian Universities’ equivalence rules. Ask the university which documents it needs."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in India | edventure"
   },

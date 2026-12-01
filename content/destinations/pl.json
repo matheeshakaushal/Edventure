@@ -36,6 +36,24 @@
       "url": "https://www.gov.pl/web/india/new-requirements-for-study-visa-from-1-july-2025",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "Study in Poland (NAWA)",
+      "url": "https://study.gov.pl/",
+      "kind": "guides",
+      "checkedOn": ""
+    },
+    {
+      "label": "Work for students (Office for Foreigners)",
+      "url": "https://www.gov.pl/web/udsc-en/work-student",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "Residence permit for graduates",
+      "url": "https://www.gov.pl/web/udsc-en/permit-for-temporary-residence--graduate",
+      "kind": "after",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -114,6 +132,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university, usually online, with deadlines often in spring or summer for October starts. Your certificates may need legalisation or an apostille, and recognition for a bachelor’s programme; the admissions office explains the steps.",
+    "english": "English-taught programmes ask for IELTS Academic, TOEFL iBT, Cambridge English or the university’s own test. Polish is not needed for an English-taught degree.",
+    "costs": "Universities set the fees for programmes taught in English. For the national visa you show funds for living costs and a return journey, plus health insurance. New requirements for study visas apply from July 2025; check the official pages.",
+    "work": "Full-time students with a study visa or a temporary residence permit for study can work in Poland without a separate work permit. The Office for Foreigners explains the conditions.",
+    "after": "Graduates of full-time studies in Poland can apply once, right after graduating, for a nine-month residence permit to look for work. The permit itself does not give the right to work, but graduates of full-time studies can usually work without a work permit.",
+    "health": "Health insurance is required for the visa and the residence permit. Students can also join the national health fund (NFZ) voluntarily for a monthly fee.",
+    "housing": "Many universities have dormitories, which are affordable but basic; most students later share a flat. Warsaw and Kraków cost the most.",
+    "life": "Winters are cold and summers warm. Cities have good public transport with student discounts, and Kraków, Warsaw and Wrocław have large student communities.",
+    "register": "Check that the university is on the official list of higher education institutions kept by Poland’s education ministry: Polish universities need the ministry’s permission to award degrees.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Europe/Warsaw",
+    "timeCity": "Warsaw",
+    "faq": [
+      {
+        "q": "What is a temporary residence permit?",
+        "a": "If your course is longer than your visa, you apply for a temporary residence permit for study at the voivodeship office where you live, before your visa ends."
+      },
+      {
+        "q": "Do I need an apostille?",
+        "a": "Often yes: your certificates may need legalisation or an apostille before a Polish university accepts them. Ask the university which it needs."
+      },
+      {
+        "q": "What is NAWA?",
+        "a": "The Polish National Agency for Academic Exchange, a government agency that promotes study in Poland and runs some scholarship programmes. Its Study in Poland site has official information."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Poland | edventure"
   },

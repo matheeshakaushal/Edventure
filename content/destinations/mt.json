@@ -34,6 +34,18 @@
       "url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/non-employment-permits/study-research-trainees-volunteers-interns/",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "Study: questions and answers (Identità)",
+      "url": "https://identita.gov.mt/frequently-asked-questions/expatriates/non-eu-non-employment/study/",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "EU Immigration Portal: student in Malta",
+      "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-malta_en",
+      "kind": "after",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -110,6 +122,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to the University of Malta, MCAST or a licensed private institution. Once accepted, you apply for a national visa and then a residence permit for study through Identità.",
+    "english": "English is an official language and most courses are taught in it. Institutions ask for IELTS Academic, TOEFL iBT or similar.",
+    "costs": "Institutions set their fees for students from outside the EU. For the visa and permit you show funds for living costs; Identità gives the current requirements.",
+    "work": "Students from outside the EU on eligible full-time courses can usually work up to 20 hours a week after their first months of study, with a licence through Jobsplus. Check Identità for the current conditions.",
+    "after": "Under EU rules, graduates can apply to stay and look for work or start a business. Check Identità and the EU Immigration Portal for the current options.",
+    "health": "Comprehensive health insurance is required for the residence permit. Ask your institution which policies it accepts.",
+    "housing": "Most students rent a shared flat, and rents have risen fast near Msida, St Julian’s and Sliema. Read the lease carefully and make sure it is registered, as Maltese law requires.",
+    "life": "Summers are long and hot, winters mild. Malta drives on the left, as Sri Lanka does, buses cover the islands, and English is spoken everywhere.",
+    "register": "Check that the institution is licensed by the Malta Further and Higher Education Authority (MFHEA) and that the course is accredited.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Europe/Malta",
+    "timeCity": "Valletta",
+    "faq": [
+      {
+        "q": "What is Identità?",
+        "a": "Malta’s agency for identity documents and residence permits, including those for students from outside the EU."
+      },
+      {
+        "q": "Do I need to learn Maltese?",
+        "a": "No. English is an official language, used in teaching and in daily life."
+      },
+      {
+        "q": "Can I travel in Europe on my permit?",
+        "a": "A residence permit from Malta usually lets you visit other Schengen countries for short stays. Check the current rules before you travel."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Malta | edventure"
   },

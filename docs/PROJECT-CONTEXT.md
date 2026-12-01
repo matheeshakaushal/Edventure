@@ -2,7 +2,7 @@
 
 This file is the project's memory. Read it, with `CLAUDE.md`, at the start of every session. Add to the decision log and open questions when something is decided, so the next session knows.
 
-Current version: **1.20** (November 2026).
+Current version: **1.21** (December 2026).
 
 ## What this is
 
@@ -83,6 +83,29 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+33. **v1.21: a student guide on every destination page.** The owner asked to "develop relevant default pages for all destination researching as before with matching our other destination pages", following "other international study abroad site[s]" on "what information to deliver for student and parents".
+   - **What study-abroad sites cover.** Research on 1 December 2026 looked at agency country guides (IDP, Studyportals and others), universities' pages for parents, and government study portals (Study Australia, EducationUSA, EduCanada, Study in Sweden and others). They cover: how to apply, entry and English, costs, work during study, staying on after study, health cover, housing and daily life. For parents: whether the provider is genuine, care for under-18s, emergencies, keeping in touch and paying fees.
+   - **On every destination page (all 31), built from the home page's parts:**
+     - **Student guide** (after the route): eight topic cards. Each card shows its official pages beside it: the visa page under costs, the work and after-study pages, health cover and the official study portal.
+     - **For parents and guardians** (after the official requirements), five answers:
+       - Is the university genuine? (with the official register where there is one)
+       - What if our child is under 18?
+       - Who helps in an emergency? (the local number)
+       - When can we call? (the time difference to Colombo, worked out on the page, including summer time)
+       - How should we pay the fees?
+     - **Questions:** three or four per destination.
+   - **No new claims.** The guide gives typical patterns and points to official pages. It names no fees, promises no outcome, and describes scholarships only as official programmes to check. The checks refuse work or after-study text without an official page of that kind. Where no official page could be confirmed (China and India work rules; Malaysia, Singapore, the UAE and China after study), the card is left out.
+   - **Recent rule changes.** Rules that changed recently are written so they don't date, with the official page beside them:
+     - the UK Graduate route changes for applications from 1 January 2027;
+     - Sweden's 15 hours a week for new permits from 11 June 2026;
+     - Denmark's 2024–25 changes;
+     - Lithuania's 2026 change;
+     - New Zealand's Short-Term Graduate Work Visa from 16 November 2026.
+   - **To check before the site goes public.**
+     - **New links:** 67 official links were added. Their 16 new official domains are in Settings, marked as research.
+     - **Nothing marked as checked:** like the links and facts in decision 27, each guide starts as "To check". Its checklist, the "To check" filter and the Overview list it until the owner presses "Checked today" on its Student guide tab.
+   - **Kept light.** The guides are built into `guides.json` (97 KB, 23 KB compressed). It is fetched only when a destination page opens or a link to one is pointed at, so the home page is unchanged.
+   - **The admin:** a Student guide tab on each destination: the eight topics, the parents' answers (emergency number, city and time zone), questions, and "Checked today". Official sources gain kinds for work, after-study, health and recognised-provider pages, up to ten links each.
 32. **v1.20, continued: a self-playing hero.** The owner asked that with more than five hero scenes switched on, "hero will change automatically, not on mouse scroll".
    - **More than 5 scenes.** The hero is one screen tall and is not tied to the scroll: a new scene every 6.5 seconds, a 1.5-second crossfade with the same gentle depth motion, and from India back to the United Kingdom.
    - **5 or fewer.** It moves with the scroll, as before.
@@ -268,12 +291,13 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
    - **Before the site goes public:** check each one's official links and typical facts. Its checklist, the "To check" filter and the Overview list them.
    - **Photos:** ChatGPT prompts are in `docs/image-prompts-chatgpt.md`.
    - **The hero:** answered by decision 31: every destination outside Europe has its own scene (13).
+8b. **The student guides (decision 33).** Before the site goes public, read each destination's guide against the official pages it links to and press "Checked today" (Student guide tab). Work and after-study rules change often; recheck them at least once a year.
 9. **Section photos in the admin?** Replacing the home page's section background photos is not in the admin yet; Claude Code installs them.
 10. **A privacy notice (v1.20).** The booking form now collects names, phone numbers and emails, kept online and sent to the places the owner chooses. The form says the details are used only to arrange the consultation. Does the owner want a privacy notice page (who keeps the details, for how long, and how to ask for them to be deleted)? Sri Lanka's Personal Data Protection Act may apply; the owner should check with an adviser. Nothing has been claimed on the site.
 
 ## How to check work
 
-- `node test-logic.js`: 21 logic and content tests (19 before v1.20's inquiries).
+- `node test-logic.js`: 22 logic and content tests (21 before v1.21's student guides).
 - Serve with `python3 -m http.server 8765` and check in a browser at desktop and phone widths, in light and dark themes, with reduced motion and with touch.
 - After any hero or animation change, test all three `parallax.js` modes. Measure smoothness at 2× pixel density with a 4× CPU slowdown, for example with Playwright and Chrome tracing. Count frames over 33 ms in one pass through all scenes, and compare against the previous version in alternating runs.
 - `TESTS.md` lists what was checked for each version.
@@ -298,6 +322,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.15: nineteen 2,000 px enhanced photos (section and gallery); longer fades.
 - v1.16: destination pages redesigned in the home page's style; prompt for ten destination photos.
 - v1.17: roomier Compare destinations; back-end prompt (destination switches, Europe and hero rules); image prompt for new destinations.
+- v1.21: a student guide on every destination page (eight topics, answers for parents, questions), researched from official sources and fetched only when a page opens; a Student guide tab in the admin. Also the self-playing hero (decision 32).
 - v1.20: 26 researched destinations (all live); pages that work before photos arrive; a beginner-friendly, organized admin (help on every screen, a checklist per destination, filters, icons, a find box, a Photos contact sheet); where each photo goes; an Inquiries inbox with email, Google Sheets and CRM connections.
 - v1.19: the admin online: GitHub sign-in for the owner only, drafts and publishing through GitHub, photos processed in the browser; setup steps in `docs/hosting-setup.md`.
 - v1.18: the back end, phases 1 to 3: content in `content/` with a build step and shared checks; destination switches, European countries under Europe, 1 to 7 hero scenes; a local admin that matches the site; owner's guide `docs/admin-guide.md`.

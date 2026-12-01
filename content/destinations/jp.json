@@ -42,6 +42,24 @@
       "url": "https://www.lk.emb-japan.go.jp/itpr_en/00_000093.html",
       "kind": "checklist",
       "checkedOn": ""
+    },
+    {
+      "label": "Study in Japan (JASSO)",
+      "url": "https://www.studyinjapan.go.jp/en/",
+      "kind": "guides",
+      "checkedOn": ""
+    },
+    {
+      "label": "Part-time work in Japan",
+      "url": "https://www.studyinjapan.go.jp/en/job/parttime-works/",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "Jobs and careers in Japan",
+      "url": "https://www.studyinjapan.go.jp/en/job/",
+      "kind": "after",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -149,6 +167,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university, often a year ahead, and some ask for the EJU (Examination for Japanese University Admission). Degree programmes taught in English have their own rounds. Once you are accepted, the school applies in Japan for your Certificate of Eligibility.",
+    "english": "English-taught degree programmes ask for TOEFL iBT, IELTS Academic or similar. Programmes taught in Japanese usually ask for the Japanese-Language Proficiency Test (JLPT) or the EJU, and many students start at a Japanese language school.",
+    "costs": "Plan for tuition, an admission fee, national health insurance, housing and living costs. The visa asks for proof of funds. Japan’s government (MEXT) scholarship is offered through the Embassy of Japan; ask the embassy whether it is open to you this year.",
+    "work": "With permission from the immigration authorities, students can work up to 28 hours a week, and up to 8 hours a day during long school holidays. Work without permission is not allowed.",
+    "after": "Graduates who are still looking for work can change to the Designated Activities status to keep job hunting, for up to a year in total. Part-time work then needs new permission.",
+    "health": "Everyone who stays three months or more must join National Health Insurance, which pays most of the cost of medical care. You join at the city office when you register your address.",
+    "housing": "Some universities have international dormitories, often for the first year. Otherwise students rent small apartments, which often need a guarantor and a large payment up front; ask the university about help.",
+    "life": "Summers are hot and humid, winters cool to cold, especially in the north. Trains are punctual and easy to use. Some Japanese makes daily life much easier.",
+    "register": "Check that the university is accredited by Japan’s Ministry of Education (MEXT). A Japanese language school for student visa holders should be on the official list of approved schools.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "110 for the police, 119 for fire and ambulance",
+    "timeZone": "Asia/Tokyo",
+    "timeCity": "Tokyo",
+    "faq": [
+      {
+        "q": "What is a Certificate of Eligibility?",
+        "a": "A document from Japan’s Immigration Services Agency, applied for by your school in Japan, showing you meet the conditions for student status. You then use it to apply for the visa at the Embassy of Japan."
+      },
+      {
+        "q": "What is the residence card?",
+        "a": "The card you receive on arrival at major airports, which shows your status of residence. Carry it with you, and register your address at the city office within 14 days of moving in."
+      },
+      {
+        "q": "Do I need to speak Japanese?",
+        "a": "Not for an English-taught programme, but daily life, part-time work and most jobs need Japanese. Many students study it before or during their degree."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Japan | edventure"
   },

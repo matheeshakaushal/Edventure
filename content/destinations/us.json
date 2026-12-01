@@ -36,6 +36,30 @@
       "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "EducationUSA (US Department of State)",
+      "url": "https://educationusa.state.gov/",
+      "kind": "guides",
+      "checkedOn": ""
+    },
+    {
+      "label": "Students and employment (USCIS)",
+      "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/students-and-employment",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "Optional Practical Training for F-1 students",
+      "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students",
+      "kind": "after",
+      "checkedOn": ""
+    },
+    {
+      "label": "Study in the States: school search",
+      "url": "https://studyinthestates.dhs.gov/school-search",
+      "kind": "register",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -143,6 +167,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Most universities use the Common App or their own online application, with early and regular deadlines often between November and January for entry the following autumn. Once admitted, and able to show funding, you receive a Form I-20 from the school, which the F-1 visa needs.",
+    "english": "Universities set their own requirements, commonly TOEFL iBT, IELTS Academic or the Duolingo English Test. Some undergraduate programmes also consider the SAT or ACT, though many no longer require them, and graduate programmes may ask for the GRE or GMAT.",
+    "costs": "Plan for tuition and fees, health insurance, housing, meals, books and travel, plus the SEVIS fee and the visa fee. Your Form I-20 shows the school’s estimate of a year’s costs, and you must show funding for it. Ask each university what financial aid, if any, international students can apply for.",
+    "work": "F-1 students can usually work on campus up to 20 hours a week while classes are in session, and full-time during breaks. Off-campus work needs authorisation, such as Curricular Practical Training (CPT) that is part of the course. Your school’s international office advises on each case.",
+    "after": "Optional Practical Training (OPT) lets F-1 students work in their field for up to 12 months after study, and graduates in some science, technology, engineering and maths (STEM) fields can apply to extend it. Rules can change, so check the official pages before you plan on it.",
+    "health": "There is no national health service for students. Most universities require health insurance and offer their own student plan; ask what it costs, what it covers and whether you can use your own policy instead.",
+    "housing": "Many first-year students live in on-campus residence halls, often with a meal plan, and some universities require it. Later, students often share off-campus apartments. Leases usually run for a year, so check the dates against your academic calendar.",
+    "life": "The US is large, and climates range from snowy northern winters to hot southern summers. Many campuses are self-contained, with libraries, gyms and health centres; outside the big cities, a car or a campus shuttle may be needed to get around.",
+    "register": "To issue the Form I-20 for an F-1 visa, the school must be certified by the Student and Exchange Visitor Program (SEVP). Search for the school on Study in the States, run by the Department of Homeland Security. Check its accreditation too, which is separate.",
+    "under18": "Students under 18 usually need a parent or guardian to sign consent forms for housing and medical care. Ask the university what it requires and whether it places younger students in particular housing.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "911",
+    "timeZone": "America/New_York",
+    "timeCity": "New York",
+    "faq": [
+      {
+        "q": "What is the SEVIS fee?",
+        "a": "The SEVIS I-901 fee is paid to the Department of Homeland Security after you receive your Form I-20 and before your visa interview. Keep the receipt; the official pages give the current amount."
+      },
+      {
+        "q": "What happens at the visa interview?",
+        "a": "A consular officer asks about your study plans, your funding and your ties to home. Bring your passport, Form I-20, the SEVIS fee receipt and your financial documents, and answer in your own words."
+      },
+      {
+        "q": "Can I start at a community college?",
+        "a": "Some students start with two years at a community college and then transfer to a university to finish a bachelor’s degree. Ask both in writing which credits will transfer before you enrol."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in the United States | edventure"
   },

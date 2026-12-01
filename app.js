@@ -72,7 +72,16 @@ const destIcon = {
   cities: '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
   length: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   intakes: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4m8-4v4"/></svg>',
-  money: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5m11-5v5"/></svg>'
+  money: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5m11-5v5"/></svg>',
+  // The student guide's topics (v1.21), in the same 24 px line style.
+  apply: '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M13.5 3.5v4.5H18M9 12.5h6M9 16h4"/></svg>',
+  english: '<svg viewBox="0 0 24 24"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-6l-4.5 4v-4H7a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg>',
+  costs: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5m11-5v5"/></svg>',
+  work: '<svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></svg>',
+  after: '<svg viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c1.6 1.6 3.4 2.4 5.5 2.4s3.9-.8 5.5-2.4v-4.5M21.5 9.5v5"/></svg>',
+  health: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/><path d="M12 10.5v4.5M9.75 12.75h4.5"/></svg>',
+  housing: '<svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-5.5h5v5.5"/></svg>',
+  life: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>'
 };
 const destStops = placed('page').map(d => [d.key, destHref(d.key), d.short]);
 // A destination switched on before its photos arrive: route lines and nodes in the brand colours, never a stock photo.
@@ -132,7 +141,7 @@ function renderDestination(k) {
     ['Work back from the intake', `Main intakes are usually ${lower(f.intakes)}. Starting nine to twelve months ahead leaves time to apply without rushing.`, 'A timeline with your deadlines', ['tool', 'timeline'], 'Plan your intake'],
     ['Check the official steps', pg.officialStepText || `Use the official checklist for ${the}${d.name} to see which documents apply to you.`, 'The official checklist for your visa', ['link', primary.url], pg.officialStepLabel || 'Open the official guidance']
   ];
-  const links = d.official.map(o => [o.label, o.url]);
+  const links = d.official.filter(o => OFFICIAL_REQ.includes(o.kind)).map(o => [o.label, o.url]);
   const galleryOrder = lead ? [lead, ...d.gallery.map(g => g.n).filter(n => n !== lead)] : [];
   // Europe lists its live countries; a European country links back to Europe.
   const members = d.kind === 'region' ? DESTS.filter(x => x.group === k && x.show.page) : [];
@@ -184,6 +193,7 @@ function renderDestination(k) {
       </div>
     </div>
   </section>
+  <div class="guide-slot" id="guide-topics"></div>
   ${galleryOrder.length ? `<section class="section" aria-labelledby="dest-life-title">
     <div class="wrap">
       <div class="section-head split"><div><p class="eyebrow">Campus life</p><h2 id="dest-life-title">Picture <span class="accent">an ordinary week.</span></h2></div><p class="lede">Then ask each provider where your classes, library and placements actually are.</p></div>
@@ -196,6 +206,7 @@ function renderDestination(k) {
       <div><p>${esc(d.visa)}</p><ul class="source-list" role="list">${links.map(([label, url]) => `<li><a class="source-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span class="source-node" aria-hidden="true"></span><span><strong>${esc(label)}</strong><small>${host(url)}</small></span><span class="source-go" aria-hidden="true">↗</span></a></li>`).join('')}</ul></div>
     </div></div>
   </section>
+  <div class="guide-slot" id="guide-family"></div>
   <section class="section section-inset" aria-labelledby="dest-tools-title">
     <div class="wrap">
       <div class="section-head split"><div><p class="eyebrow">Planning tools</p><h2 id="dest-tools-title">Plan your study journey.</h2></div><p class="lede">Estimate costs, work back from your preferred intake and organise the questions you’ll ask your provider.</p></div>
@@ -209,6 +220,106 @@ function renderDestination(k) {
       <div class="actions"><a class="button button-lime" href="#book" data-dest="${k}">Book a consultation</a>${placed('compare').length > 1 ? '<a class="button button-glass" href="#compare">Compare destinations</a>' : ''}</div>
     </div></div>
   </section>`;
+  fillGuide(k);
+}
+/* ---------- Student guide (v1.21) ----------
+   Each destination's guide (content/destinations/<key>.json › guide, edited on its Guide tab in the admin) is built
+   into guides.json. It is fetched when a destination page opens, or when a link to one is pointed at, so the home
+   page stays light; the page draws without it and the guide fills its two slots when it arrives. The admin demo
+   writes the drafts' guides into the page instead (window.EDV_GUIDES).
+   Topic cards sit after the route; the part for parents and guardians and the questions sit after the official
+   requirements. Work and after-study cards always carry their official pages (content-rules.js checks this). */
+const OFFICIAL_REQ = ['visa', 'guides', 'checklist', 'other'];
+const GUIDE_TOPICS = [
+  ['apply', 'How you apply', ['guides']], ['english', 'Entry and English', []], ['costs', 'Costs to plan', ['visa']],
+  ['work', 'Work while you study', ['work', 'rules']], ['after', 'After you graduate', ['after', 'rules']],
+  ['health', 'Health cover', ['health']], ['housing', 'Where you’ll live', []], ['life', 'Everyday life', []]
+];
+let guidesAsk = null;
+function loadGuides() {
+  if (window.EDV_GUIDES) return Promise.resolve(window.EDV_GUIDES.guides || {});
+  guidesAsk ||= fetch('guides.json').then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
+    .then(j => j.guides || {}).catch(() => { guidesAsk = null; return {}; });
+  return guidesAsk;
+}
+// Minutes a time zone is ahead of UTC at a moment (whole minutes, from the clock it shows).
+function zoneOffset(tz, at) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric'})
+    .formatToParts(at).map(x => [x.type, x.value]));
+  return Math.round((Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute) - Math.floor(at.getTime() / 60000) * 60000) / 60000);
+}
+const hoursText = m => { const h = Math.floor(m / 60), r = m % 60; return r === 30 ? `${h ? h : ''}½ hour${h ? 's' : ''}` : r ? `${h} hours ${r} minutes` : `${h} hour${h === 1 ? '' : 's'}`; };
+// "London is 4½ to 5½ hours behind Sri Lanka, depending on the time of year. Right now, 8 pm in Colombo is 2:30 pm there."
+function timeAnswer(g) {
+  try {
+    const y = new Date().getUTCFullYear(), home = 330;
+    const diffs = [Date.UTC(y, 0, 15, 12), Date.UTC(y, 6, 15, 12)].map(t => zoneOffset(g.timeZone, new Date(t)) - home);
+    const [a, b] = [Math.min(...diffs), Math.max(...diffs)], city = esc(g.timeCity);
+    let first;
+    if (!a && !b) return `${city} keeps the same time as Sri Lanka, so you can call at any time that suits you both.`;
+    else if (a === b) first = `${city} is ${hoursText(Math.abs(a))} ${a < 0 ? 'behind' : 'ahead of'} Sri Lanka all year.`;
+    else if (a < 0 && b <= 0) first = `${city} is ${hoursText(-b).replace(/ hours?$/, '')} to ${hoursText(-a)} behind Sri Lanka, depending on the time of year.`;
+    else if (a >= 0) first = `${city} is ${hoursText(a).replace(/ hours?$/, '')} to ${hoursText(b)} ahead of Sri Lanka, depending on the time of year.`;
+    else first = `The time difference between ${city} and Sri Lanka changes during the year.`;
+    // 8 pm today in Colombo, and the same moment on the city's clock (wall clocks kept in UTC fields).
+    const now = new Date(), c = new Date(now.getTime() + home * 60000), eight = Date.UTC(c.getUTCFullYear(), c.getUTCMonth(), c.getUTCDate(), 20);
+    const there = new Date(eight + (zoneOffset(g.timeZone, now) - home) * 60000), h = there.getUTCHours(), m = there.getUTCMinutes();
+    const clock = `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`;
+    const day = there.getUTCDate() === c.getUTCDate() ? '' : there.getTime() > eight ? ' the next day' : ' the day before';
+    return `${first} Right now, 8 pm in Colombo is ${clock}${day} in ${city}.`;
+  } catch { return ''; }
+}
+function guideSections(k, g) {
+  const d = D[k], name = esc(d.the + d.name), short = esc(d.the + d.short);
+  const linkList = kinds => d.official.filter(o => kinds.includes(o.kind)).map(o => `<li><a class="text-link guide-link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(o.label)}&nbsp;<span aria-hidden="true">↗</span></span><small>${host(o.url)}</small></a></li>`).join('');
+  const cards = GUIDE_TOPICS.filter(([t]) => g[t]).map(([t, title, kinds]) => {
+    const links = linkList(kinds);
+    return `<li class="promise guide-card" data-spot><span class="promise-icon" aria-hidden="true">${destIcon[t]}</span><h3>${title}</h3><p>${esc(g[t])}</p>${links ? `<ul class="guide-links" role="list">${links}</ul>` : ''}</li>`;
+  });
+  const topics = cards.length ? `<section class="section" id="dest-guide" aria-labelledby="dest-guide-title">
+    <div class="wrap">
+      <div class="section-head split"><div><p class="eyebrow">Student guide</p><h2 id="dest-guide-title">Studying in ${short}, <span class="accent">topic by topic.</span></h2></div><p class="lede">What students ask before they apply, in plain words. Rules on visas, work and staying on change, so each rule links to the official page.</p></div>
+      <ul class="promises guide-grid" role="list" style="--gcols:${cards.length % 4 && cards.length % 3 === 0 ? 3 : 4}">${cards.join('')}</ul>
+      <p class="note dest-note">A guide to typical patterns, not advice on your own case. Your offer letter and the official pages set what applies to you.</p>
+    </div>
+  </section>` : '';
+  // For parents and guardians: the same questions on every page, answered for this destination.
+  const reg = linkList(['register']);
+  const concerns = [
+    g.register && ['Is the university genuine?', `<p>${esc(g.register)}</p>${reg ? `<ul class="guide-links" role="list">${reg}</ul>` : ''}`],
+    g.under18 && ['What if our child is under 18?', `<p>${esc(g.under18)}</p>`],
+    g.emergency && ['Who helps in an emergency?', `<p>In an emergency in ${name}, call ${esc(g.emergency)}. Save the university’s 24-hour security or student support number as soon as you have it, and note the Sri Lankan embassy or high commission that covers ${name}.</p>`],
+    g.timeZone && g.timeCity && ['When can we call?', `<p>${timeAnswer(g)}</p>`],
+    g.money && ['How should we pay the fees?', `<p>${esc(g.money)}</p>`]
+  ].filter(x => x && x[1] !== '<p></p>');
+  const family = concerns.length ? `<section class="section section-inset" id="dest-parents" aria-labelledby="dest-parents-title">
+    <div class="wrap dest-parents">
+      <div class="dest-parents-copy"><p class="eyebrow">For parents and guardians</p><h2 id="dest-parents-title">What families ask about ${name}.</h2><p class="lede">The same plan, the same numbers and the same official sources for everyone deciding.</p>
+        <div class="actions"><a class="button" href="#book" data-parent data-dest="${k}">Book a family consultation</a></div></div>
+      <div class="concerns dest-concerns">${concerns.map(([q, a], i) => `<div class="concern" style="--i:${i}">
+        <h3><button type="button" class="concern-q" aria-expanded="${i === 0}" aria-controls="dc-${k}-${i}" id="dc-q-${k}-${i}">${q}<i aria-hidden="true"></i></button></h3>
+        <div class="concern-a" id="dc-${k}-${i}" role="region" aria-labelledby="dc-q-${k}-${i}"${i === 0 ? '' : ' hidden'}><div>${a}</div></div></div>`).join('')}</div>
+    </div>
+  </section>` : '';
+  const faq = g.faq?.length ? `<section class="section" id="dest-faq" aria-labelledby="dest-faq-title">
+    <div class="wrap faq">
+      <div class="faq-intro"><p class="eyebrow">Questions</p><h2 id="dest-faq-title">Questions about studying in ${short}.</h2><p class="lede">Straight answers to what students and families ask us about ${name}. Where the rules belong to a government or a university, we say so.</p><a class="button button-quiet" href="#book" data-dest="${k}">Ask us your question</a></div>
+      <div class="faq-list">${g.faq.map((f, i) => `<details class="faq-item" style="--d:${i}"><summary>${esc(f.q)}<i aria-hidden="true"></i></summary><div class="faq-body"><div>${richText([f.a])}</div></div></details>`).join('')}</div>
+    </div>
+  </section>` : '';
+  return {topics, family: family + faq};
+}
+// Fill the guide's slots once guides.json has arrived, unless the visitor has moved on to another page.
+async function fillGuide(k) {
+  const g = (await loadGuides())[k], content = $('countrycontent');
+  if (!g || content.dataset.dest !== k) return;
+  const {topics, family} = guideSections(k, g);
+  $('guide-topics').innerHTML = topics;
+  $('guide-family').innerHTML = family;
+  const box = content.querySelector('.dest-concerns'), list = content.querySelector('#dest-faq .faq-list');
+  if (box) concernToggle(box);
+  if (list) faqMotion(list);
+  markReveals();
 }
 // A destination the owner has paused (or a link to one we no longer cover): say so plainly and offer the others.
 function renderUnavailable(k) {
@@ -504,7 +615,9 @@ $('photo-full').addEventListener('pointerup', e => {
 const richText = paras => paras.map(p => `<p>${esc(p).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')}</p>`).join('');
 const faqs = SITE.faq.map(f => [esc(f.q), richText(f.a)]);
 $('faq-list').innerHTML = faqs.map(([q,a],i) => `<details class="faq-item" data-reveal style="--d:${i}"><summary>${q}<i aria-hidden="true"></i></summary><div class="faq-body"><div>${a}</div></div></details>`).join('');
-$('faq-list').addEventListener('click', e => {
+faqMotion($('faq-list'));
+// Answers open with a short glide (instantly with reduced motion). Shared with destination pages.
+function faqMotion(list) { list.addEventListener('click', e => {
   const summary = e.target.closest('summary');
   if (!summary || motionIsReduced()) return;
   const item = summary.parentElement;
@@ -520,7 +633,7 @@ $('faq-list').addEventListener('click', e => {
     {duration: 420, easing: 'cubic-bezier(.16,1,.3,1)'}
   );
   anim.onfinish = () => { if (!opening) item.open = false; delete item.dataset.animating; };
-});
+}); }
 
 /* ---------- Destination menus ---------- */
 // European countries are listed under Europe as small links; with no Europe card they get cards of their own.
@@ -755,6 +868,10 @@ const concerns = SITE.parents.map(c => [esc(c.q), esc(c.a), [c.action, esc(c.lab
     <h3><button type="button" class="concern-q" aria-expanded="${i === 0}" aria-controls="concern-${i}" id="concern-q-${i}">${q}<i aria-hidden="true"></i></button></h3>
     <div class="concern-a" id="concern-${i}" role="region" aria-labelledby="concern-q-${i}"${i === 0 ? '' : ' hidden'}><div><p>${a}</p>${action.startsWith('#') ? `<a class="text-link" href="${action}"${action === '#book' ? ' data-parent' : ''}>${label} <span aria-hidden="true">→</span></a>` : `<button class="text-link" type="button" data-tool="${action}">${label} <span aria-hidden="true">→</span></button>`}</div></div>
   </div>`).join('');
+  concernToggle(box);
+})();
+// One answer open at a time. Shared with the parents' part of destination pages.
+function concernToggle(box) {
   box.addEventListener('click', e => {
     const q = e.target.closest('.concern-q');
     if (!q) return;
@@ -767,7 +884,7 @@ const concerns = SITE.parents.map(c => [esc(c.q), esc(c.a), [c.action, esc(c.lab
       else panel.hidden = true;
     }
   });
-})();
+}
 
 /* ---------- Student stories ----------
    Real stories only, from content/stories.json (`real`), edited in the admin. A story shows only when the student
@@ -1274,6 +1391,7 @@ const imageLoading = (() => {
     const k = link?.getAttribute('href').slice('#country/'.length);
     const L = k && Object.hasOwn(D, k) ? D[k].landscape : null;
     if (L) warm(`assets/${L.file}-1600w.webp 1600w, assets/${L.file}-2048w.webp 2048w`, '100vw');
+    if (k) loadGuides();
   }
   document.addEventListener('pointerover', intent, {passive:true});
   document.addEventListener('focusin', intent);

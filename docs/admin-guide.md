@@ -79,12 +79,24 @@ For a destination you add yourself:
    - **Optional** items, such as photos, make its pages look better and can come later.
 3. **Check the official links.** On **Official sources**, open each link, make sure it is the current government page, and press **Checked today**.
 4. **Check the facts.** On **Facts**, compare the typical course lengths and intakes with two or three providers, correct anything that differs, and press **Checked today**.
-5. **Read the words once more** on **Basics** and **Page text**.
+5. **Read the words once more** on **Basics** and **Page text**, and read the **Student guide** (below).
 6. **Switch it live.** Back on the **Checklist**, press **Switch live**. Then **Publish**.
 
 Each researched destination has a note under **Your notes** saying the same. Only you see notes.
 
 **Without photos** its page still works: the header shows a route line from Sri Lanka, drawn in the brand colours. Add photos whenever you have them; the ChatGPT prompts are in `docs/image-prompts-chatgpt.md`. A destination outside Europe needs a landscape and a student cut-out for its own scene in the home hero.
+
+## The student guide on each page
+
+Every destination page has a student guide (v1.21), researched for all 31 destinations. Edit it on the destination's **Student guide** tab:
+
+- **Topics for students:** eight short topics after the route, from *How you apply* to *Everyday life*. Leave a box empty to leave that topic out. Under each box it says which official pages show beside it.
+- **For parents and guardians:** whether the university is genuine, students under 18, the emergency number, the city and time zone for "When can we call?" (the page works out the time difference, summer time included), and paying fees.
+- **Questions:** up to eight. Write a link as `[text](https://address)`.
+
+Keep to typical patterns and point to official pages. *Work while you study* and *After you graduate* need an official page of their kind under **Official sources** (*Work rules*, *After graduation*, or *Work and after-study rules*), because those rules change often; the checks stop a publish without one. Never name fees or promise a visa, a job or a scholarship.
+
+**Before the site goes public,** read each guide against the official pages it links to and press **Checked today**. Each guide starts as *To check*, on its checklist and under **To check** on Destinations. Recheck the work rules at least once a year.
 
 ## Switching destinations on and off
 
@@ -241,5 +253,5 @@ The Overview lists these:
 1. **Connect the booking form** (Inquiries › Booking form). Until then it tells visitors nothing was sent.
 2. **Switch the sample stories off** (Student stories), or add real ones.
 3. **Set the web address** (Settings), once hosting is chosen.
-4. **Check every official source** in the last year.
+4. **Check every official source** in the last year, and every **student guide**.
 5. **Fix anything that blocks publishing.**

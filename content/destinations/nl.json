@@ -36,6 +36,12 @@
       "url": "https://ind.nl/en/residence-permits/study",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "EU Immigration Portal: student in the Netherlands",
+      "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-netherlands_en",
+      "kind": "rules",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -114,6 +120,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Most bachelor’s and master’s programmes take applications through Studielink, the national system, followed by the university’s own steps. Programmes with a limited number of places have early deadlines, often 15 January. Your university then applies to the IND for your residence permit.",
+    "english": "English-taught programmes usually ask for IELTS Academic, TOEFL iBT or Cambridge English, with set minimum scores. Dutch is not needed for an English-taught degree, but it helps with part-time work and daily life.",
+    "costs": "Students from outside the EU pay the institutional tuition fee, which is higher than the statutory fee for EU students. You also show funds for living costs for the residence permit; the IND sets the amount, and your university often collects proof before it applies.",
+    "work": "Students from outside the EU may work alongside their studies if the employer gets a work permit (TWV) for them: either up to 16 hours a week through the year, or full-time in June, July and August, not both. Self-employed work follows other rules.",
+    "after": "Graduates of a Dutch university can apply for the orientation year (zoekjaar hoogopgeleiden), a residence permit of up to one year to look for work, during which they can work without a work permit. The IND explains when to apply.",
+    "health": "If you only study, you usually need private health insurance that meets the IND’s rules. If you take a part-time job, Dutch basic health insurance usually becomes compulsory. Check which applies before you start work.",
+    "housing": "Housing is very tight in most student cities. Apply for university housing as soon as you can, and be wary of listings that ask for money before a viewing. Register your address with the municipality when you arrive.",
+    "life": "The climate is mild and windy, with rain all year. Most students get around by bicycle, trains link the cities quickly, and English is widely spoken.",
+    "register": "Universities that admit students from outside the EU sign the Code of Conduct for international students in higher education and are recognised sponsors with the IND, which publishes a public register of them.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Europe/Amsterdam",
+    "timeCity": "Amsterdam",
+    "faq": [
+      {
+        "q": "What is a numerus fixus programme?",
+        "a": "A programme with a limited number of places and its own selection, often with a 15 January deadline in Studielink. Check whether yours is one well before you apply."
+      },
+      {
+        "q": "Do I need a visa as well as a residence permit?",
+        "a": "Students from Sri Lanka usually need a provisional residence permit (MVV) to enter, which the university requests together with the residence permit. Its international office guides you through it."
+      },
+      {
+        "q": "Research university or university of applied sciences?",
+        "a": "Research universities focus on academic study and research; universities of applied sciences focus on professional practice and placements. Both award bachelor’s degrees; master’s degrees are mainly at research universities."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in the Netherlands | edventure"
   },

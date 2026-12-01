@@ -35,6 +35,24 @@
       "url": "https://www.irishimmigration.ie/coming-to-study-in-ireland/",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "Student permission (Stamp 2)",
+      "url": "https://www.irishimmigration.ie/my-situation-has-changed-since-i-arrived-in-ireland/student-permission/",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "Third Level Graduate Programme",
+      "url": "https://www.irishimmigration.ie/my-situation-has-changed-since-i-arrived-in-ireland/third-level-graduate-programme/",
+      "kind": "after",
+      "checkedOn": ""
+    },
+    {
+      "label": "Eligible courses: ILEP and TrustEd Ireland",
+      "url": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-options/a-third-level-course-or-a-language-course/",
+      "kind": "register",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -113,6 +131,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students from outside the EU usually apply directly to each university, not through the CAO, for undergraduate and postgraduate courses alike. Once you accept, pay the deposit only to the university and keep its letter of acceptance for the visa application.",
+    "english": "Universities set their own requirements, commonly IELTS Academic, TOEFL iBT, PTE Academic or the Duolingo English Test. The study visa also expects evidence of your English, usually the same test your university accepts.",
+    "costs": "Plan for tuition, private medical insurance, rent, food and transport, plus the visa fee and flights. For the visa you show you can pay the first year’s fees and a set amount for living costs; the Irish Immigration Service gives the current figures.",
+    "work": "Students on an eligible full-time course usually hold Stamp 2 permission, which allows up to 20 hours of work a week in term and up to 40 hours a week in the holiday periods, from June to September and from 15 December to 15 January.",
+    "after": "The Third Level Graduate Programme (Stamp 1G) lets eligible graduates stay to look for work or work full-time: generally 12 months after a level 8 honours degree, and longer after a level 9 or higher award. Check the Irish Immigration Service for the current terms.",
+    "health": "To register your immigration permission you need private medical insurance. Some universities offer a student policy; check what it covers, because public healthcare is not free for most international students.",
+    "housing": "Rooms are in short supply, especially in Dublin, so start looking as soon as you accept an offer. Options include campus residences, purpose-built student housing, shared houses and digs (a room in a family home). Never pay a deposit for a room you haven’t seen or confirmed is real.",
+    "life": "The climate is mild and wet all year, so a good raincoat matters more than a heavy coat. Cities are compact and walkable, with buses and trains between them, and students can get a Student Leap Card for discounted travel.",
+    "register": "For stays longer than 90 days, the course must be on the Interim List of Eligible Programmes (ILEP) or offered by a TrustEd Ireland provider. The Irish Immigration Service explains how to check both.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112 or 999",
+    "timeZone": "Europe/Dublin",
+    "timeCity": "Dublin",
+    "faq": [
+      {
+        "q": "Do I have to register after I arrive?",
+        "a": "Yes. Students staying longer than 90 days register their immigration permission and receive an Irish Residence Permit card. Book your appointment soon after you arrive; the Irish Immigration Service explains how."
+      },
+      {
+        "q": "What does Stamp 2 mean?",
+        "a": "Stamp 2 is the immigration permission for full-time students on an eligible course. It sets how long you can stay and how many hours you can work, and it is renewed each year while you keep studying and meet its conditions."
+      },
+      {
+        "q": "Can I take an English course first?",
+        "a": "English language courses on the official list come with a shorter stay and different work and renewal rules. Ask the school, and check the Irish Immigration Service, before you plan a language course ahead of a degree."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Ireland | edventure"
   },

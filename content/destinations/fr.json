@@ -36,6 +36,30 @@
       "url": "https://france-visas.gouv.fr/en/etudiant",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "Campus France",
+      "url": "https://www.campusfrance.org/en",
+      "kind": "guides",
+      "checkedOn": ""
+    },
+    {
+      "label": "Can a student from outside the EU work in France? (in French)",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2713",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "Residence permit to look for work (in French)",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319",
+      "kind": "after",
+      "checkedOn": ""
+    },
+    {
+      "label": "Health insurance for international students",
+      "url": "https://etudiant-etranger.ameli.fr/",
+      "kind": "health",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -114,6 +138,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Check with Campus France whether its Études en France procedure applies to you: in many countries it handles applications and an interview before the visa. Some schools, including many business and engineering schools, take applications directly. Check which route your programme uses.",
+    "english": "Programmes taught in English, mostly at master’s level, ask for IELTS Academic, TOEFL iBT or similar. Programmes taught in French ask for a French certificate such as the DELF or DALF, often at level B2.",
+    "costs": "Public universities charge fees set by the state, and students from outside the EU often pay higher rates, though some universities reduce them. Private schools set their own fees. For the visa you show funds for living costs; the official pages give the current monthly amount.",
+    "work": "A student residence permit allows work of up to 964 hours a year without a separate work permit. Internships that are part of the course are counted separately.",
+    "after": "Graduates with a master’s or certain other degrees from a French institution can apply for a residence permit to look for work or start a business, usually valid for one year. The official pages explain who qualifies and how to apply.",
+    "health": "Students register with the French national health insurance (Sécurité sociale) online after they arrive, free of charge, and many add a top-up policy (a mutuelle) for the part it doesn’t pay. The official student portal explains the steps.",
+    "housing": "Options include university residences run by the CROUS, private student residences and shared flats. Many students with a residence permit can claim a housing allowance from the CAF. Paris costs far more than other cities.",
+    "life": "The climate ranges from mild and wet in the north and west to hot summers in the south. Trains link the main cities, and cities offer student transport passes. Some French makes daily life much easier, even on an English-taught course.",
+    "register": "Look for national diplomas (diplôme national) at public universities, or diplomas recognised by the state (visé par l’État) at schools. Ask the school which kind it awards before you apply.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Europe/Paris",
+    "timeCity": "Paris",
+    "faq": [
+      {
+        "q": "What is the VLS-TS?",
+        "a": "A long-stay visa that serves as a residence permit (VLS-TS) covers most students’ first year. You validate it online soon after you arrive, then apply to renew it before it ends."
+      },
+      {
+        "q": "What is the CVEC?",
+        "a": "The Student and Campus Life Contribution (CVEC) is a yearly fee most students pay before enrolling at a public institution. It funds student services; the official site gives the current amount."
+      },
+      {
+        "q": "Do I need to learn French?",
+        "a": "Not for a programme taught in English, but some French helps a great deal with daily life and part-time work in France. Many universities offer French classes for international students."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in France | edventure"
   },

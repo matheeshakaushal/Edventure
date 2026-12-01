@@ -34,6 +34,12 @@
       "url": "https://www.pmlp.gov.lv/en/studies",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "EU Immigration Portal: student in Latvia",
+      "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-latvia_en",
+      "kind": "rules",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -112,6 +118,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university, usually online, with deadlines for students from outside the EU often in spring or early summer. The university helps with your residence permit application.",
+    "english": "English-taught programmes ask for IELTS Academic, TOEFL iBT or a university interview or test. Latvian is not needed for an English-taught degree.",
+    "costs": "Universities set the tuition fees for international students. For the residence permit you show funds for living costs; the Office of Citizenship and Migration Affairs gives the amount.",
+    "work": "Students from outside the EU can usually work up to 20 hours a week during studies, and full-time in holidays. Check the official pages before you take a job.",
+    "after": "Graduates can apply for a temporary residence permit to look for work or start a business. The official pages explain how long it lasts and when to apply.",
+    "health": "Health insurance is required for the residence permit. Ask the university which policies it accepts.",
+    "housing": "Universities often have dormitories or partner residences; many students later share a flat. Riga costs more than other cities.",
+    "life": "Winters are cold and snowy, summers mild. Riga is compact, with good public transport and a lively student life.",
+    "register": "Check that the university and the programme are accredited in Latvia; the Academic Information Centre keeps the official information.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Europe/Riga",
+    "timeCity": "Riga",
+    "faq": [
+      {
+        "q": "Where do I apply for the residence permit?",
+        "a": "Usually through the Latvian embassy that serves Sri Lanka, or with the university’s help. Ask the university, and check the Office of Citizenship and Migration Affairs."
+      },
+      {
+        "q": "Do I need to learn Latvian?",
+        "a": "Not for a programme taught in English, but some Latvian helps a great deal with daily life and part-time work in Latvia. Many universities offer Latvian classes for international students."
+      },
+      {
+        "q": "Can I travel in Europe on my permit?",
+        "a": "A residence permit from Latvia usually lets you visit other Schengen countries for short stays. Check the current rules before you travel."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Latvia | edventure"
   },

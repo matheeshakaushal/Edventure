@@ -36,6 +36,12 @@
       "url": "https://www.dfae.admin.ch/content/dam/countries/countries-content/sri-lanka/en/visa-requirements-student_EN.pdf",
       "kind": "checklist",
       "checkedOn": ""
+    },
+    {
+      "label": "Students and interns (Canton of Zurich)",
+      "url": "https://www.zh.ch/en/wirtschaft-arbeit/erwerbstaetigkeit-auslaender/studierende-und-praktikanten.html",
+      "kind": "rules",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -114,6 +120,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university, with deadlines often between December and April for autumn entry. The federal institutes of technology and the universities each have their own rules for qualifications from abroad.",
+    "english": "Many master’s programmes are taught in English. Most bachelor’s programmes are in German, French or Italian, and ask for a certificate in that language.",
+    "costs": "Tuition at public universities can be higher for international students, and living costs, especially rent and health insurance, are high. For the visa you show funds for your studies and living costs.",
+    "work": "Students from outside the EU can usually work up to 15 hours a week in term, and full-time in holidays, after six months in Switzerland. Rules can differ by canton, so ask the cantonal migration office.",
+    "after": "Graduates of a Swiss university can apply for a six-month permit to look for work related to their studies, before their student permit ends.",
+    "health": "Basic health insurance is compulsory within three months of arrival. Some students can be exempted if they already have equivalent cover; ask your university about student policies.",
+    "housing": "Rooms are scarce and expensive, especially in Zurich, Geneva and Lausanne. Apply early for student housing through the university or the city’s student housing foundation.",
+    "life": "Winters are cold, with snow in the mountains, and summers mild. Trains are excellent, and each region speaks German, French or Italian.",
+    "register": "Check that the institution is accredited under the Swiss Higher Education Act; the Swiss Accreditation Council lists accredited universities.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112 (or 117 for the police, 144 for an ambulance)",
+    "timeZone": "Europe/Zurich",
+    "timeCity": "Zurich",
+    "faq": [
+      {
+        "q": "Is Switzerland in the EU?",
+        "a": "No, but it is in the Schengen area, so a Swiss residence permit usually lets you visit other Schengen countries for short stays."
+      },
+      {
+        "q": "Is health insurance really compulsory?",
+        "a": "Yes. Basic health insurance is compulsory for residents, including students, unless you are granted an exemption. Your university can tell you about student policies."
+      },
+      {
+        "q": "Do I need to speak German or French?",
+        "a": "Not for an English-taught master’s, but the local language helps a lot with daily life and part-time work."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Switzerland | edventure"
   },

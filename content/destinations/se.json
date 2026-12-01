@@ -35,6 +35,24 @@
       "url": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "Study in Sweden (Swedish Institute)",
+      "url": "https://studyinsweden.se/",
+      "kind": "guides",
+      "checkedOn": ""
+    },
+    {
+      "label": "New rules for students from 11 June 2026",
+      "url": "https://www.migrationsverket.se/nyheter/news-archive/2026-05-25-new-rules-for-residence-permits-for-studies-in-higher-education.html",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "Look for work after your studies",
+      "url": "https://www.migrationsverket.se/en/you-want-to-extend/study/look-for-work-after-completing-your-studies-in-sweden.html",
+      "kind": "after",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -114,6 +132,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Most bachelor’s and master’s programmes take applications through University Admissions in Sweden, the national service, with a mid-January deadline for courses starting in August. You pay an application fee unless you are exempt.",
+    "english": "Programmes ask for English at the level of the Swedish upper secondary course English 6, shown with IELTS Academic, TOEFL iBT or another accepted test. University Admissions lists the accepted tests and scores.",
+    "costs": "Students from outside the EU pay tuition fees set by each university. For the residence permit you show funds for living costs for the whole permit period; the Swedish Migration Agency gives the monthly amount.",
+    "work": "From 11 June 2026, students on new residence permits for bachelor’s and master’s studies can work up to 15 hours a week during term, and without a limit in June, July and August. Permits granted earlier keep their own terms, so check your case.",
+    "after": "After a bachelor’s or master’s degree, graduates can apply for a residence permit of up to one year to look for work or start a business in Sweden. Apply before your student permit ends.",
+    "health": "Students with a permit of a year or more register in the population register and use public healthcare at low fees. With a shorter permit you need insurance; the Swedish Migration Agency explains what it requires.",
+    "housing": "Housing is scarce in Stockholm, Uppsala and Lund. Some universities help international students find a room if they apply early; ask what yours offers, and join housing queues as soon as you can.",
+    "life": "Winters are long, dark and cold, especially in the north, and summers are light and mild. Bring warm clothes for the winter. English is widely spoken.",
+    "register": "Check that the university is a Swedish state university or university college, or another institution entitled to award degrees. The Swedish Higher Education Authority (UKÄ) reviews quality.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Europe/Stockholm",
+    "timeCity": "Stockholm",
+    "faq": [
+      {
+        "q": "When should I apply for the residence permit?",
+        "a": "As soon as you have your notification of selection and, if you pay fees, have paid the first instalment. Processing can take months, so apply early."
+      },
+      {
+        "q": "What is a personal identity number?",
+        "a": "The personnummer is the number you get when you register in the population register, needed for banking, healthcare and many services. Students with a permit of a year or more can usually register."
+      },
+      {
+        "q": "Can my family come with me?",
+        "a": "Partners and children can sometimes join students with a residence permit, but you must show funds for them too. Check the Swedish Migration Agency before you apply."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Sweden | edventure"
   },

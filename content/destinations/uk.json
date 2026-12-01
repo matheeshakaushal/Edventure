@@ -35,6 +35,30 @@
       "url": "https://www.gov.uk/student-visa/documents-you-must-provide",
       "kind": "visa",
       "checkedOn": "2026-11-30"
+    },
+    {
+      "label": "Student visa: what you can and cannot do",
+      "url": "https://www.gov.uk/student-visa",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "Graduate visa",
+      "url": "https://www.gov.uk/graduate-visa",
+      "kind": "after",
+      "checkedOn": ""
+    },
+    {
+      "label": "Immigration Health Surcharge",
+      "url": "https://www.gov.uk/healthcare-immigration-application",
+      "kind": "health",
+      "checkedOn": ""
+    },
+    {
+      "label": "Register of licensed student sponsors",
+      "url": "https://www.gov.uk/government/publications/register-of-licensed-sponsors-students",
+      "kind": "register",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -126,6 +150,42 @@
       "w": 2000
     }
   ],
+  "guide": {
+    "apply": "For most bachelor’s degrees you apply through UCAS, choosing up to five courses in one application. For a master’s degree you usually apply to each university directly. Once you accept an offer and meet its conditions, the university issues a Confirmation of Acceptance for Studies (CAS), which your Student visa application needs.",
+    "english": "Each university sets its own English requirement, and many accept IELTS Academic, TOEFL iBT or PTE Academic. For a course at degree level the university confirms your English for the visa; below degree level you may need a Secure English Language Test (SELT) from an approved centre. Check the score each course asks for before you book a test.",
+    "costs": "Plan for tuition, rent, food, travel and books, plus the visa fee, the Immigration Health Surcharge and flights. The Student visa also asks you to show a set amount for living costs, higher for study in London, held for a set time before you apply. GOV.UK gives the current amounts.",
+    "work": "On a Student visa at degree level you can usually work up to 20 hours a week in term time, and full-time in official vacations; below degree level the limit is 10 hours. Some work is never allowed, such as self-employment. Your visa shows your own limit.",
+    "after": "The Graduate route lets eligible graduates stay to work or look for work after a UK degree, without a job offer. Its length is changing for applications made from 1 January 2027, so check GOV.UK for the length that will apply when you graduate.",
+    "health": "Most Student visa applicants pay the Immigration Health Surcharge with the visa application, which gives access to the National Health Service (NHS). Register with a local doctor (a GP) soon after you arrive. Dental and eye care usually cost extra.",
+    "housing": "Most universities offer first-year students a room in halls of residence, often self-catered, and many help with private housing later. Book early, read the contract before you pay a deposit, and check how far the room is from your classes.",
+    "life": "Expect mild summers and cool, wet winters with short days, so pack layers and a waterproof coat. Cities have good public transport, and students can often get discounted travel cards. Most universities have international student support and many student societies.",
+    "register": "Only universities and colleges licensed by the UK government as student sponsors can issue a CAS for a Student visa. Check the provider’s name on the government’s register of licensed student sponsors before you pay anything.",
+    "under18": "Most degree courses start at 18. A student under 18 needs their parents’ or legal guardian’s written consent for the Student visa, and suitable care arrangements in the UK. Ask the provider in writing who will be responsible for their welfare and where they will live.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "999 (or 112)",
+    "timeZone": "Europe/London",
+    "timeCity": "London",
+    "faq": [
+      {
+        "q": "Can I bring my family on a Student visa?",
+        "a": "Usually only students on postgraduate research courses, such as a PhD, or on certain government-sponsored courses can bring a partner or children. Check [GOV.UK](https://www.gov.uk/student-visa/family-members) before you plan, because these rules have changed recently."
+      },
+      {
+        "q": "When can I apply for the visa?",
+        "a": "From outside the UK you can apply up to six months before your course starts, once your university has given you a CAS. Leave time for the decision, and don’t book flights until you have it."
+      },
+      {
+        "q": "What is a CAS?",
+        "a": "A Confirmation of Acceptance for Studies is a reference number your university gives you once you have accepted an unconditional offer. Your Student visa application needs it, and it records your course, dates and fees."
+      },
+      {
+        "q": "Is a one-year master’s degree enough?",
+        "a": "A full-time taught master’s degree in the UK usually lasts one year. If you plan to use it for a profession or for further study elsewhere, ask the professional body or employer whether they accept it before you apply."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in the United Kingdom | edventure"
   }

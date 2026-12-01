@@ -12,6 +12,8 @@
     try { for (const [p, b] of await EdvDemoStore.allFiles()) urls[p] = URL.createObjectURL(b); } catch {}
   }
   let html = EdvSiteBuild.renderIndex(EDV_DEMO.index, content);
+  // The drafts' student guides, written into the page in place of guides.json.
+  html = html.replace('<script src="app.js"></script>', `<script>window.EDV_GUIDES=${EdvSiteBuild.guides(content).trim().replace(/</g, '\\u003c')};<\/script><script src="app.js"></script>`);
   if (Object.keys(urls).length) {
     // Photos added in the demo: written into the page, and swapped in as the site draws its pages.
     html = html.replace(/assets\/[a-z0-9\/._-]+/g, m => urls[m] || m);

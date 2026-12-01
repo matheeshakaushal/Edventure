@@ -1,3 +1,41 @@
+# edventure v1.21 verification
+
+**The student guide on every destination page** (decision 33):
+
+- **Checks.**
+  - `node tools/build.js --check`: no errors; generated files are up to date. Its first run caught two texts, both rewritten: "the best rooms" (read as a claim to be the best) and a percentage.
+  - `node test-logic.js`: 22 checks pass. The new one checks:
+    - every destination page (31) has a guide, with at least six topics, three questions, the parents' answers and an emergency number, and a time zone outside Europe;
+    - `guides.json` is up to date and nothing from the guides is in `index.html`;
+    - every guide is unchecked and listed to check, not blocking;
+    - work or after-study text without its official page is refused, as are an unknown time zone and a promise;
+    - a destination without a page has no guide online;
+    - the time answer for London, Tokyo, Auckland and New Delhi.
+  - The US "checked" test now marks the guide checked too.
+- **Every destination page** (31, at 1440 × 900 and 390 × 844, reduced motion):
+  - the guide, the parents' answers and the questions show;
+  - the sections come in order: header, At a glance, route, student guide, campus life, official requirements, parents, questions, planning tools, booking;
+  - no sideways scroll and no script errors.
+- **Looked at** in light and dark, desktop and phone: the United Kingdom, Australia, India (six cards, three columns), Germany and Europe. The link arrow stays beside its words.
+- **The time difference** for twelve cities, including Sydney's and Auckland's summer time ("1:30 am the next day"). An early version was a minute out (2:29 pm), because seconds were left in; fixed and tested. The answer no longer parses a locale date string, which some browsers reject.
+- **Loading.** The home page doesn't fetch `guides.json`; pointing at a destination button fetches it once. The demo preview shows the drafts' guides (France: 8 topics, 5 answers, 3 questions).
+- **The admin** (local, 1440 px):
+  - the Student guide tab shows every topic, which official pages sit beside it, the parents' fields, the questions and Checked today;
+  - adding a question works, and an empty one is flagged at once;
+  - the checklist lists "Student guide checked by you" as to check;
+  - Official sources offer the new kinds, up to ten links.
+- **Research sources** (1 December 2026). Each fact sits beside the official page it came from, and most were confirmed in search results from those pages or from universities' international offices:
+  - Immigration and government: GOV.UK; Home Affairs, Study Australia and CRICOS; Immigration New Zealand and NZQA; IRCC (Canada.ca); USCIS and Study in the States; the Irish Immigration Service; Make it in Germany; the EU Immigration Portal; service-public.gouv.fr and ameli.fr; the Swedish Migration Agency; Migri; New to Denmark (SIRI); UDI; the Polish Office for Foreigners; the Lithuanian Migration Department; the Cyprus Department of Labour; Identità; the Canton of Zurich; the Ministry of Manpower (Singapore); u.ae; Education Malaysia (EMGS); Study in Japan (JASSO).
+  - Recent changes found:
+    - Sweden's 15 hours a week for permits from 11 June 2026;
+    - New Zealand's 25 hours (from 3 November 2025), and its Short-Term Graduate Work Visa (from 16 November 2026);
+    - Germany's 140 days (from 1 March 2024);
+    - Denmark's monthly limit and 2025 changes;
+    - Spain's 30 hours (2025);
+    - Lithuania's 2026 change;
+    - the UK Graduate route change for applications from 1 January 2027.
+  - What study-abroad sites cover: IDP and Studyportals country guides, and universities' pages for parents.
+
 # edventure v1.20 verification
 
 **The owner's 146 photos, installed** (decision 30):

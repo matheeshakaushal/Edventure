@@ -42,6 +42,18 @@
       "url": "https://colombo.diplo.de/lk-en/service/2702864-2702864",
       "kind": "checklist",
       "checkedOn": ""
+    },
+    {
+      "label": "Study and work (Make it in Germany)",
+      "url": "https://www.make-it-in-germany.com/en/study-vocational-training/studies-in-germany/work",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "EU Immigration Portal: student in Germany",
+      "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-germany_en",
+      "kind": "after",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -120,6 +132,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Many universities take applications through Uni-Assist, which checks your documents first; others ask you to apply directly. For a bachelor’s degree your school certificates may first need a foundation year (Studienkolleg); the DAAD’s admission database shows what applies to yours. Winter semester deadlines often fall between January and July.",
+    "english": "Programmes taught in English usually ask for IELTS Academic or TOEFL iBT; programmes taught in German ask for a German certificate such as TestDaF or DSH. Even on an English-taught course, some German helps with daily life and part-time work.",
+    "costs": "Most public universities charge no tuition or low fees, but every student pays a semester contribution, and some states charge students from outside the EU. For the visa you usually show funds for a year, often in a blocked account; the Federal Foreign Office sets the current amount.",
+    "work": "Students from outside the EU can usually work 140 full days or 280 half days a year without extra permission, and student assistant jobs at the university often fall outside this. Older permits may show different numbers, so check your own residence permit.",
+    "after": "Graduates of a German university can apply for a residence permit of up to 18 months to look for work that matches their qualification, and may take any job meanwhile. Once they find suitable work, they can move to a permit for employment, such as the EU Blue Card.",
+    "health": "Health insurance is required to enrol. Students under 30 can usually join a public health insurer at a student rate; older students and some others need private cover. Your insurer gives the confirmation the university asks for.",
+    "housing": "Student halls run by the local Studierendenwerk are the cheapest option but have waiting lists, so apply early. Many students share a flat (a WG). In large cities rooms are scarce at the start of the winter semester.",
+    "life": "Winters are cold and grey, summers mild to warm. Public transport is good, and in many cities the semester contribution includes a local travel pass. You register your address (Anmeldung) at the citizens’ office soon after you arrive.",
+    "register": "Degrees are awarded by state universities and by universities recognised by the state (staatlich anerkannt). The Higher Education Compass of the German Rectors’ Conference lists recognised institutions and their courses.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Europe/Berlin",
+    "timeCity": "Berlin",
+    "faq": [
+      {
+        "q": "What is a blocked account?",
+        "a": "A blocked account (Sperrkonto) is a German bank account that holds the money you show for the visa. Each month you can take out a set amount for living costs. Several providers offer one; the Federal Foreign Office gives the current requirement."
+      },
+      {
+        "q": "University or university of applied sciences?",
+        "a": "Universities (Universitäten) focus on research and theory; universities of applied sciences (Fachhochschulen or Hochschulen für angewandte Wissenschaften) focus on practice, often with a work placement. Both award bachelor’s and master’s degrees."
+      },
+      {
+        "q": "Do I need to learn German?",
+        "a": "Not for a programme taught in English, but some German helps a great deal with daily life and part-time work in Germany. Many universities offer German classes for international students."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Germany | edventure"
   },

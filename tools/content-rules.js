@@ -88,7 +88,7 @@
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) strings(x, path ? `${path}.${k}` : k, out);
     return out;
   }
-  const NOT_TEXT = /(\.|^)(url|src|small|file|large|night|key|kind|group|status|placeholder|placeholderNight|href|tool|bg|id|code|action|photo|consent|checkedOn|checkedBy|accent|mobileFocus|source|domain|endpoint|email|whatsapp|notes)$/;
+  const NOT_TEXT = /(\.|^)(url|src|small|file|large|night|key|kind|group|status|placeholder|placeholderNight|href|tool|bg|id|code|action|photo|consent|checkedOn|checkedBy|accent|mobileFocus|source|domain|endpoint|email|whatsapp|notes|timeZone)$/;
 
   /* ---------- Helpers shared with the build and the admin ---------- */
   const byOrder = (a, b) => (a.order - b.order) || a.key.localeCompare(b.key);
@@ -109,6 +109,10 @@
     return (ty - y) * 12 + (tm - m);
   }
   const theName = d => `${d.article ? d.article + ' ' : ''}${d.name}`;
+  // The guide's topic cards, in page order, and the parents' answers.
+  const GUIDE_TOPICS = ['apply', 'english', 'costs', 'work', 'after', 'health', 'housing', 'life'];
+  const GUIDE_PARENTS = ['register', 'under18', 'money'];
+  function validZone(z) { try { new Intl.DateTimeFormat('en', {timeZone: z}); return true; } catch { return false; } }
 
   /* ---------- All checks ---------- */
   // content: {site, faq, tools, stories, destinations: [...], schema}. opts.fileExists(path) checks assets.
@@ -187,6 +191,17 @@
         if (!o.checkedOn) issues.push({level: 'warning', area: 'Destinations', item: d.name, field: `official.${i}.checkedOn`, toCheck: true, message: `“${o.label}” has not been checked yet. Open it, confirm it is the current official page, then press “Checked today”.`});
         else if (monthsAgo(o.checkedOn, today) > 12) at('warning', `official.${i}.checkedOn`, `“${o.label}” has not been checked for over a year. Open it, confirm it is current, and update the date.`);
       });
+      // The student guide (v1.21). Work and after-study text links to official pages (CLAUDE.md), so the card needs one.
+      const g = d.guide;
+      if (g) {
+        const kinds = new Set(d.official.map(o => o.kind));
+        if (g.work && !kinds.has('work') && !kinds.has('rules')) at('error', 'guide.work', 'Work while you study needs an official page about work rights. Add one under Official sources, of the kind “Work rules” or “Work and after-study rules”.');
+        if (g.after && !kinds.has('after') && !kinds.has('rules')) at('error', 'guide.after', 'After you graduate needs an official page about staying on after study. Add one under Official sources, of the kind “After graduation” or “Work and after-study rules”.');
+        if (g.timeZone && !validZone(g.timeZone)) at('error', 'guide.timeZone', `“${g.timeZone}” is not a time zone name (for example Europe/London).`);
+        if (g.timeZone && !g.timeCity) at('error', 'guide.timeCity', 'Name the city the time difference is for (for example London).');
+        if (s.page && GUIDE_TOPICS.some(t => g[t]) && !g.checkedOn) issues.push({level: 'warning', area: 'Destinations', item: d.name, field: 'guide.checkedOn', toCheck: true, message: 'The student guide has not been checked yet. Read it against the official pages it links to, then press “Checked today”.'});
+        else if (s.page && g.checkedOn && monthsAgo(g.checkedOn, today) > 12) at('warning', 'guide.checkedOn', 'The student guide has not been checked for over a year. Rules on work and staying on change often.');
+      }
       if (s.compare && !d.facts.checkedOn) issues.push({level: 'warning', area: 'Destinations', item: d.name, field: 'facts.checkedOn', toCheck: true, message: 'The typical course lengths and intakes have not been checked yet. Check them with two or three providers, then press “Checked today”.'});
       else if (s.compare && monthsAgo(d.facts.checkedOn, today) > 12) at('warning', 'facts.checkedOn', 'The typical course lengths and intakes have not been checked for over a year.');
       const f = d.facts;
@@ -259,7 +274,7 @@
   /* ---------- What changed, in plain words (for Publish and Version history) ---------- */
   const FIELD_NAMES = {name: 'name', short: 'short name', article: '“the”', menuQuestion: 'menu question', intro: 'introduction', cities: 'cities',
     currency: 'currency', askBeforeApply: 'question to ask', visa: 'visa text', official: 'official sources', facts: 'course lengths and intakes',
-    page: 'page text', seo: 'page title', group: 'region', kind: 'kind'};
+    page: 'page text', seo: 'page title', group: 'region', kind: 'kind', guide: 'student guide'};
   const SECTION_NAMES = {why: 'Why edventure', paths: 'Your starting point', how: 'How it works', compare: 'Compare destinations', costs: 'Costs',
     stories: 'Student stories', parents: 'For parents', faq: 'FAQ', book: 'Book a consultation'};
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -317,6 +332,6 @@
     return out;
   }
 
-  return {validate, textIssues, describeChanges, SECTION_NAMES, heroReady, checkSchema, heroScenes, live, isEuropean, domainOk, monthsAgo, theName,
+  return {validate, textIssues, describeChanges, SECTION_NAMES, GUIDE_TOPICS, GUIDE_PARENTS, heroReady, checkSchema, heroScenes, live, isEuropean, domainOk, monthsAgo, theName,
     MONTHS, PLACES, PLACE_NAMES, MAX_SCENES, HERO_AUTO_FROM, HEAD_K, HEAD_K_MIN, HEAD_K_MAX, EUROPE_LOCK};
 });

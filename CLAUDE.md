@@ -8,7 +8,7 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 
 - Serve: `python3 -m http.server 8765`, then open http://localhost:8765
 - Logic tests: `node test-logic.js`
-- Build content into the site: `node tools/build.js` (`--check` fails on errors or out-of-date output; run it before committing)
+- Build content into the site: `node tools/build.js` (writes `index.html` and `guides.json`; `--check` fails on errors or out-of-date output; run it before committing)
 - Admin (local): `node tools/admin-server.js`, then open http://localhost:8790/admin/ (the site preview is at http://localhost:8790/)
 - Deploy folder for the host: `node tools/dist.js` (writes `dist/`, not committed; fails if `index.html` is out of date with `content/`)
 - Standalone preview: `node build-preview.js out.html` (not committed)
@@ -42,6 +42,17 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 
 `renderDestination(k)` in `app.js` builds every destination page (v1.16; from content since v1.18) from the home page's parts: the destination's hero landscape (static, with the hero grade; the hero image itself is unchanged), the route-line destination switcher, an "At a glance" photo section (the Why edventure layout, people scale via `--head`), the How it works route (four steps), a campus-life mosaic (the large tile at most 520 px tall so people stay at the hero's scale), official sources on route-node cards (showing the official domain) and a booking panel. Facts come from the destination's file in `content/destinations/`, labelled as typical patterns; no new claims. The "At a glance" photo uses its `glance` photos when both are supplied (slots `dest-<k>-light/dark`, `docs/image-prompts.md` §6b), otherwise the lead gallery photo, otherwise its landscape. With its own photos (`.own-glance`), the photo is never drawn taller than its box's width allows, so the 3:2 photo is not cropped at the sides and both people stay in frame (decision 30). A destination switched on before its photos arrive (v1.20) shows route lines and nodes instead (`routeArt` in `app.js`): in its page header on Slate, beside At a glance, and as its menu thumbnail. Never a stock or placeholder photo. Europe lists its live countries; a European country's page links back to Europe and, without a page header photo of its own, uses Europe's landscape. Text over the hero sits on the grade (deeper on phones) and the journey line on a dark pill, for contrast.
 
+**Student guide (v1.21, decision 33).** Each destination's `guide` (in its content file, edited on the admin's Student guide tab) adds three parts to its page, in the home page's components:
+- **Student guide**, after the route: up to eight topic cards (`.promise` cards; `GUIDE_TOPICS` in `app.js` and `content-rules.js`), each with its official pages beside it by link kind (visa, guides, work, after, rules, health).
+- **For parents and guardians**, after the official requirements: the For parents answers (`.concerns`), on the recognised-provider register, under-18s, the emergency number, the time difference to Colombo (worked out on the page from `timeZone`, with summer time) and paying fees.
+- **Questions**, with the FAQ's accordion.
+
+Rules:
+- The guides are built into `guides.json`, never into `index.html`. It is fetched when a destination page opens or a link to one is pointed at; the page draws first and fills `#guide-topics` and `#guide-family` when it arrives. The demo writes the drafts' guides into its preview (`window.EDV_GUIDES`).
+- Typical patterns only, with no fees, promises or scholarship claims.
+- Work and after-study text needs an official link of kind `work`, `after` or `rules` (checked); without a confirmed official page, leave the card out.
+- Research never fills `guide.checkedOn`; unchecked guides are listed "to check".
+
 ## Content, destinations and the admin (v1.18)
 
 - `content/` is the single source of truth: one file per destination in `content/destinations/`, plus `site.json` (contact, search, section text, Starting point, How it works, For parents, official domains), `faq.json`, `tools.json` and `stories.json`. `content/schema.json` describes every field. Change content there or in the admin, then run `node tools/build.js`. Never edit the generated parts of `index.html` by hand: the hero scenes (`build:hero`), `#site-data` (`build:data`), the footer's destination links, the meta description, section text (`data-c`) and switched-off sections (`data-c-off`).
@@ -52,7 +63,7 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 - **Drafts and checks (v1.20).** Problems in a draft or paused destination are marked `beforeLive`: shown as "before it goes live", not blocking publishing, and blocking once it is live.
   - Official links (`official[].checkedOn`) and typical facts (`facts.checkedOn`) carry the date the owner checked them. Research never fills these dates. Unchecked ones are marked `toCheck`. They don't block publishing; they are listed to check before the site goes public, in each destination's checklist, the "To check" filter and the Overview. The owner switched the 26 researched destinations live unchecked (decision 27).
   - `notes` is the owner's private note on a destination, never shown on the site.
-- **Researched destinations (v1.20).** Twenty-six were added from research (decisions 26 and 27) and are live. Keep their visa text pointing to the official pages, with no promises.
+- **Researched destinations (v1.20).** Twenty-six were added from research (decisions 26 and 27) and are live. Keep their visa text pointing to the official pages, with no promises. Every destination's student guide (v1.21) was researched the same way and starts unchecked.
 - **Many destinations.** With more than eight, the Destinations menu is a compact list. The footer names European countries only through the Europe page. The meta description names five destinations and counts the rest.
 - **Photos** go through `tools/images.py`, which the admin calls:
   - Supplied JPEG and WebP files are kept as supplied; PNG photos are converted once to WebP at quality 90.

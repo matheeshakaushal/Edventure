@@ -36,6 +36,18 @@
       "url": "https://visa.educationmalaysia.gov.my/guidelines/required-documents",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "Education Malaysia",
+      "url": "https://educationmalaysia.gov.my/",
+      "kind": "guides",
+      "checkedOn": ""
+    },
+    {
+      "label": "Questions and answers for international students (EMGS)",
+      "url": "https://educationmalaysia.gov.my/get-in-touch/faq",
+      "kind": "work",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -141,6 +153,37 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university or college. Once you are accepted, the institution applies to Education Malaysia Global Services (EMGS) for your student pass approval, and you travel with the visa approval letter.",
+    "english": "Most private universities and international branch campuses teach in English and ask for IELTS Academic, TOEFL iBT, MUET or similar, or offer an English course first.",
+    "costs": "Fees vary widely between public universities, private universities and the branch campuses of foreign universities. Plan for tuition, the EMGS processing fee, insurance, housing and living costs, plus flights.",
+    "work": "International students can usually work up to 20 hours a week only during semester breaks or holidays of more than seven days, in approved jobs, with an application made through their institution. Work during term is not allowed.",
+    "health": "International students must have medical insurance, and they take a medical screening at an EMGS-registered clinic soon after they arrive. EMGS explains the requirements.",
+    "housing": "Many universities have hostels on campus; others help you find a shared condominium nearby. Check the contract, the deposit and the journey to campus.",
+    "life": "It is warm and humid all year, with heavy rain at times, so daily life feels familiar to many Sri Lankan students. Kuala Lumpur has good trains, and Malaysian food will feel close to home.",
+    "register": "Private institutions need approval from the Ministry of Higher Education, and their programmes need accreditation from the Malaysian Qualifications Agency (MQA). Check both on the official registers before you enrol.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "999",
+    "timeZone": "Asia/Kuala_Lumpur",
+    "timeCity": "Kuala Lumpur",
+    "faq": [
+      {
+        "q": "What is EMGS?",
+        "a": "Education Malaysia Global Services, the government-owned company that handles student pass applications for international students. You can track your application on its website."
+      },
+      {
+        "q": "Can I study for a foreign degree in Malaysia?",
+        "a": "Some foreign universities have branch campuses in Malaysia, and some local colleges teach partner degrees. Ask who awards the degree and whether the certificate is the same as on the home campus."
+      },
+      {
+        "q": "Do I need a medical check?",
+        "a": "Yes. New students take a medical screening at an EMGS-registered clinic soon after they arrive, as part of the student pass process."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Malaysia | edventure"
   },

@@ -40,6 +40,18 @@
       "url": "https://migracija.lrv.lt/en/news/it-will-not-be-possible-to-apply-for-temporary-residence-permits-in-lebanon-jordan-and-sri-lanka-india-only-in-exceptional-cases/",
       "kind": "other",
       "checkedOn": ""
+    },
+    {
+      "label": "EU Immigration Portal: student in Lithuania",
+      "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-lithuania_en",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "Graduates can look for a job and start working",
+      "url": "https://migracija.lrv.lt/en/news/after-completing-their-studies-foreigners-will-be-able-not-only-to-look-for-a-job-but-also-to-start-working",
+      "kind": "after",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -116,6 +128,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university, or through the national admissions system for some programmes. The university helps with the documents for your temporary residence permit.",
+    "english": "English-taught programmes ask for IELTS Academic, TOEFL iBT or similar. Lithuanian is not needed for an English-taught degree.",
+    "costs": "Universities set the tuition fees for international students. For the residence permit you show funds for living costs. The Migration Department has said applications can no longer be made in Sri Lanka, so check where you would apply.",
+    "work": "International students can work alongside their studies, within limits that changed in 2026 and depend on the year of study. Check the Migration Department’s pages before you take a job.",
+    "after": "Graduates can apply for a temporary residence permit to look for work or start a business after their studies, and recent changes let them start working as well. Check the Migration Department’s pages for how long it lasts.",
+    "health": "Health insurance is required for the residence permit. Ask the university which policies it accepts.",
+    "housing": "Universities usually offer dormitory rooms to international students; many later share a flat. Vilnius costs more than Kaunas or Klaipėda.",
+    "life": "Winters are cold and snowy, summers mild. Cities are compact and walkable, with public transport and student discounts.",
+    "register": "Check that the university and the programme are accredited in Lithuania; the Centre for Quality Assessment in Higher Education keeps the official information.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Europe/Vilnius",
+    "timeCity": "Vilnius",
+    "faq": [
+      {
+        "q": "Where do I apply for the permit from Sri Lanka?",
+        "a": "Lithuania’s Migration Department has said temporary residence permit applications can no longer be made in Sri Lanka. Ask the university where you would apply, and read the official notice before you plan."
+      },
+      {
+        "q": "Do I need to learn Lithuanian?",
+        "a": "Not for a programme taught in English, but some Lithuanian helps a great deal with daily life and part-time work in Lithuania. Many universities offer Lithuanian classes for international students."
+      },
+      {
+        "q": "Can I travel in Europe on my permit?",
+        "a": "A residence permit from Lithuania usually lets you visit other Schengen countries for short stays. Check the current rules before you travel."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Lithuania | edventure"
   },

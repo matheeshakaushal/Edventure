@@ -35,6 +35,18 @@
       "url": "https://www.gov.cy/mip-md/en/documents/students/",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "Employment of students from outside the EU (Department of Labour)",
+      "url": "https://www.mlsi.gov.cy/mlsi/dl/dl.nsf/page5h_en/page5h_en",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "EU Immigration Portal: student in Cyprus",
+      "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-cyprus_en",
+      "kind": "after",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -115,6 +127,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university, which usually helps arrange the entry permit with the Civil Registry and Migration Department. Make sure the programme is accredited before you pay anything.",
+    "english": "Many private universities teach in English and ask for IELTS Academic, TOEFL iBT or their own test. Public universities teach mainly in Greek.",
+    "costs": "Universities set their own fees. For the residence permit you show funds for fees and living costs; the Civil Registry and Migration Department gives the requirements.",
+    "work": "Students from outside the EU can work only in certain sectors, up to 20 hours a week during term, with an employment contract approved by the Department of Labour. Check the current list of sectors before you take a job.",
+    "after": "Options for graduates to stay and look for work are limited and have changed over time. Check the EU Immigration Portal and the Civil Registry and Migration Department before you plan on it.",
+    "health": "Health insurance is required for the residence permit. Ask the university which policies it accepts.",
+    "housing": "Many universities have student residences; most students later share a flat. Limassol costs the most.",
+    "life": "Summers are long and hot, winters mild. Cyprus drives on the left, as Sri Lanka does, and buses link the main towns.",
+    "register": "Check that the programme is accredited by the Cyprus Agency of Quality Assurance and Accreditation in Higher Education (CYQAA), and that the university is registered with the Ministry of Education.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Asia/Nicosia",
+    "timeCity": "Nicosia",
+    "faq": [
+      {
+        "q": "Is the north of the island the same?",
+        "a": "No. Universities in the north are outside the areas controlled by the Republic of Cyprus, and their degrees and permits work differently. This page covers study in the Republic of Cyprus."
+      },
+      {
+        "q": "What is the entry permit?",
+        "a": "A permit the university usually applies for on your behalf before you travel. After you arrive, you apply for your residence permit with the Civil Registry and Migration Department."
+      },
+      {
+        "q": "Do I need to learn Greek?",
+        "a": "Not for a programme taught in English, but some Greek helps a great deal with daily life and part-time work in Cyprus. Many universities offer Greek classes for international students."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Cyprus | edventure"
   },

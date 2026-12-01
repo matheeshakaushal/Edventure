@@ -142,6 +142,36 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university, often through its own online system. Once you are admitted, the university sends the admission letter and the JW201 or JW202 form for the X1 study visa.",
+    "english": "English-taught programmes ask for IELTS Academic, TOEFL iBT or similar. Programmes taught in Chinese ask for the HSK test, often level 4 or above.",
+    "costs": "Plan for tuition, accommodation, insurance and living costs, which vary between cities. The Chinese Government Scholarship is offered through the Chinese Embassy and some universities; check whether you can apply.",
+    "health": "Universities usually require international students to buy comprehensive medical insurance, often a policy the university arranges, and to have a health check after arrival.",
+    "housing": "Most universities have dormitories for international students, often the first choice in the first year. If you rent off campus, register with the local police within 24 hours of moving in.",
+    "life": "Climates range from cold, dry winters in Beijing to hot, humid summers in the south. Mobile payment apps are used everywhere, and many websites and apps used elsewhere are blocked, so plan how you will keep in touch.",
+    "register": "Check that the university is authorised by China’s Ministry of Education to enrol international students. For medicine taught in English, check the ministry’s separate list of approved universities.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "110 for the police, 120 for an ambulance, 119 for fire",
+    "timeZone": "Asia/Shanghai",
+    "timeCity": "Beijing",
+    "faq": [
+      {
+        "q": "Is a medical degree from China recognised in Sri Lanka?",
+        "a": "Registration to practise in Sri Lanka is decided by the Sri Lanka Medical Council, which sets its own conditions and examinations. Check its current rules before you choose a programme."
+      },
+      {
+        "q": "What is the X1 visa?",
+        "a": "The study visa for courses longer than six months. Within 30 days of arriving you convert it into a residence permit at the local exit-entry office."
+      },
+      {
+        "q": "Do I need to learn Chinese?",
+        "a": "Not for an English-taught programme, but daily life is much easier with some Chinese, and many universities include Chinese classes."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in China | edventure"
   },

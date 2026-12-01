@@ -34,6 +34,12 @@
       "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/residence-visa-for-studying-in-the-uae",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "Students’ work and training permits",
+      "url": "https://u.ae/en/information-and-services/jobs/employment-and-training-of-minors/temporary-students-work-permits-and-training-permits",
+      "kind": "work",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -140,6 +146,37 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university, including the branch campuses of foreign universities. The university, or a family member who lives in the UAE, usually sponsors the student residence visa.",
+    "english": "Most universities teach in English and ask for IELTS Academic, TOEFL iBT or EmSAT English, or offer a foundation year.",
+    "costs": "Plan for tuition, the residence visa and Emirates ID, health insurance, housing and transport. Fees vary widely between universities, so compare the full cost, including any foundation year.",
+    "work": "Students can work part-time or train with an employer only with a permit from the Ministry of Human Resources and Emiratisation, which the employer applies for. Check the official pages before you accept a job.",
+    "health": "Health insurance is required for the residence visa, and it is mandatory in Dubai and Abu Dhabi. Many universities include a student policy.",
+    "housing": "Many universities offer housing on campus, often separate for men and women; other students share flats nearby. Check what the rent includes, such as utilities and air conditioning.",
+    "life": "Summers are very hot, from about May to September, and winters warm and pleasant. Respect local laws and customs, including dress codes in some places. Dubai has a metro and buses; elsewhere taxis are common.",
+    "register": "Check that the university is licensed by the UAE’s higher education ministry or, in Dubai’s free zones, permitted by the Knowledge and Human Development Authority (KHDA). Ask how the degree is recognised outside the UAE.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "999 for the police, 998 for an ambulance",
+    "timeZone": "Asia/Dubai",
+    "timeCity": "Dubai",
+    "faq": [
+      {
+        "q": "What is an Emirates ID?",
+        "a": "The identity card every resident holds, issued with the residence visa. You need it for a phone contract, a bank account and many services."
+      },
+      {
+        "q": "Is a branch campus degree the same as at home?",
+        "a": "Usually the degree is awarded by the home university, but ask in writing whether the certificate and transcript are the same as on the main campus."
+      },
+      {
+        "q": "Can parents visit?",
+        "a": "Family members can usually visit on a visit visa. Check the current rules for Sri Lankan passport holders before you book."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in the United Arab Emirates | edventure"
   },

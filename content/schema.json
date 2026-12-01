@@ -2,6 +2,7 @@
   "$comment": "What every content file may hold. tools/content-rules.js checks content against this before building, and the admin uses the same rules. Text limits keep layouts intact; checks on meaning (brand, claims, official links, photos) are in content-rules.js.",
   "defs": {
     "text": {"type": "string", "maxLength": 400},
+    "guideText": {"type": "string", "maxLength": 520},
     "short": {"type": "string", "minLength": 1, "maxLength": 80},
     "date": {"type": "string", "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"},
     "month": {"type": "integer", "minimum": 1, "maximum": 12},
@@ -52,11 +53,12 @@
         "askBeforeApply": {"type": "string", "maxLength": 140},
         "visa": {"type": "string", "maxLength": 360},
         "official": {
-          "type": "array", "minItems": 1, "maxItems": 4,
+          "type": "array", "minItems": 1, "maxItems": 10,
+          "$comment": "kind: where the link shows. visa, guides, checklist and other: Check the official requirements. work, after and rules (both): the guide's work cards. health: Health cover. register: the parents' question about recognised providers.",
           "items": {"type": "object", "required": ["label", "url", "kind"], "properties": {
             "label": {"type": "string", "minLength": 2, "maxLength": 80},
             "url": {"type": "string", "pattern": "^https://"},
-            "kind": {"enum": ["visa", "guides", "checklist", "other"]},
+            "kind": {"enum": ["visa", "guides", "checklist", "other", "work", "after", "rules", "health", "register"]},
             "checkedOn": {"$ref": "date"}
           }}
         },
@@ -102,6 +104,22 @@
             "large": {"type": "string", "pattern": "^lf-[a-z]{2,12}-[1-3]-\\d+w\\.(jpg|webp)$"},
             "w": {"type": "integer", "minimum": 828}
           }}
+        },
+        "guide": {
+          "type": "object",
+          "$comment": "The student guide on the destination's page (v1.21): eight topic cards, a part for parents and guardians, and questions. Every text is optional; empty ones are left out. Work and after-study text must have an official link of kind work, after or rules. checkedOn is the date the owner checked the guide; research never fills it.",
+          "properties": {
+            "apply": {"$ref": "guideText"}, "english": {"$ref": "guideText"}, "costs": {"$ref": "guideText"}, "work": {"$ref": "guideText"},
+            "after": {"$ref": "guideText"}, "health": {"$ref": "guideText"}, "housing": {"$ref": "guideText"}, "life": {"$ref": "guideText"},
+            "register": {"$ref": "guideText"}, "under18": {"$ref": "guideText"}, "money": {"$ref": "guideText"},
+            "emergency": {"type": "string", "maxLength": 90},
+            "timeZone": {"type": "string", "pattern": "^([A-Za-z_]+/[A-Za-z_/]+)?$"},
+            "timeCity": {"type": "string", "maxLength": 30},
+            "faq": {"type": "array", "maxItems": 8, "items": {"type": "object", "required": ["q", "a"], "properties": {
+              "q": {"type": "string", "minLength": 1, "maxLength": 120}, "a": {"type": "string", "minLength": 1, "maxLength": 600}}}},
+            "checkedOn": {"$ref": "date"},
+            "source": {"type": "string", "maxLength": 300}
+          }
         },
         "seo": {"type": "object", "properties": {"title": {"type": "string", "maxLength": 70}}},
         "notes": {"type": "string", "maxLength": 800, "$comment": "The owner's own notes (for example what to check before switching it live). Never shown on the site."}

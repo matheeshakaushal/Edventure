@@ -35,6 +35,18 @@
       "url": "https://studyinkorea.go.kr/en/life/residenceAndStayInfo.do",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "Study in Korea (NIIED)",
+      "url": "https://www.studyinkorea.go.kr/",
+      "kind": "guides",
+      "checkedOn": ""
+    },
+    {
+      "label": "Living in Korea: stay and work rules",
+      "url": "https://studyinkorea.go.kr/en/life/residenceAndStayInfo.do",
+      "kind": "rules",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -140,6 +152,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university, usually for March or September entry, with deadlines several months before. The Global Korea Scholarship (GKS) runs a separate government application.",
+    "english": "English-taught programmes ask for TOEFL iBT, IELTS Academic or similar. Programmes taught in Korean ask for the Test of Proficiency in Korean (TOPIK), often level 3 or above, and many students start at a university language institute.",
+    "costs": "Plan for tuition, admission fees, national health insurance, housing and living costs. The visa asks for proof of funds, usually a bank balance of a set amount; check the current figure with the embassy.",
+    "work": "Degree students on a D-2 visa can work part-time with permission from the immigration office, within weekly limits that depend on their level of study, Korean ability and grades. Manufacturing and construction jobs are not allowed.",
+    "after": "Graduates can apply for a job-seeking (D-10) visa to look for work in Korea after their studies. Check the official pages for the current conditions.",
+    "health": "International students on a D-2 visa join Korea’s National Health Insurance once they register as residents, which pays much of the cost of medical care.",
+    "housing": "Many universities have dormitories for international students, often for the first year. Others rent a small one-room flat or a room in a shared house, which can be very small.",
+    "life": "Summers are hot and humid with a rainy season, winters cold and dry. Public transport is excellent and inexpensive. Some Korean helps a great deal off campus.",
+    "register": "Check that the university is accredited by Korea’s Ministry of Education, and whether it is certified under the International Education Quality Assurance System (IEQAS), which affects visa processing.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112 for the police, 119 for fire and ambulance",
+    "timeZone": "Asia/Seoul",
+    "timeCity": "Seoul",
+    "faq": [
+      {
+        "q": "What is GKS?",
+        "a": "The Global Korea Scholarship, a Korean government programme for international students. Its official site lists who can apply each year and how."
+      },
+      {
+        "q": "Do I need to register after I arrive?",
+        "a": "Yes. Within 90 days of arriving you register at the immigration office and receive a residence card, which you need for a phone, a bank account and health insurance."
+      },
+      {
+        "q": "Can I study Korean first?",
+        "a": "Yes. Many students spend six months to a year at a university language institute on a D-4 visa before starting a degree."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in South Korea | edventure"
   },

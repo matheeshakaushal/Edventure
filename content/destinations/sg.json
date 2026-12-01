@@ -32,6 +32,12 @@
       "url": "https://www.ica.gov.sg/reside/STP/apply/ihl",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "Work pass exemption for foreign students",
+      "url": "https://www.mom.gov.sg/passes-and-permits/work-pass-exemption-for-foreign-students",
+      "kind": "work",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -138,6 +144,37 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university, with application windows for August entry often between October and March. Your institution then registers you with the Immigration & Checkpoints Authority (ICA) for the Student’s Pass.",
+    "english": "Teaching is in English. Universities ask for IELTS Academic, TOEFL iBT or similar, or accept certain school qualifications taught in English.",
+    "costs": "Plan for tuition, housing, food and transport. Some universities offer the Ministry of Education’s tuition grant, which lowers fees in return for working in Singapore for a set period after graduation; read its terms before you accept it.",
+    "work": "Full-time students at approved institutions can usually work up to 16 hours a week during term without a work pass, and full-time during vacations. Exchange students cannot work. The Ministry of Manpower sets the rules.",
+    "health": "Universities include their students in a group medical insurance scheme, and the Student’s Pass process includes a medical examination. Ask what the plan covers.",
+    "housing": "Universities offer halls and residences; ask how places are allocated. Later, many students rent a room in a flat or condominium.",
+    "life": "It is hot and humid all year, with heavy showers. Public transport is excellent, and English is the main language of work and study.",
+    "register": "Check that the institution is an autonomous university or, for a private school, registered with the Committee for Private Education (CPE), which also lists schools certified under EduTrust.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "999 for the police, 995 for an ambulance or fire",
+    "timeZone": "Asia/Singapore",
+    "timeCity": "Singapore",
+    "faq": [
+      {
+        "q": "What is SOLAR?",
+        "a": "The ICA’s Student’s Pass Online Application and Registration system. Your institution registers you there, and you complete the application online."
+      },
+      {
+        "q": "Is the tuition grant compulsory?",
+        "a": "No. It is optional, and it comes with a commitment to work in Singapore after you graduate. Compare the fees with and without it, and read the agreement carefully."
+      },
+      {
+        "q": "Can I work after I graduate?",
+        "a": "Graduates who find a job need a work pass, such as an Employment Pass, which the employer applies for. The Ministry of Manpower sets the criteria."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Singapore | edventure"
   },

@@ -35,6 +35,24 @@
       "url": "https://www.udi.no/en/want-to-apply/studies/studietillatelse/",
       "kind": "visa",
       "checkedOn": ""
+    },
+    {
+      "label": "Study in Norway (Directorate for Higher Education and Skills)",
+      "url": "https://studyinnorway.no/",
+      "kind": "guides",
+      "checkedOn": ""
+    },
+    {
+      "label": "Can I work while I study in Norway?",
+      "url": "https://www.udi.no/en/answer-pages/answers-study-permits/can-i-work-while-i-am-studying-in-norway/",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "Job seekers after education in Norway",
+      "url": "https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/",
+      "kind": "after",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -111,6 +129,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university through its own application portal. Deadlines for applicants from outside the EU are often between December and March for courses starting in August.",
+    "english": "Programmes ask for IELTS Academic, TOEFL iBT or another accepted test, with minimum scores listed by each university. Many bachelor’s programmes are taught in Norwegian; English-taught programmes are mostly at master’s level.",
+    "costs": "Since autumn 2023, students from outside the EU pay tuition fees at public universities. For the study permit you show funds for living costs for a year; UDI sets the amount and updates it each year.",
+    "work": "A study permit usually allows work up to 20 hours a week during studies, and full-time in ordinary holidays. Your work permission can be reduced at renewal if your studies are not progressing well.",
+    "after": "Graduates of a Norwegian institution can apply for a residence permit as a job seeker, for up to one year, and may work while they look for skilled work. UDI explains who qualifies.",
+    "health": "Students who will stay 12 months or more usually become members of the National Insurance Scheme and use the public health service. Students staying for a shorter time need their own insurance.",
+    "housing": "Student welfare organisations, such as SiO in Oslo, run affordable student housing and often give international students priority if they apply on time. Ask early, because private rents are high.",
+    "life": "Winters are long and cold, with little daylight in the north, and summers are light. Costs are high, so plan your budget with care. Hiking and outdoor life are a big part of student life.",
+    "register": "Check that the institution is accredited in Norway: the Norwegian Agency for Quality Assurance in Education (NOKUT) lists accredited universities and university colleges.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "113 for an ambulance, 112 for the police, 110 for fire",
+    "timeZone": "Europe/Oslo",
+    "timeCity": "Oslo",
+    "faq": [
+      {
+        "q": "Do I need a residence card?",
+        "a": "Yes. After you arrive, you book an appointment with the police to give fingerprints and receive your residence card. UDI explains how."
+      },
+      {
+        "q": "Where do I show the money for the year?",
+        "a": "Usually in a Norwegian bank account in your name or in the university’s deposit account. UDI gives the current amount and the accepted ways to show it."
+      },
+      {
+        "q": "Do I need to learn Norwegian?",
+        "a": "Not for a programme taught in English, but some Norwegian helps a great deal with daily life and part-time work in Norway. Many universities offer Norwegian classes for international students."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Norway | edventure"
   },

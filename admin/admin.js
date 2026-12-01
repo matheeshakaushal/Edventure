@@ -12,6 +12,10 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const clone = x => JSON.parse(JSON.stringify(x));
 const MONTHS = R.MONTHS, MON = MONTHS.map(m => m.slice(0, 3));
+// Kinds of official link, and where each shows on the destination's page.
+const OFFICIAL_KINDS = [['visa', 'Visa or study permit'], ['guides', 'Study guide or portal'], ['checklist', 'Document checklist'], ['other', 'Other official page'],
+  ['work', 'Work rules (student guide)'], ['after', 'After graduation (student guide)'], ['rules', 'Work and after-study rules (student guide)'],
+  ['health', 'Health cover (student guide)'], ['register', 'Recognised providers (for parents)']];
 const TOOLS = [['path', 'Find my study path'], ['budget', 'Fund estimator'], ['compare', 'Compare destinations'], ['timeline', 'Intake planner'], ['checklist', 'Document checklist'], ['readiness', 'Readiness check'], ['consult', 'Prepare a consultation']];
 const PLACE_HELP = {
   hero: 'Its own scene in the scroll-driven hero at the top of the home page.',
@@ -50,6 +54,7 @@ const ICON = {
   where: '<rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><circle cx="16" cy="12" r="3"/>',
   text: '<path d="M5 6h14M5 10h14M5 14h9M5 18h6"/>',
   facts: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  guide: '<path d="M4 5.5c2.7-1.3 5.3-1.3 8 0v13c-2.7-1.3-5.3-1.3-8 0z"/><path d="M12 5.5c2.7-1.3 5.3-1.3 8 0v13c-2.7-1.3-5.3-1.3-8 0"/>',
   sources: '<path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
   seo: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   live: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
@@ -111,6 +116,11 @@ const HELP = {
     'These words appear on the destination’s page and in Compare.',
     'Keep the visa text factual and point to the official sources. Never promise an outcome.',
     'The <strong>currency code</strong> (three capital letters, for example EUR) lets the planning tools work in that currency.']],
+  'dest-guide': ['The student guide on its page', [
+    'The guide answers what students and parents ask before they apply: eight short topics, a part for parents and guardians, and questions. Leave a box empty to leave that part out.',
+    'Keep to typical patterns and point to the official pages. <strong>Work while you study</strong> and <strong>After you graduate</strong> need an official page of their kind under <em>Official sources</em>, because those rules change often.',
+    'Read the guide against the official pages it links to, then press <em>Checked today</em>. Research filled it in on 1 December 2026, so it starts as <em>To check</em>.'],
+    'Never promise an admission, a visa, a scholarship or a job. The time difference for parents is worked out on the page from the time zone, so it stays right all year.'],
   'dest-facts': ['Course lengths and intakes', [
     'Enter the usual course lengths, and the months when courses start, from a source you have checked.',
     'Click a month to choose it, and again to remove it. <em>Main intakes</em> are when most courses start.',
@@ -122,6 +132,7 @@ const HELP = {
     'A window opens to measure the people in each photo, so no one looks larger than in the home hero.']],
   'dest-sources': ['Official sources', [
     'Add the official government pages for visas or study permits. The first one is used in Compare and in the last step on its page.',
+    'The <strong>kind</strong> says where a link shows: visa, study guides, checklist and other pages under <em>Check the official requirements</em>; work, after-graduation, health and recognised-provider pages beside those topics in the student guide.',
     'Open each link, check it is still current, then press <em>Checked today</em>.',
     'Only official government or EU websites are allowed. <a href="#site-settings">Settings</a> lists them.']],
   'dest-search': ['Search engines', [
@@ -266,7 +277,7 @@ function linkFor(i) {
     if (!d) return '#destinations';
     const f = i.field || '';
     const tab = f === 'notes' ? 'checklist' : /^show\./.test(f) ? 'where' : /^hero/.test(f) ? 'hero' : /^facts/.test(f) ? 'facts' : /^official/.test(f) ? 'sources'
-      : /^(gallery|glance|pageHeader)/.test(f) ? 'photos' : /^seo/.test(f) ? 'search' : /^(page|visa|cities|currency|askBeforeApply)/.test(f) ? 'page' : 'basics';
+      : /^(gallery|glance|pageHeader)/.test(f) ? 'photos' : /^seo/.test(f) ? 'search' : /^guide/.test(f) ? 'guide' : /^(page|visa|cities|currency|askBeforeApply)/.test(f) ? 'page' : 'basics';
     return `#dest/${d.key}/${tab}`;
   }
   return {'Home page': '#home', FAQ: '#faq', 'Planning tools': '#tools', 'Student stories': '#stories', 'Booking and contact': '#contact', 'Site settings': '#site-settings'}[i.area] || '#publish';
@@ -621,6 +632,8 @@ function checklist(d, issues) {
     {need: d.show.compare, ok: !!(f.ug.text && f.pg.text && f.intakes.text && f.intakes.main.length), title: 'Typical course lengths and intakes', why: d.show.compare ? 'Compare shows them.' : 'Needed only if Compare is on.', tab: 'facts'},
     {need: d.show.compare ? 'check' : false, ok: factsChecked, title: 'Course lengths and intakes checked by you', why: factsChecked ? `Last checked ${f.checkedOn}.` : 'Compare them with two or three providers, then press “Checked today”.', tab: 'facts'},
     {need: d.show.tools, ok: !!d.currency.code, title: 'A three-letter currency code', why: d.show.tools ? 'The planning tools work in it.' : 'Needed only if Planning tools is on.', tab: 'page'},
+    ...(R.GUIDE_TOPICS.some(t => d.guide?.[t]) ? [{need: d.show.page ? 'check' : false, ok: !!(d.guide.checkedOn && R.monthsAgo(d.guide.checkedOn, S.today) <= 12), title: 'Student guide checked by you', why: d.guide.checkedOn ? `Last checked ${d.guide.checkedOn}.` : 'Read it against the official pages it links to, then press “Checked today”.', tab: 'guide'}]
+      : [{need: false, ok: false, title: 'Student guide', why: 'Topics, answers for parents and questions for its page.', tab: 'guide'}]),
     {need: 'check', ok: !!fresh, title: 'Official sources checked by you in the last year', why: !d.official.length ? 'Visa links to a government website.' : fresh ? `${plural(d.official.length, 'link')}, oldest check ${d.official.map(o => o.checkedOn).sort()[0]}.` : 'Open each link, confirm it is current, then press “Checked today”.', tab: 'sources'},
     {need: true, ok: !others.length, title: 'Nothing else that blocks going live', why: others.length ? others.map(i => i.message).slice(0, 2).join(' ') : 'Every other check passes.', tab: others.length ? linkFor(others[0]).split('/').pop() : 'where'},
     eu ? {need: false, ok: !!d.pageHeader, title: 'Page header photo', why: 'Without one, its page uses Europe’s landscape.', tab: 'photos'}
@@ -742,7 +755,7 @@ VIEWS.destinations = filter => {
     <p class="note">Drag a row, or use the arrows, to change the order. The order is the same everywhere: hero scenes, menu, Compare, tools and the booking form.</p>`;
 };
 
-const DEST_TABS = [['checklist', 'Checklist', 'checklist'], ['basics', 'Basics', 'basics'], ['where', 'Where it shows', 'where'], ['hero', 'Hero scene', 'hero'], ['page', 'Page text', 'text'], ['facts', 'Facts', 'facts'], ['photos', 'Photos', 'photos'], ['sources', 'Official sources', 'sources'], ['search', 'Search', 'seo']];
+const DEST_TABS = [['checklist', 'Checklist', 'checklist'], ['basics', 'Basics', 'basics'], ['where', 'Where it shows', 'where'], ['hero', 'Hero scene', 'hero'], ['page', 'Page text', 'text'], ['guide', 'Student guide', 'guide'], ['facts', 'Facts', 'facts'], ['photos', 'Photos', 'photos'], ['sources', 'Official sources', 'sources'], ['search', 'Search', 'seo']];
 VIEWS.dest = (key, tab = 'checklist') => {
   const src = destBy(key);
   if (!src) return head('Destinations', 'Destination not found', 'It may have been removed.', '<a class="button" href="#destinations">Back to destinations</a>');
@@ -847,9 +860,38 @@ const DEST_TAB_VIEWS = {
   sources: d => `<section class="adm-card" aria-labelledby="o-t"><h2 id="o-t">Official sources</h2><p class="note">Visa and study permit links must go to an official government or EU website (Settings lists the official domains). The first one is used in Compare and the route’s last step.</p>
     <ol class="adm-list">${d.official.map((o, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(o.label || 'New source')}</h3>${listTools('official', i, d.official.length, 1)}</div><div class="adm-grid">
       ${field(`official.${i}.label`, 'Link text', {max: 80})}${field(`official.${i}.url`, 'Address', {type: 'url', placeholder: 'https://'})}
-      ${field(`official.${i}.kind`, 'Kind', {options: [['visa', 'Visa or study permit'], ['guides', 'Study guides'], ['checklist', 'Document checklist'], ['other', 'Other official page']]})}
+      ${field(`official.${i}.kind`, 'Kind', {options: OFFICIAL_KINDS})}
       ${field(`official.${i}.checkedOn`, 'Last checked', {type: 'date'})}</div><button type="button" class="button button-quiet adm-small" data-today="official.${i}.checkedOn">Checked today</button></li>`).join('')}</ol>
-    ${d.official.length < 4 ? `<button type="button" class="button button-quiet" data-act="add" data-path="official">Add an official source</button>` : ''}</section>`,
+    ${d.official.length < 10 ? `<button type="button" class="button button-quiet" data-act="add" data-path="official">Add an official source</button>` : ''}</section>`,
+  guide: d => {
+    const g = d.guide || {}, filled = R.GUIDE_TOPICS.filter(t => g[t]).length;
+    const linkNote = ks => d.official.some(o => ks.includes(o.kind)) ? `Shows: ${esc(d.official.filter(o => ks.includes(o.kind)).map(o => o.label).join(', '))}.` : 'No official page of this kind yet (Official sources tab).';
+    const topic = (t, label, hint, ks) => field(`guide.${t}`, label, {area: true, rows: 4, max: 520, wide: true, hint: hint + (ks ? ` ${linkNote(ks)}` : '')});
+    return `<section class="adm-card" aria-labelledby="gd-t"><h2 id="gd-t">${icon('guide', 20)}Topics for students</h2><p class="note">Eight cards after the route on its page, in this order. ${filled} of 8 written. Empty ones are left out.</p><div class="adm-grid">
+      ${topic('apply', 'How you apply', 'Application routes, portals and the document the visa needs.', ['guides'])}
+      ${topic('english', 'Entry and English', 'Language tests and entry requirements, as typical patterns.')}
+      ${topic('costs', 'Costs to plan', 'What to budget for. Never quote fees: point to the official amounts.', ['visa'])}
+      ${topic('work', 'Work while you study', 'The usual limits, with the official page beside it.', ['work', 'rules'])}
+      ${topic('after', 'After you graduate', 'Routes to stay and work after study, with the official page beside it.', ['after', 'rules'])}
+      ${topic('health', 'Health cover', 'What students must have, and how it works.', ['health'])}
+      ${topic('housing', 'Where you’ll live', 'Kinds of housing, and how to avoid deposit scams.')}
+      ${topic('life', 'Everyday life', 'Climate, getting around, the first steps after arriving.')}
+    </div></section>
+    <section class="adm-card" aria-labelledby="gp-t"><h2 id="gp-t">For parents and guardians</h2><p class="note">Answers to the same five questions on every destination page. The time difference is worked out from the time zone.</p><div class="adm-grid">
+      ${topic('register', 'Is the university genuine?', 'How to check a provider is recognised.', ['register'])}
+      ${topic('under18', 'What if our child is under 18?', 'Welfare arrangements and what the visa asks for.')}
+      ${field('guide.emergency', 'Emergency number', {max: 90, hint: 'Shown as: “In an emergency, call …”. For example: 999 (or 112).'})}
+      ${field('guide.timeCity', 'City for the time difference', {max: 30, placeholder: d.cities[0] || 'London'})}
+      ${field('guide.timeZone', 'Time zone of that city', {placeholder: 'Europe/London', hint: 'The standard name, for example Europe/London or Asia/Tokyo.'})}
+      ${topic('money', 'How should we pay the fees?', 'Paying the university directly, receipts and refunds.')}
+    </div></section>
+    <section class="adm-card" aria-labelledby="gq-t"><h2 id="gq-t">Questions about ${esc(theName(d))}</h2><p class="note">Up to eight questions at the end of its page. A link is written [text](https://address).</p>
+      <ol class="adm-list">${(g.faq || []).map((f, i, all) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(f.q || 'New question')}</h3>${listTools('guide.faq', i, all.length)}</div><div class="adm-grid">${field(`guide.faq.${i}.q`, 'Question', {max: 120, wide: true})}${field(`guide.faq.${i}.a`, 'Answer', {area: true, rows: 4, max: 600, wide: true})}</div></li>`).join('')}</ol>
+      ${(g.faq || []).length < 8 ? '<button type="button" class="button button-quiet" data-act="add" data-path="guide.faq">Add a question</button>' : ''}</section>
+    <section class="adm-card" aria-labelledby="gc-t"><h2 id="gc-t">Checked by you</h2><p class="note">Rules on work and staying on change often. Read the guide against its official pages, then press <em>Checked today</em>.</p>
+      <div class="adm-grid">${field('guide.checkedOn', 'Last checked', {type: 'date'})}${field('guide.source', 'How you checked it', {max: 300, placeholder: 'For example: the official pages linked, January 2027', hint: 'For your records. Never shown on the website.'})}</div>
+      <button type="button" class="button button-quiet adm-small" data-today="guide.checkedOn">Checked today</button></section>`;
+  },
   search: d => `<section class="adm-card" aria-labelledby="se-t"><h2 id="se-t">Search engines</h2><p class="note">The title in the browser tab and in search results.</p><div class="adm-grid">${field('seo.title', 'Page title', {max: 70, placeholder: `Study in ${theName(d)} | edventure`, wide: true})}</div></section>`
 };
 
@@ -1430,7 +1472,9 @@ view$.addEventListener('click', async e => {
   if (t.dataset.today && ed) { setAt(d, t.dataset.today, S.today); markDirty(); render(true); toast('Marked as checked today.'); return; }
   if (t.dataset.clear && ed) { setAt(d, t.dataset.clear, ''); markDirty(); render(true); return; }
   if (t.dataset.act && ed) {
-    const p = t.dataset.act === 'add' ? t.dataset.path : t.dataset.path, arr = p ? getAt(d, p) : d, i = +t.dataset.i;
+    const p = t.dataset.path;
+    if (p && t.dataset.act === 'add' && !getAt(d, p)) setAt(d, p, []);
+    const arr = p ? getAt(d, p) : d, i = +t.dataset.i;
     if (t.dataset.act === 'add') arr.push(blankItem(p));
     if (t.dataset.act === 'remove') { if (!await ask('Remove this item?', 'You can bring it back with “Undo unsaved changes” until you save.', 'Remove')) return; arr.splice(i, 1); }
     if (t.dataset.act === 'up' && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
@@ -1492,6 +1536,7 @@ function blankItem(p) {
   if (p === 'real') return {name: '', from: '', city: '', country: (S.content.destinations[0] || {}).key || 'uk', place: '', course: '', university: '', intake: '', quote: '', consent: '', consentHow: '', photo: ''};
   if (p === 'checklist') return '';
   if (p === 'officialDomains') return {domain: '', checkedBy: '', checkedOn: S.today};
+  if (p === 'guide.faq') return {q: '', a: ''};
   return {q: '', a: ['']};
 }
 async function remeasure(which) {

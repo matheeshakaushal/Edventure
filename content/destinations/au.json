@@ -41,6 +41,30 @@
       "url": "https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool",
       "kind": "checklist",
       "checkedOn": "2026-11-30"
+    },
+    {
+      "label": "Study Australia (Australian Government)",
+      "url": "https://www.studyaustralia.gov.au/",
+      "kind": "guides",
+      "checkedOn": ""
+    },
+    {
+      "label": "Student visa: work and study conditions",
+      "url": "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "Temporary Graduate visa (subclass 485)",
+      "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485",
+      "kind": "after",
+      "checkedOn": ""
+    },
+    {
+      "label": "CRICOS: registered providers and courses",
+      "url": "https://cricos.education.gov.au/",
+      "kind": "register",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -131,6 +155,42 @@
       "w": 2000
     }
   ],
+  "guide": {
+    "apply": "You usually apply directly to each university or college. Once you accept an offer and pay any deposit it asks for, the provider issues a Confirmation of Enrolment (CoE), which your Student visa (subclass 500) application needs. Apply early for courses starting in February or July.",
+    "english": "Universities set their own English requirements, and most accept IELTS Academic, TOEFL iBT, PTE Academic or Cambridge C1 Advanced. The Student visa has English rules of its own, which can differ from the university’s, so check both before you book a test.",
+    "costs": "Plan for tuition, Overseas Student Health Cover, rent, food, transport and books, plus the visa fee and flights. The Student visa asks for evidence that you can pay for travel, tuition and living costs for the first year; the Department of Home Affairs sets the current amounts.",
+    "work": "Student visa holders can usually work up to 48 hours a fortnight while their course is in session, and unlimited hours in scheduled course breaks. Work that is a required part of the course does not count toward the limit. Your visa conditions set your own limit.",
+    "after": "The Temporary Graduate visa (subclass 485) lets eligible graduates of Australian qualifications stay to live, study and work for a time after study. Who can apply, and for how long, depends on the qualification and has changed in recent years, so check Home Affairs before you choose a course.",
+    "health": "Student visa holders must keep Overseas Student Health Cover (OSHC) from an approved insurer for their whole stay, unless an exemption applies. It helps pay for doctor visits, hospital care and some medicines. Many universities arrange it with your enrolment.",
+    "housing": "Options include university halls and colleges, purpose-built student housing, shared rentals and homestay with a local family. Rents vary a lot between cities, so compare what is included, how long the lease runs and how far it is from campus.",
+    "life": "Summer runs from December to February and winter from June to August, and the climate differs a lot between cities: Brisbane is warm all year, while Melbourne’s weather changes quickly. The sun is strong, so bring sunscreen and a hat. Cities have good public transport.",
+    "register": "Only providers registered on CRICOS (the Commonwealth Register of Institutions and Courses for Overseas Students) can enrol students on a Student visa, and only in registered courses. Search for both the provider and the course on CRICOS.",
+    "under18": "Students under 18 need approved welfare arrangements for the Student visa: living with a parent or a nominated relative, or accommodation and support approved by the provider. Ask the provider how it arranges this and what it costs.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused. If a provider cannot teach your course, Australia’s Tuition Protection Service helps students find another course or get unused fees back.",
+    "emergency": "000 (or 112 from a mobile)",
+    "timeZone": "Australia/Sydney",
+    "timeCity": "Sydney",
+    "faq": [
+      {
+        "q": "What is the Genuine Student requirement?",
+        "a": "Student visa applicants must show that they genuinely intend to study in Australia. The application asks about your circumstances, your course and how it fits your plans, so answer in your own words and keep it consistent with your documents."
+      },
+      {
+        "q": "Do I need to show money for the whole course?",
+        "a": "The visa asks for evidence of funds for travel, tuition and living costs for the first year, unless an exemption applies. Home Affairs sets the current amounts and the kinds of evidence it accepts."
+      },
+      {
+        "q": "Can I change my course after I arrive?",
+        "a": "Changing course or provider can affect your Student visa. Talk to your provider first, and check Home Affairs, because some changes need a release letter or a new visa."
+      },
+      {
+        "q": "Can my family come with me?",
+        "a": "Partners and children can sometimes be included in a Student visa application, but you must show enough money for them too, and their own rights to work and study differ. Check Home Affairs before you decide."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Australia | edventure"
   }

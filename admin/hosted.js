@@ -92,7 +92,7 @@
     catch (e) { if (e.status === 422) throw err(409, 'The site changed somewhere else while you were saving. Your view has been refreshed; try again.', {moved: true}); throw e; }
     return made.sha;
   }
-  // The generated files (index.html, robots.txt, sitemap.xml) for some content, built on a given index.html.
+  // The generated files (index.html, guides.json, robots.txt, sitemap.xml) for some content, built on a given index.html.
   async function generated(files, content) {
     const issues = R.validate(content, {today: today(), fileExists: f => !!files[f]});
     if (issues.some(i => i.level === 'fatal')) return [];
@@ -141,7 +141,7 @@
     mainAssets = new Set(Object.keys(mf).filter(p => p.startsWith('assets/')));
     const set = new Set(assets);
     const issues = R.validate(content, {today: today(), fileExists: f => set.has(f)});
-    const unpublished = [...new Set([...Object.keys(df), ...Object.keys(mf)])].filter(p => /^(content\/|assets\/|index\.html$|robots\.txt$|sitemap\.xml$)/.test(p) && df[p] !== mf[p]);
+    const unpublished = [...new Set([...Object.keys(df), ...Object.keys(mf)])].filter(p => /^(content\/|assets\/|index\.html$|guides\.json$|robots\.txt$|sitemap\.xml$)/.test(p) && df[p] !== mf[p]);
     return {content, hashes, issues, assets, today: today(), git: true, hosted: true, lastPublish: await lastPublish(), unpublished, changes: R.describeChanges(pub.content, content)};
   }
   async function lastPublish() {

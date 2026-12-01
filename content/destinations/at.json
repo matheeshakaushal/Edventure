@@ -36,6 +36,12 @@
       "url": "https://www.migration.gv.at/fileadmin/downloads/infoblaetter/Leitfaden-Studi-engl.pdf",
       "kind": "checklist",
       "checkedOn": ""
+    },
+    {
+      "label": "EU Immigration Portal: student in Austria",
+      "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-austria_en",
+      "kind": "rules",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -114,6 +120,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university, usually online. Deadlines for students from outside the EU are often earlier than for others, and some programmes have entrance procedures.",
+    "english": "Many master’s programmes are taught in English and ask for IELTS Academic, TOEFL iBT or similar. Most bachelor’s programmes are taught in German and ask for German at level B2 or C1.",
+    "costs": "Public universities charge tuition to students from outside the EU each semester, plus a student union fee. For the residence permit you show funds for living costs; the official pages give the amount.",
+    "work": "Students from outside the EU can work up to 20 hours a week with a work permit that the employer applies for, usually without a labour market test.",
+    "after": "After graduating in Austria you can extend your student residence permit for twelve months to look for work that matches your qualification, then move to a Red-White-Red Card.",
+    "health": "Health insurance is required. Many students take out the public student self-insurance (studentische Selbstversicherung) for a monthly fee.",
+    "housing": "Student residences are run by several non-profit organisations, so apply early. Many students share a flat (a WG). Vienna has the most choice.",
+    "life": "Winters are cold, especially in the Alps, and summers warm. Public transport is excellent, with student semester tickets in many cities. You register your address within three days of moving in.",
+    "register": "Check that the institution is a public university, a university of applied sciences or an accredited private university. AQ Austria, the quality agency, lists accredited institutions.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Europe/Vienna",
+    "timeCity": "Vienna",
+    "faq": [
+      {
+        "q": "Do I renew my permit each year?",
+        "a": "Usually, yes. To renew it you show study progress, normally at least 16 ECTS credits a year, as well as funds and insurance."
+      },
+      {
+        "q": "What is the Meldezettel?",
+        "a": "Your registration of address, which you complete at the local registration office within three days of moving in."
+      },
+      {
+        "q": "Do I need to learn German?",
+        "a": "Not for a programme taught in English, but some German helps a great deal with daily life and part-time work in Austria. Many universities offer German classes for international students."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Austria | edventure"
   },

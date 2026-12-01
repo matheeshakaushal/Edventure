@@ -1,7 +1,8 @@
 /* edventure site build, shared (v1.18)
    Turns content (the files in content/) into the generated parts of the site: the hero scenes, the site data
    (#site-data), the meta description, the footer's destination links, section text (data-c), switched-off sections
-   (data-c-off), robots.txt and sitemap.xml. No file access here, so the same code runs in Node (tools/build.js) and
+   (data-c-off), guides.json (each destination's student guide, fetched only when its page opens, v1.21), robots.txt
+   and sitemap.xml. No file access here, so the same code runs in Node (tools/build.js) and
    in the browser (the hosted admin, which builds index.html into each draft it saves). */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./content-rules.js'));
@@ -135,9 +136,22 @@ function sitemap(content) {
   return domain ? `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://${domain}/</loc></url>\n</urlset>\n` : null;
 }
 
+// The student guides of the destinations visitors can open, kept out of index.html so the home page stays light.
+// The owner's check dates and sources stay in content/.
+function guides(content) {
+  const out = {};
+  for (const d of rules.live(content)) {
+    if (!d.show.page || !d.guide) continue;
+    const {checkedOn, source, ...g} = d.guide;
+    const keep = Object.fromEntries(Object.entries(g).filter(([, v]) => Array.isArray(v) ? v.length : v));
+    if (Object.keys(keep).length) out[d.key] = keep;
+  }
+  return JSON.stringify({v: 1, guides: out}) + '\n';
+}
+
 // Every generated file for this content, given the current index.html. sitemap is null until a domain is set.
 function outputs(indexHtml, content) {
-  return {'index.html': renderIndex(indexHtml, content), 'robots.txt': robots(content), 'sitemap.xml': sitemap(content)};
+  return {'index.html': renderIndex(indexHtml, content), 'guides.json': guides(content), 'robots.txt': robots(content), 'sitemap.xml': sitemap(content)};
 }
-return {renderIndex, runtime, metaDescription, robots, sitemap, outputs};
+return {renderIndex, runtime, metaDescription, robots, sitemap, guides, outputs};
 });

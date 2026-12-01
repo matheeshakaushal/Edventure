@@ -35,6 +35,30 @@
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html",
       "kind": "visa",
       "checkedOn": "2026-11-30"
+    },
+    {
+      "label": "EduCanada (Government of Canada)",
+      "url": "https://www.educanada.ca/",
+      "kind": "guides",
+      "checkedOn": ""
+    },
+    {
+      "label": "Work off campus as an international student",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "Post-graduation work permit",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html",
+      "kind": "after",
+      "checkedOn": ""
+    },
+    {
+      "label": "Designated learning institutions list",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "kind": "register",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -127,6 +151,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "You apply directly to each college or university, or through a provincial application centre in some provinces, such as Ontario. Once accepted you receive a letter of acceptance. Many study permit applicants also need a provincial or territorial attestation letter (PAL or TAL); the official checklist explains who does.",
+    "english": "Colleges and universities set their own requirements, usually IELTS Academic, TOEFL iBT, PTE Academic, the Duolingo English Test or CAEL. In Quebec, many universities teach in French and set French requirements instead.",
+    "costs": "Plan for tuition, health insurance, rent, food, transport and books, plus the study permit fee and flights. You must show you can pay your first year of tuition and living costs; the Government of Canada sets the amount and updates it each year.",
+    "work": "Study permit holders who qualify can usually work up to 24 hours a week off campus during academic sessions, and without a limit during scheduled breaks. Working over the limit can cost you your student status. Your study permit says whether you may work.",
+    "after": "The Post-Graduation Work Permit (PGWP) lets eligible graduates of eligible programmes work in Canada after study, for up to three years depending on the programme’s length. Which programmes qualify, and the language and field of study rules, have changed recently, so check before you choose.",
+    "health": "Health cover depends on the province: some include international students in their public health plan, others expect you to join a university or private plan. Ask your school what applies to you and what it costs.",
+    "housing": "Options include on-campus residences, shared apartments and homestays. Rents are high in large cities such as Toronto and Vancouver, so start early, see the lease before you pay, and never send money for a place you haven’t confirmed is real.",
+    "life": "Winters are long and cold in most of Canada, with snow from about November to March; Vancouver is milder and wetter. Budget for a winter coat and boots. Cities have good public transit, often with student passes.",
+    "register": "A study permit is issued only for a designated learning institution (DLI). Check that the school, and its campus, is on the Government of Canada’s list of DLIs, with its DLI number.",
+    "under18": "The age of majority is 18 or 19, depending on the province. Students below it usually need a custodian in Canada, named in a signed custodianship declaration. Ask the school what it requires.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "911",
+    "timeZone": "America/Toronto",
+    "timeCity": "Toronto",
+    "faq": [
+      {
+        "q": "What is a PAL?",
+        "a": "A provincial or territorial attestation letter confirms you have a place within the province’s share of study permits. Many study permit applicants need one, and the school usually requests it for you. The official checklist explains who is exempt."
+      },
+      {
+        "q": "Is a college different from a university?",
+        "a": "Colleges mostly offer diplomas and certificates focused on careers, and some offer degrees; universities offer bachelor’s, master’s and doctoral degrees. If working after study matters to you, check whether your programme leads to a post-graduation work permit."
+      },
+      {
+        "q": "Can I change schools after I arrive?",
+        "a": "You can, but the new school must be a designated learning institution, and you must tell IRCC. Some changes need a new study permit, so check before you move."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Canada | edventure"
   }

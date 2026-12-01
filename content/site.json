@@ -384,6 +384,86 @@
       "domain": "migration.gv.at",
       "checkedOn": "2026-11-30",
       "checkedBy": "Research for the new destinations"
+    },
+    {
+      "domain": "studyaustralia.gov.au",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "nzqa.govt.nz",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "educanada.ca",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "uscis.gov",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "dhs.gov",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "make-it-in-germany.com",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "campusfrance.org",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "service-public.gouv.fr",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "ameli.fr",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "studyinsweden.se",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "studyinfinland.fi",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "studyindenmark.dk",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "studyinnorway.no",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "zh.ch",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "mom.gov.sg",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
+    },
+    {
+      "domain": "studyinjapan.go.jp",
+      "checkedOn": "2026-12-01",
+      "checkedBy": "Research for the destination guides"
     }
   ]
 }

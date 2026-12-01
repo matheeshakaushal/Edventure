@@ -1,4 +1,4 @@
-# edventure website v1.20
+# edventure website v1.21
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -30,7 +30,7 @@ The consultation form works without a server. Until it is connected, it prepares
 
 The homepage follows the order families usually need when deciding: why trust us, what applies to me, how it works, where to go, what it costs, what parents need, remaining questions, then booking.
 
-1. **Hero:** the scroll-driven destinations, with a minimal vertical slide indicator at the right edge.
+1. **Hero:** one scene per destination, with a minimal vertical slide indicator at the right edge. With more than five scenes it plays by itself (with a pause button); with five or fewer it moves with the scroll.
 2. **Why edventure:** the value proposition, four promises and the main call to action, over a full-bleed photo.
 3. **Your starting point:** tabs for school leavers, graduates and working professionals, each with the decisions that matter, routes to explore and the right tools.
 4. **How it works:** four steps, each stating what the family leaves with.
@@ -41,6 +41,36 @@ The homepage follows the order families usually need when deciding: why trust us
 9. **FAQ** and **Book a consultation** (short form, with what happens next).
 
 On phones, a call-to-action bar appears after the hero and hides near the booking form.
+
+Each destination has its own page (`#country/<key>`), in the same style. In order:
+- the page header;
+- At a glance;
+- the four-step route;
+- the **student guide**: eight topics, each with its official pages;
+- campus life;
+- the official requirements;
+- **for parents and guardians**: whether the university is genuine, under-18s, emergencies, when to call, paying fees;
+- **questions**;
+- planning tools and booking.
+
+## v1.21 changes
+
+**A student guide on every destination page.**
+
+- **What students and parents ask, for all 31 destinations.** It was researched from official sources and from what study-abroad sites cover (decision 33):
+  - eight topics: how you apply, entry and English, costs to plan, work while you study, after you graduate, health cover, where you'll live and everyday life;
+  - five answers for parents and guardians;
+  - three or four questions.
+- **Official pages beside every rule.** Work and after-study rules always show their official page, and the checks refuse them without one. 67 official links and 16 official domains were added. Nothing claims a fee, a result or a scholarship.
+- **The time difference to Colombo**, including summer time, is worked out on the page, so it never goes stale.
+- **Kept light.** The guides load from `guides.json` only when a destination page opens, so the home page is unchanged.
+- **The admin:**
+  - a **Student guide** tab for each destination, with help;
+  - new kinds of official link;
+  - a checklist item.
+
+  Every guide starts as "to check": read it against its official pages and press "Checked today" before the site goes public.
+- **The self-playing hero** (decision 32): with more than five scenes the hero changes by itself every 6.5 seconds. It pauses on hover, on focus, off screen and with its pause button, and stays still with reduced motion.
 
 ## v1.20 changes
 

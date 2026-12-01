@@ -109,7 +109,7 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   assert.ok(researched.every(d => all2.some(i => i.toCheck && i.item === d.name && i.level === 'warning')), 'Unchecked links and facts are listed to check, not blocking');
   assert.ok(researched.every(d => d.official.every(o => !o.checkedOn) && !d.facts.checkedOn), 'No checked date was filled in by research');
   const us = copy(), u = dest(us, 'us');
-  u.official.forEach(o => { o.checkedOn = '2026-11-30'; }); u.facts.checkedOn = '2026-11-30';
+  u.official.forEach(o => { o.checkedOn = '2026-11-30'; }); u.facts.checkedOn = '2026-11-30'; u.guide.checkedOn = '2026-11-30';
   assert.ok(!rules.validate(us, {today: '2026-11-30', fileExists: exists}).some(i => i.toCheck && i.item === 'United States'), 'Checked, nothing is left to check');
   const pu = places(base);
   assert.ok(['menu', 'compare', 'tools', 'booking', 'page', 'hero'].every(v => pu[v].includes('us')), 'Live everywhere, with its own hero scene (decision 31)');
@@ -126,6 +126,37 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   assert.ok(!blocking(draft).some(i => i.item === 'Japan') && rules.validate(draft, {today: '2026-11-30'}).some(i => i.item === 'Japan' && i.beforeLive), 'A draft’s problems wait until it goes live');
   assert.match(require('./tools/site-build.js').metaDescription(base), /and \d+ more destinations/, 'A long list of destinations is shortened in the description');
   console.log('PASS Researched destinations: live, to check before the site goes public, pages without photos');
+
+  // Student guides (v1.21, decision 33): researched for every destination page, kept out of index.html, with official
+  // pages beside the work and after-study rules, and left for the owner to check.
+  const site = require('./tools/site-build.js');
+  const guidesFile = fs.readFileSync(path.join(__dirname, 'guides.json'), 'utf8'), G = JSON.parse(guidesFile).guides;
+  assert.equal(guidesFile, site.guides(base), 'guides.json is up to date with content/');
+  const pages = runtime(base).destinations.filter(d => d.show.page);
+  assert.ok(pages.length >= 31 && pages.every(d => G[d.key] && rules.GUIDE_TOPICS.filter(t => G[d.key][t]).length >= 6 && G[d.key].faq.length >= 3 && G[d.key].register && G[d.key].money && G[d.key].emergency), 'Every destination page has a guide');
+  assert.ok(!index.includes(G.uk.apply.slice(0, 40)) && !JSON.stringify(runtime(base)).includes('"guide"'), 'The guides stay out of index.html');
+  assert.ok(pages.filter(d => d.kind !== 'region').every(d => G[d.key].timeZone && G[d.key].timeCity), 'Parents see the time difference');
+  assert.ok(base.destinations.every(d => d.guide && !d.guide.checkedOn), 'Research left every guide unchecked');
+  assert.equal(new Set(all2.filter(i => i.toCheck && i.field === 'guide.checkedOn').map(i => i.item)).size, pages.length, 'Each unchecked guide is listed to check, not blocking');
+  const guideLinks = d => d.official.filter(o => ['work', 'after', 'rules'].includes(o.kind));
+  assert.ok(base.destinations.every(d => (!d.guide.work && !d.guide.after) || guideLinks(d).length), 'Work and after-study rules sit beside an official page');
+  const nolink = copy(); dest(nolink, 'uk').official = dest(nolink, 'uk').official.filter(o => !['work', 'rules'].includes(o.kind));
+  assert.ok(blocking(nolink).some(i => i.field === 'guide.work'), 'Work rules without their official page are refused');
+  const tz = copy(); dest(tz, 'jp').guide.timeZone = 'Asia/Atlantis';
+  assert.ok(blocking(tz).some(i => i.field === 'guide.timeZone'), 'An unknown time zone is refused');
+  const promise = copy(); dest(promise, 'ca').guide.after = 'We guarantee a work permit.';
+  assert.ok(blocking(promise).some(i => i.field === 'guide.after'), 'No promises in the guide');
+  const nopage = copy(); Object.assign(dest(nopage, 'nz').show, {page: false, menu: false, hero: false});
+  assert.ok(!JSON.parse(site.guides(nopage)).guides.nz, 'A destination without a page has no guide online');
+  // The time difference for parents, worked out on the page (app.js).
+  const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+  const fn = name => app.slice(app.indexOf(name), app.indexOf('\n}\n', app.indexOf(name)) + 2);
+  const timeAnswer = new Function('esc', fn('function zoneOffset') + app.slice(app.indexOf('const hoursText'), app.indexOf('\n', app.indexOf('const hoursText'))) + '\n' + fn('function timeAnswer') + '\nreturn timeAnswer;')(String);
+  assert.match(timeAnswer({timeZone: 'Europe/London', timeCity: 'London'}), /^London is 4½ to 5½ hours behind Sri Lanka, depending on the time of year\. Right now, 8 pm in Colombo is [23]:30 pm in London\.$/);
+  assert.match(timeAnswer({timeZone: 'Asia/Tokyo', timeCity: 'Tokyo'}), /^Tokyo is 3½ hours ahead of Sri Lanka all year\. Right now, 8 pm in Colombo is 11:30 pm in Tokyo\.$/);
+  assert.match(timeAnswer({timeZone: 'Pacific/Auckland', timeCity: 'Auckland'}), /the next day in Auckland\.$/);
+  assert.match(timeAnswer({timeZone: 'Asia/Kolkata', timeCity: 'New Delhi'}), /^New Delhi keeps the same time as Sri Lanka/);
+  console.log('PASS Student guides: every destination, kept out of the home page, official pages beside the rules, to check');
 }
 
 /* ---------- Online admin: sign-in session and the repository guard (v1.19) ---------- */

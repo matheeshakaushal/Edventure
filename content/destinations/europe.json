@@ -32,6 +32,12 @@
       "url": "https://education.ec.europa.eu/study-in-europe",
       "kind": "guides",
       "checkedOn": "2026-11-30"
+    },
+    {
+      "label": "EU Immigration Portal",
+      "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en",
+      "kind": "rules",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -102,6 +108,36 @@
   "pageHeader": null,
   "glance": null,
   "gallery": [],
+  "guide": {
+    "apply": "Each country, and often each university, has its own route. Some use a national portal, such as Uni-Assist in Germany, Studielink in the Netherlands, University Admissions in Sweden or Studyinfo in Finland; others ask you to apply directly. Deadlines for September can fall as early as January, so start with the country’s page.",
+    "english": "Many universities teach whole bachelor’s and master’s programmes in English, especially at master’s level, and ask for IELTS Academic, TOEFL iBT or similar. Programmes taught in the local language ask for a recognised language certificate instead.",
+    "costs": "Tuition ranges from free or low fees at public universities in some countries to substantial fees in others, and it often differs for students from outside the EU. Every country asks for proof of funds for living costs with the visa or residence permit, so check the amount on its official pages.",
+    "work": "Students from outside the EU can usually work part-time alongside their studies, under EU rules that each country applies in its own way. Limits range from about 15 to 30 hours a week in term, so check the country’s page and its official immigration website.",
+    "after": "EU rules let graduates stay for at least nine months to look for work or start a business, and some countries allow longer. Each country names and runs its own permit, so check its official immigration website before you choose.",
+    "health": "Health insurance is required for a residence permit everywhere, but how you get it differs: some countries enrol students in the public system, others ask for private cover. Each country’s page explains its own rules.",
+    "housing": "Student housing ranges from university residences to shared flats, and many cities are short of rooms, especially in September. Start early, use the university’s housing office, and never pay a deposit for a place you haven’t confirmed is real.",
+    "life": "A residence permit from one Schengen country usually lets you visit the others for short stays. Distances are short, trains are good, and many cities offer student discounts on transport and museums.",
+    "register": "Check that the university is recognised by the education authorities of its country, and that the degree is an official one. The European Commission’s Study in Europe pages link to each country’s official information.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112, in any EU country",
+    "faq": [
+      {
+        "q": "What are ECTS credits?",
+        "a": "The European Credit Transfer and Accumulation System measures study load: a full-time year is usually 60 credits. A bachelor’s degree is commonly 180 to 240 credits and a master’s 60 to 120, which helps you compare courses across countries."
+      },
+      {
+        "q": "Do I need a Schengen visa as well?",
+        "a": "For a long course you apply for the national visa or residence permit of the country where you will study, not a short-stay Schengen visa. Once you hold it, short visits to other Schengen countries are usually allowed."
+      },
+      {
+        "q": "Can I study part of my course in another country?",
+        "a": "Exchange semesters are common, and EU rules allow some students to study part of their course in another EU country. Each move has its own residence rules, so ask the university before you plan one."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study across Europe | edventure"
   }

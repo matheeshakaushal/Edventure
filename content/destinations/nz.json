@@ -35,6 +35,24 @@
       "url": "https://www.immigration.govt.nz/visas/fee-paying-student-visa/",
       "kind": "visa",
       "checkedOn": "2026-11-30"
+    },
+    {
+      "label": "Working on a student visa",
+      "url": "https://www.immigration.govt.nz/study/study-visas/working-on-a-student-visa/",
+      "kind": "work",
+      "checkedOn": ""
+    },
+    {
+      "label": "Post Study Work Visa",
+      "url": "https://www.immigration.govt.nz/visas/post-study-work-visa/",
+      "kind": "after",
+      "checkedOn": ""
+    },
+    {
+      "label": "Code of Practice for international students (NZQA)",
+      "url": "https://www2.nzqa.govt.nz/international/study-nz-quals/code-international-students/",
+      "kind": "register",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -125,6 +143,38 @@
       "w": 2000
     }
   ],
+  "guide": {
+    "apply": "You apply directly to each university, polytechnic or institute. Once you accept, the provider sends an offer of place, which your student visa application needs, and asks you to pay the fees. Most degree courses start in late February or July.",
+    "english": "Universities set their own English requirements and usually accept IELTS Academic, TOEFL iBT, PTE Academic or Cambridge English. Some accept previous study taught in English. Check the score for your course and level before you book a test.",
+    "costs": "Plan for tuition, insurance, rent, food and transport, plus the visa fee and flights. The student visa asks for evidence of enough money to live on as well as the fees; Immigration New Zealand sets the current amount for each year of study.",
+    "work": "Many full-time student visa holders can work up to 25 hours a week during term, and full-time in scheduled holidays. Older visas may still show 20 hours, and Immigration New Zealand explains how to apply for the extra hours. Your visa conditions set your own limit.",
+    "after": "The Post Study Work Visa lets eligible graduates stay to work in New Zealand for a time after study; how long depends on the qualification and how long you studied. From 16 November 2026 a Short-Term Graduate Work Visa also covers some other qualifications. Check Immigration New Zealand before you choose a course.",
+    "health": "International students must have acceptable medical and travel insurance for the whole time they study, as a condition of their visa and their enrolment. Many providers offer a policy; check what it covers before you buy another.",
+    "housing": "Many students start in university halls of residence, often with meals, then move to a shared flat. Homestay with a local family is common for younger students. Ask about the bond (deposit) and heating, because many older houses are cold in winter.",
+    "life": "Summer runs from December to February and winter from June to August, cooler and wetter the further south you go. Cities are small and easy to get around, and many students walk, cycle or take buses. Bring warm layers and a good raincoat.",
+    "register": "Providers that enrol international students must sign up to the government’s Code of Practice for the pastoral care of tertiary and international learners. NZQA, the qualifications authority, explains the Code and checks that providers keep to it.",
+    "under18": "Providers follow extra rules in the government’s Code of Practice for students under 18, including approved accommodation and a named contact. Ask where your child will live, who checks on them and how you will be kept informed.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "111",
+    "timeZone": "Pacific/Auckland",
+    "timeCity": "Auckland",
+    "faq": [
+      {
+        "q": "What does the offer of place include?",
+        "a": "An offer of place names your course, its dates and the fees, and any conditions you still need to meet. Read it carefully, because your visa application uses the same details."
+      },
+      {
+        "q": "Do I need a medical check for the visa?",
+        "a": "Depending on how long you will stay and where you have lived, Immigration New Zealand may ask for a chest X-ray or a medical examination. Its website explains when, and which approved doctors to use."
+      },
+      {
+        "q": "Can my partner come with me?",
+        "a": "Partners of some students can apply for a visa of their own, depending on the level of study. Check Immigration New Zealand for the current rules before you plan."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in New Zealand | edventure"
   }

@@ -41,6 +41,12 @@
       "url": "https://oif.gov.hu/students",
       "kind": "other",
       "checkedOn": ""
+    },
+    {
+      "label": "EU Immigration Portal: student in Hungary",
+      "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-hungary_en",
+      "kind": "rules",
+      "checkedOn": ""
     }
   ],
   "facts": {
@@ -119,6 +125,38 @@
       "w": 1672
     }
   ],
+  "guide": {
+    "apply": "Students apply directly to each university, often through its own online portal, sometimes with an entrance exam or interview. The Stipendium Hungaricum government scholarship runs its own application; check whether Sri Lanka is a partner country this year.",
+    "english": "English-taught programmes ask for IELTS Academic, TOEFL iBT or the university’s own test or interview. Hungarian is not needed for an English-taught degree.",
+    "costs": "Each university sets the tuition fees for its English-taught programmes. For the residence permit you show funds for living costs and accommodation; the official pages give the requirements.",
+    "work": "Students with a residence permit for study can usually work up to 30 hours a week during term, with more allowed outside term. Check the current rules before you take a job.",
+    "after": "Graduates can apply for a residence permit to look for work or start a business, for up to nine months, from inside Hungary before their student permit ends.",
+    "health": "Health insurance is required for the residence permit. Some universities arrange cover for their students; ask what is included.",
+    "housing": "Many students start in a university dormitory, then share a flat. Budapest costs more than other cities. Check what a lease includes, such as heating and utilities.",
+    "life": "Winters are cold and summers hot. Public transport is good and inexpensive with a student pass, and Budapest has a large international student community.",
+    "register": "Check that the university is a state-recognised Hungarian higher education institution. The Educational Authority (Oktatási Hivatal) keeps the official register.",
+    "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
+    "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
+    "emergency": "112",
+    "timeZone": "Europe/Budapest",
+    "timeCity": "Budapest",
+    "faq": [
+      {
+        "q": "What is Stipendium Hungaricum?",
+        "a": "A Hungarian government scholarship programme for students from partner countries. Its official site explains what it covers, which countries take part this year and how to apply."
+      },
+      {
+        "q": "Is the degree recognised outside Hungary?",
+        "a": "Hungarian degrees follow the European higher education framework. Whether a professional body elsewhere accepts a particular degree is its own decision, so check before you enrol, especially for medicine."
+      },
+      {
+        "q": "Can I travel in Europe on my permit?",
+        "a": "A residence permit from Hungary usually lets you visit other Schengen countries for short stays. Check the current rules before you travel."
+      }
+    ],
+    "checkedOn": "",
+    "source": ""
+  },
   "seo": {
     "title": "Study in Hungary | edventure"
   },
