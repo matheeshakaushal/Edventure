@@ -56,6 +56,9 @@ On phones, a call-to-action bar appears after the hero and hides near the bookin
 - **Drafts don't block publishing.** What a hidden destination still needs is listed as "before it goes live".
 - **All 26 switched on** at the owner's request. Their official links and typical facts are listed "to check before the site goes public", in the admin.
 - **Photo prompts for ChatGPT:** `docs/image-prompts-chatgpt.md`, with a copy-and-paste page and a reference photo pack.
+- **A more organized admin:**
+  - a grouped menu, a find box (`/`), breadcrumbs, Ctrl/⌘+S to save, Undo for switches and Europe's countries folded;
+  - a Photos screen that shows every slot and adds many photos at once.
 
 ## v1.19 changes
 

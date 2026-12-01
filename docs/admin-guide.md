@@ -6,6 +6,14 @@ Everything you change is a **draft** until you **publish** it. The preview alway
 
 **Help is on every screen.** A panel at the top of each screen explains it step by step. Close it with **Hide help** once you know the screen; it stays closed in that browser, and **Show help** opens it again.
 
+**Getting around**
+
+- **The menu** is in groups, in the order the work usually goes: **Website content**, **Pictures**, **Setup** and **Go live**. A number beside a screen says how many things wait there: problems on Overview, photos to add on Photos, changes not yet published on Publish.
+- **Find anything:** type in the box at the top of the menu, or press **/**. It finds destinations (by name or city), screens, home page sections and FAQ questions. Press **Enter** to open the first result.
+- **Where you are:** inside a destination, the line above the title shows the way back, for example *Destinations › Japan › Photos*.
+- **Save:** **Ctrl+S** (**⌘S** on a Mac) saves the screen you are on, like the **Save draft** button.
+- **Undo:** after a switch on the Destinations list, the message at the bottom has an **Undo** button for a few seconds.
+
 ## Trying it first: the demo
 
 A working copy of the admin, with the website's real content, that keeps everything in your browser. Nothing you do reaches GitHub or the website. Try every switch, add a destination, upload photos, publish and put versions back as often as you like. **Preview** shows the website with your changes. **Start the demo again** (under the menu) clears it.
@@ -46,11 +54,11 @@ The admin only answers on your own computer.
 ## The screens
 
 - **Overview:** a "What would you like to do?" list, what is live, how many changes are waiting, problems to fix, and the "Before the site goes public" list.
-- **Destinations:** every destination, its switches and its order, with filters (Live, Drafts, Paused; outside Europe or Europe) and a search. Open one to see its checklist and edit it.
+- **Destinations:** every destination, its switches and its order, with filters (Live, Drafts, Paused, To check; outside Europe or Europe) and a search. Europe's countries fold under Europe; **Show its countries** opens them. Open a destination to see its checklist and edit it.
 - **Home page:** section headings and text, the Starting point tabs, How it works, the questions for parents, and the hero order.
 - **Student stories:** real stories (with the date each student agreed) and the sample stories switch.
 - **FAQ**, **Planning tools**, **Booking and contact**, **Settings:** the rest of the site's words and settings.
-- **Photos:** which photo slots are filled for each destination.
+- **Photos:** every destination's photos in rows, with the empty slots marked. Add many photos at once, or drop one on its slot (see below).
 - **Preview:** the site with your drafts, at laptop, tablet or phone size, in light or dark.
 - **Publish and history:** what changed, the Publish button, and every earlier version.
 
@@ -127,6 +135,23 @@ On a phone each destination becomes a card with its switches in a list.
 5. **Check and create:** what is still needed before it can go live.
 
 It is created as a **draft** and opens on its checklist. Visitors see nothing until you switch it **Live** and publish.
+
+## Adding many photos at once
+
+![The Photos screen](admin-guide/photos.jpg)
+
+1. **Name the files after their slots.** The name is under each slot on the **Photos** screen, for example `lf-us-1.png` (campus life 1 for the United States) or `dest-de-light.png` (Germany's daytime At a glance photo). The names the ChatGPT prompts write above each photo are the same.
+2. **Drop them all** on **Drop photos here**, or press **Choose photos** and select them all.
+3. **Measure the people.** For each photo with people, the measuring window opens and says which photo it is, for example *3 of 12 · lf-us-1*. Drag the lines if they need it, then press **Use this measurement**.
+4. **Each destination is saved as a draft** as soon as its photos are in. The campus photos get a starting description: check it on the destination's **Photos** tab.
+5. **Photos with other names** wait under **Waiting for a slot**. Choose each one's slot and press **Add**.
+
+**Good to know**
+
+- **One photo:** drop it straight onto its slot, or press **Add** under the slot.
+- **Replacing:** a photo dropped on a filled slot asks first. Hero images (landscape and cut-out) are replaced only on the destination's **Hero scene** tab, where you type its name to confirm.
+- **Too small:** a photo too small for its slot is refused, with the size it needs.
+- **What's left:** **Missing photos** shows only the destinations still waiting for photos.
 
 ## Photos and people size
 

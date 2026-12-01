@@ -1,5 +1,25 @@
 # edventure v1.20 verification
 
+**The organized admin** (Playwright, on a scratch copy):
+
+1. **The menu** has four labelled groups, and Photos shows how many photos are still to add.
+2. **Find.** **/** focuses the box, "kyoto" finds Japan, and Enter opens it and clears the box. "parents" finds the home page part and its section.
+3. **Breadcrumbs:** *Destinations › Japan › Checklist*, then *› Photos*.
+4. **Ctrl+S** saves a changed introduction.
+5. **The Destinations list:**
+   - it shows 13 rows with Europe's 18 countries folded, and 31 when unfolded (focus stays on the toggle);
+   - New Zealand's Booking form switched off and Undone is back on.
+6. **Many photos at once** (eight files):
+   - named files went to Japan (campus life 1 and 2, the landscape) and Germany (At a glance day and evening);
+   - four measuring windows opened, titled like *1 of 6 · lf-jp-2*;
+   - an 800 px photo was refused with the size it needs;
+   - an unnamed photo and a replacement UK hero landscape waited in the tray, each with its reason;
+   - the unnamed one, placed as Japan's city life, made three campus photos;
+   - starting descriptions were filled in.
+7. **The same in the demo and online.** In the demo, Singapore got two campus photos (one PNG, converted once) and its daytime At a glance photo. Online, the same three were saved on the `content-drafts` branch, and `main` was untouched.
+8. **Earlier tests.** The v1.18 admin test, the v1.19 demo and online tests all pass. Every admin screen passes WCAG AA contrast (lowest 4.70).
+
+
 **All 26 new destinations switched on** (the owner's request):
 
 - **Every page.** All 31 destination pages open with their heading, with no errors and no sideways scroll, at 1440 and 390 px in both themes.

@@ -83,6 +83,16 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+28. **v1.20, continued: an organized, convenient admin, and an upload page.**
+   - **Uploading the 78 photos.** The owner asked for "an option to upload 78 images here". A private upload page takes them all at once: https://claude.ai/artifact/MWpbDhD4EH1tbdbevyo3Yg. Named files go straight to their slots, the rest wait for the owner to choose. Claude Code collects them from there ("collect the photos") and installs them.
+   - **The admin**, after the owner asked for it to be "very user friendly, convenient and very organized":
+     - a grouped menu with counts;
+     - a find box;
+     - breadcrumbs;
+     - Ctrl/⌘+S to save;
+     - Undo for destination switches;
+     - Europe's countries folded under Europe;
+     - a Photos screen that shows every slot and adds many photos at once, with the same checks and measuring as a single photo.
 27. **v1.20, continued: all destinations on, and photo prompts for ChatGPT.** The owner asked to "Switch on all the locations" and for prompts to make all their images in ChatGPT, matching the current images and the theme, "ultra clear and crisp".
    - **All 26 are live** in menus, Compare, the planning tools, the booking form and their own pages. None has a hero scene yet: that needs its landscape and student cut-out. The hero shows at most seven scenes, and five are used, so at most two worldwide destinations can join it.
    - **Their links and facts are still unchecked.** This session's network can't open the government sites, so nothing was marked as checked. Since the owner switched the destinations on, unchecked links and facts no longer block publishing. Instead they are listed to check before the site goes public: the Overview's list, the "To check" filter on Destinations, and each checklist.

@@ -74,13 +74,13 @@ const HELP = {
     '<strong>Save a draft.</strong> Press <em>Save draft</em> at the bottom of the screen. Drafts are safe: visitors don’t see them yet.',
     '<strong>Check it.</strong> Open <em>Preview</em> to see the website with your drafts, at laptop, tablet or phone size.',
     '<strong>Publish.</strong> On <em>Publish and history</em>, press <em>Publish</em>. Every version is kept, so you can always put an earlier one back.'],
-    'A red dot means something must be fixed before you can publish. A grey dot is only worth a look.'],
+    'A red dot means something must be fixed before you can publish. A grey dot is only worth a look. Press <em>/</em> to find anything, and <em>Ctrl+S</em> (<em>⌘S</em> on a Mac) to save.'],
   destinations: ['How to switch a destination on or off', [
     '<strong>Find it.</strong> Use the filters or the search box. <em>Drafts</em> have never been shown to visitors.',
     '<strong>Check it is ready.</strong> Under each name you see <em>Ready to go live</em>, or what is left to do. Open the destination for its checklist.',
     '<strong>Switch it live.</strong> Turn on its <em>Live</em> switch. The other switches choose where it appears (see below).',
     '<strong>Publish.</strong> Switches save as drafts straight away. Visitors see the change after you publish.'],
-    'To stop advising on a destination for a while, switch <em>Live</em> off. It is paused: hidden everywhere, with everything kept.'],
+    'To stop advising on a destination for a while, switch <em>Live</em> off. It is paused: hidden everywhere, with everything kept. Each switch can be undone from the message at the bottom. Europe’s countries fold under Europe: press <em>Show its countries</em> to see them.'],
   'dest-checklist': ['What this checklist is for', [
     'It lists what this destination needs before visitors can see it. A lime tick means done.',
     '<em>Needed</em> items must be done before it can go live. <em>To check</em> items are facts and links found by research: confirm them before the site goes public. <em>Optional</em> items make its pages look better, and can come later.',
@@ -137,9 +137,12 @@ const HELP = {
   contact: ['Booking and contact', [
     'Until one of these is filled in, the booking form tells visitors that nothing was sent.',
     'Fill in at least one: a form service address, a WhatsApp number or an email address.']],
-  photos: ['Photos at a glance', [
-    'Every destination’s photo slots. A <em>Missing</em> photo is optional, unless a switch needs it.',
-    'Click a slot to open that destination’s photo tab.']],
+  photos: ['Adding photos', [
+    '<strong>Many at once:</strong> name each file after its slot (for example <em>lf-us-1.png</em>; the name is under each slot), then drop them all on <em>Drop photos here</em>. Photos with other names wait for you to choose their slot.',
+    '<strong>One at a time:</strong> drop a photo on its slot, or press <em>Add</em> under it.',
+    'A window opens for each photo with people: drag the two lines to the top of the hair and the chin of the largest head, then press <em>Use this measurement</em>.',
+    'Each destination is saved as a draft as soon as its photos are in. Check the photos’ descriptions on its Photos tab, then publish.'],
+    'Use <em>Missing photos</em> to see only the destinations still waiting for photos.'],
   'site-settings': ['Settings', [
     '<strong>Search engines:</strong> the site’s title and description.',
     '<strong>Official domains:</strong> visa links must go to one of these. Add a domain only after checking that it belongs to a government or the EU.']],
@@ -200,9 +203,13 @@ const fileOf = d => 'destinations/' + d.key;
 const plural = (n, w, ws = w + 's') => `${n} ${n === 1 ? w : ws}`;
 const fmtDate = iso => { try { return new Date(iso).toLocaleString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'}); } catch { return iso; } };
 let toastTimer;
-function toast(msg) {
-  const t = $('#toast'); t.textContent = msg; t.classList.add('is-on');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('is-on'), 4200);
+// A short message at the bottom. With an action (for example Undo), it stays longer and offers a button.
+function toast(msg, action) {
+  const t = $('#toast');
+  t.textContent = msg;
+  if (action) { const b = document.createElement('button'); b.type = 'button'; b.className = 'adm-toast-act'; b.textContent = action.label; b.addEventListener('click', () => { t.classList.remove('is-on'); action.run(); }, {once: true}); t.append(' ', b); }
+  t.classList.add('is-on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('is-on'), action ? 9000 : 4200);
 }
 // The destination list in the order visitors see it: European countries follow Europe.
 function ordered() {
@@ -275,8 +282,18 @@ const listTools = (path, i, n, min = 0) => `<div class="adm-item-tools"><button 
 function actionBar(extra = '') {
   return `<div class="adm-actionbar"><p class="adm-dirty${ed.dirty ? ' is-dirty' : ''}" id="dirty" role="status">${ed.dirty ? 'Unsaved changes' : 'All changes saved as a draft'}</p>${extra}<button type="button" class="button button-quiet" data-revert${ed.dirty ? '' : ' disabled'}>Undo unsaved changes</button><button type="button" class="button" data-save>Save draft</button></div>`;
 }
+// Where this screen sits: Destinations › Japan › Photos. Screens at the top level show their name instead.
+function crumbs() {
+  const [top, a, b] = view.split('/');
+  if (top === 'dest' && destBy(a)) return [['#destinations', 'Destinations'], [`#dest/${a}/checklist`, destBy(a).name], [null, (DEST_TABS.find(t => t[0] === (b || 'checklist')) || DEST_TABS[0])[1]]];
+  if (top === 'new') return [['#destinations', 'Destinations'], [null, 'Add a destination']];
+  if (top === 'home') return [['#home', 'Home page'], [null, (HOME_TABS.find(t => t[0] === (a || 'sections')) || HOME_TABS[0])[1]]];
+  return null;
+}
 function head(eyebrow, title, lede = '', actions = '') {
-  return `<div class="adm-head"><div><p class="eyebrow">${esc(eyebrow)}</p><h1 tabindex="-1" id="page-title">${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</div>${actions ? `<div class="actions">${actions}</div>` : ''}</div>`;
+  const c = crumbs();
+  const where = c ? `<nav class="adm-crumbs" aria-label="You are here"><ol>${c.map(([href, label]) => `<li>${href ? `<a href="${href}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`}</li>`).join('')}</ol></nav>` : `<p class="eyebrow">${esc(eyebrow)}</p>`;
+  return `<div class="adm-head"><div>${where}<h1 tabindex="-1" id="page-title">${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</div>${actions ? `<div class="actions">${actions}</div>` : ''}</div>`;
 }
 
 /* ---------- Editing a file ---------- */
@@ -326,9 +343,9 @@ function showIssues() {
     const input = p.id ? $(`[aria-describedby~="${p.id}"]`) : null;
     if (input) input.setAttribute('aria-invalid', String(!!hit && hit.level !== 'warning'));
   }
-  // What a hidden destination needs before going live is on its Checklist tab and beside each field, so the box
-  // at the top lists only what affects publishing.
-  const top = mine.filter(i => !i.beforeLive), box = $('#ed-problems');
+  // What a hidden destination needs before going live, and what is still to check before the site goes public,
+  // are on its Checklist tab and beside each field, so the box at the top lists only the rest.
+  const top = mine.filter(i => !i.beforeLive && !i.toCheck), box = $('#ed-problems');
   if (box) box.innerHTML = top.length ? `<h2 class="sr-only">Problems on this page</h2>${problemList(top)}` : '';
 }
 let checkTimer;
@@ -336,10 +353,36 @@ const scheduleCheck = () => { clearTimeout(checkTimer); checkTimer = setTimeout(
 
 /* ---------- Navigation ---------- */
 const NAV = [['overview', 'Overview'], ['destinations', 'Destinations'], ['home', 'Home page'], ['stories', 'Student stories'], ['faq', 'FAQ'], ['tools', 'Planning tools'], ['contact', 'Booking and contact'], ['photos', 'Photos'], ['site-settings', 'Settings'], ['preview', 'Preview'], ['publish', 'Publish and history']];
+// The menu in five groups, in the order the work usually goes.
+const NAV_GROUPS = [['', ['overview']], ['Website content', ['destinations', 'home', 'stories', 'faq', 'tools']], ['Pictures', ['photos']], ['Setup', ['contact', 'site-settings']], ['Go live', ['preview', 'publish']]];
+const HOME_TABS = [['sections', 'Section text'], ['paths', 'Your starting point'], ['how', 'How it works'], ['parents', 'For parents'], ['hero', 'Hero order']];
+// Find: destinations (by name, short name, key or city), screens, home page parts and FAQ questions.
+function findResults(q) {
+  q = q.trim().toLowerCase();
+  if (!q) return [];
+  const has = x => String(x || '').toLowerCase().includes(q), out = [];
+  for (const d of ordered()) if ([d.name, d.short, d.key, ...d.cities].some(has)) out.push([`#dest/${d.key}/checklist`, d.name, d.group === 'europe' ? 'European country' : d.kind === 'region' ? 'Region' : 'Destination']);
+  for (const [id, label] of NAV) if (has(label)) out.push([`#${id}`, label, 'Screen']);
+  for (const [t, l] of HOME_TABS) if (has(l)) out.push([`#home/${t}`, l, 'Home page']);
+  for (const [id, name] of Object.entries(R.SECTION_NAMES)) if (has(name)) out.push(['#home/sections', name, 'Home page section']);
+  for (const f of S.content.faq) if (has(f.q)) out.push(['#faq', f.q, 'FAQ']);
+  return out.slice(0, 8);
+}
+function showFind() {
+  const q = $('#adm-find')?.value || '', list = $('#adm-find-list'), res = findResults(q);
+  list.hidden = !q.trim();
+  list.innerHTML = res.length ? res.map(([href, label, kind]) => `<li><a href="${href}" data-find-go>${esc(label)}<small>${esc(kind)}</small></a></li>`).join('') : `<li class="adm-find-none">Nothing found for “${esc(q.trim())}”.</li>`;
+}
 function renderNav() {
   const top = view.split('/')[0], sect = top === 'dest' || top === 'new' ? 'destinations' : top;
-  const errors = S.issues.filter(i => i.level !== 'warning').length;
-  $('#adm-nav').innerHTML = `<ol class="adm-route">${NAV.map(([id, label]) => `<li><a href="#${id}"${sect === id ? ' aria-current="page"' : ''}><span class="adm-node" aria-hidden="true"></span>${icon(id, 18)}<span class="adm-nav-label">${label}</span>${id === 'publish' && S.changes.length ? `<small>${S.changes.length}<span class="sr-only"> unpublished</span></small>` : ''}${id === 'overview' && errors ? `<small>${errors}<span class="sr-only"> problems</span></small>` : ''}</a></li>`).join('')}</ol><p class="adm-nav-foot">${demo() ? '<strong>Demo:</strong> everything stays in this browser; nothing reaches GitHub or the website. <button type="button" class="text-link adm-signout" data-demo-reset>Start the demo again</button>' : 'Changes save as drafts. Visitors see them after you publish.'}${online() ? `<br>Signed in as <strong>${esc(MODE.user)}</strong>. <button type="button" class="text-link adm-signout" data-signout>Sign out</button>` : ''}</p>`;
+  const errors = S.issues.filter(i => i.level !== 'warning').length, missing = photoStats().missing;
+  const nav = $('#adm-nav');
+  if (!$('#adm-find')) nav.innerHTML = `<div class="adm-find" role="search">${icon('search', 18)}<label class="sr-only" for="adm-find">Find a destination, screen or question</label><input id="adm-find" type="search" placeholder="Find anything  ( / )" autocomplete="off"><ul class="adm-find-list" id="adm-find-list" hidden></ul></div><div id="adm-nav-list"></div>`;
+  const badge = id => id === 'publish' && S.changes.length ? `<small>${S.changes.length}<span class="sr-only"> unpublished</span></small>`
+    : id === 'overview' && errors ? `<small>${errors}<span class="sr-only"> problems</span></small>`
+    : id === 'photos' && missing ? `<small class="is-quiet">${missing}<span class="sr-only"> photos to add</span></small>` : '';
+  const link = id => { const label = NAV.find(n => n[0] === id)[1]; return `<li><a href="#${id}"${sect === id ? ' aria-current="page"' : ''}><span class="adm-node" aria-hidden="true"></span>${icon(id, 18)}<span class="adm-nav-label">${label}</span>${badge(id)}</a></li>`; };
+  $('#adm-nav-list').innerHTML = NAV_GROUPS.map(([title, ids]) => `${title ? `<h2 class="adm-nav-h">${title}</h2>` : ''}<ol class="adm-route">${ids.map(link).join('')}</ol>`).join('') + `<p class="adm-nav-foot">${demo() ? '<strong>Demo:</strong> everything stays in this browser; nothing reaches GitHub or the website. <button type="button" class="text-link adm-signout" data-demo-reset>Start the demo again</button>' : 'Changes save as drafts. Visitors see them after you publish.'}${online() ? `<br>Signed in as <strong>${esc(MODE.user)}</strong>. <button type="button" class="text-link adm-signout" data-signout>Sign out</button>` : ''}</p>`;
   const st = $('#adm-state'), n = S.changes.length;
   st.textContent = n ? `${plural(n, 'change')} not published` : 'Everything is published';
   st.classList.toggle('has-changes', !!n);
@@ -411,12 +454,12 @@ function confirmTyped(title, message, word, action) {
 }
 
 /* ---------- Measuring people (head height: top of the hair to the chin) ---------- */
-function measure({src, w, h, basis, start, guide}) {
+function measure({src, w, h, basis, start, guide, title}) {
   return new Promise(resolve => {
     let top = start[0], chin = start[1], done = false;
     const share = () => basis === 'width' ? ((chin - top) * h / w) : (chin - top);
     const text = () => `Head height: ${(share() * 100).toFixed(1)}% of the photo’s ${basis}. ${guide}`;
-    openDialog('Measure the people in this photo', `<p>Pick the person whose head looks largest. Drag the two lines, or use the sliders, to the top of their hair and to their chin. The site uses this to draw people no larger than in the hero.</p>
+    openDialog(title || 'Measure the people in this photo', `<p>Pick the person whose head looks largest. Drag the two lines, or use the sliders, to the top of their hair and to their chin. The site uses this to draw people no larger than in the hero.</p>
       <div class="adm-measure" id="ms"><img src="${esc(src)}" alt="The photo being measured"><div class="adm-line" id="l-top"><span>Top of hair</span></div><div class="adm-line is-chin" id="l-chin"><span>Chin</span></div></div>
       <div class="adm-grid"><div class="field"><label for="ms-top">Top of the hair (from the top, %)</label><input id="ms-top" type="range" min="0" max="100" step="0.1"></div><div class="field"><label for="ms-chin">Chin (from the top, %)</label><input id="ms-chin" type="range" min="0" max="100" step="0.1"></div></div>
       <p class="adm-measure-out" id="ms-out" role="status"></p>
@@ -459,36 +502,43 @@ async function upload(input) {
   try { r = await call('POST', `/api/upload?kind=${kind}&key=${encodeURIComponent(input.dataset.key || key)}&n=${encodeURIComponent(n)}${replace}`, undefined, file); }
   catch (e) { toast(e.message); return; }
   S.assets = r.assets;
+  await placePhoto(d, kind, r, {path: input.dataset.path});
+  markDirty(); render(true);
+  toast(r.warnings?.length ? r.warnings.join(' ') : 'Photo added. Add its description, then save the draft.');
+}
+// Put an uploaded photo in its place in a destination (or story), measuring the people in it.
+// o.bulk: added with others at once, so it gets a starting description and a measuring title that says which.
+const BULK_ALT = {1: 'Students walking and talking on campus', 2: 'A small group studying together at a table', 3: d => `Two students in a street in ${d.cities[0] || d.name}`};
+async function placePhoto(d, kind, r, o = {}) {
+  const title = o.label ? `Measure the people · ${o.label}` : undefined;
   // A fresh copy of a file just replaced (an address made in this browser needs no marker, and breaks with one).
   const v = Date.now(), fresh = u => u.startsWith('blob:') ? u : `${u}?v=${v}`;
   if (kind === 'hero-landscape') {
     d.hero ||= heroBlank(d);
     const old = d.hero.landscape || {};
-    d.hero.landscape = {file: r.file, w: r.w, h: r.h, alt: old.alt || '', night: old.night || null, placeholder: r.placeholder, placeholderNight: old.placeholderNight || null};
+    d.hero.landscape = {file: r.file, w: r.w, h: r.h, alt: old.alt || (o.bulk ? `${theName(d).replace(/^the /, 'The ')} landscape` : ''), night: old.night || null, placeholder: r.placeholder, placeholderNight: old.placeholderNight || null};
   } else if (kind === 'hero-night') {
     d.hero.landscape.night = r.file; d.hero.landscape.placeholderNight = r.placeholder;
   } else if (kind === 'hero-students') {
     d.hero ||= heroBlank(d);
     const old = d.hero.students || {};
     const top = r.top ?? 0.03;
-    const share = await measure({src: fresh(asset(`assets/${r.file}-1536w.webp`)), w: r.w, h: r.h, basis: 'width', start: [top, Math.min(0.95, top + 0.25)], guide: `The hero standard is ${(R.HEAD_K * 100).toFixed(1)}% of the width.`});
-    d.hero.students = {file: r.file, w: r.w, h: r.h, large: r.large, alt: old.alt || '', headShare: share ?? old.headShare ?? R.HEAD_K};
+    const share = await measure({src: fresh(asset(`assets/${r.file}-1536w.webp`)), w: r.w, h: r.h, basis: 'width', start: [top, Math.min(0.95, top + 0.25)], guide: `The hero standard is ${(R.HEAD_K * 100).toFixed(1)}% of the width.`, title});
+    d.hero.students = {file: r.file, w: r.w, h: r.h, large: r.large, alt: old.alt || (o.bulk ? 'Two students walking and talking' : ''), headShare: share ?? old.headShare ?? R.HEAD_K};
   } else if (kind === 'page-header') {
     d.pageHeader = {file: r.file, w: r.w, h: r.h, alt: d.pageHeader?.alt || `${d.name} landscape`, night: null, placeholder: r.placeholder, placeholderNight: null};
   } else if (kind === 'glance-light' || kind === 'glance-dark') {
     const t = kind.split('-')[1];
     d.glance ||= {light: null, dark: null};
-    const share = await measure({src: fresh(asset(r.src)), w: r.w, h: r.h, basis: 'height', start: [0.32, 0.48], guide: '15 to 17% fills the section best.'});
+    const share = await measure({src: fresh(asset(r.src)), w: r.w, h: r.h, basis: 'height', start: [0.32, 0.48], guide: '15 to 17% fills the section best.', title});
     d.glance[t] = {src: r.src, small: r.small, w: r.w, h: r.h, head: share ?? 0.16};
   } else if (kind === 'gallery') {
-    const share = await measure({src: fresh(asset('assets/' + r.large)), w: r.w, h: r.w * 9 / 16, basis: 'height', start: [0.3, 0.47], guide: '16 to 18% keeps people at the hero’s size in large views.'});
-    const old = d.gallery.find(g => g.n === r.n);
-    d.gallery = d.gallery.filter(g => g.n !== r.n).concat({n: r.n, alt: old?.alt || '', head: share ?? old?.head ?? 0.17, large: r.large, w: r.w}).sort((a, b) => a.n - b.n);
+    const share = await measure({src: fresh(asset('assets/' + r.large)), w: r.w, h: r.w * 9 / 16, basis: 'height', start: [0.3, 0.47], guide: '16 to 18% keeps people at the hero’s size in large views.', title});
+    const old = d.gallery.find(g => g.n === r.n), alt = BULK_ALT[r.n];
+    d.gallery = d.gallery.filter(g => g.n !== r.n).concat({n: r.n, alt: old?.alt || (o.bulk && alt ? (typeof alt === 'function' ? alt(d) : alt) : ''), head: share ?? old?.head ?? 0.17, large: r.large, w: r.w}).sort((a, b) => a.n - b.n);
   } else if (kind === 'story-photo') {
-    setAt(d, input.dataset.path, r.photo);
+    setAt(d, o.path, r.photo);
   }
-  markDirty(); render(true);
-  toast(r.warnings?.length ? r.warnings.join(' ') : 'Photo added. Add its description, then save the draft.');
 }
 function slot({title, src, info, filled, cutout, upload: up, measureBtn, removeBtn, note, locked}) {
   return `<div class="adm-slot${filled ? ' is-filled' : ''}"><h3>${esc(title)}</h3>
@@ -605,7 +655,7 @@ VIEWS.overview = () => {
 };
 
 // Filters for the destination list, kept for this browser session.
-const DF = (() => { try { return Object.assign({status: 'all', region: 'all', q: ''}, JSON.parse(sessionStorage.getItem('edv-admin-dest-filter') || '{}')); } catch { return {status: 'all', region: 'all', q: ''}; } })();
+const DF = (() => { try { return Object.assign({status: 'all', region: 'all', q: '', euOpen: false}, JSON.parse(sessionStorage.getItem('edv-admin-dest-filter') || '{}')); } catch { return {status: 'all', region: 'all', q: '', euOpen: false}; } })();
 const saveDF = () => store.set('edv-admin-dest-filter', JSON.stringify(DF), true);
 const filtering = () => DF.status !== 'all' || DF.region !== 'all' || !!DF.q.trim();
 function destRows() {
@@ -615,7 +665,10 @@ function destRows() {
     && (!q || [d.name, d.short, d.key, ...d.cities].some(x => String(x).toLowerCase().includes(q))));
 }
 function destTable() {
-  const rows = destRows(), all = ordered(), lock = filtering();
+  const all = ordered(), lock = filtering(), euCount = all.filter(d => d.group === 'europe').length;
+  // Without filters, European countries fold under Europe so the list stays short; filters show every match.
+  const folded = !lock && !DF.euOpen && all.some(d => d.key === 'europe');
+  const rows = destRows().filter(d => !(folded && d.group === 'europe'));
   const cell = (d, place, label) => {
     if (place === 'hero' && d.group === 'europe') return `<td data-label="${label}"><span class="adm-via">Via Europe</span></td>`;
     const reason = d.show[place] ? '' : reasonFor(d, place);
@@ -625,10 +678,11 @@ function destTable() {
   const siblings = d => all.filter(x => groupOf(x) === groupOf(d));
   const short = p => R.PLACE_NAMES[p].replace('Destinations menu', 'Menu').replace('Planning tools', 'Tools').replace('Destination page', 'Page');
   if (!rows.length) return `<div class="adm-card adm-empty-state"><p><strong>No destination matches.</strong></p><p class="note">Try another word, or <button type="button" class="text-link" data-filter-clear>show every destination</button>.</p></div>`;
-  return `<p class="note adm-count-line" role="status">${rows.length === all.length ? `${plural(all.length, 'destination')}` : `Showing ${rows.length} of ${all.length}`}${lock ? ' · clear the filters to change the order' : ''}</p>
+  const fold = d => d.key === 'europe' && euCount && !lock ? `<button type="button" class="adm-fold" data-eu-toggle aria-expanded="${!folded}">${icon('arrow', 14)}${folded ? `Show its ${euCount} countries` : `Hide its ${euCount} countries`}</button>` : '';
+  return `<p class="note adm-count-line" role="status">${lock ? `Showing ${rows.length} of ${all.length} · clear the filters to change the order` : folded ? `${plural(all.length, 'destination')}, with Europe’s ${euCount} countries folded under Europe` : plural(all.length, 'destination')}</p>
     <div class="adm-card"><table class="adm-matrix"><caption class="sr-only">Destinations and where each appears</caption><thead><tr><th scope="col">Destination</th><th scope="col"><span class="adm-th">${icon('live', 18)}<span>Live</span></span></th>${R.PLACES.map(p => `<th scope="col"><span class="adm-th">${icon(p === 'tools' ? 'tools' : p, 18)}<span>${short(p)}</span></span></th>`).join('')}<th scope="col">Order</th></tr></thead><tbody>
     ${rows.map(d => { const sib = siblings(d), i = sib.indexOf(d); return `<tr${lock ? '' : ' draggable="true"'} data-row="${d.key}" data-group="${groupOf(d)}">
-      <td><div class="adm-dest is-${d.status}${d.group === 'europe' ? ' is-child' : ''}"><span class="adm-node" aria-hidden="true"></span><span><a href="#dest/${d.key}/checklist">${esc(d.name)}</a> <span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span><small>${d.kind === 'region' ? 'Region with its own countries' : d.group === 'europe' ? 'European country' : 'Destination'}</small>${readyLine(d)}</span></div></td>
+      <td><div class="adm-dest is-${d.status}${d.group === 'europe' ? ' is-child' : ''}"><span class="adm-node" aria-hidden="true"></span><span><a href="#dest/${d.key}/checklist">${esc(d.name)}</a> <span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span><small>${d.kind === 'region' ? 'Region with its own countries' : d.group === 'europe' ? 'European country' : 'Destination'}</small>${readyLine(d)}${fold(d)}</span></div></td>
       <td data-label="Live">${swBtn(`data-dest-live data-key="${d.key}" data-focus="sw-${d.key}-live"`, d.status === 'live', `Live for ${d.name}`, '', true)}</td>
       ${R.PLACES.map(p => cell(d, p, R.PLACE_NAMES[p])).join('')}
       <td data-label="Order"><span class="adm-order"><button type="button" class="iconbtn" data-move="-1" data-key="${d.key}" data-focus="mv-${d.key}-up" aria-label="Move ${esc(d.name)} up"${i === 0 || lock ? ' disabled' : ''}>↑</button><button type="button" class="iconbtn" data-move="1" data-key="${d.key}" data-focus="mv-${d.key}-down" aria-label="Move ${esc(d.name)} down"${i === sib.length - 1 || lock ? ' disabled' : ''}>↓</button></span></td>
@@ -809,7 +863,7 @@ function wizardStepOk() {
 /* ---------- Home page, stories, FAQ, tools, contact, settings ---------- */
 VIEWS.home = (tab = 'sections') => {
   edit('site', S.content.site);
-  const s = ed.draft, tabs = [['sections', 'Section text'], ['paths', 'Your starting point'], ['how', 'How it works'], ['parents', 'For parents'], ['hero', 'Hero order']];
+  const s = ed.draft, tabs = HOME_TABS;
   const bodies = {
     sections: () => Object.entries(R.SECTION_NAMES).map(([id, name]) => `<section class="adm-card" aria-labelledby="sec-${id}"><h2 id="sec-${id}">${name}</h2>${'show' in s.sections[id] ? `<div class="adm-switch-row"><p><strong>Show this section</strong><span class="adm-reason">Off hides the section and the menu links to it.</span></p>${toggle(`sections.${id}.show`, `Show ${name}`)}</div>` : ''}<div class="adm-grid">
       ${field(`sections.${id}.eyebrow`, 'Small heading', {max: 40})}${field(`sections.${id}.heading`, 'Heading', {max: 90})}${field(`sections.${id}.accent`, 'Heading, coloured part', {max: 60, hint: 'Shown in the accent colour after the heading. Can be empty.'})}${field(`sections.${id}.lede`, 'Introduction', {area: true, rows: 3, max: 260, wide: true})}</div></section>`).join(''),
@@ -876,17 +930,111 @@ VIEWS['site-settings'] = () => {
       <ol class="adm-list">${s.officialDomains.map((o, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(o.domain || 'New domain')}</h3>${listTools('officialDomains', i, s.officialDomains.length, 1)}</div><div class="adm-grid">${field(`officialDomains.${i}.domain`, 'Domain', {placeholder: 'gov.ie'})}${field(`officialDomains.${i}.checkedBy`, 'Checked by', {max: 60})}${field(`officialDomains.${i}.checkedOn`, 'Checked on', {type: 'date'})}</div></li>`).join('')}</ol>
       <button type="button" class="button button-quiet" data-act="add" data-path="officialDomains">Add an official domain</button></section>${actionBar()}`;
 };
+/* ---------- Photos: every slot at a glance, and many photos at once ---------- */
+// A destination's photo slots, in page order: its header landscape, At a glance, campus life, then the optional cut-out.
+function photoSlots(d) {
+  const eu = d.group === 'europe', g = d.glance || {}, locked = d.key === 'europe', out = [];
+  if (eu) out.push({id: `page-${d.key}`, kind: 'page-header', title: 'Page header', optional: true, tab: 'photos', src: d.pageHeader && `assets/${d.pageHeader.file}-1600w.webp`, filled: !!d.pageHeader});
+  else out.push({id: `scene-${d.key}`, kind: 'hero-landscape', title: 'Landscape', tab: 'hero', hero: true, locked, src: d.hero?.landscape && `assets/${d.hero.landscape.file}-1600w.webp`, filled: !!d.hero?.landscape});
+  out.push({id: `dest-${d.key}-light`, kind: 'glance-light', title: 'At a glance, day', tab: 'photos', src: g.light?.small, filled: !!g.light});
+  out.push({id: `dest-${d.key}-dark`, kind: 'glance-dark', title: 'At a glance, evening', tab: 'photos', src: g.dark?.small, filled: !!g.dark});
+  if (d.kind !== 'region') for (const n of [1, 2, 3]) { const has = d.gallery.some(x => x.n === n); out.push({id: `lf-${d.key}-${n}`, kind: 'gallery', n, title: n === 3 ? 'City life' : `Campus life ${n}`, tab: 'photos', src: has ? `assets/lf-${d.key}-${n}.webp` : '', filled: has}); }
+  if (!eu) out.push({id: `students-${d.key}`, kind: 'hero-students', title: 'Hero cut-out', optional: true, cut: true, tab: 'hero', hero: true, locked, src: d.hero?.students && `assets/${d.hero.students.file}.webp`, filled: !!d.hero?.students});
+  return out;
+}
+const counted = d => photoSlots(d).filter(x => !x.optional && !x.locked);
+function photoStats() {
+  let missing = 0, complete = 0;
+  for (const d of S.content.destinations) { const c = counted(d), done = c.filter(x => x.filled).length; missing += c.length - done; if (done === c.length) complete++; }
+  return {missing, complete};
+}
+function slotInfo(id) {
+  for (const d of S.content.destinations) { const sl = photoSlots(d).find(x => x.id === id); if (sl) return {d, sl}; }
+  return null;
+}
+// A slot named anywhere in a file name: "lf-us-1.png", "12-138 · lf-us-1.png" or "dest_de_light.PNG".
+function slotFromName(name) {
+  const n = name.toLowerCase().replace(/\.(png|jpe?g|webp)$/, '').replace(/[\s_]+/g, '-');
+  for (const m of n.matchAll(/(lf-[a-z]{2,12}-[1-3]|scene-[a-z]{2,12}|dest-[a-z]{2,12}-(?:light|dark)|students-[a-z]{2,12}|page-[a-z]{2,12})(?![a-z0-9])/g)) if (slotInfo(m[1])) return m[1];
+  return '';
+}
+const bulk = {tray: [], busy: false, status: ''};
+const PF = {show: (() => { try { return sessionStorage.getItem('edv-admin-photo-filter') || 'all'; } catch { return 'all'; } })()};
+const isImage = f => /^image\/(png|jpeg|webp)$/.test(f.type) || /\.(png|jpe?g|webp)$/i.test(f.name);
+// Files dropped or chosen: named ones go to their slots, the rest wait in the tray.
+async function bulkAdd(files) {
+  if (bulk.busy) { toast('Wait for the photos being added to finish.'); return; }
+  const list = [...files].filter(isImage), skipped = files.length - list.length, go = [], replacing = [];
+  for (const file of list) {
+    const id = slotFromName(file.name), info = id && slotInfo(id);
+    const wait = note => bulk.tray.push({file, url: URL.createObjectURL(file), note});
+    if (!info) wait('Its name doesn’t say which slot.');
+    else if (info.sl.locked) wait(`${info.d.name}’s hero images are locked.`);
+    else if (info.sl.hero && info.sl.filled) wait(`${id} already has a photo. Replace hero images on ${info.d.name}’s Hero scene tab.`);
+    else { go.push({file, id}); if (info.sl.filled) replacing.push(id); }
+  }
+  let items = go;
+  if (replacing.length && !await ask('Replace photos already there?', `${plural(replacing.length, 'photo')} would replace one already in place (${replacing.slice(0, 4).join(', ')}${replacing.length > 4 ? '…' : ''}). The old files stay in Version history. Replace them, or cancel to keep the current ones (the new photos then wait below).`, 'Replace them')) {
+    for (const it of go.filter(x => replacing.includes(x.id))) bulk.tray.push({file: it.file, url: URL.createObjectURL(it.file), note: `${it.id} already has a photo.`});
+    items = go.filter(x => !replacing.includes(x.id));
+  }
+  if (skipped) toast(`${plural(skipped, 'file')} skipped: only PNG, JPG and WebP photos.`);
+  if (items.length) await bulkPlace(items); else { bulk.status = bulk.tray.length ? `${plural(bulk.tray.length, 'photo')} waiting below for a slot.` : bulk.status; render(); }
+}
+// Upload, check and measure each photo, one destination at a time, then save that destination as a draft.
+async function bulkPlace(items) {
+  bulk.busy = true;
+  const byDest = new Map();
+  for (const it of items) { const k = slotInfo(it.id).d.key; if (!byDest.has(k)) byDest.set(k, []); byDest.get(k).push(it); }
+  const total = items.length, failed = [], saved = [];
+  let i = 0, added = 0;
+  const say = m => { bulk.status = m; const el = $('#bulk-status'); if (el) el.textContent = m; };
+  for (const [key, list] of byDest) {
+    const d = clone(destBy(key));
+    let n = 0;
+    for (const it of list) {
+      i++; say(`Adding photo ${i} of ${total}: ${it.id}…`);
+      const sl = photoSlots(d).find(x => x.id === it.id);
+      try {
+        const r = await call('POST', `/api/upload?kind=${sl.kind}&key=${encodeURIComponent(key)}&n=${sl.n || ''}`, undefined, it.file);
+        S.assets = r.assets;
+        await placePhoto(d, sl.kind, r, {bulk: true, label: `${i} of ${total} · ${it.id}`});
+        n++;
+        if (r.warnings?.length) failed.push(`${it.id}: ${r.warnings.join(' ')}`);
+      } catch (e) { failed.push(`${it.id}: ${e.message}`); }
+    }
+    if (n) {
+      try { take(await call('PUT', `/api/file?name=${encodeURIComponent(fileOf(d))}`, {data: d, base: S.hashes[fileOf(d)]})); added += n; saved.push(d.name); }
+      catch (e) { failed.push(`${d.name}: not saved (${e.message})`); }
+    }
+  }
+  bulk.busy = false;
+  bulk.status = `${plural(added, 'photo')} added${saved.length ? ` to ${saved.length > 3 ? plural(saved.length, 'destination') : saved.join(', ')}` : ''}, saved as drafts.${added ? ' Their descriptions were filled in for you: check them on each destination’s Photos tab.' : ''}${failed.length ? ` Look at: ${failed.join(' · ')}` : ''}`;
+  render();
+  toast(added ? `${plural(added, 'photo')} added as drafts.` : 'No photo was added.');
+}
 VIEWS.photos = () => {
-  const rows = ordered().map(d => {
-    const g = d.glance || {}, items = [
-      ...(d.group === 'europe' ? [['Page header (optional)', !!d.pageHeader, 'photos']] : [['Hero landscape', !!d.hero?.landscape, 'hero'], ['Hero cut-out', !!d.hero?.students, 'hero']]),
-      ['At a glance, day', !!g.light, 'photos'], ['At a glance, evening', !!g.dark, 'photos'],
-      ...(d.kind === 'region' ? [] : [1, 2, 3].map(n => [`Campus photo ${n}`, d.gallery.some(x => x.n === n), 'photos']))];
-    return `<li class="adm-item"><div class="adm-item-head"><h3>${esc(d.name)} <span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span></h3><a class="text-link" href="#dest/${d.key}/photos">Edit photos <span aria-hidden="true">→</span></a></div><ul class="chips">${items.map(([t, ok, tab]) => `<li class="chip${ok ? '' : ' is-missing'}"><a href="#dest/${d.key}/${tab}">${ok ? icon('check', 14) : ''}${ok ? 'Added' : 'Missing'}: ${t}</a></li>`).join('')}</ul></li>`;
-  });
-  return head('Photos', 'Photos', 'Every destination’s photo slots. Prompts for new photos: docs/image-prompts.md §6c. People are never shown larger than in the hero, so each photo with people is measured when you add it.')
-    + help('photos') + `<section class="adm-card"><ol class="adm-list">${rows.join('')}</ol></section>
-    <section class="adm-card" aria-labelledby="sp-t"><h2 id="sp-t">Section background photos</h2><p class="note">The home page’s section photos (Why edventure, Starting point, Student stories, For parents, Book a consultation) are not yet replaceable here; ask Claude Code to install new ones, which keeps each slot’s composition and fades as the owner decided.</p></section>`;
+  const all = ordered(), st = photoStats();
+  const done = d => { const c = counted(d); return [c.filter(x => x.filled).length, c.length]; };
+  const shown = all.filter(d => { const [a, b] = done(d); return PF.show === 'all' || (PF.show === 'missing' ? a < b : a === b); });
+  const tile = (d, sl) => `<li class="adm-tile${sl.filled ? ' is-filled' : ''}${sl.locked ? ' is-locked' : ''}" data-tile="${sl.id}">
+      <div class="adm-thumb${sl.cut ? ' is-cutout' : ''}">${sl.filled && sl.src ? `<img src="${esc(asset(sl.src))}" alt="" loading="lazy">` : `<span class="adm-empty">${sl.locked ? 'Locked' : 'Drop a photo'}</span>`}${sl.filled ? `<span class="adm-tile-dot" aria-hidden="true">${icon('check', 12)}</span>` : ''}</div>
+      <b>${esc(sl.title)}${sl.optional ? ' <span class="adm-opt">optional</span>' : ''}</b><code>${sl.id}</code>
+      <span class="adm-tile-acts">${sl.locked ? '' : sl.filled ? `<a class="text-link" href="#dest/${d.key}/${sl.tab}">Open<span class="sr-only"> ${esc(d.name)} ${esc(sl.title)}</span></a>` : `<label class="button button-quiet adm-small adm-file">Add<span class="sr-only"> ${esc(d.name)} ${esc(sl.title)}</span><input type="file" accept="image/jpeg,image/png,image/webp" data-bulk-one="${sl.id}"></label>`}</span></li>`;
+  const options = all.map(d => `<optgroup label="${esc(d.name)}">${photoSlots(d).filter(x => !x.locked && !(x.hero && x.filled)).map(x => `<option value="${x.id}">${esc(x.title)}${x.filled ? ' (replace)' : ''} · ${x.id}</option>`).join('')}</optgroup>`).join('');
+  const tray = bulk.tray.length ? `<h3 class="adm-sub">Waiting for a slot</h3><ul class="adm-tray">${bulk.tray.map((t, i) => `<li><div class="adm-thumb"><img src="${t.url}" alt=""></div><span class="adm-tray-name">${esc(t.file.name)}</span><span class="adm-hint">${esc(t.note)}</span>
+      <label class="sr-only" for="tray-${i}">Slot for ${esc(t.file.name)}</label><select id="tray-${i}" data-tray="${i}"><option value="">Choose its slot…</option>${options}</select>
+      <span class="adm-tile-acts"><button type="button" class="button adm-small" data-tray-add="${i}">Add</button><button type="button" class="button button-quiet adm-small" data-tray-drop="${i}">Remove</button></span></li>`).join('')}</ul>` : '';
+  const seg = [['all', `All <small>${all.length}</small>`], ['missing', `Missing photos <small>${all.length - st.complete}</small>`], ['complete', `Complete <small>${st.complete}</small>`]];
+  return head('Photos', 'Photos', 'Every destination’s photos in one place. Add many at once, or one at a time. People are never shown larger than in the home hero, so you measure each photo with people as it goes in.')
+    + help('photos')
+    + `<section class="adm-card adm-bulk" aria-labelledby="bk-t"><h2 id="bk-t">${icon('photos', 22)}Add many photos at once</h2>
+      <p class="note">Name each file after its slot, for example <code>lf-us-1.png</code>: the name is under each slot below. It then goes straight to its place. Photos with other names wait here for you to choose.</p>
+      <div class="adm-drop${bulk.busy ? ' is-busy' : ''}" id="bulk-drop"><p><strong>Drop photos here</strong><br><span class="adm-hint">PNG, JPG or WebP. As many as you like.</span></p><label class="button adm-file">Choose photos<input type="file" id="bulk-pick" accept="image/jpeg,image/png,image/webp" multiple${bulk.busy ? ' disabled' : ''}></label></div>
+      <p class="adm-bulk-status" id="bulk-status" role="status">${esc(bulk.status)}</p>${tray}</section>
+    <div class="adm-filters"><div class="adm-seg" role="group" aria-label="Show">${seg.map(([v, l]) => `<button type="button" class="pill" aria-pressed="${PF.show === v}" data-photo-filter="${v}">${l}</button>`).join('')}</div><p class="note">${st.missing ? `${plural(st.missing, 'photo')} still to add across the site.` : 'Every slot has its photo.'}</p></div>
+    <ul class="adm-sheet">${shown.map(d => { const [a, b] = done(d); return `<li class="adm-sheet-row${d.group === 'europe' ? ' is-child' : ''}"><div class="adm-sheet-name"><h3><a href="#dest/${d.key}/photos">${esc(d.name)}</a></h3><span class="adm-status is-${d.status}">${{live: 'Live', paused: 'Paused', draft: 'Draft'}[d.status]}</span><small class="${a === b ? 'is-done' : ''}">${a === b ? `${icon('check', 14)}All ${b} photos` : `${a} of ${b} photos`}</small></div><ul class="adm-tiles">${photoSlots(d).map(sl => tile(d, sl)).join('')}</ul></li>`; }).join('') || '<li class="adm-empty-state"><p class="note">No destination matches.</p></li>'}</ul>
+    <section class="adm-card" aria-labelledby="sp-t"><h2 id="sp-t">Section background photos</h2><p class="note">The home page’s section photos (Why edventure, Starting point, Student stories, For parents, Book a consultation) are not replaceable here yet. Ask Claude Code to install new ones, so each keeps its composition and fades.</p></section>`;
 };
 VIEWS.preview = (width = '1280') => {
   const sizes = [['1280', 'Laptop'], ['820', 'Tablet'], ['390', 'Phone']];
@@ -939,6 +1087,8 @@ view$.addEventListener('input', e => {
   scheduleCheck();
 });
 view$.addEventListener('change', e => {
+  if (e.target.id === 'bulk-pick') { const fs = [...e.target.files]; e.target.value = ''; bulkAdd(fs); return; }
+  if (e.target.dataset.bulkOne) { const f = e.target.files[0], id = e.target.dataset.bulkOne; e.target.value = ''; if (f && !bulk.busy) bulkPlace([{file: f, id}]); return; }
   const f = e.target.closest('input[type=file][data-kind]'); if (f) { upload(f); return; }
   const el = e.target.closest('select[data-bind]');
   if (el && ed) { setAt(ed.draft, el.dataset.bind, el.value); if (ed.file !== 'wizard') markDirty(); render(true); }
@@ -948,6 +1098,16 @@ view$.addEventListener('click', async e => {
   const d = ed?.draft;
   if (t.matches('[aria-disabled=true]')) { e.preventDefault(); const why = t.getAttribute('aria-describedby'); if (why) toast($('#' + why)?.textContent || ''); return; }
   if (t.dataset.filter) { DF[t.dataset.filter] = t.dataset.value; saveDF(); render(true); return; }
+  if (t.dataset.photoFilter) { PF.show = t.dataset.photoFilter; store.set('edv-admin-photo-filter', PF.show, true); render(true); return; }
+  if (t.dataset.trayAdd != null && t.dataset.trayAdd !== '') {
+    const i = +t.dataset.trayAdd, item = bulk.tray[i], id = $(`[data-tray="${i}"]`)?.value;
+    if (!id) { toast('Choose its slot first.'); $(`[data-tray="${i}"]`)?.focus(); return; }
+    const info = slotInfo(id);
+    if (info.sl.filled && !await ask('Replace the photo there?', `${id} already has a photo. The old file stays in Version history.`, 'Replace it')) return;
+    bulk.tray.splice(i, 1); URL.revokeObjectURL(item.url); await bulkPlace([{file: item.file, id}]); return;
+  }
+  if (t.dataset.trayDrop != null && t.dataset.trayDrop !== '') { const [item] = bulk.tray.splice(+t.dataset.trayDrop, 1); URL.revokeObjectURL(item.url); render(); return; }
+  if (t.hasAttribute('data-eu-toggle')) { DF.euOpen = !DF.euOpen; saveDF(); $('#dest-list').innerHTML = destTable(); $('[data-eu-toggle]')?.focus(); return; }
   if (t.hasAttribute('data-filter-clear')) { Object.assign(DF, {status: 'all', region: 'all', q: ''}); saveDF(); render(); $('#dest-q')?.focus(); return; }
   if (t.dataset.golive && ed) {
     d.status = t.dataset.golive; markDirty(); await save();
@@ -1043,10 +1203,11 @@ async function remeasure(which) {
   else { const g = d.gallery.find(x => x.n === +which.split('-')[1]); const s = await measure({src: asset('assets/' + g.large), w: g.w, h: g.w * 9 / 16, basis: 'height', start: [0.3, 0.47], guide: '16 to 18% keeps people at the hero’s size.'}); if (s != null) g.head = s; }
   markDirty(); render(true);
 }
-async function saveDest(d, note) {
+async function saveDest(d, note, undo) {
+  const before = clone(destBy(d.key) || {});
   try {
     const r = await call('PUT', `/api/file?name=${encodeURIComponent(fileOf(d))}`, {data: d, base: S.hashes[fileOf(d)]});
-    take(r); render(true); toast(note || 'Saved as a draft. Visitors see it after you publish.');
+    take(r); render(true); toast(note || 'Saved as a draft. Visitors see it after you publish.', undo === false || !before.key ? null : {label: 'Undo', run: () => saveDest(before, 'Undone.', false)});
   } catch (e) { toast(e.status === 409 ? 'This destination changed somewhere else. The list has been reloaded.' : e.message); if (e.status === 409) { take(await call('GET', '/api/state')); render(); } }
 }
 async function move(key, dir) {
@@ -1064,6 +1225,23 @@ async function reorder(group) {
   try { for (const x of changed) take(await call('PUT', `/api/file?name=${encodeURIComponent(fileOf(x))}`, {data: x, base: S.hashes[fileOf(x)]})); render(true); toast('Order saved as a draft.'); }
   catch (e) { toast(e.message); take(await call('GET', '/api/state')); render(); }
 }
+// Photos: drop many on the drop zone, or one on a slot.
+view$.addEventListener('dragover', e => {
+  const z = e.target.closest?.('#bulk-drop, .adm-tile:not(.is-locked)'); if (!z || !e.dataTransfer?.types?.includes('Files')) return;
+  e.preventDefault(); $$('.is-over').forEach(x => x.classList.remove('is-over')); z.classList.add('is-over');
+});
+view$.addEventListener('dragleave', e => { const z = e.target.closest?.('#bulk-drop, .adm-tile'); if (z && !z.contains(e.relatedTarget)) z.classList.remove('is-over'); });
+view$.addEventListener('drop', async e => {
+  const z = e.target.closest?.('#bulk-drop, .adm-tile:not(.is-locked)'); if (!z || !e.dataTransfer?.files?.length) return;
+  e.preventDefault(); e.stopPropagation(); z.classList.remove('is-over');
+  if (bulk.busy) { toast('Wait for the photos being added to finish.'); return; }
+  if (z.id === 'bulk-drop') { bulkAdd(e.dataTransfer.files); return; }
+  const id = z.dataset.tile, info = slotInfo(id), file = [...e.dataTransfer.files].find(isImage);
+  if (!file) { toast('Drop a PNG, JPG or WebP photo.'); return; }
+  if (info.sl.hero && info.sl.filled) { toast(`Replace hero images on ${info.d.name}’s Hero scene tab.`); return; }
+  if (info.sl.filled && !await ask('Replace the photo there?', `${id} already has a photo. The old file stays in Version history.`, 'Replace it')) return;
+  bulkPlace([{file, id}]);
+});
 // Drag a row within its group (European countries move among themselves).
 let dragKey = null;
 view$.addEventListener('dragstart', e => { const tr = e.target.closest?.('tr[data-row]'); if (!tr) return; dragKey = tr.dataset.row; tr.classList.add('is-dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragKey); });
@@ -1106,6 +1284,10 @@ const setTheme = dark => { document.documentElement.dataset.theme = dark ? 'dark
 themeBtn.setAttribute('aria-checked', String(document.documentElement.dataset.theme === 'dark'));
 themeBtn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme !== 'dark'));
 $('#adm-menu').addEventListener('click', () => { const nav = $('#adm-nav'), open = !nav.classList.contains('is-open'); nav.classList.toggle('is-open', open); $('#adm-menu').setAttribute('aria-expanded', String(open)); if (open) nav.querySelector('a')?.focus(); });
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's') { e.preventDefault(); if ($('[data-save]') && ed) save(); else toast('Nothing to save on this screen: changes here save as you make them.'); return; }
+  if (e.key === '/' && !e.target.closest('input, textarea, select, [contenteditable]') && $('#adm-find')) { e.preventDefault(); if (innerWidth <= 960 && !$('#adm-nav').classList.contains('is-open')) $('#adm-menu').click(); $('#adm-find').focus(); }
+});
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#adm-nav').classList.contains('is-open')) { $('#adm-nav').classList.remove('is-open'); $('#adm-menu').setAttribute('aria-expanded', 'false'); $('#adm-menu').focus(); } });
 addEventListener('beforeunload', e => { if (ed && ed.dirty) { e.preventDefault(); e.returnValue = ''; } });
 addEventListener('hashchange', go);
@@ -1170,7 +1352,20 @@ async function start() {
   if (kept && kept.view) { history.replaceState(null, '', '#' + kept.view); view = kept.view; ed = {file: kept.file, draft: kept.draft, base: kept.base, dirty: true}; render(); toast('Your unsaved changes are back. Save them now.'); return; }
   go();
 }
+$('#adm-nav').addEventListener('input', e => { if (e.target.id === 'adm-find') showFind(); });
+$('#adm-nav').addEventListener('keydown', e => {
+  if (e.target.id === 'adm-find') {
+    const first = $('#adm-find-list a');
+    if (e.key === 'Enter' && first) { e.preventDefault(); location.hash = first.getAttribute('href'); e.target.value = ''; showFind(); }
+    if (e.key === 'ArrowDown' && first) { e.preventDefault(); first.focus(); }
+    if (e.key === 'Escape') { e.target.value = ''; showFind(); }
+  } else if (e.target.matches('[data-find-go]') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+    e.preventDefault(); const li = e.target.parentElement, next = e.key === 'ArrowDown' ? li.nextElementSibling : li.previousElementSibling;
+    if (next?.querySelector('a')) next.querySelector('a').focus(); else if (e.key === 'ArrowUp') $('#adm-find').focus();
+  }
+});
 $('#adm-nav').addEventListener('click', async e => {
+  if (e.target.closest('[data-find-go]')) { const f = $('#adm-find'); if (f) { f.value = ''; setTimeout(showFind, 0); } }
   if (e.target.closest('[data-signout]')) signOut();
   if (e.target.closest('[data-demo-reset]') && await ask('Start the demo again?', 'Every change, photo and published version in this demo is cleared, and it starts from the website as it is today.', 'Start again')) {
     await window.EdvDemo.reset(); ed = null; wiz = null;
