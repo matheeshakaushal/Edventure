@@ -83,6 +83,15 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+31. **v1.20, continued: every destination outside Europe in the hero.** Asked which new destinations should join the hero, the owner answered: "all except europe countries as a individual".
+   - **13 scenes:** the United Kingdom, Australia, New Zealand, Canada and Europe, then the United States, Malaysia, Singapore, the United Arab Emirates, Japan, South Korea, China and India. European countries still sit under the Europe scene.
+   - **The limit** of seven (from v1.9) is now 16, the most dots that fit beside the hero; the slide indicator itself is unchanged (one small dot per scene).
+   - **A layering fix came with it.** From the eighth scene, scenes were drawn over the slide dots and the hero buttons, so those dots couldn't be pressed. The scenes now sit in their own stack, and every dot and button works on every scene, in all three hero modes.
+   - **The new scenes' summaries** are two lines, condensed from each page's introduction, like the existing scenes'.
+   - **The cost:**
+     - the hero is longer to scroll through: 4,752 px against 1,584 px on a 1440 × 900 laptop; the dots jump to any scene;
+     - under a 4× CPU slowdown on a 2× display, about 24% of frames take over 33 ms, against about 18% with five scenes, with the same worst frame;
+     - on short laptop screens (720 px high) the second summary line can touch the students' hair, as Australia's already does.
 30. **v1.20, continued: the 138 photos as built-in photos.** The owner asked to send all 138 photos at once, not through the admin, so they become the site's default images ("these images should consider as default images and integrate to the back end").
    - **Two ways to send them:**
      - the upload page (https://claude.ai/artifact/MWpbDhD4EH1tbdbevyo3Yg), which now saves large PNG files as high-quality WebP so all 138 fit in its 1 GB;
@@ -102,7 +111,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
        - Germany's and Norway's At a glance photos frame people smaller (0.09), which is allowed.
        - Any of them can be measured again in the admin.
      - **Hero text.** The eight worldwide destinations got their hero text from their own content: the landscape's city and the country, and the page's introduction as the summary (Malaysia's trimmed to 160 characters).
-     - **Hero scenes off.** Their Home hero switches stay off until the owner chooses (open question 8).
+     - **Hero scenes.** Their Home hero switches were left off until the owner chose; decision 31 switched them all on.
      - **At a glance layout.** A page with its own At a glance photos now keeps the whole photo in view, so both people stay in frame on laptops and phones. Pages without their own photos are unchanged.
 29. **v1.20, continued: where each photo goes, and an Inquiries section with CRM connections.** The owner asked that the image section "show preview where will each will be added", for "inquiries section which will collect all the inquiries from the front end", and for "an option to where to forward these inquiries and also link with any kind of CRM systems to identify as leads", with an integration "very easier".
    - **Photos.** Every slot says where it shows. **See where they go** draws a destination's page, home hero scene and menu card with its photos in place; pointing at a slot lights its place. A small map sits beside every slot on a destination's Photos and Hero scene tabs.
@@ -251,7 +260,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 8. **The 26 new destinations (live since decision 27).**
    - **Before the site goes public:** check each one's official links and typical facts. Its checklist, the "To check" filter and the Overview list them.
    - **Photos:** ChatGPT prompts are in `docs/image-prompts-chatgpt.md`.
-   - **The hero:** which two worldwide destinations, if any, get the free hero places? The hero shows at most seven scenes. Since decision 30, all eight have a landscape and a cut-out, so each is one switch away (Destinations › its name › Where it shows › Home hero).
+   - **The hero:** answered by decision 31: every destination outside Europe has its own scene (13).
 9. **Section photos in the admin?** Replacing the home page's section background photos is not in the admin yet; Claude Code installs them.
 10. **A privacy notice (v1.20).** The booking form now collects names, phone numbers and emails, kept online and sent to the places the owner chooses. The form says the details are used only to arrange the consultation. Does the owner want a privacy notice page (who keeps the details, for how long, and how to ask for them to be deleted)? Sri Lanka's Personal Data Protection Act may apply; the owner should check with an adviser. Nothing has been claimed on the site.
 

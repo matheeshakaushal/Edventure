@@ -8,7 +8,7 @@
   "short": "India",
   "article": "",
   "show": {
-    "hero": false,
+    "hero": true,
     "menu": true,
     "compare": true,
     "tools": true,
@@ -81,7 +81,7 @@
   "hero": {
     "title": "India",
     "cityLine": "Mumbai · India",
-    "summary": "Check whether the university is recognised for your course, how it is assessed and what hostel places are available before you apply.",
+    "summary": "Check whether the university is recognised for your course and what hostel places are available before you apply.",
     "landscape": {
       "file": "scene-in",
       "w": 2048,

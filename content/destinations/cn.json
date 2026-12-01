@@ -8,7 +8,7 @@
   "short": "China",
   "article": "",
   "show": {
-    "hero": false,
+    "hero": true,
     "menu": true,
     "compare": true,
     "tools": true,
@@ -76,7 +76,7 @@
   "hero": {
     "title": "China",
     "cityLine": "Shanghai · China",
-    "summary": "Check the teaching language, how clinical or practical training is organised and how the degree is recognised at home before you decide.",
+    "summary": "Check the teaching language, how practical training is organised and how the degree is recognised at home.",
     "landscape": {
       "file": "scene-cn",
       "w": 2048,

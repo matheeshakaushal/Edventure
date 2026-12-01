@@ -301,7 +301,9 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .destination-pinned .destination-scroll{height:calc(100svh + var(--scene-intervals) * var(--scene-travel))}
 .destination-enhanced .destination-stage{position:relative;height:100svh;min-height:520px;isolation:isolate;overflow:hidden}
 .destination-enhanced.destination-pinned .destination-stage{position:sticky;top:0}
-.destination-enhanced .destination-viewport{position:absolute;inset:0;background:var(--midnight)}
+/* z-index:0 keeps the scenes in their own stack (the compositor mode numbers them 0 to n-1), always under the shade,
+   the buttons and the rail, however many scenes there are (decision 31: 13). */
+.destination-enhanced .destination-viewport{position:absolute;inset:0;z-index:0;background:var(--midnight)}
 .destination-enhanced .destination-scene{position:absolute;inset:0;min-height:0;visibility:hidden;opacity:0;pointer-events:none;contain:layout paint}
 .destination-enhanced .destination-scene[data-paint=true]{visibility:visible}
 .destination-enhanced .destination-scene:not([inert]){pointer-events:auto}

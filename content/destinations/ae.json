@@ -8,7 +8,7 @@
   "short": "UAE",
   "article": "the",
   "show": {
-    "hero": false,
+    "hero": true,
     "menu": true,
     "compare": true,
     "tools": true,
@@ -74,7 +74,7 @@
   "hero": {
     "title": "United Arab Emirates",
     "cityLine": "Dubai · United Arab Emirates",
-    "summary": "Several universities from other countries have campuses in the UAE. Check who awards the degree, how it is accredited and what living costs add to tuition.",
+    "summary": "Check who awards the degree, how it is accredited and what living costs add to tuition.",
     "landscape": {
       "file": "scene-ae",
       "w": 2048,

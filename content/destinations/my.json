@@ -8,7 +8,7 @@
   "short": "Malaysia",
   "article": "",
   "show": {
-    "hero": false,
+    "hero": true,
     "menu": true,
     "compare": true,
     "tools": true,
@@ -75,7 +75,7 @@
   "hero": {
     "title": "Malaysia",
     "cityLine": "Kuala Lumpur · Malaysia",
-    "summary": "Universities from other countries teach in Malaysia alongside local ones. Compare who awards the degree, where you’d study and what a month costs.",
+    "summary": "Compare who awards the degree, where you’d study and what a month of living would cost.",
     "landscape": {
       "file": "scene-my",
       "w": 2048,

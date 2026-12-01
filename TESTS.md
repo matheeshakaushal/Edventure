@@ -14,6 +14,20 @@
 - **The Destinations menu** shows a photo for all 13 entries.
 - **The hero.**
   - On a scratch copy with the United States and Japan switched on, the hero showed seven scenes with seven rail dots, and both new scenes with their landscape and cut-out.
+
+**Every destination outside Europe in the hero** (decision 31):
+
+- **The dots and buttons.**
+  - With 13 scenes, all 13 dots and the hero buttons work in all three modes (compositor, script, reduced motion), at 1440 × 900 and 390 × 844.
+  - Each dot lands on its own scene at 1440 × 900 and 1280 × 720.
+  - "Explore destination" opens the right page from Singapore, Japan and India.
+  - Before the layering fix, from the eighth scene on, the scenes covered the lower dots (a click on Japan's dot landed on Singapore) and the buttons.
+- **Photos.** The last scene's photos load, and there are no script errors.
+- **Smoothness** (2× density, 4× CPU slowdown, a mouse-wheel pass through the hero, frames over 33 ms):
+  - With five scenes, old and new layering measured 19.0% and 17.6% on average over five alternating passes, so the fix itself costs nothing.
+  - 13 scenes measured 22 to 27%, with the same worst frame (83 to 117 ms).
+- **Short screens.** At 1280 × 720, the second summary line touches the students' hair in some scenes, as it already does in Australia's.
+- **`node test-logic.js`:** 21 checks pass. The owner's-rules test now checks 13 scenes and refuses a 17th.
   - In the admin, all 26 destinations show every photo slot filled, and the Japan Hero scene tab shows the scene.
 
 **Installing photos sent in one go** (`tools/install-photos.js`, on a scratch copy, 12 sample files):

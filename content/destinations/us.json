@@ -8,7 +8,7 @@
   "short": "USA",
   "article": "the",
   "show": {
-    "hero": false,
+    "hero": true,
     "menu": true,
     "compare": true,
     "tools": true,
@@ -77,7 +77,7 @@
   "hero": {
     "title": "United States",
     "cityLine": "Boston · United States",
-    "summary": "Look at how the first two years work before you choose a major. Compare credit requirements, campus housing and the full cost of attendance, not just tuition.",
+    "summary": "Look at how the first two years work before you choose a major, and count the full cost, not just tuition.",
     "landscape": {
       "file": "scene-us",
       "w": 2048,

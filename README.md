@@ -96,7 +96,7 @@ On phones, a call-to-action bar appears after the hero and hides near the bookin
 - **Destinations come and go.** Each destination is draft, live or paused, and has switches for Home hero, Destinations menu, Compare, Planning tools, Booking form and its page.
   - A paused destination disappears everywhere, and an old link to it shows an honest note.
   - European countries sit under Europe (menu, Europe page, a link back to Europe) and are shown through the Europe scene, which stays as it is.
-  - Every other destination gets its own hero scene, with a switch. The hero takes 1 to 7 scenes.
+  - Every other destination gets its own hero scene, with a switch. The hero takes 1 to 16 scenes (13 since decision 31).
   - Route pickers scroll sideways when they have more than six stops.
 - **The admin** (`admin/`), built on the site's own stylesheet, with route-line navigation and light and dark modes:
   - the switch list, an add-a-destination wizard, and destination editing;

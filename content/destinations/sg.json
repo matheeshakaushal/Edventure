@@ -8,7 +8,7 @@
   "short": "Singapore",
   "article": "",
   "show": {
-    "hero": false,
+    "hero": true,
     "menu": true,
     "compare": true,
     "tools": true,
@@ -72,7 +72,7 @@
   "hero": {
     "title": "Singapore",
     "cityLine": "Marina Bay · Singapore",
-    "summary": "Compare how each programme is taught, how much practical work it includes and what accommodation near campus would cost before you apply.",
+    "summary": "Compare how each programme is taught, how much practical work it includes and what housing near campus costs.",
     "landscape": {
       "file": "scene-sg",
       "w": 2048,

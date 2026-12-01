@@ -11,7 +11,8 @@
   const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const PLACES = ['hero', 'menu', 'compare', 'tools', 'booking', 'page'];
   const PLACE_NAMES = {hero: 'Home hero', menu: 'Destinations menu', compare: 'Compare', tools: 'Planning tools', booking: 'Booking form', page: 'Destination page'};
-  const MAX_SCENES = 7;
+  // Every destination outside Europe has its own scene (owner decision 31: 13 today). 16 dots still fit on the rail.
+  const MAX_SCENES = 16;
   // Hero cut-outs: a head (top of hair to chin) as a share of the cut-out's width (CLAUDE.md, people scale).
   const HEAD_K = 0.167, HEAD_K_MIN = 0.155, HEAD_K_MAX = 0.18;
   const EUROPE_LOCK = {landscape: 'scene-europe', night: 'scene-europe-night', students: 'students-europe'};

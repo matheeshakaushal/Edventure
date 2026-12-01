@@ -82,19 +82,20 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   assert.ok(blocking(eu).some(i => i.field === 'show.hero'), 'Home hero on a European country is refused');
   console.log('PASS European countries');
 
-  // The owner's rules: Europe's hero is locked, at most seven scenes, brand name, claims, official links.
+  // The owner's rules: Europe's hero is locked, at most 16 scenes (decision 31), brand name, claims, official links.
   const lock = copy(); dest(lock, 'europe').hero.students.file = 'students-other';
   assert.ok(blocking(lock).some(i => /locked/.test(i.message)), 'Europe hero locked');
   const many = copy();
-  for (let i = 0; i < 3; i++) many.destinations.push({...JSON.parse(JSON.stringify(dest(many, 'nz'))), key: 'extra' + 'abc'[i], name: 'Extra ' + i, order: 20 + i});
-  assert.ok(blocking(many).some(i => /at most 7 scenes/.test(i.message)), 'Eight scenes refused');
+  assert.equal(rules.heroScenes(base).length, 13, 'Every destination outside Europe has a hero scene (decision 31)');
+  for (let i = 0; i < 4; i++) many.destinations.push({...JSON.parse(JSON.stringify(dest(many, 'nz'))), key: 'extra' + 'abcd'[i], name: 'Extra ' + i, order: 20 + i});
+  assert.ok(blocking(many).some(i => /at most 16 scenes/.test(i.message)), 'Seventeen scenes refused');
   assert.ok(rules.textIssues('Edventure can help').some(([l]) => l === 'error'), 'Capital E refused');
   assert.ok(rules.textIssues('We guarantee a visa').some(([l]) => l === 'error'), 'A promise refused');
   assert.ok(!rules.textIssues('Ask whether places are guaranteed.').some(([l]) => l === 'error'), 'A question about guarantees is advice, not a claim');
   assert.ok(rules.textIssues('These photos are AI-generated').some(([l]) => l === 'error'), 'Never describe images as AI-generated');
   const link = copy(); dest(link, 'uk').official[0].url = 'https://visa-help.example.com/uk';
   assert.ok(blocking(link).some(i => /official government/.test(i.message)), 'Unofficial visa link refused');
-  console.log('PASS Owner rules: Europe lock, seven scenes, brand, claims, official links');
+  console.log('PASS Owner rules: Europe lock, at most 16 scenes, brand, claims, official links');
 
   // Researched destinations (v1.20): switched live on the owner's word before their links and facts were checked.
   // Unchecked items are listed to check before the site goes public, never blocking and never given a made-up date.
@@ -111,7 +112,7 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   u.official.forEach(o => { o.checkedOn = '2026-11-30'; }); u.facts.checkedOn = '2026-11-30';
   assert.ok(!rules.validate(us, {today: '2026-11-30', fileExists: exists}).some(i => i.toCheck && i.item === 'United States'), 'Checked, nothing is left to check');
   const pu = places(base);
-  assert.ok(['menu', 'compare', 'tools', 'booking', 'page'].every(v => pu[v].includes('us')) && !pu.hero.includes('us'), 'Live: menu, Compare, tools, booking and page; no hero scene until its Home hero switch is on');
+  assert.ok(['menu', 'compare', 'tools', 'booking', 'page', 'hero'].every(v => pu[v].includes('us')), 'Live everywhere, with its own hero scene (decision 31)');
   // A destination switched on before its photos arrive (v1.20): route lines instead of a photo, and no hero scene.
   const bare = copy(), bu = dest(bare, 'us');
   bu.hero = null; bu.gallery = []; bu.glance = null; bu.show.hero = false;

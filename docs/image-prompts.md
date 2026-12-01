@@ -712,7 +712,7 @@ FOR EVERY IMAGE
 
 **Cards for the researched destinations (v1.20).** Twenty-six destinations wait as drafts in the admin (`docs/PROJECT-CONTEXT.md` decision 26). Copy a card into the destination card above. The United States and Ireland cards are the examples above. Photos are optional: a page works without them, with route lines in its header.
 
-- **Worldwide destinations** need images 1 to 7. Images 1 and 2 give a destination its own home hero scene. The hero shows at most seven scenes, and five are used today.
+- **Worldwide destinations** need images 1 to 7. Images 1 and 2 give a destination its own home hero scene. Every destination outside Europe has a hero scene (13 today); the hero takes up to 16.
 - **European countries** need images 3 to 8, where image 8 is optional.
 
 ```text

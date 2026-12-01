@@ -8,7 +8,7 @@
   "short": "South Korea",
   "article": "",
   "show": {
-    "hero": false,
+    "hero": true,
     "menu": true,
     "compare": true,
     "tools": true,
@@ -74,7 +74,7 @@
   "hero": {
     "title": "South Korea",
     "cityLine": "Seoul · South Korea",
-    "summary": "Check which courses are taught in English, whether Korean classes come with them and what dormitory places are available before you apply.",
+    "summary": "Check which courses are taught in English, whether Korean classes come with them and what dormitories are available.",
     "landscape": {
       "file": "scene-kr",
       "w": 2048,

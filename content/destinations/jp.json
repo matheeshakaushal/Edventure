@@ -8,7 +8,7 @@
   "short": "Japan",
   "article": "",
   "show": {
-    "hero": false,
+    "hero": true,
     "menu": true,
     "compare": true,
     "tools": true,
@@ -83,7 +83,7 @@
   "hero": {
     "title": "Japan",
     "cityLine": "Tokyo · Japan",
-    "summary": "Some degrees are taught fully in English and many in Japanese. Check the teaching language, any language study you’d need first and how the academic year runs.",
+    "summary": "Check the teaching language, any language study you’d need first and how the academic year runs.",
     "landscape": {
       "file": "scene-jp",
       "w": 2048,

@@ -121,7 +121,7 @@ On a phone each destination becomes a card with its switches in a list.
   - link back to Europe from their own page;
   - never get a hero scene of their own; they are shown through the Europe scene.
 - **Every other destination gets its own hero scene** once its landscape and student cut-out are in, with its own **Home hero** switch.
-- **The hero shows at most seven scenes.**
+- **The hero shows up to 16 scenes.** Today it shows 13: every destination outside Europe (your decision in December 2026).
 
 ## Adding a destination
 

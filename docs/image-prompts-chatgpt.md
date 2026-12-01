@@ -10,7 +10,7 @@ Every destination's page already works without photos: it shows route lines unti
 
 | Destination | Photos | Optional |
 |---|---|---|
-| **Worldwide** (United States, Malaysia, Singapore, UAE, Japan, South Korea, China, India) | 6: three campus life, the landscape, At a glance day and evening | The hero cut-out, only for a destination you want in the home hero. The hero shows at most seven scenes and five are used, so at most two more. |
+| **Worldwide** (United States, Malaysia, Singapore, UAE, Japan, South Korea, China, India) | 6: three campus life, the landscape, At a glance day and evening | The hero cut-out, for its home hero scene (every destination outside Europe has one). |
 | **European countries** (18) | 5: three campus life, At a glance day and evening | A page header landscape. Without it, the page uses Europe's landscape. |
 
 Start with the three campus photos: the first one also becomes the destination's picture in the menu and in At a glance until those photos arrive.
