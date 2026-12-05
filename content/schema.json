@@ -143,6 +143,8 @@
         "paths": {"type": "array", "minItems": 3, "maxItems": 3},
         "how": {"type": "array", "minItems": 4, "maxItems": 4},
         "parents": {"type": "array", "minItems": 1, "maxItems": 6},
+        "privacy": {"type": "object", "$comment": "The privacy notice (privacy.html, v1.22): who to write to and how long requests are kept. The rest of the page is built from how the site works (the booking form, where requests go, the tracking tools that are set).",
+          "properties": {"updated": {"$ref": "date"}, "email": {"type": "string", "maxLength": 120}, "phone": {"type": "string", "maxLength": 30}, "address": {"type": "string", "maxLength": 200}, "retentionMonths": {"type": "number", "minimum": 1, "maximum": 120}, "extra": {"type": "string", "maxLength": 1200}}},
         "marketing": {"type": "object", "$comment": "Marketing and SEO (v1.22): tracking IDs, consent, verification codes and social profiles. Checked in content-rules.js; written into the page by the build; run only on site.seo.domain.",
           "properties": {
             "gtm": {"type": "string", "maxLength": 20}, "ga4": {"type": "string", "maxLength": 20}, "googleAds": {"type": "string", "maxLength": 20}, "googleAdsLabel": {"type": "string", "maxLength": 40},

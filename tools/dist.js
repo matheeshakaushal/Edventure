@@ -17,7 +17,7 @@ if (r.changed.length) { console.error(`Out of date with content/: ${r.changed.jo
 
 fs.rmSync(OUT, {recursive: true, force: true});
 const copy = rel => { const from = path.join(ROOT, rel); if (!fs.existsSync(from)) return; fs.cpSync(from, path.join(OUT, rel), {recursive: true}); };
-['index.html', 'guides.json', 'styles.css', 'app.js', 'parallax.js', 'track.js', 'robots.txt', 'sitemap.xml', 'assets', 'admin', 'tools/content-rules.js', 'tools/site-build.js', 'tools/leads.js'].forEach(copy);
+['index.html', 'guides.json', 'privacy.html', 'styles.css', 'app.js', 'parallax.js', 'track.js', 'robots.txt', 'sitemap.xml', 'assets', 'admin', 'tools/content-rules.js', 'tools/site-build.js', 'tools/leads.js'].forEach(copy);
 // Search engines (v1.22): every destination gets its own page at /<slug>/, links use those addresses, and an unknown
 // address answers 404 with a page of its own (without 404.html, the host would answer every address with the home page).
 {

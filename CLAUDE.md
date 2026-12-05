@@ -8,7 +8,7 @@ Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open ques
 
 - Serve: `python3 -m http.server 8765`, then open http://localhost:8765
 - Logic tests: `node test-logic.js`
-- Build content into the site: `node tools/build.js` (writes `index.html` and `guides.json`; `--check` fails on errors or out-of-date output; run it before committing)
+- Build content into the site: `node tools/build.js` (writes `index.html`, `guides.json` and `privacy.html`; `--check` fails on errors or out-of-date output; run it before committing)
 - Admin (local): `node tools/admin-server.js`, then open http://localhost:8790/admin/ (the site preview is at http://localhost:8790/)
 - Deploy folder for the host: `node tools/dist.js` (writes `dist/`, not committed; fails if `index.html` is out of date with `content/`)
 - Standalone preview: `node build-preview.js out.html` (not committed)
@@ -129,6 +129,15 @@ Rules:
 - **Marketing tags** (Marketing and SEO in the admin, `site.json › marketing`): Google Tag Manager, GA4, Google Ads with a lead conversion label, Meta Pixel, TikTok Pixel, LinkedIn Insight Tag and Microsoft Clarity. Every ID must match its exact format (`TRACKERS` in `content-rules.js`): nothing else reaches a script. `track.js` runs them **only on the live web address**, never in previews, the demo or on a computer.
 - **Consent first.** Google tags start in Consent Mode v2 (denied); the other tools load only after "Allow". The choice is kept in the browser and "Cookie settings" in the footer reopens it. Switching consent off is the owner's decision, with a warning.
 - **Events** come from `app.js` as `edv:track` (`track()`): `page_view`, `view_destination`, `book_click`, `use_tool`, `lead` (only when a booking request was actually sent) and `contact`. **Never send a name, phone number or email** to any tool.
+
+## Privacy notice (v1.22, decision 35)
+
+`privacy.html` is generated (`privacyPage` in `tools/site-build.js`) from `site.json › privacy` (Settings › Privacy notice in the admin), the booking form's settings and the marketing IDs, so it describes what the site actually does: what the form asks for, where requests go (only the places switched on), how long they are kept, the site's own browser storage, and only the tracking tools whose IDs are set. Never edit it by hand.
+- It is linked from the footer, the booking form's note and the cookie banner, and listed in the sitemap.
+- The brand name stays lowercase; the legal name appears once, in its footer.
+- It names Sri Lanka's Personal Data Protection Act, No. 9 of 2022, and makes no claim beyond what the site does. The owner checks retention and wording with an adviser.
+- An email people can write to is needed before the site goes public (a warning, and on the Overview's list); a wrong address blocks publishing.
+- The demo builds it from the drafts (`preview.html?privacy`). Add any new tool or storage to `TOOL_INFO` and the page when the site gains one.
 
 ## Page loader (v1.22)
 

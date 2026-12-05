@@ -186,6 +186,7 @@ const HELP = {
     'Visitors are asked first (a small banner, Allow or No, thanks), and the tools never receive names, phone numbers or emails. Leads count only when a booking request is actually sent. Using Tag Manager? Then you don’t need the Analytics and Ads IDs here as well: set those up in Tag Manager instead, with its edv_ events.'],
   'site-settings': ['Settings', [
     '<strong>Search engines:</strong> the site’s title and description.',
+    '<strong>Privacy notice:</strong> who people write to about their details, and how long you keep requests. The rest of the page follows your settings by itself.',
     '<strong>Official domains:</strong> visa links must go to one of these. Add a domain only after checking that it belongs to a government or the EU.']],
   preview: ['Previewing your drafts', [
     'This is the website with your drafts. Choose laptop, tablet or phone size.',
@@ -697,6 +698,7 @@ VIEWS.overview = () => {
     [!!(contact.collect || contact.endpoint || contact.whatsapp || contact.email), 'The booking form is connected', 'Until then it tells visitors nothing was sent. Switch on “Collect inquiries here”.', '#inquiries/form'],
     [!st.showSamples || st.real.length > 0, 'Sample stories are switched off', 'They preview the section and are labelled as samples.', '#stories'],
     [!!c.site.seo.domain, 'The site’s web address is set', 'Needed for search engines, once hosting is chosen.', '#site-settings'],
+    [!!((c.site.privacy || {}).email || contact.email), 'The privacy notice has an email', 'People write there to see, correct or delete their details. Settings › Privacy notice.', '#site-settings'],
     [!stale && !unchecked, 'Official sources and typical facts checked', unchecked ? `${plural(unchecked, 'live destination')} still to check. Each one’s checklist shows what.` : 'Open each official link once a year and confirm it is current.', '#destinations/check'],
     [!errors.length, 'Nothing blocks publishing', 'Problems are listed below.', '#publish']
   ];
@@ -1015,10 +1017,17 @@ VIEWS.contact = () => { view = 'inquiries/form'; history.replaceState(null, '', 
 VIEWS['site-settings'] = () => {
   edit('site', S.content.site);
   const s = ed.draft;
-  return head('Settings', 'Settings', 'Search engines and the list of official domains that visa and study links may use.')
+  return head('Settings', 'Settings', 'Search engines, the privacy notice and the list of official domains that visa and study links may use.')
     + help('site-settings') + `<div id="ed-problems"></div><section class="adm-card" aria-labelledby="seo-t"><h2 id="seo-t">Search engines</h2><div class="adm-grid">
       ${field('seo.title', 'Site title', {max: 70, wide: true})}${field('seo.description', 'Description', {area: true, rows: 3, max: 300, wide: true, hint: '{destinations} becomes the list of live destinations.'})}
       ${field('seo.domain', 'Web address', {placeholder: 'example.lk', hint: 'Without https://. Set once hosting is chosen; it turns on the sitemap.'})}</div></section>
+    <section class="adm-card" aria-labelledby="pv-t"><h2 id="pv-t">Privacy notice</h2><p class="note">The page linked from the footer, the booking form and the cookie banner. It describes what the site actually does: what the form asks for, where requests go and which tracking tools you have set, so it changes by itself when those do. Add who people write to and how long you keep requests. <a class="text-link" href="${demo() ? 'preview.html?privacy' : previewBase() + 'privacy.html'}" target="_blank" rel="noopener">Open it <span aria-hidden="true">↗</span></a></p><div class="adm-grid">
+      ${field('privacy.email', 'Email for questions about personal details', {type: 'email', placeholder: S.content.site.contact.email || 'privacy@your-domain.lk', hint: 'People write here to see, correct or delete their details. Empty: the booking form’s email.'})}
+      ${field('privacy.phone', 'Phone (optional)', {max: 30})}
+      ${field('privacy.address', 'Postal address (optional)', {max: 200, wide: true})}
+      ${field('privacy.retentionMonths', 'Keep requests for (months)', {kind: 'number', type: 'number', min: 1, maxv: 120, hint: 'After the last contact, unless the person becomes your client. 24 is a common choice; check with an adviser.'})}
+      ${field('privacy.updated', 'Last updated', {type: 'date', hint: 'Shown at the top of the page. Change it whenever you change how you use people’s details.'})}
+      ${field('privacy.extra', 'Anything to add (optional)', {area: true, rows: 4, max: 1200, wide: true, hint: 'Shown under “Also”. A blank line starts a new paragraph.'})}</div></section>
     <section class="adm-card" aria-labelledby="od-t"><h2 id="od-t">Official domains</h2><p class="note">Visa, study permit and work-rights links must go to one of these (or a page under it). Add a domain only after checking it belongs to a government or the EU.</p>
       <ol class="adm-list">${s.officialDomains.map((o, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(o.domain || 'New domain')}</h3>${listTools('officialDomains', i, s.officialDomains.length, 1)}</div><div class="adm-grid">${field(`officialDomains.${i}.domain`, 'Domain', {placeholder: 'gov.ie'})}${field(`officialDomains.${i}.checkedBy`, 'Checked by', {max: 60})}${field(`officialDomains.${i}.checkedOn`, 'Checked on', {type: 'date'})}</div></li>`).join('')}</ol>
       <button type="button" class="button button-quiet" data-act="add" data-path="officialDomains">Add an official domain</button></section>${actionBar()}`;
@@ -1045,7 +1054,7 @@ VIEWS.marketing = () => {
       ${id('tiktokPixel', 'TikTok Ads Manager › Assets › Events.')}${id('linkedin', 'LinkedIn Campaign Manager › Analyze › Insight Tag.')}
       ${id('clarity', 'clarity.microsoft.com: free heatmaps and session recordings. Recordings hide what people type.')}
       ${field('marketing.verify.bing', 'Bing Webmaster Tools code', {hint: 'The code inside content="…" of the msvalidate.01 tag.'})}${field('marketing.verify.pinterest', 'Pinterest verification code', {hint: 'The code inside content="…" of the p:domain_verify tag.'})}</div></section>
-    <section class="adm-card" aria-labelledby="mk-c"><h2 id="mk-c">Asking visitors first</h2>
+    <section class="adm-card" aria-labelledby="mk-c"><h2 id="mk-c">Asking visitors first</h2><p class="note">The <a class="text-link" href="#site-settings">privacy notice</a> lists every tool you set here, by itself.</p>
       <div class="adm-switch-row"><p><strong>Ask before tracking</strong><span class="adm-reason">A small banner asks visitors to allow cookies for measuring visits and ads. Google tags wait in “consent mode” until they say yes; the other tools load only after a yes. Recommended.</span></p>${toggle('marketing.consent', 'Ask before tracking')}</div>
       <div class="adm-grid">${field('marketing.consentText', 'Banner text', {area: true, rows: 2, max: 240, wide: true, placeholder: 'We’d like to use cookies to see how visitors use this site and to measure our advertising. We never share your name or contact details with these tools.', hint: 'Leave empty for the usual text. A “Cookie settings” link in the footer lets visitors change their mind.'})}</div></section>
     <section class="adm-card" aria-labelledby="mk-p"><h2 id="mk-p">Social profiles</h2><p class="note">Search engines link these to your business (structured data). Full addresses, starting https://.</p><div class="adm-grid">

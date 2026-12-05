@@ -60,7 +60,15 @@
 
 **Destination section photos.** Checked with stand-in photos (the home page's Student stories and For parents photos) on Japan, at 1440 × 900 and 390 × 844, in both themes: the home page's layouts, photos loaded and faded in, and nothing past the edge.
 
-**Tests.** `node test-logic.js`: 23 pass. The new one covers:
+**The privacy notice** (decision 35), served from `dist/` and in the demo:
+- axe: no findings, in light and dark themes; nothing past the edge at 1440 × 900 and 390 × 844.
+- Linked from the footer, the booking form's note (it opens /privacy.html from destination pages too) and the cookie banner.
+- With no tracking IDs it lists only the site's own storage. With test IDs (GTM, Meta Pixel, Clarity) it lists those three, the consent choice and, with "Collect inquiries here" on, the inbox on the host. Nothing else.
+- The brand name stays lowercase; the legal name appears once, in the footer.
+- Demo: an email and 18 months typed in Settings › Privacy notice showed on its "Open it" page after saving, with links kept inside the preview, and no script errors.
+- Checks: a missing email is a warning (and on the Overview's list); a wrong one blocks publishing.
+
+**Tests.** `node test-logic.js`: 24 pass. The privacy notice test covers the page built from the settings, the tools that are set, the legal name once, the three links, the sitemap and the email checks. The marketing test covers:
 - IDs, codes and links in their formats, with malformed ones refused;
 - head tags with and without a web address, and the brand name in structured data;
 - a page per destination (its route, base, title and header preload), clean links, the 404 page and the sitemap;
@@ -69,7 +77,7 @@
 - section photos: both themes, families measured;
 - track.js: live address only, consent first, no personal details.
 
-The self-playing hero test and the hero-button test (compositor and script modes) pass as before. `node tools/build.js --check` is clean. `node tools/dist.js` writes 454 files.
+The self-playing hero test and the hero-button test (compositor and script modes) pass as before. `node tools/build.js --check` is clean. `node tools/dist.js` writes 455 files.
 
 # edventure v1.21 verification
 

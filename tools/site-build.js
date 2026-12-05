@@ -137,7 +137,7 @@ function robots(content) {
 function sitemap(content) {
   const domain = content.site.seo.domain;
   if (!domain) return null;
-  const pages = ['', ...Object.values(pathsOf(content)).map(sl => sl + '/')];
+  const pages = ['', ...Object.values(pathsOf(content)).map(sl => sl + '/'), 'privacy'];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>https://${domain}/${p}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -268,9 +268,113 @@ function notFound(content) {
 `;
 }
 
+/* ---------- The privacy notice (v1.22, privacy.html) ----------
+   Built from how the site actually works, so it stays true when the owner changes a setting: what the booking form
+   collects, where requests go (contact settings), which tracking tools are set (marketing), what stays in the
+   browser. The owner sets who to write to, how long requests are kept and an optional note (site.json › privacy).
+   The company's legal name appears only in the page's footer, as on the home page. Relative links: it works at the
+   site's root on a computer, on the host (served as /privacy) and in the demo. */
+const TOOL_INFO = {
+  gtm: ['Google Tag Manager', 'Google', 'Loads and manages the measuring tools below.'],
+  ga4: ['Google Analytics', 'Google', 'Counts visits and which pages and destinations people read, so we know what helps.'],
+  googleAds: ['Google Ads', 'Google', 'Tells us which adverts led to a consultation request, without saying who you are.'],
+  metaPixel: ['Meta Pixel', 'Meta (Facebook and Instagram)', 'Measures our Facebook and Instagram adverts, and lets us show them to people who visited.'],
+  tiktokPixel: ['TikTok Pixel', 'TikTok', 'Measures our TikTok adverts.'],
+  linkedin: ['LinkedIn Insight Tag', 'LinkedIn', 'Measures our LinkedIn adverts.'],
+  clarity: ['Microsoft Clarity', 'Microsoft', 'Shows how pages are used (clicks and scrolling, as heatmaps and recordings). What you type is hidden.']
+};
+function privacyPage(content) {
+  const site = content.site, pv = site.privacy || {}, c = site.contact || {}, m = site.marketing || {};
+  const email = pv.email || c.email, months = pv.retentionMonths || 24;
+  const tools = Object.keys(TOOL_INFO).filter(k => m[k] && rules.TRACKERS[k].re.test(m[k]));
+  const asks = m.consent !== false;
+  const date = pv.updated ? new Date(pv.updated + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}) : '';
+  const contactLine = email
+    ? `Write to <a href="mailto:${esc(email)}">${esc(email)}</a>${pv.phone ? ` or call ${esc(pv.phone)}` : ''}${pv.address ? `, or by post to ${esc(pv.address)}` : ''}.`
+    : 'use the booking form on our home page and tell us your request is about your details.';
+  const routes = [];
+  if (c.collect) routes.push('Your request is kept with our website host, Cloudflare, where only we can read it. Cloudflare’s servers may be outside Sri Lanka.');
+  if (c.endpoint) routes.push('Your request is sent to the service we use to receive requests.');
+  if (c.whatsapp) routes.push('If the form hands your request to WhatsApp, it is sent through WhatsApp (Meta) when you press send there.');
+  if (c.email) routes.push('If the form hands your request to your email app, it is sent from your own email account when you press send.');
+  if (!routes.length) routes.push('At the moment the booking form sends nothing: it shows you a summary to keep, and says so.');
+  const row = (name, what, kept) => `<tr><th scope="row"><code>${name}</code></th><td>${what}</td><td>${kept}</td></tr>`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy notice | edventure</title>
+<meta name="description" content="How edventure uses the details you share when you book a consultation, the cookies the site uses, and how to ask us to see, correct or delete your details.">
+${site.seo.domain ? `<link rel="canonical" href="https://${esc(site.seo.domain)}/privacy">\n` : ''}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23252B31'/%3E%3Ccircle cx='10' cy='21' r='3' fill='%23B8D856'/%3E%3Ccircle cx='22' cy='11' r='3' fill='%23E7474B'/%3E%3Cpath d='M10 21c4-1 4-9 12-10' stroke='%23FAFAF6' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>(function(){try{var t=localStorage.getItem('evtheme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();</script>
+</head>
+<body>
+<a class="skip" href="#privacy-main">Skip to content</a>
+<header class="legal-top"><div class="wrap"><a class="wordmark" href="./">edventure</a><a class="text-link" href="./#book">Book a consultation <span aria-hidden="true">→</span></a></div></header>
+<main class="section legal" id="privacy-main">
+  <div class="wrap legal-wrap">
+    <p class="eyebrow">Your details</p>
+    <h1>Privacy notice</h1>
+    <p class="lede">How edventure uses the details you share with us, the cookies this website uses, and the choices you have.${date ? ` Last updated ${date}.` : ''}</p>
+
+    <h2>Who we are</h2>
+    <p>This website belongs to edventure, a study abroad consultancy in Sri Lanka. Our company’s legal name is at the foot of this page. For anything about your details: ${contactLine}</p>
+
+    <h2>What we collect, and why</h2>
+    <ul>
+      <li><strong>When you book a consultation:</strong> your name, your phone or WhatsApp number, your email if you give it, the destination, study level and start date you choose, and whether you are a parent or guardian. We use them only to arrange your consultation and follow it up.</li>
+      <li><strong>The planning tools</strong> (the budget, the timeline, the document checklist and the others) work in your browser. What you type in them is not sent to us.</li>
+      <li>We never ask for passport numbers, exam results or payment details on this website.</li>
+    </ul>
+
+    <h2>Where your request goes</h2>
+    <ul>${routes.map(r => `<li>${r}</li>`).join('')}
+      <li>We may copy it into the tools we use to manage enquiries, such as email, a spreadsheet or a customer relationship system, only to arrange your consultation.</li>
+      <li>We don’t sell your details, and we don’t pass them to universities or anyone else without your agreement.</li>
+    </ul>
+
+    <h2>How long we keep it</h2>
+    <p>We keep a consultation request for ${months} months after our last contact with you, then delete it. If you become our client, we keep what we need for your application for as long as we are helping you.</p>
+
+    <h2>Cookies and storage in your browser</h2>
+    <p>These are always used. They stay in your browser and are never sent to us:</p>
+    <div class="legal-table"><table>
+      <thead><tr><th scope="col">Name</th><th scope="col">What it does</th><th scope="col">How long</th></tr></thead>
+      <tbody>${row('evtheme', 'Remembers whether you chose light or dark mode.', 'Until you clear your browser’s data')}${row('edv-seen', 'Remembers that the welcome animation has played, so it shows once per visit.', 'Until you close the tab')}${tools.length && asks ? row('edv-consent', 'Remembers your cookie choice.', 'Until you clear your browser’s data') : ''}</tbody>
+    </table></div>
+    ${tools.length ? `<p>${asks ? 'These are used <strong>only if you choose “Allow”</strong> in the cookie banner. You can change your choice at any time with “Cookie settings” at the foot of every page.' : 'These measuring tools are used on this website:'}</p>
+    <div class="legal-table"><table>
+      <thead><tr><th scope="col">Tool</th><th scope="col">Run by</th><th scope="col">Why we use it</th></tr></thead>
+      <tbody>${tools.map(k => `<tr><th scope="row">${TOOL_INFO[k][0]}</th><td>${TOOL_INFO[k][1]}</td><td>${TOOL_INFO[k][2]}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p>Each tool sets its own cookies and follows its own privacy policy. We never give them your name, phone number or email. They may store data outside Sri Lanka.</p>` : '<p>We don’t use analytics or advertising cookies at the moment. If we start, this page will list them first, and the site will ask for your agreement.</p>'}
+
+    <h2>Your choices</h2>
+    <p>You can ask us to show you the details we hold about you, to correct them or to delete them, and you can tell us to stop contacting you at any time. ${email ? `Write to <a href="mailto:${esc(email)}">${esc(email)}</a>.` : 'Use the booking form and tell us what you need.'} Sri Lanka’s Personal Data Protection Act, No. 9 of 2022, gives you rights over your personal data.</p>
+
+    <h2>Students under 18</h2>
+    <p>Our advice is for students planning university study and their families. If you are under 18, please ask a parent or guardian to book the consultation with you.</p>
+
+    <h2>Keeping it safe</h2>
+    <p>The website sends your request over an encrypted connection (HTTPS), and only we can sign in to read requests.</p>
+${pv.extra ? `\n    <h2>Also</h2>\n${String(pv.extra).split(/\n\s*\n/).map(t => `    <p>${esc(t.trim())}</p>`).join('\n')}\n` : ''}
+    <h2>Changes</h2>
+    <p>When we change how we use your details, we update this page and the date at the top.</p>
+    <p class="legal-back"><a class="button" href="./">Back to the home page</a></p>
+  </div>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-meta"><span>Edventure (PVT) Ltd · Sri Lanka</span><span>Study abroad planning from Sri Lanka.</span><a href="./" class="to-top">Home</a></div></div></footer>
+</body>
+</html>
+`;
+}
+
 // Every generated file for this content, given the current index.html. sitemap is null until a domain is set.
 function outputs(indexHtml, content) {
-  return {'index.html': renderIndex(indexHtml, content), 'guides.json': guides(content), 'robots.txt': robots(content), 'sitemap.xml': sitemap(content)};
+  return {'index.html': renderIndex(indexHtml, content), 'guides.json': guides(content), 'privacy.html': privacyPage(content), 'robots.txt': robots(content), 'sitemap.xml': sitemap(content)};
 }
-return {renderIndex, runtime, metaDescription, robots, sitemap, guides, outputs, headTags, landingPages, withPaths, pathsOf, notFound, destDescription};
+return {renderIndex, runtime, metaDescription, robots, sitemap, guides, privacyPage, outputs, headTags, landingPages, withPaths, pathsOf, notFound, destDescription};
 });

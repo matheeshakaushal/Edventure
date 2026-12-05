@@ -312,6 +312,13 @@
       if (s.photo) add('error', 'Student stories', s.name, `samples.${i}.photo`, 'Sample stories show initials, never a photo.');
     });
     if (st.showSamples && !st.real.length) add('warning', 'Student stories', '', 'showSamples', 'Sample stories are showing. Switch them off before the site goes public.');
+    // The privacy notice (v1.22): someone to write to, before the site goes public.
+    const pv = site.privacy;
+    if (pv) {
+      if (pv.email && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(pv.email)) add('error', 'Site settings', 'Privacy notice', 'privacy.email', `“${pv.email}” is not an email address.`);
+      if (!pv.email && !site.contact.email) add('warning', 'Site settings', 'Privacy notice', 'privacy.email', 'The privacy notice needs an email address people can write to about their details. Add it under Settings › Privacy notice before the site goes public.');
+      if (pv.updated && monthsAgo(pv.updated, today) > 12) add('warning', 'Site settings', 'Privacy notice', 'privacy.updated', 'The privacy notice has not been reviewed for over a year.');
+    }
     // Marketing and SEO (v1.22).
     const shown = site.seo.description.replace('{destinations}', 'the UK, Australia, New Zealand, Canada, Europe and 8 more destinations');
     if (shown.length > 165) add('warning', 'Site settings', 'Search engines', 'seo.description', `Search results show about 155 characters; this description is about ${shown.length} with its list of destinations, so Google will cut it.`);

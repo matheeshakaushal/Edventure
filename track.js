@@ -121,7 +121,7 @@
     var box = document.createElement('div');
     box.className = 'consent'; box.id = 'consent';
     box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Cookie choice');
-    box.innerHTML = '<p><strong>Cookies and measurement.</strong> <span></span></p><div class="consent-actions"><button class="button button-sm" type="button" data-consent="yes">Allow</button><button class="button button-sm button-quiet" type="button" data-consent="no">No, thanks</button></div>';
+    box.innerHTML = '<p><strong>Cookies and measurement.</strong> <span></span> <a href="privacy.html">Privacy notice</a></p><div class="consent-actions"><button class="button button-sm" type="button" data-consent="yes">Allow</button><button class="button button-sm button-quiet" type="button" data-consent="no">No, thanks</button></div>';
     box.querySelector('span').textContent = text;
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-consent]'); if (!b) return;

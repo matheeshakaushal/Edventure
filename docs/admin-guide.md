@@ -97,10 +97,22 @@ Open **Marketing and SEO** (under Setup).
 
    The admin checks each one's format.
 3. **Verify your site** with Google Search Console, Bing, Meta and Pinterest: paste only the code inside `content="…"`.
-4. **Keep "Ask before tracking" on.** Visitors see a small banner (Allow or No, thanks) and can change their mind under "Cookie settings" in the footer. Check with an adviser before switching it off, and add a privacy notice.
+4. **Keep "Ask before tracking" on.** Visitors see a small banner (Allow or No, thanks) and can change their mind under "Cookie settings" in the footer. Check with an adviser before switching it off. The privacy notice lists each tool as soon as you set its ID.
 5. **Save, then Publish.** Then test on your site with Google Tag Assistant and the Meta Pixel Helper.
 
 The tools never receive names, phone numbers or emails. A lead counts only when a booking request is actually sent. Each destination's **Search** tab sets its title, description and page address (`/study-in-<name>/`).
+
+## The privacy notice
+
+The page linked from the footer, the booking form and the cookie banner. It describes what the site actually does, so it changes by itself: what the booking form asks for, where requests go (only the places you switched on), how long you keep them, and the tracking tools whose IDs you set.
+
+1. **Settings › Privacy notice:** add the **email** people write to about their details (if empty, the booking form's email is used). Phone and postal address are optional.
+2. **Months kept:** how long you keep a request after the last contact, unless the person becomes your client. 24 is a common choice; check it with an adviser.
+3. **Last updated:** change it whenever you change how you use people's details.
+4. **Anything to add:** shown under "Also", for example who else helps you with applications.
+5. **Open it** to read the page, then **Save** and **Publish**.
+
+Ask an adviser to read it once, with Sri Lanka's Personal Data Protection Act in mind. The page makes no promises the site doesn't keep.
 
 ## Photos for destination pages
 
@@ -277,5 +289,6 @@ The Overview lists these:
 1. **Connect the booking form** (Inquiries › Booking form). Until then it tells visitors nothing was sent.
 2. **Switch the sample stories off** (Student stories), or add real ones.
 3. **Set the web address** (Settings), once hosting is chosen.
-4. **Check every official source** in the last year, and every **student guide**.
-5. **Fix anything that blocks publishing.**
+4. **Add the privacy notice's email** (Settings › Privacy notice).
+5. **Check every official source** in the last year, and every **student guide**.
+6. **Fix anything that blocks publishing.**

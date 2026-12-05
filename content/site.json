@@ -241,6 +241,14 @@
       "x": ""
     }
   },
+  "privacy": {
+    "updated": "2026-12-05",
+    "email": "",
+    "phone": "",
+    "address": "",
+    "retentionMonths": 24,
+    "extra": ""
+  },
   "officialDomains": [
     {
       "domain": "gov.uk",

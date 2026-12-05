@@ -64,7 +64,7 @@ function lastPublish() {
 }
 function unpublished() {
   if (!hasGit()) return [];
-  try { return git(['status', '--porcelain', '--', 'content', 'assets', 'index.html', 'guides.json', 'robots.txt', 'sitemap.xml']).split('\n').filter(Boolean).map(l => l.slice(3)); } catch { return []; }
+  try { return git(['status', '--porcelain', '--', 'content', 'assets', 'index.html', 'guides.json', 'privacy.html', 'robots.txt', 'sitemap.xml']).split('\n').filter(Boolean).map(l => l.slice(3)); } catch { return []; }
 }
 function state() {
   const {content, hashes} = readAll();
@@ -237,7 +237,7 @@ async function api(req, res, url) {
     const blocking = s.issues.filter(i => i.level !== 'warning');
     if (blocking.length) return send(res, 400, {error: `Fix ${blocking.length} problem${blocking.length > 1 ? 's' : ''} before publishing.`, issues: blocking});
     build({root: ROOT, today: today()});
-    const files = ['content', 'assets', 'index.html', 'guides.json', 'robots.txt', 'sitemap.xml'].filter(f => fs.existsSync(path.join(ROOT, f)));
+    const files = ['content', 'assets', 'index.html', 'guides.json', 'privacy.html', 'robots.txt', 'sitemap.xml'].filter(f => fs.existsSync(path.join(ROOT, f)));
     git(['add', '-A', '--', ...files]);
     let staged = '';
     try { staged = git(['diff', '--cached', '--name-only']).trim(); } catch {}

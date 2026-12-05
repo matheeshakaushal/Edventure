@@ -71,6 +71,7 @@ Each destination has its own page (`#country/<key>`; on the host, `/study-in-<na
 - **Search engines:**
   - each destination's own page at /study-in-<name>/ on the host;
   - a sitemap, a real "Page not found" page, structured data, share cards and caching rules.
+- **A privacy notice** (`privacy.html`, linked from the footer, the booking form and the cookie banner), built from the site's settings: what the form asks for, where requests go, how long they are kept, and only the tracking tools whose IDs are set. Settings › Privacy notice in the admin; add the email people write to before going public.
 - **Destination pages:** "Explore another destination" removed. Two optional photo places each (Student guide and For parents) in the home page's style, with prompts in `docs/image-prompts-destination-sections.md`.
 
 ## v1.21 changes

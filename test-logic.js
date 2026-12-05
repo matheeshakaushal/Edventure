@@ -192,6 +192,25 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   const trackJs = fs.readFileSync(path.join(__dirname, 'track.js'), 'utf8');
   assert.ok(/host !== String\(C\.domain\)/.test(trackJs) && /consent', 'default'/.test(trackJs) && !/(phone|email|name)\s*:/.test(trackJs.replace(/content_name|destination_name/g, '')), 'Tags run only on the live address, consent first, without personal details');
   console.log('PASS Marketing and SEO: IDs checked, consent first, a page per destination, 404, sitemap, share cards');
+
+  // The privacy notice (v1.22): built from the settings, listing only the tools that are set, linked where details are asked for.
+  const plain = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const pvBase = plain(site.privacyPage(base));
+  assert.equal(site.outputs(index, base)['privacy.html'], fs.readFileSync(path.join(__dirname, 'privacy.html'), 'utf8'), 'The build writes privacy.html, up to date');
+  assert.ok(!/Google Tag Manager|Meta Pixel|edv-consent/.test(pvBase) && /evtheme/.test(pvBase), 'With no tracking IDs it lists only the site’s own storage');
+  const pv = copy(); Object.assign(pv.site.marketing, {gtm: 'GTM-ABC1234', metaPixel: '123456789012345', clarity: 'abcd1234ef'});
+  pv.site.privacy.email = 'hello@example.lk'; pv.site.privacy.retentionMonths = 18; pv.site.contact.collect = true;
+  const pvHtml = site.privacyPage(pv), pvText = plain(pvHtml);
+  assert.ok(['Google Tag Manager', 'Meta Pixel', 'Microsoft Clarity', 'edv-consent', 'hello@example.lk', '18 months', 'Cloudflare'].every(x => pvText.includes(x)) && !pvText.includes('TikTok'), 'It names the tools that are set, the email, the time kept and where requests are stored');
+  assert.equal((pvHtml.match(/Edventure \(PVT\) Ltd/g) || []).length, 1, 'The legal name appears once, in the footer');
+  assert.ok(!/\bEdventure\b(?! \(PVT\))/.test(pvHtml), 'The brand name stays lowercase');
+  assert.ok(/href="privacy\.html"[^>]*>Privacy notice/.test(index) && /see our <a href="privacy\.html">privacy notice<\/a>/.test(index) && /href="privacy\.html">Privacy notice/.test(trackJs), 'Linked from the footer, the booking form and the cookie banner');
+  assert.ok(site.sitemap(mk).includes('https://edventure.example/privacy'), 'The sitemap lists it');
+  const noMail = copy(); noMail.site.privacy.email = ''; noMail.site.contact.email = '';
+  assert.ok(rules.validate(noMail, {today: '2026-12-01', fileExists: exists}).some(i => i.field === 'privacy.email' && i.level === 'warning'), 'It asks for an email people can write to');
+  const badMail = copy(); badMail.site.privacy.email = 'not-an-email';
+  assert.ok(blocking(badMail).some(i => i.field === 'privacy.email'), 'A wrong email is refused');
+  console.log('PASS Privacy notice: built from the settings, the tools that are set, linked where details are asked for');
 }
 
 /* ---------- Online admin: sign-in session and the repository guard (v1.19) ---------- */

@@ -1,6 +1,6 @@
 /* edventure admin demo: the website with the drafts. Builds index.html from the drafts (inside the admin's preview
    frame from the admin itself; on its own from this browser's storage) and shows it in place of this page.
-   preview.html?published shows the last version published in the demo. */
+   preview.html?published shows the last version published in the demo, and ?privacy the privacy notice. */
 (async function () {
   'use strict';
   const published = location.search.indexOf('published') > -1;
@@ -11,7 +11,13 @@
     content = s ? {schema: EDV_DEMO.content.schema, ...(published ? s.published : s.drafts)} : EDV_DEMO.content;
     try { for (const [p, b] of await EdvDemoStore.allFiles()) urls[p] = URL.createObjectURL(b); } catch {}
   }
-  let html = EdvSiteBuild.renderIndex(EDV_DEMO.index, content);
+  // The privacy notice from the drafts (preview.html?privacy), with its links kept inside the preview.
+  const back = published ? 'preview.html?published' : 'preview.html';
+  if (/[?&]privacy/.test(location.search)) {
+    const page = EdvSiteBuild.privacyPage(content).replace(/href="\.\/(#[a-z-]+)?"/g, (m, h) => `href="${back}${h || ''}"`);
+    document.open(); document.write(page); document.close(); return;
+  }
+  let html = EdvSiteBuild.renderIndex(EDV_DEMO.index, content).replace(/href="privacy\.html"/g, `href="${back}${published ? '&' : '?'}privacy"`);
   // The drafts' student guides, written into the page in place of guides.json.
   html = html.replace('<script src="app.js"></script>', `<script>window.EDV_GUIDES=${EdvSiteBuild.guides(content).trim().replace(/</g, '\\u003c')};<\/script><script src="app.js"></script>`);
   if (Object.keys(urls).length) {
