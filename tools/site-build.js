@@ -73,7 +73,7 @@ function runtime(content) {
       life: d.life && d.life.light && d.life.dark ? d.life : null, family: d.family && d.family.light && d.family.dark ? d.family : null,
       gallery: d.gallery, seoTitle: d.seo.title,
       // The hero line (v1.23): the city it measures to and its typical weather by month ([°C, rain mm a day, cloud %]).
-      geo: d.geo ? {city: d.geo.city, lat: d.geo.lat, lon: d.geo.lon, months: d.climate && d.climate.city === d.geo.city ? d.climate.months : null} : null
+      geo: d.geo ? {city: d.geo.city, lat: d.geo.lat, lon: d.geo.lon, months: d.climate && d.climate.city === d.geo.city ? d.climate.months : null, tz: (d.guide && d.guide.timeZone) || null} : null
     };
   };
   const live = rules.live(content);

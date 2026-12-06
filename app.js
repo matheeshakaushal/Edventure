@@ -752,19 +752,42 @@ const megaInfo = Object.fromEntries([...destRows, ...underEurope.map(menuRow)].m
 $('mega-grid').classList.toggle('has-eu', underEurope.length > 0);
 $('mega-grid').innerHTML = megaList('mega-h-dest', 'Destinations', destRows)
   + (underEurope.length ? megaList('mega-h-eu', `In ${esc(D.europe.name)}`, underEurope.map(menuRow)) : '')
-  + '<figure class="mega-preview" aria-hidden="true"><span class="mega-pic"></span><figcaption><b></b><span></span></figcaption></figure>';
+  + '<figure class="mega-preview" aria-hidden="true"><span class="mega-pic"></span><figcaption><b class="mega-name"></b><span class="mega-desc"></span><span class="mega-meta"></span></figcaption></figure>';
 function megaShow(k) {
   const r = megaInfo[k], fig = $('mega-grid').querySelector('.mega-preview');
   if (!r || fig.dataset.k === k) return;
   fig.dataset.k = k;
-  fig.querySelector('b').innerHTML = r.name;
-  fig.querySelector('figcaption span').innerHTML = r.q;
+  fig.querySelector('.mega-name').innerHTML = r.name;
+  fig.querySelector('.mega-desc').innerHTML = r.q;
+  megaMeta(k);
+  if (window.EDV_PATHS && D[k]?.geo && !(megaWx[k] && Date.now() - megaWx[k].at < 30 * 60000)) fetch(`/api/weather?k=${encodeURIComponent(k)}`)
+    .then(res => res.ok ? res.json() : null).then(w => { if (w && w.to) { megaWx[k] = {to: w.to, at: Date.now()}; megaMeta(k); } }).catch(() => {});
   const pic = fig.querySelector('.mega-pic');
   pic.innerHTML = thumb(r);
   const img = pic.querySelector('img');
   if (img) img.complete ? img.classList.add('is-ready') : img.addEventListener('load', () => img.classList.add('is-ready'), {once: true});
   for (const a of $('mega-grid').querySelectorAll('.mega-link')) a.classList.toggle('is-on', a.dataset.mk === k);
 }
+// Over the photo (decision 49): the weather and the time now in the destination's city, and the difference from Sri
+// Lanka. The weather is this month's typical one (NASA POWER) until the live site's /api/weather answers (MET Norway).
+// A region (Europe) has no one city, so it shows neither.
+const megaWx = {};
+function megaMeta(k) {
+  const fig = $('mega-grid').querySelector('.mega-preview'), g = D[k]?.geo, box = fig.querySelector('.mega-meta');
+  if (fig.dataset.k !== k) return;
+  const w = g && (megaWx[k]?.to || typicalWx(g.months)), rows = [];
+  if (w && WX_ICON[w.kind]) rows.push(`<span class="mega-row"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${WX_ICON[w.kind]}</svg><span><b>${w.typical ? 'About ' : ''}${w.t}°</b>, ${WX_WORD[w.kind]}<small>${w.typical ? `Typical for ${MONTHS[new Date().getMonth()]} in` : 'Now in'} ${esc(g.city)}</small></span></span>`);
+  if (g && g.tz) {
+    try {
+      const now = new Date(), diff = zoneOffset(g.tz, now) - 330;
+      const clock = new Intl.DateTimeFormat('en-GB', {timeZone: g.tz, hour: 'numeric', minute: '2-digit', hour12: true}).format(now).replace(/\s/g, ' ');
+      rows.push(`<span class="mega-row"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><b>${clock}</b> in ${esc(g.city)}<small>${diff ? `${hoursText(Math.abs(diff))} ${diff < 0 ? 'behind' : 'ahead of'} Sri Lanka` : 'The same time as Sri Lanka'}</small></span></span>`);
+    } catch {}
+  }
+  box.innerHTML = rows.join('');
+  box.hidden = !rows.length;
+}
+setInterval(() => { const k = $('mega-grid').querySelector('.mega-preview')?.dataset.k; if (k && !$('dest-menu').hidden) megaMeta(k); }, 30000);
 for (const type of ['pointerover', 'focusin']) $('mega-grid').addEventListener(type, e => { const a = e.target.closest('[data-mk]'); if (a) megaShow(a.dataset.mk); });
 if (destRows.length) megaShow(destRows[0].key);
 $('sheet-dests').innerHTML = destRows.map(r => `<a class="sheet-dest" href="${r.href}">${thumb(r)}${r.name}</a>`).join('');
