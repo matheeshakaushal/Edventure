@@ -470,3 +470,58 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   assert.deepEqual(issues(content), [], 'Empty details are fine (nothing shows)');
   console.log('PASS Business details: hours, phone numbers, checks, and the Google Business Profile mapping both ways');
 }
+
+/* ---------- Google Business Profile, online (decision 51): owner only, a stand-in Google ----------
+   Runs once every other test has finished: the others swap the global fetch too. */
+process.once('beforeExit', () => (async () => {
+  const S = await import('./edge/session.js');
+  const google = (await import('./functions/api/google/[[path]].js')).onRequest;
+  const kvMap = new Map(), kv = {async get(k) { return kvMap.get(k) ?? null; }, async put(k, v) { kvMap.set(k, String(v)); }, async delete(k) { kvMap.delete(k); }};
+  const env = {GITHUB_CLIENT_ID: 'id', GITHUB_CLIENT_SECRET: 'secret', GITHUB_REPO: 'owner/site', SESSION_SECRET: 'g'.repeat(40), ADMIN_GITHUB_LOGIN: 'owner', INQUIRIES: kv,
+    GOOGLE_CLIENT_ID: 'gid', GOOGLE_CLIENT_SECRET: 'gsecret', GOOGLE_AUTH: 'https://auth.test/o', GOOGLE_TOKEN: 'https://auth.test/token', GOOGLE_ACCOUNTS: 'https://acc.test/v1', GOOGLE_INFO: 'https://info.test/v1'};
+  const site = 'https://site.test', owner = await S.seal({t: 'token', l: 'owner', e: Date.now() + 60000}, env.SESSION_SECRET);
+  const calls = [], realFetch = globalThis.fetch;
+  // Other tests swap fetch too and run at the same time: arm this stand-in before each call.
+  const standIn = async (u, o = {}) => {
+    u = String(u); calls.push([o.method || 'GET', u, o.body]);
+    const j = (d, s = 200) => new Response(JSON.stringify(d), {status: s, headers: {'Content-Type': 'application/json'}});
+    if (u === 'https://auth.test/token') { const f = new URLSearchParams(o.body); return j(f.get('grant_type') === 'authorization_code' ? (f.get('code') === 'good' ? {access_token: 'a1', refresh_token: 'r1'} : {error: 'invalid_grant'}) : {access_token: 'a2'}); }
+    if (u === 'https://acc.test/v1/accounts') return j({accounts: [{name: 'accounts/1'}, {name: '../evil'}]});
+    if (u.startsWith('https://info.test/v1/accounts/1/locations')) return j({locations: [{name: 'locations/42', title: 'edventure', storefrontAddress: {addressLines: ['12 Galle Road']}}, {name: 'locations/../x', title: 'bad'}]});
+    if (u.startsWith('https://info.test/v1/locations/42?updateMask=')) return j({});
+    if (u.startsWith('https://info.test/v1/locations/42?readMask=')) return j({phoneNumbers: {primaryPhone: '+94771234567'}, regularHours: {periods: [{openDay: 'MONDAY', openTime: {hours: 9}, closeDay: 'MONDAY', closeTime: {hours: 17}}]}});
+    return j({}, 404);
+  };
+  try {
+    const req = (path, init = {}, cookie = owner, more = '') => new Request(site + '/api/google' + path, {...init, headers: {Cookie: `${S.COOKIE}=${cookie}${more}`, ...(init.headers || {})}});
+    const run = (path, init, cookie, more) => { globalThis.fetch = standIn; return google({request: req(path, init, cookie, more), env, params: {path: path.split('/').filter(Boolean)}}); };
+    const admin = {'X-Edv-Admin': '1', Origin: site, 'Content-Type': 'application/json'};
+    assert.equal((await run('', {}, 'nope')).status, 401, 'Signed out');
+    assert.deepEqual(await (await google({request: req(''), env: {...env, GOOGLE_CLIENT_ID: ''}, params: {}})).json().then(d => d.ready), false, 'Not set up: says so');
+    assert.equal((await (await run('')).json()).connected, false);
+    const go = await run('/connect'); assert.equal(go.status, 302);
+    const to = new URL(go.headers.get('Location')); assert.equal(to.searchParams.get('scope'), 'https://www.googleapis.com/auth/business.manage', 'Asks only to manage the Business Profile');
+    const stateCookie = go.headers.get('Set-Cookie').match(/__Host-edv-gstate=([^;]+)/)[1], state = to.searchParams.get('state');
+    const cb = (q, more) => { globalThis.fetch = standIn; return google({request: new Request(`${site}/api/google/callback?${q}`, {headers: {Cookie: more}}), env, params: {path: ['callback']}}); };
+    assert.match((await cb(`state=${state}&code=good`, '')).headers.get('Location'), /google=expired/, 'Without the state cookie (another browser), refused');
+    assert.match((await cb(`state=other&code=good`, `__Host-edv-gstate=${stateCookie}`)).headers.get('Location'), /google=expired/, 'A different state, refused');
+    assert.match((await cb(`state=${state}&code=good`, `__Host-edv-gstate=${stateCookie}`)).headers.get('Location'), /google=connected#business/, 'Connected');
+    assert.ok(!/r1/.test(kvMap.get('google')), 'The Google sign-in is stored sealed');
+    assert.equal((await run('/locations', {method: 'GET'})).status, 200);
+    assert.deepEqual((await (await run('/locations')).json()).locations, [{name: 'locations/42', title: 'edventure', address: '12 Galle Road'}], 'Only well-formed accounts and locations');
+    assert.equal((await run('/location', {method: 'PUT', body: JSON.stringify({name: 'locations/42', title: 'edventure'})})).status, 403, 'A change without the admin header');
+    assert.equal((await run('/location', {method: 'PUT', headers: admin, body: JSON.stringify({name: '../x'})})).status, 400, 'Only a location name');
+    assert.equal((await run('/location', {method: 'PUT', headers: admin, body: JSON.stringify({name: 'locations/42', title: 'edventure'})})).status, 200);
+    const R = require('./tools/content-rules.js'), b = R.business.blank(); b.phones = ['077 123 4567', '']; b.hours.mon = {open: '09:00', close: '17:00'}; b.holidays = [{date: '2026-12-25', name: 'Christmas Day', open: '', close: ''}];
+    const pushed = await run('/push', {method: 'POST', headers: admin, body: JSON.stringify({business: {...b, evil: 'x'}, website: 'javascript:alert(1)'})});
+    assert.equal(pushed.status, 200);
+    const patch = calls.find(c => c[0] === 'PATCH');
+    assert.equal(new URL(patch[1]).searchParams.get('updateMask'), 'phoneNumbers,regularHours,specialHours', 'A bad web address is left out');
+    assert.deepEqual(Object.keys(JSON.parse(patch[2])).sort(), ['phoneNumbers', 'regularHours', 'specialHours'], 'Only the fields Google gets');
+    const pulled = (await (await run('/pull')).json()).business;
+    assert.deepEqual([pulled.phones[0], pulled.hours.mon], ['+94771234567', {open: '09:00', close: '17:00'}], 'Brought in from Google');
+    assert.equal((await (await run('/disconnect', {method: 'POST', headers: admin})).json()).connected, false);
+    assert.equal((await (await run('')).json()).connected, false, 'Disconnected');
+    console.log('PASS Google Business Profile: owner only, sealed sign-in, state checked, only well-formed locations, only the right fields sent');
+  } finally { globalThis.fetch = realFetch; }
+})().catch(e => { console.error('FAIL', e.message); process.exit(1); }));

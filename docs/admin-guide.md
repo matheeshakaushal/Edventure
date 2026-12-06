@@ -294,3 +294,12 @@ The Overview lists these:
 4. **Add the privacy notice's email** (Settings › Privacy notice).
 5. **Check every official source** in the last year, and every **student guide**.
 6. **Fix anything that blocks publishing.**
+
+## Business details (decision 51)
+
+**Setup › Business details** holds your phone numbers (up to two), email, address (with an optional map link), opening hours and holidays.
+
+- Each shows on the website only once you fill it in: in **Book a consultation** (phones, email, address) and in the footer's **Contact** column (also the hours, the next holidays three weeks ahead, and your social pages from **Marketing and SEO**).
+- **Use Monday's hours for Tuesday to Friday** copies a weekday's hours in one press. Leave both times empty on a day you are closed.
+- **Google Business Profile** (on the admin online, after the host's step 3c): connect your Google account once, choose your location, then press **Send to Google** after you publish. **Bring in from Google** fills the screen from your profile; check it, then save.
+

@@ -233,8 +233,9 @@
     if (route === 'POST /api/publish') return publish(body.summary);
     if (route === 'POST /api/restore') return restore(body.hash);
     if (route === 'POST /api/discard') return discard();
-    // Inquiries live on the host (Cloudflare KV), not in the repository: ask the host's functions directly.
-    if (u.pathname === '/api/inquiries' || u.pathname.startsWith('/api/inquiries/')) {
+    // Inquiries and the Google Business Profile link live on the host (Cloudflare KV), not in the repository: ask the
+    // host's functions directly.
+    if (/^\/api\/(inquiries|google)(\/|$)/.test(u.pathname)) {
       const res = await fetch(u.pathname + u.search, {method, credentials: 'same-origin', headers: {'X-Edv-Admin': '1', ...(body !== undefined ? {'Content-Type': 'application/json'} : {})}, body: body !== undefined ? JSON.stringify(body) : undefined});
       if (u.pathname === '/api/inquiries/export' && res.ok) return {csv: await res.text()};
       const data = await res.json().catch(() => ({}));

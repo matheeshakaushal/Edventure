@@ -37,6 +37,7 @@ const ICON = {
   contact: '<rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 7.5 7.5 6 7.5-6"/>',
   photos: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/>',
   marketing: '<path d="M4 10v4a1.5 1.5 0 0 0 1.5 1.5H8l6 4V4.5l-6 4H5.5A1.5 1.5 0 0 0 4 10z"/><path d="M17.5 9a4 4 0 0 1 0 6M8 15.5l1.2 4"/>',
+  business: '<path d="M4.5 9.5 6 4.5h12l1.5 5"/><path d="M4 9.5h16v.5a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 10z"/><path d="M5.5 12.5V20h13v-7.5M10 20v-4.5h4V20"/>',
   'site-settings': '<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
   preview: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
   publish: '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/>',
@@ -184,6 +185,12 @@ const HELP = {
     '<strong>Verify your site</strong> with Google Search Console, Bing, Meta and Pinterest: paste only the code inside content="…".',
     '<strong>Save, then Publish.</strong> After publishing, open your site and use each tool’s own test (Tag Assistant, Meta Pixel Helper) to see the tags arrive.'],
     'Visitors are asked first (a small banner, Allow or No, thanks), and the tools never receive names, phone numbers or emails. Leads count only when a booking request is actually sent. Using Tag Manager? Then you don’t need the Analytics and Ads IDs here as well: set those up in Tag Manager instead, with its edv_ events.'],
+  business: ['Business details', [
+    '<strong>Contact:</strong> up to two phone numbers, an email and an address. Each shows on the website (Book a consultation and the footer) only once you fill it in.',
+    '<strong>Opening hours:</strong> the time you open and close each day. Leave both empty on a day you are closed.',
+    '<strong>Holidays and special days:</strong> add a date, its name, and the hours if you open for part of the day. The footer shows the next ones three weeks ahead.',
+    '<strong>Save, then Publish.</strong> On the live admin, <em>Send to Google</em> puts the phones, hours and holidays on your Google Business Profile too.'],
+    'Social pages are set under Marketing and SEO, where search engines read them; the footer shows them as small icons.'],
   'site-settings': ['Settings', [
     '<strong>Search engines:</strong> the site’s title and description.',
     '<strong>Privacy notice:</strong> who people write to about their details, and how long you keep requests. The rest of the page follows your settings by itself.',
@@ -274,9 +281,9 @@ function check(c = contentNow()) {
   const set = new Set(S.assets);
   try { return R.validate(c, {today: S.today, fileExists: f => set.has(f)}); } catch (e) { return [{level: 'fatal', area: '', item: '', field: '', message: e.message}]; }
 }
-const AREA_OF_FILE = {site: ['Home page', 'Site settings', 'Booking and contact', 'Marketing and SEO'], faq: ['FAQ'], tools: ['Planning tools'], stories: ['Student stories']};
+const AREA_OF_FILE = {site: ['Home page', 'Site settings', 'Booking and contact', 'Marketing and SEO', 'Business details'], faq: ['FAQ'], tools: ['Planning tools'], stories: ['Student stories']};
 // Four screens edit site.json: each shows its own notes, and errors from any of them (they block publishing).
-const AREA_OF_VIEW = {home: 'Home page', 'site-settings': 'Site settings', contact: 'Booking and contact', marketing: 'Marketing and SEO'};
+const AREA_OF_VIEW = {home: 'Home page', 'site-settings': 'Site settings', contact: 'Booking and contact', marketing: 'Marketing and SEO', business: 'Business details'};
 function issuesForEditor(all) {
   if (!ed) return [];
   if (ed.file.startsWith('destinations/')) return all.filter(i => i.area === 'Destinations' && i.item === ed.draft.name);
@@ -293,7 +300,7 @@ function linkFor(i) {
       : /^(gallery|glance|life|family|pageHeader)/.test(f) ? 'photos' : /^seo/.test(f) ? 'search' : /^guide/.test(f) ? 'guide' : /^(page|visa|cities|currency|askBeforeApply)/.test(f) ? 'page' : 'basics';
     return `#dest/${d.key}/${tab}`;
   }
-  return {'Home page': '#home', FAQ: '#faq', 'Planning tools': '#tools', 'Student stories': '#stories', 'Booking and contact': '#contact', 'Site settings': '#site-settings', 'Marketing and SEO': '#marketing'}[i.area] || '#publish';
+  return {'Home page': '#home', FAQ: '#faq', 'Planning tools': '#tools', 'Student stories': '#stories', 'Booking and contact': '#contact', 'Site settings': '#site-settings', 'Marketing and SEO': '#marketing', 'Business details': '#business'}[i.area] || '#publish';
 }
 function problemList(list, {links = true, limit = 50} = {}) {
   if (!list.length) return '';
@@ -399,9 +406,9 @@ let checkTimer;
 const scheduleCheck = () => { clearTimeout(checkTimer); checkTimer = setTimeout(showIssues, 250); };
 
 /* ---------- Navigation ---------- */
-const NAV = [['overview', 'Overview'], ['inquiries', 'Inquiries'], ['destinations', 'Destinations'], ['home', 'Home page'], ['stories', 'Student stories'], ['faq', 'FAQ'], ['tools', 'Planning tools'], ['contact', 'Booking form'], ['photos', 'Photos'], ['site-settings', 'Settings'], ['marketing', 'Marketing and SEO'], ['preview', 'Preview'], ['publish', 'Publish and history']];
+const NAV = [['overview', 'Overview'], ['inquiries', 'Inquiries'], ['destinations', 'Destinations'], ['home', 'Home page'], ['stories', 'Student stories'], ['faq', 'FAQ'], ['tools', 'Planning tools'], ['contact', 'Booking form'], ['photos', 'Photos'], ['site-settings', 'Settings'], ['business', 'Business details'], ['marketing', 'Marketing and SEO'], ['preview', 'Preview'], ['publish', 'Publish and history']];
 // The menu in four groups, in the order the work usually goes.
-const NAV_GROUPS = [['', ['overview', 'inquiries']], ['Website content', ['destinations', 'photos', 'home', 'stories', 'faq', 'tools']], ['Setup', ['site-settings', 'marketing']], ['Go live', ['preview', 'publish']]];
+const NAV_GROUPS = [['', ['overview', 'inquiries']], ['Website content', ['destinations', 'photos', 'home', 'stories', 'faq', 'tools']], ['Setup', ['site-settings', 'business', 'marketing']], ['Go live', ['preview', 'publish']]];
 const HOME_TABS = [['sections', 'Section text'], ['paths', 'Your starting point'], ['how', 'How it works'], ['parents', 'For parents'], ['hero', 'Hero order']];
 // Find: destinations (by name, short name, key or city), screens, home page parts and FAQ questions.
 function findResults(q) {
@@ -1040,6 +1047,78 @@ VIEWS['site-settings'] = () => {
       <ol class="adm-list">${s.officialDomains.map((o, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(o.domain || 'New domain')}</h3>${listTools('officialDomains', i, s.officialDomains.length, 1)}</div><div class="adm-grid">${field(`officialDomains.${i}.domain`, 'Domain', {placeholder: 'gov.ie'})}${field(`officialDomains.${i}.checkedBy`, 'Checked by', {max: 60})}${field(`officialDomains.${i}.checkedOn`, 'Checked on', {type: 'date'})}</div></li>`).join('')}</ol>
       <button type="button" class="button button-quiet" data-act="add" data-path="officialDomains">Add an official domain</button></section>${actionBar()}`;
 };
+/* ---------- Business details (decision 51) ----------
+   site.json › business: contact, opening hours and holidays. The site shows each only once it is filled in; the admin
+   online sends them to Google Business Profile (googleCard, functions/api/google/). */
+VIEWS.business = () => {
+  edit('site', S.content.site);
+  const s = ed.draft;
+  if (!s.business) s.business = R.business.blank();
+  const b = s.business;
+  while ((b.phones = b.phones || []).length < 2) b.phones.push('');
+  b.hours = Object.assign(R.business.blank().hours, b.hours || {});
+  b.holidays = b.holidays || [];
+  const shown = R.business.hoursLines(b);
+  return head('Business details', 'Business details', 'Your phone numbers, email, address, opening hours and holidays: shown on the website only once filled in, and sent to your Google Business Profile.')
+    + help('business') + `<div id="ed-problems"></div>
+    <section class="adm-card" aria-labelledby="bz-c"><h2 id="bz-c">Contact</h2><p class="note">Shown in Book a consultation and in the footer. Leave a field empty to keep it off the website.</p><div class="adm-grid">
+      ${field('business.phones.0', 'Phone number', {type: 'tel', max: 30, placeholder: '077 123 4567'})}${field('business.phones.1', 'Second phone number (optional)', {type: 'tel', max: 30})}
+      ${field('business.email', 'Email', {type: 'email', max: 120, placeholder: 'hello@your-domain.lk'})}
+      ${field('business.address', 'Address', {max: 200, wide: true, placeholder: '12 Galle Road, Colombo 03'})}
+      ${field('business.mapUrl', 'Map link (optional)', {type: 'url', max: 500, wide: true, placeholder: 'https://maps.app.goo.gl/…', hint: 'In Google Maps, find your office, press Share and copy the link. The address on the website then opens the map.'})}</div></section>
+    <section class="adm-card" aria-labelledby="bz-h"><h2 id="bz-h">Opening hours</h2><p class="note">Leave both times empty on a day you are closed.${shown.length ? ` The footer shows: <strong>${esc(shown.join(', '))}</strong>.` : ''}</p>
+      <div class="adm-grid adm-hours">${R.business.DAYS.map(([k, name]) => field(`business.hours.${k}.open`, `${name}: opens`, {type: 'time'}) + field(`business.hours.${k}.close`, `${name}: closes`, {type: 'time'})).join('')}</div>
+      <button type="button" class="button button-quiet" data-copy-hours>Use Monday’s hours for Tuesday to Friday</button></section>
+    <section class="adm-card" aria-labelledby="bz-o"><h2 id="bz-o">Holidays and special days</h2><p class="note">Days you are closed, or open for part of the day. The footer shows the next ones three weeks ahead.</p>
+      ${b.holidays.length ? `<ol class="adm-list">${b.holidays.map((h, i) => `<li class="adm-item"><div class="adm-item-head"><h3>${esc(h.name || h.date || 'New day')}</h3>${listTools('business.holidays', i, b.holidays.length)}</div><div class="adm-grid">${field(`business.holidays.${i}.date`, 'Date', {type: 'date'})}${field(`business.holidays.${i}.name`, 'Name (optional)', {max: 60, placeholder: 'Vesak Poya'})}${field(`business.holidays.${i}.open`, 'Opens (empty: closed all day)', {type: 'time'})}${field(`business.holidays.${i}.close`, 'Closes', {type: 'time'})}</div></li>`).join('')}</ol>` : ''}
+      ${b.holidays.length < 40 ? '<button type="button" class="button button-quiet" data-act="add" data-path="business.holidays">Add a holiday or special day</button>' : ''}</section>
+    ${googleCard()}${actionBar()}`;
+};
+// Google Business Profile: on the admin online only (its functions keep the Google sign-in). Shown everywhere so the
+// owner knows it exists; on a computer and in the demo it says where it works.
+const GBP = {status: null, locations: null, busy: false};
+function googleCard() {
+  const intro = '<p class="note">Sends the phone numbers, opening hours, holidays and web address above to your Google Business Profile, so Google Search and Maps show the same. You can also bring them in from Google.</p>';
+  let body;
+  if (!online()) body = `<p class="note">This works on the admin online (your live site): connect your Google account once there, then press <strong>Send to Google</strong> after you publish. On a computer and in the demo it is shown only.</p>`;
+  else if (!GBP.status) { body = '<p class="note">Checking…</p>'; call('GET', '/api/google').then(r => { GBP.status = r; }).catch(e => { GBP.status = {error: e.message}; }).finally(() => { if (view === 'business') render(true); }); }
+  else if (GBP.status.error) body = `<p class="note">${esc(GBP.status.error)}</p>`;
+  else if (!GBP.status.ready) body = `<p class="note">${esc(GBP.status.setup)}</p>`;
+  else if (!GBP.status.connected) body = '<p><a class="button" href="/api/google/connect">Connect your Google account</a></p><p class="adm-hint">Google asks you to allow edventure to manage your Business Profile. Only this admin uses it.</p>';
+  else if (!GBP.status.location) body = GBP.locations ? (GBP.locations.length ? `<fieldset class="adm-fieldset"><legend>Which location is this business?</legend>${GBP.locations.map((l, i) => `<label class="adm-radio"><input type="radio" name="gbp-loc" value="${i}"${i ? '' : ' checked'}> <span><strong>${esc(l.title)}</strong>${l.address ? `<small>${esc(l.address)}</small>` : ''}</span></label>`).join('')}</fieldset><p><button type="button" class="button" data-g="use">Use this location</button></p>` : '<p class="note">No Business Profile locations were found on this Google account.</p>')
+    : `<p><button type="button" class="button" data-g="locations"${GBP.busy ? ' disabled' : ''}>Find my locations</button></p>`;
+  else {
+    const L = GBP.status.location, last = GBP.status.lastSync;
+    body = `<p class="note">Linked to <strong>${esc(L.title || L.name)}</strong>.${last ? ` Last sent ${esc(fmtDate(last.at))}.` : ''}${ed && ed.dirty ? ' Save first: Google gets what is saved.' : ''}</p>
+      <div class="adm-row"><button type="button" class="button" data-g="push"${GBP.busy || (ed && ed.dirty) ? ' disabled' : ''}>Send to Google</button><button type="button" class="button button-quiet" data-g="pull"${GBP.busy ? ' disabled' : ''}>Bring in from Google</button><button type="button" class="button button-quiet" data-g="change">Change location</button><button type="button" class="button button-quiet" data-g="disconnect">Disconnect</button></div>`;
+  }
+  return `<section class="adm-card" aria-labelledby="bz-g"><h2 id="bz-g">Google Business Profile</h2>${intro}${body}</section>`;
+}
+// Back from Google: say how it went, then tidy the address.
+{
+  const q = new URLSearchParams(location.search).get('google');
+  if (q) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    setTimeout(() => toast({connected: 'Google account connected. Choose your location below.', expired: 'The Google sign-in took too long or was started elsewhere. Press Connect again.', refused: 'Google did not give access. Press Connect again and allow it.'}[q] || ''), 900);
+  }
+}
+async function googleAction(act) {
+  const site = S.content.site, domain = site.seo && site.seo.domain;
+  GBP.busy = true; render(true);
+  try {
+    if (act === 'locations') GBP.locations = (await call('GET', '/api/google/locations')).locations || [];
+    if (act === 'use') { const l = GBP.locations[+($('input[name="gbp-loc"]:checked') || {}).value || 0]; GBP.status.location = (await call('PUT', '/api/google/location', l)).location; ed.draft.business.google = {location: l.name, title: l.title}; ed.dirty = true; toast('Location linked. Save to keep it with your details.'); }
+    if (act === 'change') { GBP.status.location = null; GBP.locations = null; }
+    if (act === 'push') { const r = await call('POST', '/api/google/push', {business: site.business, website: domain ? `https://${domain}/` : ''}); GBP.status.lastSync = r.lastSync; toast('Sent to Google. Changes can take a few minutes to show on Search and Maps.'); }
+    if (act === 'pull') {
+      const g = (await call('GET', '/api/google/pull')).business, b = ed.draft.business;
+      b.phones = g.phones; b.hours = g.hours; b.holidays = g.holidays.map((h, i) => ({...h, name: (b.holidays || []).find(x => x.date === h.date)?.name || ''})); if (g.address && !b.address) b.address = g.address;
+      ed.dirty = true; toast('Brought in from Google. Check the details, then Save.');
+    }
+    if (act === 'disconnect') { if (await ask('Disconnect Google?', 'The admin forgets your Google sign-in. Your Business Profile stays as it is.', 'Disconnect')) { await call('POST', '/api/google/disconnect'); GBP.status = {...GBP.status, connected: false, location: null}; } }
+  } catch (e) { toast(e.message); }
+  GBP.busy = false; render(true);
+}
 /* ---------- Marketing and SEO (v1.22) ----------
    Tracking IDs, consent, verification codes and social profiles, in site.json › marketing. The build writes them
    into the page head (tools/site-build.js › headTags) and track.js runs them, only on the live web address. */
@@ -1506,6 +1585,8 @@ view$.addEventListener('click', async e => {
     try { await call('DELETE', `/api/inquiries/${inqId}`); delete INQ.detail[inqId]; INQ.items = (INQ.items || []).filter(x => x.id !== inqId); location.hash = '#inquiries'; toast('Inquiry deleted.'); } catch (err) { toast(err.message); }
     return;
   }
+  if (t.dataset.g) { googleAction(t.dataset.g); return; }
+  if (t.hasAttribute('data-copy-hours')) { const h = ed.draft.business.hours; for (const k of ['tue', 'wed', 'thu', 'fri']) h[k] = {...h.mon}; markDirty(); render(true); toast('Monday’s hours copied to Tuesday to Friday.'); return; }
   if (t.dataset.connOn) { const st = INQ.edit.channels[t.dataset.connOn]; st.on = !st.on; INQ.dirty = true; render(true); return; }
   if (t.dataset.connReplace) { const [id, k] = t.dataset.connReplace.split(':'); INQ.edit.channels[id][k] = ''; INQ.dirty = true; render(true); $(`#cf-${id}-${k}`)?.focus(); return; }
   if (t.hasAttribute('data-conn-save')) { try { await saveConnections(); render(true); toast('Connections saved.'); } catch (err) { toast(err.message); } return; }
@@ -1620,6 +1701,7 @@ function blankItem(p) {
   if (p === 'checklist') return '';
   if (p === 'officialDomains') return {domain: '', checkedBy: '', checkedOn: S.today};
   if (p === 'guide.faq') return {q: '', a: ''};
+  if (p === 'business.holidays') return {date: '', name: '', open: '', close: ''};
   return {q: '', a: ['']};
 }
 async function remeasure(which) {

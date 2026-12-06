@@ -140,6 +140,13 @@ Rules:
   `/api/inquiries/` is owner only, like the rest of the admin, and changes need the admin header. Test both with `tools/dev/hosted-server.js`, which has a stand-in KV; `NO_INQUIRIES=1` tests the missing-storage note.
 - **New requests show without reloading:** when the inbox or Overview opens, every minute while either is open, and when the tab comes back into view. A refresh never redraws over typing.
 
+## Business details (decision 51)
+
+- `site.json › business`: up to two phones, email, address (optional map link), opening hours (`mon`…`sun`, `{open, close}` as HH:MM, both empty for closed) and holidays (`{date, name, open, close}`, empty times for closed all day). Edited on the admin's **Business details** screen (Setup).
+- The site shows each only once filled in: Book a consultation (`build:book-contact`) and a footer Contact column (`build:footer-contact`, with the hours, the next holidays three weeks ahead by Sri Lanka's date, and the social pages from `marketing.social`). The organisation's structured data gets the address, phone, email and hours.
+- One shared module: `business` in `tools/content-rules.js` (checks, hours text, phone links, and the mapping to and from Google). Add any new field there.
+- **Google Business Profile** (`functions/api/google/`, host step 3c): owner only, scope `business.manage` only, the Google sign-in sealed with `SESSION_SECRET` in the `INQUIRIES` storage, never in the browser. The callback is proven by a sealed Lax state cookie (the Strict session cookie is not sent on Google's redirect). Push sends only phones, regular hours, special hours and the web address; pull brings in phones, hours, holidays and the address. Tested with a stand-in Google (run after the other tests, which also swap `fetch`).
+
 ## Search engines, sharing and marketing (v1.22, decision 34)
 
 - **A page per destination on the host.** `tools/dist.js` writes `/<slug>/index.html` for every destination with a page (`seo.slug`, set once: `study-in-<name>`), with its own title, description, canonical address, share card and structured data, `<base href="/">` and `window.EDV_ROUTE`. `window.EDV_PATHS` makes links use these addresses; `app.js` opens them in place (History API) and moves old `#country/<key>` links to them. Everywhere else (a computer, the admin's preview, the demo) destination pages stay `#country/<key>`. `404.html` answers unknown addresses (without it the host answers every address with the home page). The sitemap lists every destination page once the web address is set.

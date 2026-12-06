@@ -86,6 +86,25 @@ The admin's **Inquiries** screen keeps the requests from the website's booking f
 
 Keys and tokens you paste for those places are saved in the same storage, encrypted with `SESSION_SECRET`. The admin shows only that one is saved and its last four characters. If you ever change `SESSION_SECRET`, paste them again.
 
+## Step 3c: Google Business Profile (optional, decision 51)
+
+The admin's **Business details** screen can send your phone numbers, opening hours, holidays and web address to your Google Business Profile, and bring them in from it. Google lets an app do this only after you ask for access, which can take a few days. It needs step 3b's storage.
+
+1. Open the Google Cloud console (console.cloud.google.com) with the Google account that manages your Business Profile, and create a project, for example `edventure-admin`.
+2. In **APIs & Services › Library**, enable **My Business Account Management API** and **My Business Business Information API**.
+3. Ask Google for access to the Business Profile APIs: search "Business Profile API access request" and send the form with this project's number. Wait for Google's email saying access is approved (until then, Google answers with an error and the admin shows it).
+4. In **APIs & Services › OAuth consent screen**, choose **External**, name it `edventure admin`, add your email, and add yourself as a test user (or publish it).
+5. In **APIs & Services › Credentials**, press **Create credentials › OAuth client ID**:
+   - **Application type:** Web application.
+   - **Authorised redirect URI:** `https://<your site address>/api/google/callback` (for example `https://edventure.pages.dev/api/google/callback`; add your own domain's too once you have one).
+6. In the Pages project, **Settings › Variables and Secrets**, add for **Production**:
+   - `GOOGLE_CLIENT_ID`: the client ID.
+   - `GOOGLE_CLIENT_SECRET`: the client secret, as a **Secret**.
+7. Deploy again. In the admin, open **Business details › Google Business Profile**, press **Connect your Google account**, allow access, then **Find my locations** and choose your business.
+8. After you publish new hours or holidays, press **Send to Google**. Changes can take a few minutes to show on Search and Maps.
+
+Only the owner can do this (the same GitHub sign-in as the rest of the admin). The Google sign-in is kept encrypted in step 3b's storage, never in the browser or the repository. **Disconnect** forgets it.
+
 ## Step 4: sign in
 
 1. Open `https://<project>.pages.dev/admin/` and press **Sign in with GitHub**.

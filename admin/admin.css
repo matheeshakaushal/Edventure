@@ -579,3 +579,9 @@ div.adm-loading{display:grid;justify-items:center;gap:12px;padding:18vh 0;color:
 
 /* Small links reach the 24 px tap size (WCAG 2.5.8, v1.22): breadcrumbs, "Fix this" and "Go there", photo rows. */
 :is(.adm-crumbs,.adm-problems,.adm-sheet-name) a{display:inline-block;padding-block:3px}
+/* Business details (decision 51): a day's opening and closing times side by side; the Google location choice. */
+.adm-hours{grid-template-columns:repeat(2,minmax(0,1fr))}
+.adm-row{display:flex;flex-wrap:wrap;gap:10px}
+.adm-radio{display:flex;gap:10px;align-items:flex-start;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.adm-radio input{margin-top:3px;accent-color:var(--deep-red)}
+.adm-radio small{display:block;color:var(--muted)}
