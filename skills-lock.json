@@ -24,6 +24,22 @@
       "source": "roble3/cc-blender-skill",
       "sourceType": "github"
     },
+    "caveman": {
+      "commit": "c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4",
+      "computedHash": "b51af74aacdadbc3c2d6bb79f05db58dc521854b87f7ffabd48faf286a81ed31",
+      "installMode": "copy",
+      "skillPath": "skills/caveman/SKILL.md",
+      "source": "juliusbrussee/caveman",
+      "sourceType": "github"
+    },
+    "caveman-review": {
+      "commit": "c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4",
+      "computedHash": "c55908f8ee0dca0e59690e939dfd4a877bd9361897ae5fced096274a77509154",
+      "installMode": "copy",
+      "skillPath": "skills/caveman-review/SKILL.md",
+      "source": "juliusbrussee/caveman",
+      "sourceType": "github"
+    },
     "code-review-security": {
       "commit": "65d4efd2cd0b081d52101e9708792b944e4ddebb",
       "computedHash": "581d8d6f79d2f1216170b40f7171786ffbc26b4f02de19fb37edf75ad581821b",
