@@ -230,15 +230,16 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .mega-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .35s var(--ease-out)}
 .mega-pic img.is-ready{opacity:1}
 /* The fade takes the theme's panel colour (light in light mode, dark in dark mode), and the text its ink (decision 49). */
-.mega-preview::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in srgb,var(--panel) 97%,transparent) 0%,color-mix(in srgb,var(--panel) 92%,transparent) 34%,color-mix(in srgb,var(--panel) 55%,transparent) 50%,color-mix(in srgb,var(--panel) 0%,transparent) 66%);pointer-events:none}
+.mega-preview::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in srgb,var(--panel) 96%,transparent) 0%,color-mix(in srgb,var(--panel) 82%,transparent) 28%,color-mix(in srgb,var(--panel) 0%,transparent) 52%);pointer-events:none}
 .mega-preview figcaption{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;display:grid;gap:4px;color:var(--ink)}
 .mega-name{font:600 1.05rem/1.2 var(--font-head)}
 .mega-desc{font-size:.82rem;line-height:1.4;color:var(--muted)}
-.mega-meta{display:grid;gap:8px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:.8rem;line-height:1.3}
-.mega-row{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start}
-.mega-row svg{width:16px;height:16px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.mega-row b{font-weight:700}
-.mega-row small{display:block;margin-top:1px;font-size:.76rem;color:var(--muted)}
+/* The weather and the time there, with the difference from Sri Lanka: one small line at the foot (decision 49). */
+.mega-meta{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font:600 .74rem/1.3 var(--font-body)}
+.mega-chip{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.mega-chip svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mega-chip small{font-size:inherit;font-weight:500;color:var(--muted)}
+.mega-chip small::before{content:"·";margin:0 4px 0 1px}
 /* Narrower windows: the lists only. */
 @media (max-width:1180px){.mega-grid,.mega-grid.has-eu{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.mega-preview{display:none}.mega-link.is-on:not(:hover){background:none}.mega-link.is-on:not(:hover) .mega-node{background:none;box-shadow:inset 0 0 0 2px var(--line-strong);transform:none}}
 /* A destination switched on before its photos arrive: route lines and nodes instead of a photo. */
