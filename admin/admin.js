@@ -274,11 +274,14 @@ function check(c = contentNow()) {
   const set = new Set(S.assets);
   try { return R.validate(c, {today: S.today, fileExists: f => set.has(f)}); } catch (e) { return [{level: 'fatal', area: '', item: '', field: '', message: e.message}]; }
 }
-const AREA_OF_FILE = {site: ['Home page', 'Site settings', 'Booking and contact'], faq: ['FAQ'], tools: ['Planning tools'], stories: ['Student stories']};
+const AREA_OF_FILE = {site: ['Home page', 'Site settings', 'Booking and contact', 'Marketing and SEO'], faq: ['FAQ'], tools: ['Planning tools'], stories: ['Student stories']};
+// Four screens edit site.json: each shows its own notes, and errors from any of them (they block publishing).
+const AREA_OF_VIEW = {home: 'Home page', 'site-settings': 'Site settings', contact: 'Booking and contact', marketing: 'Marketing and SEO'};
 function issuesForEditor(all) {
   if (!ed) return [];
   if (ed.file.startsWith('destinations/')) return all.filter(i => i.area === 'Destinations' && i.item === ed.draft.name);
-  return all.filter(i => (AREA_OF_FILE[ed.file] || []).includes(i.area));
+  const area = AREA_OF_VIEW[view.split('/')[0]];
+  return all.filter(i => (AREA_OF_FILE[ed.file] || []).includes(i.area) && (!area || i.area === area || i.level !== 'warning'));
 }
 // Where to fix a problem.
 function linkFor(i) {
@@ -397,8 +400,8 @@ const scheduleCheck = () => { clearTimeout(checkTimer); checkTimer = setTimeout(
 
 /* ---------- Navigation ---------- */
 const NAV = [['overview', 'Overview'], ['inquiries', 'Inquiries'], ['destinations', 'Destinations'], ['home', 'Home page'], ['stories', 'Student stories'], ['faq', 'FAQ'], ['tools', 'Planning tools'], ['contact', 'Booking form'], ['photos', 'Photos'], ['site-settings', 'Settings'], ['marketing', 'Marketing and SEO'], ['preview', 'Preview'], ['publish', 'Publish and history']];
-// The menu in five groups, in the order the work usually goes.
-const NAV_GROUPS = [['', ['overview', 'inquiries']], ['Website content', ['destinations', 'home', 'stories', 'faq', 'tools']], ['Pictures', ['photos']], ['Setup', ['site-settings', 'marketing']], ['Go live', ['preview', 'publish']]];
+// The menu in four groups, in the order the work usually goes.
+const NAV_GROUPS = [['', ['overview', 'inquiries']], ['Website content', ['destinations', 'photos', 'home', 'stories', 'faq', 'tools']], ['Setup', ['site-settings', 'marketing']], ['Go live', ['preview', 'publish']]];
 const HOME_TABS = [['sections', 'Section text'], ['paths', 'Your starting point'], ['how', 'How it works'], ['parents', 'For parents'], ['hero', 'Hero order']];
 // Find: destinations (by name, short name, key or city), screens, home page parts and FAQ questions.
 function findResults(q) {
@@ -934,7 +937,7 @@ function blankDest(name, key, european) {
     official: [{label: '', url: 'https://', kind: 'visa', checkedOn: ''}],
     facts: {ug: {text: '', short: '', years: [3, 4]}, pg: {text: '', short: '', years: [1, 2]}, intakes: {text: '', main: [], some: []}, checkedOn: '', source: ''},
     page: {heading: '', officialStepText: '', officialStepLabel: '', costCurrency: ''}, hero: null, pageHeader: null, glance: null, gallery: [],
-    seo: {title: `Study in ${name} | edventure`}};
+    seo: {title: `Study in ${name} from Sri Lanka | edventure`}};
 }
 VIEWS.new = () => {
   if (!wiz || !ed || ed.file !== 'wizard') { wiz = {step: 0}; ed = {file: 'wizard', draft: blankDest('', '', false), base: null, dirty: false}; }
@@ -962,7 +965,7 @@ function wizardStepOk() {
     if (!/^[a-z]{2,12}$/.test(d.key)) return say('The web address name needs 2 to 12 lowercase letters.');
     if (destBy(d.key)) return say('Another destination already uses that web address name.');
     if (S.content.destinations.some(x => x.name.toLowerCase() === d.name.toLowerCase())) return say('A destination with that name already exists.');
-    d.seo.title = `Study in ${theName(d)} | edventure`; d.hero = null;
+    d.seo.title = `Study in ${theName(d)} from Sri Lanka | edventure`; d.hero = null;
   }
   return true;
 }
@@ -1014,7 +1017,7 @@ VIEWS.tools = () => {
   edit('tools', S.content.tools);
   const t = ed.draft;
   return head('Planning tools', 'Planning tools', 'The names and descriptions of the six tools, the document checklist and the readiness check. How the tools calculate stays fixed.')
-    + help('tools') + `<div id="ed-problems"></div><section class="adm-card" aria-labelledby="tl-t"><h2 id="tl-t">The tools</h2><div class="adm-grid">${t.tools.map((x, i) => field(`tools.${i}.title`, `Tool ${i + 1}: name`, {max: 40}) + field(`tools.${i}.desc`, `Tool ${i + 1}: description`, {max: 120})).join('')}</div></section>
+    + help('tools') + `<div id="ed-problems"></div><section class="adm-card" aria-labelledby="tl-t"><h2 id="tl-t">The tools</h2><ol class="adm-list">${t.tools.map((x, i) => `<li class="adm-item"><div class="adm-item-head"><h3>Tool ${i + 1}</h3></div><div class="adm-grid adm-pair">${field(`tools.${i}.title`, 'Name', {max: 40})}${field(`tools.${i}.desc`, 'Description', {max: 120})}</div></li>`).join('')}</ol></section>
     <section class="adm-card" aria-labelledby="ck-t"><h2 id="ck-t">Document checklist</h2><ol class="adm-list">${t.checklist.map((c, i) => `<li class="adm-item"><div class="adm-item-head"><h3>Item ${i + 1}</h3>${listTools('checklist', i, t.checklist.length, 3)}</div>${field(`checklist.${i}`, 'Item', {max: 80})}</li>`).join('')}</ol>${t.checklist.length < 14 ? '<button type="button" class="button button-quiet" data-act="add" data-path="checklist">Add an item</button>' : ''}</section>
     <section class="adm-card" aria-labelledby="rd-t"><h2 id="rd-t">Readiness check</h2><div class="adm-grid">${t.readiness.map((r, i) => field(`readiness.${i}`, `Area ${i + 1}`, {max: 60})).join('')}</div></section>${actionBar()}`;
 };

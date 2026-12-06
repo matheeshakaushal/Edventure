@@ -8,7 +8,7 @@ Everything you change is a **draft** until you **publish** it. The preview alway
 
 **Getting around**
 
-- **The menu** is in groups, in the order the work usually goes: **Overview** and **Inquiries** first, then **Website content**, **Pictures**, **Setup** and **Go live**. A number beside a screen says how many things wait there: new inquiries, problems on Overview, photos to add on Photos, changes not yet published on Publish.
+- **The menu** is in groups, in the order the work usually goes: **Overview** and **Inquiries** first, then **Website content** (with Photos after Destinations), **Setup** and **Go live**. A number beside a screen says how many things wait there: new inquiries, problems on Overview, photos to add on Photos, changes not yet published on Publish.
 - **Find anything:** type in the box at the top of the menu, or press **/**. It finds destinations (by name or city), screens, home page sections and FAQ questions. Press **Enter** to open the first result.
 - **Where you are:** inside a destination, the line above the title shows the way back, for example *Destinations › Japan › Photos*.
 - **Save:** **Ctrl+S** (**⌘S** on a Mac) saves the screen you are on, like the **Save draft** button.

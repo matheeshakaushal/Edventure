@@ -106,7 +106,8 @@ Rules:
     - A GitHub App installed only on this repository, with Contents read and write.
     - Only `ADMIN_GITHUB_LOGIN` is let in, and only with push access to the repository.
     - The token lives in an AES-GCM-encrypted, HttpOnly, Secure, SameSite=Strict cookie for 8 hours, and never reaches the browser.
-  - **The repository guard.** `functions/api/gh/` is the admin's only way to GitHub. It allows only `repos/<GITHUB_REPO>/…`, and changes only with the `X-Edv-Admin` header and a same-site Origin. Never widen it.
+  - **The repository guard.** `functions/api/gh/` is the admin's only way to GitHub. It allows only `repos/<GITHUB_REPO>/…` (checked on the final address; escaped parts such as `%2e%2e` are refused), and changes only with the `X-Edv-Admin` header and a same-site Origin. Never widen it.
+  - **Host headers** (`tools/dist.js`, decision 46): HSTS; only the site, its own Pages project (`CF_PAGES_URL` at build time) and its web address may frame it; the admin's CSP names the same hosts.
   - **`admin/hosted.js`** answers the same requests as `tools/admin-server.js`, through the Git Data API:
     - Drafts are commits on `content-drafts`, with `index.html` rebuilt by `tools/site-build.js` (shared with `tools/build.js`).
     - Publishing is one commit on `main`: the drafts' content and new photos, plus `index.html` rebuilt from `main`'s own.

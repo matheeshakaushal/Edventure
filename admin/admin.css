@@ -66,6 +66,9 @@
 
 /* ---------- Forms ---------- */
 .adm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px 24px;margin:0 0 18px}
+/* A name and its description side by side (Planning tools); stacked on narrow screens. */
+.adm-pair{grid-template-columns:minmax(0,1fr) minmax(0,2fr);margin:0}
+@media (max-width:700px){.adm-pair{grid-template-columns:1fr}}
 .adm-grid .wide{grid-column:1/-1}
 .adm .field textarea{width:100%;min-width:0;min-height:96px;padding:12px 14px;border-radius:12px;border:1px solid var(--line-strong);background:var(--page);color:var(--ink);font:400 1rem/1.5 var(--font-body);resize:vertical;transition:border-color .2s,box-shadow .2s}
 .adm .field textarea:focus{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 25%,transparent);outline:none}

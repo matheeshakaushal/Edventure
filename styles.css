@@ -776,7 +776,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 @keyframes cmp-in{from{opacity:0;transform:translateX(var(--dx,0))}}
 @keyframes dot-in{from{transform:scale(.5);opacity:0}}
 @keyframes dot-next{from{transform:scale(.4)}to{transform:scale(1.45)}}
-.cmp-note{margin:16px 0 0;max-width:80ch;font-size:.82rem}
+.cmp-note{margin:16px 0 0;max-width:66ch;font-size:.82rem}
 @media (min-width:761px) and (max-width:1100px){.cmp-row{grid-template-columns:136px minmax(0,1fr) minmax(0,1fr)}}
 
 /* ---------- 11. Costs ---------- */
@@ -990,6 +990,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .quick .field > span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .quick small{font-weight:500;color:#C0C8C5}
 .quick input,.quick select{background:rgba(21,29,35,.55);border-color:#82918D;color:#FAFAF6}
+::placeholder{color:var(--muted);opacity:1}
 .quick input::placeholder{color:#A3ADA9}
 .quick select option{color:var(--slate);background:#fff}
 .field-wide{grid-column:1/-1}
@@ -1025,14 +1026,11 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .tool:hover .more{transform:rotate(45deg);background:var(--inset)}
 
 /* ---------- Image gallery (destination pages) ---------- */
-.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(132px,auto);gap:10px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(132px,auto);gap:10px}
 .gallery figure{margin:0;min-width:0;position:relative}
-.gallery-all figure:nth-child(6n+1){grid-column:span 2;grid-row:span 2}
-.gallery-all figure:nth-child(6n+4){grid-column:span 2}
-.gallery:not(.gallery-all){grid-template-columns:repeat(3,minmax(0,1fr))}
 .gallery-photo{position:relative;display:block;width:100%;height:100%;min-height:150px;border-radius:var(--r-card);overflow:hidden;background:var(--line)}
 .gallery-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease-out)}
-.gallery:not(.gallery-all) .gallery-photo{aspect-ratio:16/10;height:auto}
+.gallery .gallery-photo{aspect-ratio:16/10;height:auto}
 .gallery-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(21,29,35,.85),transparent 55%);opacity:.75;transition:opacity .4s}
 .gallery-cap{position:absolute;z-index:1;left:14px;right:52px;bottom:12px;color:#fff;text-align:left;font-size:.85rem;line-height:1.35}
 .gallery-cap b{display:block;font:600 .95rem/1.2 var(--font-head)}
@@ -1044,7 +1042,6 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .gallery-photo:hover .gallery-zoom{transform:rotate(90deg)}
 .gallery figure{animation:tile-in .7s var(--ease-out) both;animation-delay:calc(var(--i,0) * 45ms)}
 @keyframes tile-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
-.gallery-note{margin:16px 0 0}
 
 
 /* ---------- FAQ ---------- */
@@ -1322,7 +1319,6 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .why-copy h2,.parents-copy h2{max-width:22ch}
   .how-line{display:none}
   .how-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
-  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footgrid:has(.foot-cols){grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot-brand{grid-column:1/-1}
@@ -1437,8 +1433,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .bento-tools,.quick{grid-template-columns:minmax(0,1fr)}
   .quick-out{grid-template-columns:minmax(0,1fr)}
   .tool{min-height:0}
-  .gallery,.gallery:not(.gallery-all){grid-template-columns:minmax(0,1fr)}
-  .gallery-all figure:nth-child(n){grid-column:auto;grid-row:auto}
+  .gallery{grid-template-columns:minmax(0,1fr)}
   .concern-a > div{padding-right:0}
   .footer-meta{flex-direction:column}
   .compare-hint{display:block}
@@ -1538,7 +1533,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
 .legal h1{margin:0 0 14px;font-size:clamp(2rem,4.4vw,3rem)}
 .legal .lede{margin:0 0 8px}
 .legal h2{margin:40px 0 12px;font-size:clamp(1.2rem,2.2vw,1.5rem)}
-.legal p,.legal li{line-height:1.65}
+.legal p,.legal li{line-height:1.65;max-width:64ch;text-wrap:pretty}
 .legal ul{padding-left:20px}
 .legal li + li{margin-top:8px}
 .legal a:not(.button){color:var(--accent-text);text-underline-offset:3px}

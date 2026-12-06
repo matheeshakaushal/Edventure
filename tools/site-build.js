@@ -179,7 +179,7 @@ function headTags(content, d, opts = {}) {
   const site = content.site, m = site.marketing || {}, domain = site.seo.domain;
   const url = domain ? `https://${domain}/${d ? rules.slugOf(d) + '/' : ''}` : '';
   const abs = p => domain ? `https://${domain}/${p}` : p;
-  const title = d ? (d.seo.title || `Study in ${d.article ? d.article + ' ' : ''}${d.name} | edventure`) : site.seo.title;
+  const title = d ? (d.seo.title || `Study in ${d.article ? d.article + ' ' : ''}${d.name} from Sri Lanka | edventure`) : site.seo.title;
   const desc = d ? destDescription(d) : metaDescription(content);
   const image = abs((d && opts.shareImage && opts.shareImage(d)) || 'assets/og/edventure.jpg');
   const out = [];
@@ -236,7 +236,7 @@ function landingPages(indexHtml, content, opts = {}) {
   const out = {}, data = runtime(content), base = withPaths(indexHtml, content);
   for (const r of data.destinations.filter(x => x.show.page)) {
     const d = content.destinations.find(x => x.key === r.key), L = r.landscape;
-    const title = d.seo.title || `Study in ${d.article ? d.article + ' ' : ''}${d.name} | edventure`;
+    const title = d.seo.title || `Study in ${d.article ? d.article + ' ' : ''}${d.name} from Sri Lanka | edventure`;
     let html = base.replace('<base href="/">', `<base href="/">\n<script>window.EDV_ROUTE=${json('country/' + d.key)};</script>`);
     html = html.replace(/(<title>)[^<]*(<\/title>)/, (x, a, b) => a + esc(title) + b);
     html = html.replace(/(<meta name="description" content=")[^"]*(")/, (x, a, b) => a + esc(destDescription(d)) + b);
