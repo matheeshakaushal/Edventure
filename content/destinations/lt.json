@@ -165,9 +165,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "Vilnius old town and its church towers across the Neris",
-    "night": null,
+    "night": "page-lt-night",
     "placeholder": "linear-gradient(180deg,#b3b3b1,#bcbab5 25%,#857452 50%,#514c35 75%,#7a6e53)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#517baf,#6889b6 25%,#55534f 50%,#463f2d 75%,#514e48)"
   },
   "glance": {
     "light": {

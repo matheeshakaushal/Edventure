@@ -164,9 +164,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "The Ponte Vecchio across the Arno in Florence",
-    "night": null,
+    "night": "page-it-night",
     "placeholder": "linear-gradient(180deg,#a9b2b1,#b9b7ac 25%,#ae8b5f 50%,#876d44 75%,#9f8e6c)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#3d6ca5,#5a7ba7 25%,#7c6550 50%,#5c4a32 75%,#58554e)"
   },
   "glance": {
     "light": {

@@ -159,9 +159,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "Valletta's skyline and bastions across the harbour",
-    "night": null,
+    "night": "page-mt-night",
     "placeholder": "linear-gradient(180deg,#a8acad,#c3c2bf 25%,#ba9f84 50%,#8b8683 75%,#747879)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#4775ad,#618dc6 25%,#847b7c 50%,#6b6365 75%,#444d5d)"
   },
   "glance": {
     "light": {

@@ -162,9 +162,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "The Chain Bridge over the Danube in Budapest, with the castle hill",
-    "night": null,
+    "night": "page-hu-night",
     "placeholder": "linear-gradient(180deg,#9babb9,#aeb3b6 25%,#816f51 50%,#857359 75%,#7d7a72)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#4575af,#6c89b0 25%,#635547 50%,#675542 75%,#5d595c)"
   },
   "glance": {
     "light": {

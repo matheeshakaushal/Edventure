@@ -179,9 +179,9 @@
       "w": 2048,
       "h": 1153,
       "alt": "The Boston skyline across the Charles River, with the Longfellow Bridge",
-      "night": null,
+      "night": "scene-us-night",
       "placeholder": "linear-gradient(180deg,#7a8fa9,#9ab0c9 25%,#918171 50%,#82848c 75%,#6c6e6e)",
-      "placeholderNight": null
+      "placeholderNight": "linear-gradient(180deg,#406aa4,#6389c1 25%,#665b55 50%,#6a6870 75%,#454e5b)"
     },
     "students": {
       "file": "students-us",

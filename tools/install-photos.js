@@ -45,6 +45,9 @@ function slotOf(file) {
   const n = file.toLowerCase().replace(/\.(png|jpe?g|webp)$/, '').replace(/[\s_]+/g, '-');
   const sec = n.match(/(?<![a-z0-9])((life|family)-([a-z]{2,12})-(light|dark))(?![a-z0-9])/);
   if (sec) return {slot: sec[1], key: sec[3], kind: `${sec[2]}-${sec[4]}`, ratio: 0, min: 2000};
+  // v1.24: night versions of a hero landscape (scene-jp-night) and of a European page header (page-de-night).
+  const night = n.match(/(?<![a-z0-9])((scene|page)-([a-z]{2,12})-night)(?![a-z0-9])/);
+  if (night) return {slot: night[1], key: night[3], kind: night[2] === 'scene' ? 'hero-night' : 'page-night', ratio: 16 / 9, min: 2048};
   const m = n.match(/(?<![a-z0-9])(lf-([a-z]{2,12})-([1-3])|scene-([a-z]{2,12})|dest-([a-z]{2,12})-(light|dark)|students-([a-z]{2,12})|page-([a-z]{2,12}))(?![a-z0-9])/);
   if (!m) return null;
   const [, slot, lfK, lfN, sceneK, destK, theme, stuK, pageK] = m;
@@ -88,6 +91,8 @@ for (const f of files) {
   const file = path.join(ROOT, 'content/destinations', `${s.key}.json`);
   if (!fs.existsSync(file)) { report.skipped.push(`${f}: there is no destination called ${s.key}`); continue; }
   const d = dests[s.key] ||= JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (s.kind === 'hero-night' && !d.hero?.landscape) { report.skipped.push(`${f}: ${d.name} has no hero landscape for a night version`); continue; }
+  if (s.kind === 'page-night' && !d.pageHeader) { report.skipped.push(`${f}: ${d.name} has no page header for a night version`); continue; }
   if (s.kind === 'page-header' && d.group !== 'europe') { report.skipped.push(`${f}: page headers are for European countries; ${d.name} uses its landscape (scene-${s.key})`); continue; }
   if ((s.kind === 'hero-landscape' || s.kind === 'hero-students') && d.group === 'europe') { report.skipped.push(`${f}: European countries are shown through the Europe scene and have no hero images`); continue; }
   const heroOld = s.kind === 'hero-landscape' ? d.hero?.landscape : s.kind === 'hero-students' ? d.hero?.students : null;
@@ -103,7 +108,7 @@ for (const f of files) {
   if (prep.done.length) report.changed.push(`${s.slot}: ${prep.done.join(', ')}`);
   for (const w of r.warnings || []) report.warnings.push(`${s.slot}: ${w}`);
   const head = heads[s.slot];
-  if (s.kind !== 'hero-landscape' && s.kind !== 'page-header' && !s.kind.startsWith('life-') && !(head > 0)) report.measure.push(s.slot);
+  if (!['hero-landscape', 'hero-night', 'page-header', 'page-night'].includes(s.kind) && !s.kind.startsWith('life-') && !(head > 0)) report.measure.push(s.slot);
   if (s.kind === 'hero-landscape') {
     d.hero ||= heroBlank(d);
     const old = d.hero.landscape || {};
@@ -113,7 +118,11 @@ for (const f of files) {
     const old = d.hero.students || {};
     d.hero.students = {file: r.file, w: r.w, h: r.h, large: r.large, alt: old.alt || 'Two students walking and talking', headShare: head > 0 ? head : old.headShare ?? rules.HEAD_K};
   } else if (s.kind === 'page-header') {
-    d.pageHeader = {file: r.file, w: r.w, h: r.h, alt: d.pageHeader?.alt || `${d.name} landscape`, night: null, placeholder: r.placeholder, placeholderNight: null};
+    d.pageHeader = {file: r.file, w: r.w, h: r.h, alt: d.pageHeader?.alt || `${d.name} landscape`, night: d.pageHeader?.night || null, placeholder: r.placeholder, placeholderNight: d.pageHeader?.placeholderNight || null};
+  } else if (s.kind === 'hero-night') {
+    d.hero.landscape.night = r.file; d.hero.landscape.placeholderNight = r.placeholder;
+  } else if (s.kind === 'page-night') {
+    d.pageHeader.night = r.file; d.pageHeader.placeholderNight = r.placeholder;
   } else if (/^(life|family)-/.test(s.kind)) {
     // v1.22: the Student guide's background (no people) and For parents (people: measured head share).
     const [part, t] = s.kind.split('-');

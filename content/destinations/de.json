@@ -169,9 +169,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "Heidelberg's old bridge and old town across the Neckar, with the castle on the hillside",
-    "night": null,
+    "night": "page-de-night",
     "placeholder": "linear-gradient(180deg,#a2bbcd,#737867 25%,#635835 50%,#806446 75%,#806645)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#5684ba,#3c4e57 25%,#3f3926 50%,#664b37 75%,#624f3a)"
   },
   "glance": {
     "light": {

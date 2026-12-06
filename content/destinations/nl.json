@@ -157,9 +157,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "Gabled canal houses along a canal in Amsterdam",
-    "night": null,
+    "night": "page-nl-night",
     "placeholder": "linear-gradient(180deg,#9f9f9d,#9b9691 25%,#8e7c63 50%,#5e5548 75%,#695d4e)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#4e6c96,#5e6f8c 25%,#685e57 50%,#54463a 75%,#484341)"
   },
   "glance": {
     "light": {

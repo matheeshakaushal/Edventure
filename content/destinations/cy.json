@@ -164,9 +164,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "The Limassol seafront and marina across the water",
-    "night": null,
+    "night": "page-cy-night",
     "placeholder": "linear-gradient(180deg,#98acba,#b5b9bb 25%,#9a8464 50%,#878a85 75%,#637b7e)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#3868a5,#6285b7 25%,#7e634c 50%,#625e5f 75%,#394a5e)"
   },
   "glance": {
     "light": {

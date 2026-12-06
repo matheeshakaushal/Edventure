@@ -158,9 +158,9 @@
       "w": 2048,
       "h": 1153,
       "alt": "The Dubai skyline across the Dubai Water Canal",
-      "night": null,
+      "night": "scene-ae-night",
       "placeholder": "linear-gradient(180deg,#7091a9,#92b1cf 25%,#a2a8af 50%,#7a7b76 75%,#6f7467)",
-      "placeholderNight": null
+      "placeholderNight": "linear-gradient(180deg,#3d68a4,#628fd0 25%,#68707f 50%,#61636b 75%,#3f4c56)"
     },
     "students": {
       "file": "students-ae",

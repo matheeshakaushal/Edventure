@@ -159,9 +159,9 @@
       "w": 2048,
       "h": 1153,
       "alt": "The curve of Marine Drive in Mumbai across the bay",
-      "night": null,
+      "night": "scene-in-night",
       "placeholder": "linear-gradient(180deg,#7695a9,#9ebad2 25%,#989285 50%,#7c878f 75%,#495458)",
-      "placeholderNight": null
+      "placeholderNight": "linear-gradient(180deg,#3264a5,#5483c8 25%,#706c72 50%,#5a6274 75%,#313c49)"
     },
     "students": {
       "file": "students-in",

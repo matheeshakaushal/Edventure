@@ -157,9 +157,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "Zurich's old town and church towers along the Limmat",
-    "night": null,
+    "night": "page-ch-night",
     "placeholder": "linear-gradient(180deg,#94a5ac,#a1a7a5 25%,#8b7f6a 50%,#67655b 75%,#77766d)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#4c73a2,#677e9c 25%,#6c645f 50%,#645447 75%,#585456)"
   },
   "glance": {
     "light": {

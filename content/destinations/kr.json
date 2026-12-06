@@ -164,9 +164,9 @@
       "w": 2048,
       "h": 1153,
       "alt": "The Seoul skyline with the tower on Namsan, across the Han River",
-      "night": null,
+      "night": "scene-kr-night",
       "placeholder": "linear-gradient(180deg,#7d8d93,#9fb2c6 25%,#747570 50%,#868d90 75%,#727362)",
-      "placeholderNight": null
+      "placeholderNight": "linear-gradient(180deg,#416da0,#5f86b9 25%,#5d5857 50%,#5f646f 75%,#3e4c54)"
     },
     "students": {
       "file": "students-kr",

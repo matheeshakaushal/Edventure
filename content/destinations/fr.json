@@ -175,9 +175,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "A stone bridge over the Seine in Paris",
-    "night": null,
+    "night": "page-fr-night",
     "placeholder": "linear-gradient(180deg,#9cadb7,#afb4b2 25%,#9d8968 50%,#7e6f5d 75%,#83807a)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#416ca3,#5f7fa9 25%,#726659 50%,#645240 75%,#505159)"
   },
   "glance": {
     "light": {

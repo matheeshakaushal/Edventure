@@ -182,9 +182,9 @@
       "w": 2048,
       "h": 1143,
       "alt": "The Sydney Opera House and Harbour Bridge across Sydney Harbour",
-      "night": null,
+      "night": "scene-au-night",
       "placeholder": "linear-gradient(180deg,#54717f,#8297a8 25%,#697277 50%,#466574 75%,#3c4e50)",
-      "placeholderNight": null
+      "placeholderNight": "linear-gradient(180deg,#355b89,#677994 25%,#676260 50%,#404e5a 75%,#2d3a44)"
     },
     "students": {
       "file": "students-au",

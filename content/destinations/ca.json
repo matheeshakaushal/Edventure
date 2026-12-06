@@ -178,9 +178,9 @@
       "w": 2048,
       "h": 1143,
       "alt": "Toronto’s CN Tower and the Lake Ontario waterfront in autumn",
-      "night": null,
+      "night": "scene-ca-night",
       "placeholder": "linear-gradient(180deg,#755d72,#9c8c93 25%,#786562 50%,#6b636c 75%,#4f4953)",
-      "placeholderNight": null
+      "placeholderNight": "linear-gradient(180deg,#384e7d,#5673a3 25%,#575158 50%,#464a5a 75%,#2e3444)"
     },
     "students": {
       "file": "students-ca",

@@ -155,9 +155,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "The spires of Riga's old town across the Daugava",
-    "night": null,
+    "night": "page-lv-night",
     "placeholder": "linear-gradient(180deg,#95a1a5,#a2aaa8 25%,#b2b1ad 50%,#736654 75%,#848381)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#476fa3,#567cab 25%,#738cb2 50%,#605142 75%,#5a5c67)"
   },
   "glance": {
     "light": {

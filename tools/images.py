@@ -8,7 +8,7 @@ Checks one uploaded photo and writes the files the site serves, following the ru
 - hero cut-outs must be transparent; their figures are made fully opaque (alpha 245 or more becomes 255).
 
 Usage: python3 -I tools/images.py <kind> <uploaded file> <key> [number] [--replace]
-Kinds: hero-landscape, hero-night, hero-students, page-header, glance-light, glance-dark, life-light, life-dark,
+Kinds: hero-landscape, hero-night, hero-students, page-header, page-night, glance-light, glance-dark, life-light, life-dark,
 family-light, family-dark, gallery, story-photo
 Prints one line of JSON: {"ok": true, ...details} or {"ok": false, "error": "..."}; exit code 1 on error.
 """
@@ -93,9 +93,9 @@ def main():
     w, h = im.size
     out = {'ok': True, 'kind': kind, 'w': w, 'h': h, 'warnings': []}
 
-    if kind in ('hero-landscape', 'hero-night', 'page-header'):
-        base = {'hero-landscape': f'scene-{key}', 'hero-night': f'scene-{key}-night', 'page-header': f'page-{key}'}[kind]
-        if kind != 'page-header':
+    if kind in ('hero-landscape', 'hero-night', 'page-header', 'page-night'):
+        base = {'hero-landscape': f'scene-{key}', 'hero-night': f'scene-{key}-night', 'page-header': f'page-{key}', 'page-night': f'page-{key}-night'}[kind]
+        if kind not in ('page-header', 'page-night'):
             if key == 'europe':
                 fail('Europe’s hero images are locked and cannot be replaced.')
             if os.path.exists(os.path.join(ASSETS, f'{base}-2048w.webp')) and not replace:

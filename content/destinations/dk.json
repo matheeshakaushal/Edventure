@@ -168,9 +168,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "The coloured townhouses of Nyhavn along the canal in Copenhagen",
-    "night": null,
+    "night": "page-dk-night",
     "placeholder": "linear-gradient(180deg,#a1a3a6,#a58f7c 25%,#9e8063 50%,#837061 75%,#7d6a59)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#506f9a,#656572 25%,#776053 50%,#61514a 75%,#524642)"
   },
   "glance": {
     "light": {

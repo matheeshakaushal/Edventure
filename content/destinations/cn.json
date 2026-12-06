@@ -154,9 +154,9 @@
       "w": 2048,
       "h": 1153,
       "alt": "The Pudong skyline in Shanghai across the Huangpu River",
-      "night": null,
+      "night": "scene-cn-night",
       "placeholder": "linear-gradient(180deg,#637d87,#759dc4 25%,#8ea7c0 50%,#7d8385 75%,#666b63)",
-      "placeholderNight": null
+      "placeholderNight": "linear-gradient(180deg,#3f5f89,#5980be 25%,#6e80a4 50%,#60626c 75%,#404a55)"
     },
     "students": {
       "file": "students-cn",

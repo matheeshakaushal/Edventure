@@ -179,9 +179,9 @@
       "w": 2048,
       "h": 1153,
       "alt": "The Sumida River in Tokyo, with the Skytree and cherry trees along the bank",
-      "night": null,
+      "night": "scene-jp-night",
       "placeholder": "linear-gradient(180deg,#8d9fc3,#9fb4d4 25%,#a9b2be 50%,#888c90 75%,#758188)",
-      "placeholderNight": null
+      "placeholderNight": "linear-gradient(180deg,#4f6a9d,#627fb3 25%,#6d7082 50%,#62697a 75%,#3f4f60)"
     },
     "students": {
       "file": "students-jp",

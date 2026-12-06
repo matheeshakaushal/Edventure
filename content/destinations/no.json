@@ -166,9 +166,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "The wooden wharf houses of Bergen across the harbour, with mountains behind",
-    "night": null,
+    "night": "page-no-night",
     "placeholder": "linear-gradient(180deg,#929fab,#82887b 25%,#796850 50%,#7b7776 75%,#707780)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#3e6ea7,#3c5978 25%,#4f4642 50%,#62554f 75%,#39465b)"
   },
   "glance": {
     "light": {

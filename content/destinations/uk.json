@@ -177,9 +177,9 @@
       "w": 2048,
       "h": 1143,
       "alt": "Westminster and the Houses of Parliament overlooking the Thames at sunset",
-      "night": null,
+      "night": "scene-uk-night",
       "placeholder": "linear-gradient(180deg,#43292a,#834133 25%,#4d3425 50%,#673c2b 75%,#4f2e26)",
-      "placeholderNight": null
+      "placeholderNight": "linear-gradient(180deg,#3b6195,#5e6f8c 25%,#3f372c 50%,#4a4545 75%,#323238)"
     },
     "students": {
       "file": "students-uk",

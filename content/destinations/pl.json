@@ -169,9 +169,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "Wawel Castle in Kraków, seen across the Vistula",
-    "night": null,
+    "night": "page-pl-night",
     "placeholder": "linear-gradient(180deg,#9facb8,#a9adb0 25%,#7d694a 50%,#6d6048 75%,#7d7565)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#4d7ab2,#6a88b4 25%,#665643 50%,#524836 75%,#4f4f53)"
   },
   "glance": {
     "light": {

@@ -157,9 +157,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "The domed church on Karlsplatz in Vienna, reflected in its pool",
-    "night": null,
+    "night": "page-at-night",
     "placeholder": "linear-gradient(180deg,#959c9b,#afaeab 25%,#a89276 50%,#7b684c 75%,#857054)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#4a678d,#75849f 25%,#8c796b 50%,#755c42 75%,#745e49)"
   },
   "glance": {
     "light": {

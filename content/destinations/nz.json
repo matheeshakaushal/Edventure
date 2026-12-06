@@ -170,9 +170,9 @@
       "w": 2048,
       "h": 1143,
       "alt": "Auckland’s Sky Tower and skyline across Waitematā Harbour",
-      "night": null,
+      "night": "scene-nz-night",
       "placeholder": "linear-gradient(180deg,#7d8c93,#acb5b9 25%,#8a8a88 50%,#727e75 75%,#5c5d23)",
-      "placeholderNight": null
+      "placeholderNight": "linear-gradient(180deg,#3869a0,#5f8dc6 25%,#5d6470 50%,#384b57 75%,#21331d)"
     },
     "students": {
       "file": "students-nz",

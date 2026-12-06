@@ -162,9 +162,9 @@
     "w": 2048,
     "h": 1152,
     "alt": "Salamanca's old town and cathedral across the Tormes, with the Roman bridge",
-    "night": null,
+    "night": "page-es-night",
     "placeholder": "linear-gradient(180deg,#aeb7bc,#b9b3a8 25%,#98753b 50%,#826437 75%,#907756)",
-    "placeholderNight": null
+    "placeholderNight": "linear-gradient(180deg,#4a75ae,#7a8aa1 25%,#655031 50%,#694f2f 75%,#695a4b)"
   },
   "glance": {
     "light": {

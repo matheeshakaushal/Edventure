@@ -100,9 +100,9 @@
     };
     const meta = {ok: true, kind, w, h, warnings};
 
-    if (['hero-landscape', 'hero-night', 'page-header'].includes(kind)) {
-      const base = {'hero-landscape': `scene-${key}`, 'hero-night': `scene-${key}-night`, 'page-header': `page-${key}`}[kind];
-      if (kind !== 'page-header') {
+    if (['hero-landscape', 'hero-night', 'page-header', 'page-night'].includes(kind)) {
+      const base = {'hero-landscape': `scene-${key}`, 'hero-night': `scene-${key}-night`, 'page-header': `page-${key}`, 'page-night': `page-${key}-night`}[kind];
+      if (kind !== 'page-header' && kind !== 'page-night') {
         if (key === 'europe') fail('Europe’s hero images are locked and cannot be replaced.');
         if (exists(`assets/${base}-2048w.webp`) && !replace) fail('This destination already has hero images. Replacing them needs your confirmation.');
       }
