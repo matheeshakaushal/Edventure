@@ -65,7 +65,7 @@ function runtime(content) {
     return {
       key: d.key, kind: d.kind, group: d.group, name: d.name, short: d.short, the: d.article ? d.article + ' ' : '',
       show: d.show, desc: d.menuQuestion, intro: d.intro, cities: d.cities.join(' · '),
-      currency: d.currency.label, currencyCode: d.currency.code, life: d.askBeforeApply, visa: d.visa,
+      currency: d.currency.label, currencyCode: d.currency.code, ask: d.askBeforeApply, visa: d.visa,
       official: d.official.map(({label, url, kind}) => ({label, url, kind})),
       facts: {ug: f.ug.text, pg: f.pg.text, intakes: f.intakes.text, ugShort: f.ug.short, pgShort: f.pg.short, ugY: f.ug.years, pgY: f.pg.years, main: f.intakes.main, some: f.intakes.some},
       page: d.page || {}, landscape: landscape && {file: landscape.file, night: landscape.night || null, w: landscape.w, h: landscape.h},

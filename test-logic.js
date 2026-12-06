@@ -250,6 +250,19 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   console.log('PASS Photos in order at full quality: section photos wait for the hero, At a glance waits for the header photo');
 }
 
+/* ---------- Review fixes (v1.24) ---------- */
+{
+  const SB = require('./tools/site-build.js');
+  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const data = JSON.parse(html.match(/<script type="application\/json" id="site-data">([\s\S]*?)<\/script>/)[1]);
+  // "Ask before you apply" is text, kept apart from the Student guide photos (both were called life until v1.24).
+  for (const d of data.destinations) assert.equal(typeof d.ask, 'string', `${d.key}: ask is text`);
+  const appSrc = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+  assert.ok(!/\$\{d\.life\}/.test(appSrc), 'app.js never prints the photo pair as text');
+  assert.match(appSrc, /function routeCue\(pick, n\)/, 'Long route pickers get arrows and a count');
+  console.log('PASS Review fixes: Ask before you apply is text, long pickers show their length');
+}
+
 /* ---------- Online admin: sign-in session and the repository guard (v1.19) ---------- */
 (async () => {
   const S = await import('./edge/session.js');

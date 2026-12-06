@@ -636,6 +636,16 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .route-name{max-width:13ch;transition:color .25s}
 .route-side{min-height:1.1em;font:600 .75rem/1.1 var(--font-body);color:var(--muted)}
 .route-hint{margin:8px 0 0;font-size:.8rem;color:var(--muted)}
+.route-pick.is-long{flex-basis:100%}
+.route-more{display:flex;align-items:center;gap:10px;margin-top:6px}
+.route-more[hidden]{display:none}
+.route-count{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.route-arrow{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:background .2s,opacity .2s}
+.route-arrow:hover:not(:disabled){border-color:var(--ink)}
+.route-arrow:disabled{opacity:.35;cursor:default}
+.route-pick.more-right .route-scroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.route-pick.more-left .route-scroll{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+.route-pick.more-left.more-right .route-scroll{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
 .cmp-tools-side{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 12px}
 .cmp-level-pills{display:flex;flex-wrap:wrap;gap:8px}
 .route-swap{white-space:nowrap}
@@ -1019,7 +1029,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 /* A long destination list (more than eight) sits in two columns, read down the first, then the second. */
 .foot-cols{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto);grid-template-columns:repeat(2,minmax(0,max-content));gap:4px 32px}
 .footgrid:has(.foot-cols){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.55fr)}
-.footer-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:.85rem}
+.footer-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:.85rem}
 .to-top{display:inline-flex;gap:6px;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}
 .to-top span{transition:transform .3s var(--ease-out)}
 .to-top:hover span{transform:translateY(-3px)}

@@ -208,7 +208,7 @@ function renderDestination(k) {
   ];
   const primary = d.official[0];
   const steps = [
-    ['Shortlist two courses', `Compare modules, assessment and campus, not just the course title. Ask each provider: ${d.life}`, 'Two courses you can compare side by side', ['tool', 'path'], 'Find my study path'],
+    ['Shortlist two courses', `Compare modules, assessment and campus, not just the course title. Ask each provider: ${d.ask}`, 'Two courses you can compare side by side', ['tool', 'path'], 'Find my study path'],
     ['Count the full cost', `Add tuition, rent, food and travel in ${pg.costCurrency || d.currency}, then convert at the rate your bank gives you.`, 'A first-year budget in rupees', ['tool', 'budget'], 'Plan my budget'],
     ['Work back from the intake', `Main intakes are usually ${lower(f.intakes)}. Starting nine to twelve months ahead leaves time to apply without rushing.`, 'A timeline with your deadlines', ['tool', 'timeline'], 'Plan your intake'],
     ['Check the official steps', pg.officialStepText || `Use the official checklist for ${the}${d.name} to see which documents apply to you.`, 'The official checklist for your visa', ['link', primary.url], pg.officialStepLabel || 'Open the official guidance']
@@ -826,6 +826,33 @@ $('how-steps').innerHTML = howSteps.map(([title, body, get, tool, label], i) => 
 /* ---------- Compare destinations ---------- */
 // Typical patterns only. Years: [usual, longest]. Months: 1 = January; "some" = intakes only some courses offer.
 const destFacts = Object.fromEntries(DESTS.map(d => [d.key, d.facts]));
+/* A long route picker shows how many destinations it holds and offers arrows (v1.24): with 31 stops most sit
+   off to the side, and sideways scrolling is hard to find with a mouse. The arrows move it by most of its width,
+   and dim at each end; the edge fades only on the side with more to see. */
+function routeCue(pick, n) {
+  const sc = pick && pick.querySelector('.route-scroll');
+  if (!sc) return;
+  let bar = pick.querySelector('.route-more');
+  if (!bar) {
+    bar = document.createElement('div'); bar.className = 'route-more';
+    const arrow = (d, label, path) => `<button class="route-arrow" type="button" data-dir="${d}" aria-label="${label}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+    bar.innerHTML = `${arrow(-1, 'Show earlier destinations', 'M15 5l-7 7 7 7')}<span class="route-count"></span>${arrow(1, 'Show more destinations', 'M9 5l7 7-7 7')}`;
+    sc.after(bar);
+    bar.addEventListener('click', e => { const b = e.target.closest('.route-arrow'); if (b) sc.scrollBy({left: +b.dataset.dir * sc.clientWidth * 0.75, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
+    sc.addEventListener('scroll', () => requestAnimationFrame(update), {passive: true});
+    addEventListener('resize', () => requestAnimationFrame(update), {passive: true});
+  }
+  function update() {
+    const more = sc.scrollWidth > sc.clientWidth + 4, left = sc.scrollLeft > 4, right = sc.scrollLeft + sc.clientWidth < sc.scrollWidth - 4;
+    bar.hidden = !more;
+    pick.classList.toggle('more-left', more && left);
+    pick.classList.toggle('more-right', more && right);
+    bar.querySelector('.route-count').textContent = `${n} destinations`;
+    const [prev, next] = bar.querySelectorAll('.route-arrow');
+    prev.disabled = !left; next.disabled = !right;
+  }
+  requestAnimationFrame(update);
+}
 (function compareDestinations() {
   const stops = $('cmp-stops'), run = $('cmp-run'), out = $('cmp');
   const all = placed('compare').map(d => d.key);
@@ -843,6 +870,7 @@ const destFacts = Object.fromEntries(DESTS.map(d => [d.key, d.facts]));
   stops.innerHTML = all.map(k => `<button class="route-stop" type="button" data-cmp="${k}" aria-pressed="false"><span class="route-node" aria-hidden="true"></span><span class="route-name">${info(k).name}</span><span class="route-side"></span></button>`).join('');
   stops.parentElement.style.setProperty('--n', all.length);
   $('cmp-pick').classList.toggle('is-long', all.length > 6);
+  routeCue($('cmp-pick'), all.length);
 
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
   // The next typical intake on or after the chosen month, and any earlier start some courses offer.
@@ -901,7 +929,7 @@ const destFacts = Object.fromEntries(DESTS.map(d => [d.key, d.facts]));
       + row('starts', 'Start dates', pair(starts), '', 'Main intakes')
       + planner()
       + row('money', 'Currency and cities', pair(money))
-      + row('ask', 'Ask before you apply', pair((k, d) => `<p class="cmp-ask">${d.life}</p>`));
+      + row('ask', 'Ask before you apply', pair((k, d) => `<p class="cmp-ask">${esc(d.ask)}</p>`));
   }
   function render(changed = [], focusMonth) {
     for (const s of stops.querySelectorAll('[data-cmp]')) {

@@ -83,6 +83,11 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+40. **A review with the owner's new design skills (6 December 2026).** "Using these skills accordingly, Improve the whole website and pages." A UI review (ui-design-review) of the home page and destination pages at 375, 768 and 1440 px in both themes, with axe-core, overflow, touch-target and text-size checks. No accessibility violations, sideways scrolling or script errors were found.
+   - **Fixed:** "[object Object]" in Compare's "Ask before you apply" row and in each destination page's first step. Since v1.22 the Student guide photos and that text shared a name (`life`); the text is now `ask`.
+   - **Fixed:** Compare's destination picker showed 10 of 31 destinations, with nothing to say more were hidden sideways. It now takes the full width (16 on a laptop), says "31 destinations", and has arrows and a fade on the side with more (`routeCue` in `app.js`).
+   - **Fixed:** the footer's bottom row is aligned on one line.
+   - **Kept:** "University name" in the sample stories is the v1.10 rule (no real university in samples), not a placeholder to fill.
 39. **Night versions of the destination header photos (6 December 2026).** "For each destination hero image, I need night version as crisp as day image. Please give me prompt to generate all at once. Image need to be ultra crisp. similar to the home hero images."
    - 30 photos: the 12 hero landscapes outside Europe and the 18 European page headers. Europe already has its night version.
    - The prompt is in `docs/image-prompts-night-heroes.md`. The owner attaches the day photos from `edventure-day-photos.zip` (sent with the prompt) and gets back `<slot>-night.png`.
