@@ -89,7 +89,15 @@
     "costCurrency": ""
   },
   "hero": null,
-  "pageHeader": null,
+  "pageHeader": {
+    "file": "page-no",
+    "w": 2048,
+    "h": 1152,
+    "alt": "The wooden wharf houses of Bergen across the harbour, with mountains behind",
+    "night": null,
+    "placeholder": "linear-gradient(180deg,#929fab,#82887b 25%,#796850 50%,#7b7776 75%,#707780)",
+    "placeholderNight": null
+  },
   "glance": {
     "light": {
       "src": "assets/dest/dest-no-light-2000w.webp",
@@ -166,5 +174,35 @@
     "description": "",
     "slug": "study-in-norway"
   },
-  "notes": "Switched live on 30 November 2026, as the owner asked, before its sources and facts were checked. To do before the site goes public: open each official link, confirm it is the current official page and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab). Photos are optional: until they arrive, its page shows route lines (prompts: docs/image-prompts.md §6c and the ChatGPT prompt pack)."
+  "notes": "Switched live on 30 November 2026, as the owner asked, before its sources and facts were checked. To do before the site goes public: open each official link, confirm it is the current official page and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab). Photos are optional: until they arrive, its page shows route lines (prompts: docs/image-prompts.md §6c and the ChatGPT prompt pack).",
+  "family": {
+    "light": {
+      "src": "assets/dest/family-no-light-2000w.webp",
+      "small": "assets/dest/family-no-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.173
+    },
+    "dark": {
+      "src": "assets/dest/family-no-dark-2000w.webp",
+      "small": "assets/dest/family-no-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.173
+    }
+  },
+  "life": {
+    "light": {
+      "src": "assets/dest/life-no-light-2000w.webp",
+      "small": "assets/dest/life-no-light-960w.webp",
+      "w": 2000,
+      "h": 1333
+    },
+    "dark": {
+      "src": "assets/dest/life-no-dark-2000w.webp",
+      "small": "assets/dest/life-no-dark-960w.webp",
+      "w": 2000,
+      "h": 1333
+    }
+  }
 }

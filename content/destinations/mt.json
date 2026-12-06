@@ -82,7 +82,15 @@
     "costCurrency": ""
   },
   "hero": null,
-  "pageHeader": null,
+  "pageHeader": {
+    "file": "page-mt",
+    "w": 2048,
+    "h": 1152,
+    "alt": "Valletta's skyline and bastions across the harbour",
+    "night": null,
+    "placeholder": "linear-gradient(180deg,#a8acad,#c3c2bf 25%,#ba9f84 50%,#8b8683 75%,#747879)",
+    "placeholderNight": null
+  },
   "glance": {
     "light": {
       "src": "assets/dest/dest-mt-light-2000w.webp",
@@ -159,5 +167,35 @@
     "description": "",
     "slug": "study-in-malta"
   },
-  "notes": "Switched live on 30 November 2026, as the owner asked, before its sources and facts were checked. To do before the site goes public: open each official link, confirm it is the current official page and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab). Photos are optional: until they arrive, its page shows route lines (prompts: docs/image-prompts.md §6c and the ChatGPT prompt pack)."
+  "notes": "Switched live on 30 November 2026, as the owner asked, before its sources and facts were checked. To do before the site goes public: open each official link, confirm it is the current official page and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab). Photos are optional: until they arrive, its page shows route lines (prompts: docs/image-prompts.md §6c and the ChatGPT prompt pack).",
+  "family": {
+    "light": {
+      "src": "assets/dest/family-mt-light-2000w.webp",
+      "small": "assets/dest/family-mt-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.23
+    },
+    "dark": {
+      "src": "assets/dest/family-mt-dark-2000w.webp",
+      "small": "assets/dest/family-mt-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.23
+    }
+  },
+  "life": {
+    "light": {
+      "src": "assets/dest/life-mt-light-2000w.webp",
+      "small": "assets/dest/life-mt-light-960w.webp",
+      "w": 2000,
+      "h": 1333
+    },
+    "dark": {
+      "src": "assets/dest/life-mt-dark-2000w.webp",
+      "small": "assets/dest/life-mt-dark-960w.webp",
+      "w": 2000,
+      "h": 1333
+    }
+  }
 }

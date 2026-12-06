@@ -60,6 +60,14 @@
 
 **Destination section photos.** Checked with stand-in photos (the home page's Student stories and For parents photos) on Japan, at 1440 × 900 and 390 × 844, in both themes: the home page's layouts, photos loaded and faded in, and nothing past the edge.
 
+**Destination photos** (decision 36):
+- All 152 arrived on the upload page, named by place. Each file matched the page's record of its size and dimensions.
+- Contact sheets of all 152, with a guide at 45% of the width: the text side stays calm, the day and evening photos match, and no lettering was seen.
+- People sizes: face detector, faces kept only when found in both photos of a pair; four drawn head boxes checked by eye.
+- `install-photos.js --enlarge`: 152 of 152 installed, no warnings.
+- Destination pages in both themes (United Kingdom, Germany, France, India and Japan, at 1,440, 1,024 and 390 px): each section shows its new photo for its theme, no failed requests or script errors, and nothing past the edge. This found the For parents light crop cutting families off; fixed and checked again.
+- `node tools/build.js --check` is clean; `node test-logic.js`: 24 pass.
+
 **The privacy notice** (decision 35), served from `dist/` and in the demo:
 - axe: no findings, in light and dark themes; nothing past the edge at 1440 × 900 and 390 × 844.
 - Linked from the footer, the booking form's note (it opens /privacy.html from destination pages too) and the cookie banner.

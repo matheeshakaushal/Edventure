@@ -119,7 +119,22 @@
     }
   },
   "pageHeader": null,
-  "glance": null,
+  "glance": {
+    "light": {
+      "src": "assets/dest/dest-nz-light-2000w.webp",
+      "small": "assets/dest/dest-nz-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.127
+    },
+    "dark": {
+      "src": "assets/dest/dest-nz-dark-2000w.webp",
+      "small": "assets/dest/dest-nz-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.127
+    }
+  },
   "gallery": [
     {
       "n": 1,
@@ -179,5 +194,35 @@
     "title": "Study in New Zealand | edventure",
     "description": "",
     "slug": "study-in-new-zealand"
+  },
+  "family": {
+    "light": {
+      "src": "assets/dest/family-nz-light-2000w.webp",
+      "small": "assets/dest/family-nz-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.149
+    },
+    "dark": {
+      "src": "assets/dest/family-nz-dark-2000w.webp",
+      "small": "assets/dest/family-nz-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.149
+    }
+  },
+  "life": {
+    "light": {
+      "src": "assets/dest/life-nz-light-2000w.webp",
+      "small": "assets/dest/life-nz-light-960w.webp",
+      "w": 2000,
+      "h": 1333
+    },
+    "dark": {
+      "src": "assets/dest/life-nz-dark-2000w.webp",
+      "small": "assets/dest/life-nz-dark-960w.webp",
+      "w": 2000,
+      "h": 1333
+    }
   }
 }

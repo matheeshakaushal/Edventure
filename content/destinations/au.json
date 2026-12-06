@@ -131,7 +131,22 @@
     }
   },
   "pageHeader": null,
-  "glance": null,
+  "glance": {
+    "light": {
+      "src": "assets/dest/dest-au-light-2000w.webp",
+      "small": "assets/dest/dest-au-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.186
+    },
+    "dark": {
+      "src": "assets/dest/dest-au-dark-2000w.webp",
+      "small": "assets/dest/dest-au-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.186
+    }
+  },
   "gallery": [
     {
       "n": 1,
@@ -195,5 +210,35 @@
     "title": "Study in Australia | edventure",
     "description": "",
     "slug": "study-in-australia"
+  },
+  "family": {
+    "light": {
+      "src": "assets/dest/family-au-light-2000w.webp",
+      "small": "assets/dest/family-au-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.19
+    },
+    "dark": {
+      "src": "assets/dest/family-au-dark-2000w.webp",
+      "small": "assets/dest/family-au-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.19
+    }
+  },
+  "life": {
+    "light": {
+      "src": "assets/dest/life-au-light-2000w.webp",
+      "small": "assets/dest/life-au-light-960w.webp",
+      "w": 2000,
+      "h": 1333
+    },
+    "dark": {
+      "src": "assets/dest/life-au-dark-2000w.webp",
+      "small": "assets/dest/life-au-dark-960w.webp",
+      "w": 2000,
+      "h": 1333
+    }
   }
 }

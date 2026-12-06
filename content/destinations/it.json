@@ -87,7 +87,15 @@
     "costCurrency": ""
   },
   "hero": null,
-  "pageHeader": null,
+  "pageHeader": {
+    "file": "page-it",
+    "w": 2048,
+    "h": 1152,
+    "alt": "The Ponte Vecchio across the Arno in Florence",
+    "night": null,
+    "placeholder": "linear-gradient(180deg,#a9b2b1,#b9b7ac 25%,#ae8b5f 50%,#876d44 75%,#9f8e6c)",
+    "placeholderNight": null
+  },
   "glance": {
     "light": {
       "src": "assets/dest/dest-it-light-2000w.webp",
@@ -164,5 +172,35 @@
     "description": "",
     "slug": "study-in-italy"
   },
-  "notes": "Switched live on 30 November 2026, as the owner asked, before its sources and facts were checked. To do before the site goes public: open each official link, confirm it is the current official page and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab). Photos are optional: until they arrive, its page shows route lines (prompts: docs/image-prompts.md §6c and the ChatGPT prompt pack)."
+  "notes": "Switched live on 30 November 2026, as the owner asked, before its sources and facts were checked. To do before the site goes public: open each official link, confirm it is the current official page and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab). Photos are optional: until they arrive, its page shows route lines (prompts: docs/image-prompts.md §6c and the ChatGPT prompt pack).",
+  "family": {
+    "light": {
+      "src": "assets/dest/family-it-light-2000w.webp",
+      "small": "assets/dest/family-it-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.14
+    },
+    "dark": {
+      "src": "assets/dest/family-it-dark-2000w.webp",
+      "small": "assets/dest/family-it-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.14
+    }
+  },
+  "life": {
+    "light": {
+      "src": "assets/dest/life-it-light-2000w.webp",
+      "small": "assets/dest/life-it-light-960w.webp",
+      "w": 2000,
+      "h": 1333
+    },
+    "dark": {
+      "src": "assets/dest/life-it-dark-2000w.webp",
+      "small": "assets/dest/life-it-dark-960w.webp",
+      "w": 2000,
+      "h": 1333
+    }
+  }
 }

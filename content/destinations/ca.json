@@ -127,7 +127,22 @@
     }
   },
   "pageHeader": null,
-  "glance": null,
+  "glance": {
+    "light": {
+      "src": "assets/dest/dest-ca-light-2000w.webp",
+      "small": "assets/dest/dest-ca-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.125
+    },
+    "dark": {
+      "src": "assets/dest/dest-ca-dark-2000w.webp",
+      "small": "assets/dest/dest-ca-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.125
+    }
+  },
   "gallery": [
     {
       "n": 1,
@@ -187,5 +202,35 @@
     "title": "Study in Canada | edventure",
     "description": "",
     "slug": "study-in-canada"
+  },
+  "family": {
+    "light": {
+      "src": "assets/dest/family-ca-light-2000w.webp",
+      "small": "assets/dest/family-ca-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.148
+    },
+    "dark": {
+      "src": "assets/dest/family-ca-dark-2000w.webp",
+      "small": "assets/dest/family-ca-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.148
+    }
+  },
+  "life": {
+    "light": {
+      "src": "assets/dest/life-ca-light-2000w.webp",
+      "small": "assets/dest/life-ca-light-960w.webp",
+      "w": 2000,
+      "h": 1333
+    },
+    "dark": {
+      "src": "assets/dest/life-ca-dark-2000w.webp",
+      "small": "assets/dest/life-ca-dark-960w.webp",
+      "w": 2000,
+      "h": 1333
+    }
   }
 }

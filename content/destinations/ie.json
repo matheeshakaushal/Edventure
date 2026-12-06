@@ -91,7 +91,15 @@
     "costCurrency": ""
   },
   "hero": null,
-  "pageHeader": null,
+  "pageHeader": {
+    "file": "page-ie",
+    "w": 2048,
+    "h": 1152,
+    "alt": "The Ha'penny Bridge over the River Liffey in Dublin",
+    "night": null,
+    "placeholder": "linear-gradient(180deg,#939ba6,#9d9c9f 25%,#887a6a 50%,#625747 75%,#766c60)",
+    "placeholderNight": null
+  },
   "glance": {
     "light": {
       "src": "assets/dest/dest-ie-light-2000w.webp",
@@ -168,5 +176,35 @@
     "description": "",
     "slug": "study-in-ireland"
   },
-  "notes": "Switched live on 30 November 2026, as the owner asked, before its sources and facts were checked. To do before the site goes public: open each official link, confirm it is the current official page and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab). Photos are optional: until they arrive, its page shows route lines (prompts: docs/image-prompts.md §6c and the ChatGPT prompt pack)."
+  "notes": "Switched live on 30 November 2026, as the owner asked, before its sources and facts were checked. To do before the site goes public: open each official link, confirm it is the current official page and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab). Photos are optional: until they arrive, its page shows route lines (prompts: docs/image-prompts.md §6c and the ChatGPT prompt pack).",
+  "family": {
+    "light": {
+      "src": "assets/dest/family-ie-light-2000w.webp",
+      "small": "assets/dest/family-ie-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.204
+    },
+    "dark": {
+      "src": "assets/dest/family-ie-dark-2000w.webp",
+      "small": "assets/dest/family-ie-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.204
+    }
+  },
+  "life": {
+    "light": {
+      "src": "assets/dest/life-ie-light-2000w.webp",
+      "small": "assets/dest/life-ie-light-960w.webp",
+      "w": 2000,
+      "h": 1333
+    },
+    "dark": {
+      "src": "assets/dest/life-ie-dark-2000w.webp",
+      "small": "assets/dest/life-ie-dark-960w.webp",
+      "w": 2000,
+      "h": 1333
+    }
+  }
 }

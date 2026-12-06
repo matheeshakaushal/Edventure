@@ -87,7 +87,15 @@
     "costCurrency": ""
   },
   "hero": null,
-  "pageHeader": null,
+  "pageHeader": {
+    "file": "page-cy",
+    "w": 2048,
+    "h": 1152,
+    "alt": "The Limassol seafront and marina across the water",
+    "night": null,
+    "placeholder": "linear-gradient(180deg,#98acba,#b5b9bb 25%,#9a8464 50%,#878a85 75%,#637b7e)",
+    "placeholderNight": null
+  },
   "glance": {
     "light": {
       "src": "assets/dest/dest-cy-light-2000w.webp",
@@ -164,5 +172,35 @@
     "description": "",
     "slug": "study-in-cyprus"
   },
-  "notes": "Switched live on 30 November 2026, as the owner asked, before its sources and facts were checked. To do before the site goes public: open each official link, confirm it is the current official page and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab). Photos are optional: until they arrive, its page shows route lines (prompts: docs/image-prompts.md §6c and the ChatGPT prompt pack)."
+  "notes": "Switched live on 30 November 2026, as the owner asked, before its sources and facts were checked. To do before the site goes public: open each official link, confirm it is the current official page and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab). Photos are optional: until they arrive, its page shows route lines (prompts: docs/image-prompts.md §6c and the ChatGPT prompt pack).",
+  "family": {
+    "light": {
+      "src": "assets/dest/family-cy-light-2000w.webp",
+      "small": "assets/dest/family-cy-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.131
+    },
+    "dark": {
+      "src": "assets/dest/family-cy-dark-2000w.webp",
+      "small": "assets/dest/family-cy-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.131
+    }
+  },
+  "life": {
+    "light": {
+      "src": "assets/dest/life-cy-light-2000w.webp",
+      "small": "assets/dest/life-cy-light-960w.webp",
+      "w": 2000,
+      "h": 1333
+    },
+    "dark": {
+      "src": "assets/dest/life-cy-dark-2000w.webp",
+      "small": "assets/dest/life-cy-dark-960w.webp",
+      "w": 2000,
+      "h": 1333
+    }
+  }
 }

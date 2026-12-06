@@ -1082,6 +1082,9 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .guide-bleed{--pos:80% 45%}
 .dest-family{--ph:calc(var(--head-k) * var(--people-w) / var(--head));--bh:calc((var(--ph) - 36px) / 1.18)}
 [data-theme=dark] .dest-family{--head:var(--head-dark,.16)}
+/* A destination's family photos share one framing in both themes (the family in the left 45%), unlike the home
+   page's two For parents photos, so both themes keep the family in view. */
+.dest-family .parents-bleed{--pos:8% 40%}
 .dest-family .parents-copy .concerns{margin-bottom:24px}
 .dest-glance.no-photo .wrap{position:relative}
 .dest-glance.no-photo .why-copy{min-height:0}

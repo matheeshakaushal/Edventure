@@ -83,6 +83,16 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+36. **v1.22: the destination photos (6 December 2026).** The owner asked for one prompt to make every photo still missing from the destination pages, made the 152 photos with it in ChatGPT, uploaded them to a new upload page (https://claude.ai/artifact/8yHx7a2PaqJtSNrzbLNbcW, each named by its place) and said "commit".
+   - **What they are:**
+     - a Student guide still life and a For parents family, day and evening, for all 31 destinations (124);
+     - At a glance, day and evening, for the United Kingdom, Australia, New Zealand, Canada and Europe (10);
+     - a page header landscape for each of the 18 European countries (18), in place of Europe's landscape.
+   - **Checked** on contact sheets: each keeps its brief's calm side for the text (families on the left, desk objects and At a glance people on the right), each evening photo matches its day photo, and no lettering was seen. Every destination page was looked at in both themes on a laptop and a phone.
+   - **Sizes.** ChatGPT's own 1,536 px, not upscaled. Enlarged to 2,000 px (page headers to 2,048 px, cropped to 16:9 around the middle) with Lanczos and a light sharpen (`install-photos.js --enlarge`), as on 1 December. Upscaled replacements (Upscayl) can be added in the admin at any time and will look crisper.
+   - **People sizes** were measured with the calibrated face detector (head ≈ 1.33 × the face box). A face counts only when it is found in both the day and the evening photo (the detector mistook lamps and dark shapes for faces in some evening photos), and both photos of a pair get the same value: 0.108 to 0.23 of the photo's height.
+   - **A fix on the page:** a destination's For parents photo now keeps the family in view in both themes. The home page's light-theme crop (made for its own differently framed photo) cut the families off.
+   - **Page headers** got descriptions of their views (they were "<country> landscape").
 35. **v1.22: a privacy notice.** The owner asked: "Privacy notice - Please create accordingly. I will insert the tracking ID later."
    - **The page** (`privacy.html`, linked from the footer, the booking form and the cookie banner) is built from the site's own settings, so it changes by itself when they do:
      - who we are and how to reach us;
@@ -323,7 +333,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
    - **Photos:** ChatGPT prompts are in `docs/image-prompts-chatgpt.md`.
    - **The hero:** answered by decision 31: every destination outside Europe has its own scene (13).
 8c. **Marketing tags (decision 34).** Which tools does the owner use? Paste their IDs in Marketing and SEO after setting the web address. Keep "Ask before tracking" on unless an adviser says otherwise. The privacy notice (decision 35) lists each tool once its ID is set.
-8d. **Destination section photos (decision 34).** 124 optional photos (two pairs for each of 31 destinations): make them with `docs/image-prompts-destination-sections.md`, starting with the destinations promoted most.
+8d. **Destination section photos (decision 34).** Answered by decision 36: all 152 photos still missing from the destination pages are installed. Optional: upscale them (Upscayl) and replace them in the admin for crisper photos.
 8e. **Smaller hero landscape copies?** Phones would load destination pages faster with an 828 px copy of each landscape. That re-exports hero images, so it needs the owner's yes.
 8b. **The student guides (decision 33).** Before the site goes public, read each destination's guide against the official pages it links to and press "Checked today" (Student guide tab). Work and after-study rules change often; recheck them at least once a year.
 9. **Section photos in the admin?** Replacing the home page's section background photos is not in the admin yet; Claude Code installs them.

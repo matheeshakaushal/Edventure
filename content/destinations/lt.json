@@ -88,7 +88,15 @@
     "costCurrency": ""
   },
   "hero": null,
-  "pageHeader": null,
+  "pageHeader": {
+    "file": "page-lt",
+    "w": 2048,
+    "h": 1152,
+    "alt": "Vilnius old town and its church towers across the Neris",
+    "night": null,
+    "placeholder": "linear-gradient(180deg,#b3b3b1,#bcbab5 25%,#857452 50%,#514c35 75%,#7a6e53)",
+    "placeholderNight": null
+  },
   "glance": {
     "light": {
       "src": "assets/dest/dest-lt-light-2000w.webp",
@@ -165,5 +173,35 @@
     "description": "",
     "slug": "study-in-lithuania"
   },
-  "notes": "Switched live on 30 November 2026, as the owner asked, before its sources and facts were checked. To do before the site goes public: open each official link, confirm it is the current official page and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab). Photos are optional: until they arrive, its page shows route lines (prompts: docs/image-prompts.md §6c and the ChatGPT prompt pack)."
+  "notes": "Switched live on 30 November 2026, as the owner asked, before its sources and facts were checked. To do before the site goes public: open each official link, confirm it is the current official page and press “Checked today” (Official sources tab); check the typical course lengths and intakes with two or three providers and press “Checked today” (Facts tab). Photos are optional: until they arrive, its page shows route lines (prompts: docs/image-prompts.md §6c and the ChatGPT prompt pack).",
+  "family": {
+    "light": {
+      "src": "assets/dest/family-lt-light-2000w.webp",
+      "small": "assets/dest/family-lt-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.178
+    },
+    "dark": {
+      "src": "assets/dest/family-lt-dark-2000w.webp",
+      "small": "assets/dest/family-lt-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.178
+    }
+  },
+  "life": {
+    "light": {
+      "src": "assets/dest/life-lt-light-2000w.webp",
+      "small": "assets/dest/life-lt-light-960w.webp",
+      "w": 2000,
+      "h": 1333
+    },
+    "dark": {
+      "src": "assets/dest/life-lt-dark-2000w.webp",
+      "small": "assets/dest/life-lt-dark-960w.webp",
+      "w": 2000,
+      "h": 1333
+    }
+  }
 }

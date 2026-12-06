@@ -126,7 +126,22 @@
     }
   },
   "pageHeader": null,
-  "glance": null,
+  "glance": {
+    "light": {
+      "src": "assets/dest/dest-uk-light-2000w.webp",
+      "small": "assets/dest/dest-uk-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.125
+    },
+    "dark": {
+      "src": "assets/dest/dest-uk-dark-2000w.webp",
+      "small": "assets/dest/dest-uk-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.125
+    }
+  },
   "gallery": [
     {
       "n": 1,
@@ -190,5 +205,35 @@
     "title": "Study in the United Kingdom | edventure",
     "description": "",
     "slug": "study-in-united-kingdom"
+  },
+  "family": {
+    "light": {
+      "src": "assets/dest/family-uk-light-2000w.webp",
+      "small": "assets/dest/family-uk-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.2
+    },
+    "dark": {
+      "src": "assets/dest/family-uk-dark-2000w.webp",
+      "small": "assets/dest/family-uk-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.2
+    }
+  },
+  "life": {
+    "light": {
+      "src": "assets/dest/life-uk-light-2000w.webp",
+      "small": "assets/dest/life-uk-light-960w.webp",
+      "w": 2000,
+      "h": 1333
+    },
+    "dark": {
+      "src": "assets/dest/life-uk-dark-2000w.webp",
+      "small": "assets/dest/life-uk-dark-960w.webp",
+      "w": 2000,
+      "h": 1333
+    }
   }
 }

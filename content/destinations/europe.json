@@ -106,7 +106,22 @@
     }
   },
   "pageHeader": null,
-  "glance": null,
+  "glance": {
+    "light": {
+      "src": "assets/dest/dest-europe-light-2000w.webp",
+      "small": "assets/dest/dest-europe-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.148
+    },
+    "dark": {
+      "src": "assets/dest/dest-europe-dark-2000w.webp",
+      "small": "assets/dest/dest-europe-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.148
+    }
+  },
   "gallery": [],
   "guide": {
     "apply": "Each country, and often each university, has its own route. Some use a national portal, such as Uni-Assist in Germany, Studielink in the Netherlands, University Admissions in Sweden or Studyinfo in Finland; others ask you to apply directly. Deadlines for September can fall as early as January, so start with the country’s page.",
@@ -142,5 +157,35 @@
     "title": "Study across Europe | edventure",
     "description": "",
     "slug": "study-in-europe"
+  },
+  "family": {
+    "light": {
+      "src": "assets/dest/family-europe-light-2000w.webp",
+      "small": "assets/dest/family-europe-light-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.182
+    },
+    "dark": {
+      "src": "assets/dest/family-europe-dark-2000w.webp",
+      "small": "assets/dest/family-europe-dark-960w.webp",
+      "w": 2000,
+      "h": 1333,
+      "head": 0.182
+    }
+  },
+  "life": {
+    "light": {
+      "src": "assets/dest/life-europe-light-2000w.webp",
+      "small": "assets/dest/life-europe-light-960w.webp",
+      "w": 2000,
+      "h": 1333
+    },
+    "dark": {
+      "src": "assets/dest/life-europe-dark-2000w.webp",
+      "small": "assets/dest/life-europe-dark-960w.webp",
+      "w": 2000,
+      "h": 1333
+    }
   }
 }
