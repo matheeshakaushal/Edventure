@@ -806,6 +806,23 @@ if (destRows.length) megaShow(destRows[0].key, false);
 $('sheet-dests').innerHTML = destRows.map(r => `<a class="sheet-dest" href="${r.href}">${thumb(r)}${r.name}</a>`).join('');
 if (underEurope.length) $('sheet-dests').insertAdjacentHTML('afterend', `<p class="sheet-subs"><span>In ${esc(D.europe.name)}:</span>${subLinks({subs: underEurope})}</p>`);
 
+/* ---------- Holidays and special hours in the footer (decision 51) ----------
+   The next ones within three weeks, at most two, by Sri Lanka's date; the build writes them all, the page picks. */
+{
+  const el = document.querySelector('.foot-holiday[data-holidays]');
+  if (el) try {
+    const today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Colombo'}).format(new Date());
+    const soon = new Date(Date.parse(today + 'T00:00:00Z') + 21 * 864e5).toISOString().slice(0, 10);
+    const day = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'});
+    const t = x => x.replace(/^0/, '');
+    const next = JSON.parse(el.dataset.holidays).filter(h => h.date >= today && h.date <= soon).slice(0, 2);
+    if (next.length) {
+      el.innerHTML = next.map(h => esc(h.open ? `${day(h.date)}: open ${t(h.open)}–${t(h.close)}` : `Closed on ${day(h.date)}`) + (h.name ? ` (${esc(h.name)})` : '')).join('<br>');
+      el.hidden = false;
+    }
+  } catch {}
+}
+
 /* ---------- Starting point (tabs) ---------- */
 const paths = SITE.paths.map(p => ({tab: esc(p.tab), title: esc(p.title), lead: esc(p.lead), decisions: p.decisions.map(x => [esc(x.q), esc(x.a)]), routes: p.routes.map(esc), tools: p.tools, bg: p.bg}));
 const toolName = Object.fromEntries(toolInfo.map(t => [t[0], t[1]]));

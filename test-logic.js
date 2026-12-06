@@ -175,7 +175,7 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   const pagesOut = site.landingPages(index, mk);
   assert.equal(Object.keys(pagesOut).length, runtime(mk).destinations.filter(d => d.show.page).length, 'One page per destination with a page');
   const jpPage = pagesOut['study-in-japan/index.html'];
-  assert.ok(jpPage.includes('<base href="/">') && jpPage.includes('window.EDV_ROUTE="country/jp"') && /<title>Study in Japan \| edventure<\/title>/.test(jpPage) && /rel="preload" as="image" href="assets\/scene-jp-1600w\.webp"/.test(jpPage), 'Its page opens on the destination, with its title and header photo first');
+  assert.ok(jpPage.includes('<base href="/">') && jpPage.includes('window.EDV_ROUTE="country/jp"') && /<title>Study in Japan from Sri Lanka \| edventure<\/title>/.test(jpPage) && /rel="preload" as="image" href="assets\/scene-jp-1600w\.webp"/.test(jpPage), 'Its page opens on the destination, with its title and header photo first');
   assert.ok(!/href="#country\//.test(site.withPaths(index, base)), 'Links use the clean addresses on the host');
   assert.ok(/noindex/.test(site.notFound(base)) && /Page not found/.test(site.notFound(base)), 'A real page for unknown addresses');
   assert.ok(site.sitemap(mk).includes('https://edventure.example/study-in-japan/') && site.sitemap(base) === null, 'The sitemap lists every destination page once there is an address');
@@ -445,3 +445,28 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   } finally { globalThis.fetch = realFetch; delete globalThis.caches; }
   console.log('PASS The weather now: two places, the site named, cached for 30 minutes, typical weather when it fails');
 })().catch(e => { console.error('FAIL', e.message, e.stack); process.exit(1); });
+
+/* ---------- Business details and Google Business Profile mapping (decision 51) ---------- */
+{
+  const R = require('./tools/content-rules.js'), B = R.business, b = B.blank();
+  b.phones = ['077 123 4567', '+44 20 7946 0000'];
+  for (const k of ['mon', 'tue', 'wed', 'thu', 'fri']) b.hours[k] = {open: '09:00', close: '17:30'};
+  b.hours.sat = {open: '09:00', close: '13:00'};
+  b.holidays = [{date: '2026-12-25', name: 'Christmas Day', open: '', close: ''}, {date: '2026-12-24', name: 'Eve', open: '09:00', close: '12:00'}];
+  assert.deepEqual(B.hoursLines(b), ['Mon–Fri 9:00–17:30', 'Sat 9:00–13:00'], 'Days with the same hours together, closed days left out');
+  assert.equal(B.tel('077 123 4567'), '+94771234567'); assert.equal(B.tel('+44 20 7946 0000'), '+442079460000');
+  const g = B.toGoogle(b, 'https://example.lk/');
+  assert.equal(g.mask, 'phoneNumbers,regularHours,specialHours,websiteUri');
+  assert.equal(g.body.regularHours.periods.length, 6);
+  assert.deepEqual(g.body.specialHours.specialHourPeriods[0], {startDate: {year: 2026, month: 12, day: 24}, endDate: {year: 2026, month: 12, day: 24}, openTime: {hours: 9, minutes: 0}, closeTime: {hours: 12, minutes: 0}}, 'Holidays in date order, special hours kept');
+  assert.equal(g.body.specialHours.specialHourPeriods[1].closed, true);
+  const back = B.fromGoogle(g.body);
+  assert.deepEqual([back.hours.sat, back.hours.sun, back.phones[0], back.holidays.length], [{open: '09:00', close: '13:00'}, {open: '', close: ''}, '+94771234567', 2], 'Google’s answer reads back the same');
+  const content = require('./tools/build.js').readContent(__dirname);
+  const issues = c => R.validate(c, {today: '2026-12-06', fileExists: () => true}).filter(i => i.area === 'Business details').map(i => i.field);
+  content.site.business = Object.assign(B.blank(), {phones: ['12', ''], email: 'not-an-email', mapUrl: 'http://maps', hours: Object.assign(B.blank().hours, {mon: {open: '17:00', close: '09:00'}, tue: {open: '09:00', close: ''}}), holidays: [{date: '', name: '', open: '', close: ''}]});
+  assert.deepEqual(issues(content).sort(), ['business.email', 'business.holidays.0.date', 'business.hours.mon', 'business.hours.tue', 'business.mapUrl', 'business.phones.0'].sort(), 'Each wrong field is named');
+  content.site.business = B.blank();
+  assert.deepEqual(issues(content), [], 'Empty details are fine (nothing shows)');
+  console.log('PASS Business details: hours, phone numbers, checks, and the Google Business Profile mapping both ways');
+}

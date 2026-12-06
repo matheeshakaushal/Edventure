@@ -135,6 +135,15 @@
       "type": "object", "required": ["contact", "seo", "sections", "paths", "how", "parents", "officialDomains"],
       "properties": {
         "home": {"type": "object", "description": "Where students start: the start of the destination hero's line, with Colombo's typical weather.", "required": ["name", "city", "lat", "lon"], "properties": {"name": {"type": "string"}, "city": {"type": "string"}, "lat": {"type": "number"}, "lon": {"type": "number"}, "climate": {"type": "object", "description": "Typical weather by month from NASA POWER (tools/climate.js): [average °C, rain mm a day, cloud %], January first. Written by the tool, not by hand.", "required": ["city", "months"], "properties": {"city": {"type": "string"}, "source": {"type": "string"}, "fetched": {"type": "string"}, "months": {"type": "array", "minItems": 12, "maxItems": 12, "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}}}}}},
+        "business": {"type": "object", "$comment": "Business details (decision 51): shown in Book a consultation and the footer only when filled in, in the structured data, and sent to Google Business Profile from the admin online.", "properties": {
+          "phones": {"type": "array", "maxItems": 2, "items": {"type": "string", "maxLength": 30}},
+          "email": {"type": "string", "maxLength": 120},
+          "address": {"type": "string", "maxLength": 200},
+          "mapUrl": {"type": "string", "maxLength": 500},
+          "hours": {"type": "object", "$comment": "mon … sun: {open, close} as HH:MM; both empty means closed."},
+          "holidays": {"type": "array", "maxItems": 40, "items": {"type": "object", "properties": {"date": {"type": "string"}, "name": {"type": "string", "maxLength": 60}, "open": {"type": "string"}, "close": {"type": "string"}}}},
+          "google": {"type": "object", "$comment": "The linked Google Business Profile location (its name and title only; the sign-in stays on the host)."}
+        }},
         "contact": {"type": "object", "required": ["endpoint", "whatsapp", "email"], "properties": {
           "collect": {"type": "boolean", "$comment": "Send each booking request to the admin's Inquiries screen (needs the host's INQUIRIES storage)."},
           "endpoint": {"type": "string", "pattern": "^(https://\\S+)?$"},

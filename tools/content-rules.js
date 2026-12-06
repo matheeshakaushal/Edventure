@@ -132,6 +132,61 @@
     pinterest: {name: 'Pinterest', meta: 'p:domain_verify', re: /^[a-f0-9]{32}$/}
   };
   const SOCIAL = {facebook: 'facebook.com', instagram: 'instagram.com', linkedin: 'linkedin.com', youtube: 'youtube.com', tiktok: 'tiktok.com', x: 'x.com'};
+  /* Business details (decision 51), site.json › business: up to two phone numbers, an email, an address, opening hours
+     and holidays. Shown in Book a consultation and the footer only when filled in, written into the structured data,
+     and sent to (or brought in from) Google Business Profile by the admin online (functions/api/google/). */
+  const DAYS = [['mon', 'Monday', 'MONDAY'], ['tue', 'Tuesday', 'TUESDAY'], ['wed', 'Wednesday', 'WEDNESDAY'], ['thu', 'Thursday', 'THURSDAY'], ['fri', 'Friday', 'FRIDAY'], ['sat', 'Saturday', 'SATURDAY'], ['sun', 'Sunday', 'SUNDAY']];
+  const TIME = /^([01]\d|2[0-3]):[0-5]\d$/, DAY = /^\d{4}-\d{2}-\d{2}$/;
+  const span = h => !!h && TIME.test(h.open || '') && TIME.test(h.close || '') && h.open < h.close;
+  const hm = t => ({hours: +t.slice(0, 2), minutes: +t.slice(3)});
+  const two = n => String(n || 0).padStart(2, '0');
+  const business = {
+    DAYS,
+    blank: () => ({phones: ['', ''], email: '', address: '', mapUrl: '', hours: Object.fromEntries(DAYS.map(([k]) => [k, {open: '', close: ''}])), holidays: [], google: {location: '', title: ''}}),
+    phones: b => ((b && b.phones) || []).map(p => String(p || '').trim()).filter(Boolean).slice(0, 2),
+    // 077 123 4567 → +94771234567 (Sri Lankan numbers written from home); others keep their country code.
+    tel(p) { let d = String(p).replace(/[^\d+]/g, ''); if (d.startsWith('+')) return d; d = d.replace(/^00/, ''); if (d.length === 10 && d.startsWith('0')) d = '94' + d.slice(1); return '+' + d; },
+    any: b => !!b && (business.phones(b).length > 0 || !!b.email || !!b.address),
+    // ["Mon–Fri 9:00–17:00", "Sat 9:00–13:00"]: days in a row with the same hours together; closed days left out.
+    hoursLines(b) {
+      const out = [], short = k => DAYS.find(d => d[0] === k)[1].slice(0, 3), t = x => x.replace(/^0/, '');
+      let run = null;
+      const flush = () => { if (run && run.v) out.push(`${short(run.from)}${run.to !== run.from ? '–' + short(run.to) : ''} ${run.v}`); };
+      for (const [k] of DAYS) {
+        const h = b && b.hours && b.hours[k], v = span(h) ? `${t(h.open)}–${t(h.close)}` : '';
+        if (run && run.v === v) { run.to = k; continue; }
+        flush(); run = {from: k, to: k, v};
+      }
+      flush();
+      return out;
+    },
+    holidays: b => ((b && b.holidays) || []).filter(h => h && DAY.test(h.date || '')).map(h => ({date: h.date, name: String(h.name || ''), open: span(h) ? h.open : '', close: span(h) ? h.close : ''})).sort((a, c) => a.date < c.date ? -1 : 1),
+    // Google Business Profile (Business Information API): the location fields to change, and the update mask.
+    toGoogle(b, website) {
+      const body = {}, mask = [], phones = business.phones(b).map(business.tel);
+      if (phones.length) { body.phoneNumbers = {primaryPhone: phones[0], additionalPhones: phones.slice(1)}; mask.push('phoneNumbers'); }
+      body.regularHours = {periods: DAYS.filter(([k]) => span(b.hours && b.hours[k])).map(([k, , G]) => ({openDay: G, openTime: hm(b.hours[k].open), closeDay: G, closeTime: hm(b.hours[k].close)}))};
+      mask.push('regularHours');
+      body.specialHours = {specialHourPeriods: business.holidays(b).map(h => { const [y, m, d] = h.date.split('-').map(Number), date = {year: y, month: m, day: d};
+        return h.open ? {startDate: date, endDate: date, openTime: hm(h.open), closeTime: hm(h.close)} : {startDate: date, endDate: date, closed: true}; })};
+      mask.push('specialHours');
+      if (website) { body.websiteUri = website; mask.push('websiteUri'); }
+      return {body, mask: mask.join(',')};
+    },
+    // A location read from Google, as business details (phones, address, hours and holidays only).
+    fromGoogle(loc) {
+      const b = business.blank(), pad = x => `${two(x && x.hours)}:${two(x && x.minutes)}`, pn = loc.phoneNumbers || {};
+      b.phones = [pn.primaryPhone || '', ...(pn.additionalPhones || [])].concat(['', '']).slice(0, 2);
+      for (const p of (loc.regularHours && loc.regularHours.periods) || []) { const d = DAYS.find(x => x[2] === p.openDay); if (d && (!p.closeDay || p.closeDay === p.openDay)) b.hours[d[0]] = {open: pad(p.openTime), close: pad(p.closeTime)}; }
+      for (const x of (loc.specialHours && loc.specialHours.specialHourPeriods) || []) {
+        const sd = x.startDate; if (!sd) continue;
+        b.holidays.push({date: `${sd.year}-${two(sd.month)}-${two(sd.day)}`, name: '', open: x.closed ? '' : pad(x.openTime), close: x.closed ? '' : pad(x.closeTime)});
+      }
+      const a = loc.storefrontAddress;
+      if (a) b.address = [...(a.addressLines || []), a.locality, a.postalCode].filter(Boolean).join(', ');
+      return b;
+    }
+  };
   // A destination's own web address on the live site: /study-in-<name>/ unless the owner set another.
   const kebab = t => String(t).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const slugOf = d => (d.seo && d.seo.slug) || 'study-in-' + kebab(d.name);
@@ -343,6 +398,26 @@
       if (tracking(m) && !site.seo.domain) at('warning', 'marketing', 'Tracking runs only on your web address, never in previews. Add the address under Settings › Search engines.');
       if (tracking(m) && m.consent === false) at('warning', 'marketing.consent', 'Tracking starts without asking visitors. Many countries require consent for marketing cookies: check with an adviser before switching this off.');
     }
+    // Business details (decision 51).
+    const bz = site.business;
+    if (bz) {
+      const at = (level, field, msg) => add(level, 'Business details', '', field, msg);
+      ((bz.phones || []).slice(0, 2)).forEach((p, i) => { const d = String(p || '').replace(/\D/g, ''); if (p && (d.length < 9 || d.length > 15 || /[^\d\s+()-]/.test(p))) at('error', `business.phones.${i}`, 'Write the phone number with 9 to 15 digits, for example 077 123 4567 or +94 77 123 4567.'); });
+      if ((bz.phones || []).filter(Boolean).length > 2) at('error', 'business.phones', 'Up to two phone numbers.');
+      if (bz.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(bz.email)) at('error', 'business.email', 'Check the email address.');
+      if (bz.mapUrl && !/^https:\/\/\S+$/.test(bz.mapUrl)) at('error', 'business.mapUrl', 'The map link must be a full https:// address (for example from Google Maps › Share).');
+      for (const [k, name] of DAYS) {
+        const h = bz.hours && bz.hours[k];
+        if (!h || (!h.open && !h.close)) continue;
+        if (!TIME.test(h.open || '') || !TIME.test(h.close || '')) at('error', `business.hours.${k}`, `${name}: add both the opening and the closing time, or leave both empty for closed.`);
+        else if (h.open >= h.close) at('error', `business.hours.${k}`, `${name}: the closing time must be after the opening time.`);
+      }
+      (bz.holidays || []).forEach((h, i) => {
+        if (!DAY.test(h.date || '')) at('error', `business.holidays.${i}.date`, 'Each holiday needs a date.');
+        if ((h.open || h.close) && !span(h)) at('error', `business.holidays.${i}.open`, 'Special hours need an opening time before the closing time; leave both empty when closed all day.');
+      });
+      if ((bz.holidays || []).length > 40) at('error', 'business.holidays', 'Up to 40 holidays and special days.');
+    }
     if (!site.contact.collect && !site.contact.endpoint && !site.contact.whatsapp && !site.contact.email) add('warning', 'Booking and contact', '', 'contact', 'The booking form is not connected yet: it tells visitors nothing was sent. Switch on “Collect inquiries here” (Inquiries › Booking form).');
     return issues;
   }
@@ -409,6 +484,6 @@
     return out;
   }
 
-  return {validate, textIssues, describeChanges, SECTION_NAMES, GUIDE_TOPICS, GUIDE_PARENTS, TRACKERS, VERIFY, SOCIAL, slugOf, kebab, tracking, heroReady, checkSchema, heroScenes, live, isEuropean, domainOk, monthsAgo, theName,
+  return {validate, textIssues, describeChanges, SECTION_NAMES, GUIDE_TOPICS, GUIDE_PARENTS, TRACKERS, VERIFY, SOCIAL, business, slugOf, kebab, tracking, heroReady, checkSchema, heroScenes, live, isEuropean, domainOk, monthsAgo, theName,
     MONTHS, PLACES, PLACE_NAMES, MAX_SCENES, HERO_AUTO_FROM, HEAD_K, HEAD_K_MIN, HEAD_K_MAX, EUROPE_LOCK};
 });

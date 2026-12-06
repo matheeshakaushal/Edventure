@@ -1087,6 +1087,26 @@ p{margin:0 0 1rem;text-wrap:pretty}
 /* A long destination list (more than eight) sits in two columns, read down the first, then the second. */
 .foot-cols{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto);grid-template-columns:repeat(2,minmax(0,max-content));gap:4px 32px}
 .footgrid:has(.foot-cols){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.55fr)}
+/* Contact details (decision 51): only what the owner filled in, in Book a consultation and a footer column. */
+.contact-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.contact-list li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start;line-height:1.45}
+.contact-list svg,.foot-hours svg,.foot-social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.contact-list svg{margin-top:2px;color:var(--accent-text)}
+.contact-list a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;overflow-wrap:anywhere;transition:text-decoration-color .2s}
+.contact-list a:hover{text-decoration-color:currentColor}
+.book-contact{margin-top:24px;padding-top:20px;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.foot-contact{display:grid;align-content:start;gap:12px}
+.foot-contact h2{margin:0;font:600 .95rem/1.3 var(--font-body);letter-spacing:0;color:var(--ink)}
+.foot-contact .contact-list a{font-weight:500}
+.foot-hours{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;margin:0;line-height:1.5}
+.foot-hours svg{margin-top:2px;color:var(--accent-text)}
+.foot-holiday{margin:0;padding-left:28px;font-size:.85rem;font-weight:600;color:var(--accent-text)}
+.foot-social{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0}
+.foot-social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:var(--ink);transition:border-color .2s,color .2s}
+.foot-social a:hover{border-color:var(--ink);color:var(--accent-text)}
+.footgrid:has(.foot-contact){grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,.6fr)) minmax(0,.9fr)}
+.footgrid:has(.foot-cols):has(.foot-contact){grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,.55fr) minmax(0,.85fr)}
+@media (max-width:680px){.foot-contact{grid-column:1/-1}}
 .footer-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:.85rem}
 .to-top{display:inline-flex;gap:6px;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}
 .to-top span{transition:transform .3s var(--ease-out)}
@@ -1329,7 +1349,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .how-line{display:none}
   .how-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
   .footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .footgrid:has(.foot-cols){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footgrid:has(.foot-cols),.footgrid:has(.foot-contact),.footgrid:has(.foot-cols):has(.foot-contact){grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot-brand{grid-column:1/-1}
   .footer-nav:has(.foot-cols){grid-column:1/-1}
 }

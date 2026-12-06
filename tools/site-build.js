@@ -118,6 +118,43 @@ function sectionText(sec, part) {
 }
 
 /* ---------- Writing index.html ---------- */
+/* Business details (decision 51): in Book a consultation and the footer, only what the owner has filled in. Social
+   pages come from Marketing and SEO (site.json › marketing.social), where search engines read them too. */
+const CONTACT_ICON = {
+  phone: '<path d="M5 4h3l1.5 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+  mail: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.3"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  facebook: '<path d="M14 8h2.5V4.5H14a3.5 3.5 0 0 0-3.5 3.5v2.5H8V14h2.5v6.5H14V14h2.5l.5-3.5h-3V8.8c0-.5.3-.8.8-.8Z"/>',
+  instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
+  linkedin: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8h.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.5 2.3-2.5s2.2.9 2.2 2.5v3"/>',
+  youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3Z"/>',
+  tiktok: '<path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5M14 3.5c.5 2.6 2.3 4.2 5 4.5"/>',
+  x: '<path d="M4.5 4h4.2l10.8 16h-4.2ZM19.5 4l-6.6 7.4M4.5 20l6.6-7.4"/>'
+};
+const SOCIAL_NAME = {facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', youtube: 'YouTube', tiktok: 'TikTok', x: 'X'};
+const cicon = k => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${CONTACT_ICON[k]}</svg>`;
+function contactItems(b) {
+  const B = rules.business, out = B.phones(b).map(p => `<li>${cicon('phone')}<a href="tel:${esc(B.tel(p))}">${esc(p)}</a></li>`);
+  if (b.email) out.push(`<li>${cicon('mail')}<a href="mailto:${esc(b.email)}">${esc(b.email)}</a></li>`);
+  if (b.address) out.push(`<li>${cicon('pin')}${b.mapUrl ? `<a href="${esc(b.mapUrl)}" rel="noopener">${esc(b.address)}</a>` : `<span>${esc(b.address)}</span>`}</li>`);
+  return out.join('');
+}
+function bookContact(content) {
+  const b = content.site.business;
+  return rules.business.any(b) ? `<ul class="contact-list book-contact" role="list" aria-label="Contact edventure">${contactItems(b)}</ul>` : '';
+}
+function footerContact(content) {
+  const b = content.site.business || {}, m = content.site.marketing || {}, B = rules.business;
+  const social = Object.keys(rules.SOCIAL).filter(k => m.social && m.social[k]);
+  const hours = B.hoursLines(b), hol = B.holidays(b);
+  if (!B.any(b) && !social.length && !hours.length) return '';
+  return `<div class="foot-contact"><h2>Contact</h2>${B.any(b) ? `<ul class="contact-list" role="list">${contactItems(b)}</ul>` : ''}`
+    + (hours.length ? `<p class="foot-hours">${cicon('clock')}<span><span class="sr-only">Opening hours: </span>${hours.map(esc).join('<br>')}</span></p>` : '')
+    + (hol.length ? `<p class="foot-holiday" data-holidays="${esc(JSON.stringify(hol))}" hidden></p>` : '')
+    + (social.length ? `<p class="foot-social">${social.map(k => `<a href="${esc(m.social[k])}" rel="noopener" aria-label="edventure on ${SOCIAL_NAME[k]}">${cicon(k)}</a>`).join('')}</p>` : '')
+    + '</div>';
+}
 function between(html, name, inner) {
   const re = new RegExp(`(<!-- build:${name} -->)[\\s\\S]*?(<!-- /build:${name} -->)`);
   if (!re.test(html)) throw new Error(`index.html is missing the build:${name} markers`);
@@ -131,6 +168,8 @@ function renderIndex(html, content) {
   // "</" never appears inside the JSON, so it cannot close the script element early.
   html = between(html, 'data', `\n<script type="application/json" id="site-data">${JSON.stringify(data).replace(/<\//g, '<\\/')}</script>\n`);
   html = between(html, 'footer-destinations', footerLinks(data));
+  html = between(html, 'book-contact', bookContact(content));
+  html = between(html, 'footer-contact', footerContact(content));
   html = html.replace(/(<meta name="description" content=")[^"]*(")/, (m, a, b) => a + esc(metaDescription(content)) + b);
   html = html.replace(/(<title>)[^<]*(<\/title>)/, (m, a, b) => a + esc(content.site.seo.title) + b);
   html = between(html, 'head', headTags(content, null));
@@ -197,7 +236,11 @@ function headTags(content, d, opts = {}) {
   if (domain) Object.assign(org, {'@id': `https://${domain}/#organization`, url: `https://${domain}/`, logo: `https://${domain}/assets/logo/edventure-logo.png`});
   if (social.length) org.sameAs = social;
   const c = site.contact || {};
-  if (c.email || c.whatsapp) org.contactPoint = Object.assign({'@type': 'ContactPoint', contactType: 'customer service', areaServed: 'LK', availableLanguage: ['en', 'si', 'ta']}, c.email ? {email: c.email} : {}, c.whatsapp ? {telephone: '+' + String(c.whatsapp).replace(/\D/g, '')} : {});
+  const bz = site.business || {}, B = rules.business, phone = B.phones(bz)[0], email = bz.email || c.email;
+  if (bz.address) org.address.streetAddress = bz.address;
+  if (email || phone || c.whatsapp) org.contactPoint = Object.assign({'@type': 'ContactPoint', contactType: 'customer service', areaServed: 'LK', availableLanguage: ['en', 'si', 'ta']}, email ? {email} : {},
+    phone ? {telephone: B.tel(phone)} : c.whatsapp ? {telephone: '+' + String(c.whatsapp).replace(/\D/g, '')} : {},
+    B.hoursLines(bz).length ? {hoursAvailable: B.DAYS.filter(([k]) => bz.hours[k] && bz.hours[k].open && bz.hours[k].close && bz.hours[k].open < bz.hours[k].close).map(([k, name]) => ({'@type': 'OpeningHoursSpecification', dayOfWeek: name, opens: bz.hours[k].open, closes: bz.hours[k].close}))} : {});
   const graph = [org];
   const faq = list => ({'@type': 'FAQPage', mainEntity: list.map(f => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: plain([].concat(f.a).join(' '))}}))});
   if (!d) {
