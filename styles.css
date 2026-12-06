@@ -202,7 +202,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 /* Mega menu */
 .nav-item{position:relative}
 .mega{
-  position:absolute;top:calc(100% + 18px);left:50%;width:min(780px,calc(100vw - 48px));
+  position:absolute;top:calc(100% + 18px);left:50%;width:min(880px,calc(100vw - 48px));
   padding:16px;border-radius:var(--r-panel);background:var(--panel);color:var(--ink);
   border:1px solid var(--line);box-shadow:var(--shadow-lg);
   opacity:0;transform:translate(-30%,-8px) scale(.98);transform-origin:top center;
@@ -210,27 +210,27 @@ p{margin:0 0 1rem;text-wrap:pretty}
 }
 .mega.open{opacity:1;transform:translate(-30%,0) scale(1)}
 .mega::before{content:"";position:absolute;inset:-20px 0 auto;height:20px}
-.mega-grid{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:8px}
-/* A card with its countries (Europe): small links under the card. */
-.mega-item{display:flex;flex-direction:column}
-.mega-subs{display:flex;flex-wrap:wrap;gap:0 12px;margin:-4px 0 0;padding:0 8px 8px}
-.mega-subs a{display:inline-flex;align-items:center;min-height:28px;font-size:.82rem;font-weight:600;color:var(--accent-text)}
-.mega-subs a:hover{text-decoration:underline;text-underline-offset:3px}
-.mega-card{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:var(--r-card);transition:background .2s}
-.mega-card:hover{background:var(--inset)}
-.mega-card .thumb{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--inset)}
-.mega-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease-out)}
-.mega-card:hover img{transform:scale(1.07)}
-.mega-card b{font:600 .95rem/1.2 var(--font-head)}
-.mega-card small{font-size:.8rem;line-height:1.35;color:var(--muted)}
-/* More than eight destinations: a compact list in three columns, scrolling inside the menu if the window is short. */
-.mega-grid.is-compact{gap:2px 8px;max-height:calc(100svh - 230px);overflow-y:auto;overscroll-behavior:contain;padding:2px}
-.mega-grid.is-compact .mega-card{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center}
-.mega-grid.is-compact .thumb{grid-row:1 / span 2;aspect-ratio:1;border-radius:10px}
-.mega-grid.is-compact .mega-card b{align-self:end}
-.mega-grid.is-compact .mega-card small{align-self:start;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.mega-grid.is-compact .mega-item{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:8px;border-block:1px solid var(--line);margin-block:4px}
-.mega-grid.is-compact .mega-subs{margin:0;padding:8px}
+/* Destinations: names on route nodes, Europe's countries beside them, and one photo with the full description of
+   the destination pointed at or focused (decision 47). */
+.mega-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 24px;align-items:start}
+.mega-grid.has-eu{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+.mega-h{margin:2px 0 6px;padding:0 10px;font:600 .8rem/1.3 var(--font-body);color:var(--muted)}
+.mega-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 4px;margin:0;padding:0;list-style:none}
+.mega-link{display:flex;align-items:center;gap:10px;min-height:38px;padding:7px 10px;border-radius:12px;color:var(--ink);font:600 .9rem/1.25 var(--font-head);transition:background-color .2s,color .2s}
+.mega-col + .mega-col .mega-link{min-height:34px;font:500 .875rem/1.25 var(--font-body)}
+.mega-node{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-strong);transition:transform .3s var(--ease-out),background-color .2s,box-shadow .2s}
+.mega-link:hover,.mega-link.is-on{background:var(--inset)}
+.mega-link:hover .mega-node{box-shadow:inset 0 0 0 2px var(--ink)}
+.mega-link.is-on .mega-node{background:var(--node);box-shadow:0 0 0 4px color-mix(in srgb,var(--node) 22%,transparent);transform:scale(1.1)}
+.mega-preview{display:flex;flex-direction:column;gap:12px;margin:0;padding:4px 0 0}
+.mega-pic{display:block;aspect-ratio:4/3;border-radius:var(--r-card);overflow:hidden;background:var(--inset)}
+.mega-pic img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s var(--ease-out)}
+.mega-pic img.is-ready{opacity:1}
+.mega-preview figcaption{display:grid;gap:4px}
+.mega-preview b{font:600 1.05rem/1.2 var(--font-head)}
+.mega-preview figcaption span{font-size:.85rem;line-height:1.45;color:var(--muted)}
+/* Narrower windows: the lists only. */
+@media (max-width:1180px){.mega-grid,.mega-grid.has-eu{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.mega-preview{display:none}.mega-link.is-on:not(:hover){background:none}.mega-link.is-on:not(:hover) .mega-node{background:none;box-shadow:inset 0 0 0 2px var(--line-strong);transform:none}}
 /* A destination switched on before its photos arrive: route lines and nodes instead of a photo. */
 .ra-line{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:2 9;vector-effect:non-scaling-stroke}
 .ra-ring{fill:none;stroke-width:1.4;vector-effect:non-scaling-stroke}
@@ -240,8 +240,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .thumb-route .ra-from{fill:var(--slate-light)}
 .thumb-route .ra-to{fill:var(--node)}
 [data-theme=dark] .thumb-route .ra-from{fill:var(--muted)}
-.mega-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:8px;padding:12px 8px 0;border-top:1px solid var(--line)}
-.mega-foot p{margin:0;font-size:.875rem;color:var(--muted)}
+.mega-foot{display:flex;margin-top:12px;padding:12px 10px 0;border-top:1px solid var(--line)}
 
 /* Theme switch */
 .theme-switch{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:var(--r-ctl)}
@@ -776,7 +775,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 @keyframes cmp-in{from{opacity:0;transform:translateX(var(--dx,0))}}
 @keyframes dot-in{from{transform:scale(.5);opacity:0}}
 @keyframes dot-next{from{transform:scale(.4)}to{transform:scale(1.45)}}
-.cmp-note{margin:16px 0 0;max-width:66ch;font-size:.82rem}
+.cmp-note{margin:16px 0 0;max-width:58ch;font-size:.82rem}
 @media (min-width:761px) and (max-width:1100px){.cmp-row{grid-template-columns:136px minmax(0,1fr) minmax(0,1fr)}}
 
 /* ---------- 11. Costs ---------- */
@@ -991,7 +990,6 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .quick small{font-weight:500;color:#C0C8C5}
 .quick input,.quick select{background:rgba(21,29,35,.55);border-color:#82918D;color:#FAFAF6}
 ::placeholder{color:var(--muted);opacity:1}
-.quick input::placeholder{color:#A3ADA9}
 .quick select option{color:var(--slate);background:#fff}
 .field-wide{grid-column:1/-1}
 .quick-out{display:grid;grid-template-columns:1fr auto;gap:12px 20px;align-items:end;margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.18)}
@@ -1379,7 +1377,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
   /* Touch screens (v1.24, improve-animations: hover motion only for a mouse). A tap fires :hover and it sticks, so a
      card stayed lifted, a photo zoomed or an icon turned after the finger had gone. Colour and border feedback stay. */
   .button:hover,.promise:hover,.path-tool:hover,.tool:hover,.source-link:hover,.iconbtn:hover{--lift:0px;transform:none}
-  .text-link:hover span,.sheet-link:hover::after,.to-top:hover span,.route-swap:hover svg,.tool:hover .symbol,.tool:hover .more,.gallery-photo:hover .gallery-zoom,.mega-card:hover img,.gallery-photo:hover img,li:hover .pd-node{transform:none}
+  .text-link:hover span,.sheet-link:hover::after,.to-top:hover span,.route-swap:hover svg,.tool:hover .symbol,.tool:hover .more,.gallery-photo:hover .gallery-zoom,.gallery-photo:hover img,li:hover .pd-node{transform:none}
   .button:hover{box-shadow:none}
   .promise:hover,.tool:hover{box-shadow:var(--shadow-sm)}
 }

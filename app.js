@@ -739,18 +739,34 @@ function faqMotion(list) { list.addEventListener('click', e => {
 // European countries are listed under Europe as small links; with no Europe card they get cards of their own.
 const menuDests = placed('menu');
 const underEurope = D.europe?.show.menu ? menuDests.filter(d => d.group === 'europe') : [];
-const destRows = menuDests.filter(d => !underEurope.includes(d)).map(d => ({key: d.key, href: destHref(d.key), name: esc(d.name), q: esc(d.desc),
-  img: leadPhoto(d.key) ? photoSource(d.key, leadPhoto(d.key)) : d.landscape ? `assets/${d.landscape.file}-1600w.webp` : '',
-  subs: d.key === 'europe' ? underEurope : []}));
+const menuRow = d => ({key: d.key, href: destHref(d.key), name: esc(d.name), q: esc(d.desc),
+  img: leadPhoto(d.key) ? photoSource(d.key, leadPhoto(d.key)) : d.landscape ? `assets/${d.landscape.file}-1600w.webp` : ''});
+const destRows = menuDests.filter(d => !underEurope.includes(d)).map(d => ({...menuRow(d), subs: d.key === 'europe' ? underEurope : []}));
 const subLinks = r => r.subs.map(x => `<a href="${destHref(x.key)}">${esc(x.name)}</a>`).join('');
 const thumb = r => r.img ? `<img src="${r.img}" alt="" loading="lazy" width="828" height="466">` : routeArt('thumb-route', true);
-const megaCard = r => `<a class="mega-card" href="${r.href}"><span class="thumb">${thumb(r)}</span><b>${r.name}</b><small>${r.q}</small></a>`;
-// Up to eight destinations get picture cards; more than that, a compact list in three columns.
-const compactMenu = destRows.length > 8;
-$('mega-grid').classList.toggle('is-compact', compactMenu);
-$('dest-menu').classList.toggle('is-compact', compactMenu);
-$('mega-grid').style.setProperty('--cols', compactMenu ? 3 : Math.min(destRows.length, destRows.length > 6 ? 4 : 6) || 1);
-$('mega-grid').innerHTML = destRows.map(r => r.subs.length ? `<div class="mega-item">${megaCard(r)}<p class="mega-subs" aria-label="Countries in ${r.name}">${subLinks(r)}</p></div>` : megaCard(r)).join('');
+// The Destinations menu (decision 47): names on route nodes, Europe's countries in their own column, and one photo
+// with the full description of the destination pointed at or focused (the photo repeats the link, so it is hidden
+// from screen readers). Photos load one at a time, as each is shown.
+const megaList = (id, label, rows) => `<div class="mega-col"><p class="mega-h" id="${id}">${label}</p><ul class="mega-list" role="list" aria-labelledby="${id}">${rows.map(r => `<li><a class="mega-link" href="${r.href}" data-mk="${r.key}"><span class="mega-node" aria-hidden="true"></span>${r.name}</a></li>`).join('')}</ul></div>`;
+const megaInfo = Object.fromEntries([...destRows, ...underEurope.map(menuRow)].map(r => [r.key, r]));
+$('mega-grid').classList.toggle('has-eu', underEurope.length > 0);
+$('mega-grid').innerHTML = megaList('mega-h-dest', 'Destinations', destRows)
+  + (underEurope.length ? megaList('mega-h-eu', `In ${esc(D.europe.name)}`, underEurope.map(menuRow)) : '')
+  + '<figure class="mega-preview" aria-hidden="true"><span class="mega-pic"></span><figcaption><b></b><span></span></figcaption></figure>';
+function megaShow(k) {
+  const r = megaInfo[k], fig = $('mega-grid').querySelector('.mega-preview');
+  if (!r || fig.dataset.k === k) return;
+  fig.dataset.k = k;
+  fig.querySelector('b').innerHTML = r.name;
+  fig.querySelector('figcaption span').innerHTML = r.q;
+  const pic = fig.querySelector('.mega-pic');
+  pic.innerHTML = thumb(r);
+  const img = pic.querySelector('img');
+  if (img) img.complete ? img.classList.add('is-ready') : img.addEventListener('load', () => img.classList.add('is-ready'), {once: true});
+  for (const a of $('mega-grid').querySelectorAll('.mega-link')) a.classList.toggle('is-on', a.dataset.mk === k);
+}
+for (const type of ['pointerover', 'focusin']) $('mega-grid').addEventListener(type, e => { const a = e.target.closest('[data-mk]'); if (a) megaShow(a.dataset.mk); });
+if (destRows.length) megaShow(destRows[0].key);
 $('sheet-dests').innerHTML = destRows.map(r => `<a class="sheet-dest" href="${r.href}">${thumb(r)}${r.name}</a>`).join('');
 if (underEurope.length) $('sheet-dests').insertAdjacentHTML('afterend', `<p class="sheet-subs"><span>In ${esc(D.europe.name)}:</span>${subLinks({subs: underEurope})}</p>`);
 
