@@ -5,7 +5,7 @@
 // The visitor's browser talks only to this site; MET Norway gets nothing about the visitor, only a city's coordinates.
 // Answers {from: {t, kind}, to: {t, kind}} or an error; the page then keeps the typical weather for the month.
 const TTL = 1800, API = 'https://api.met.no/weatherapi/locationforecast/2.0/compact';
-const json = (o, status = 200) => new Response(JSON.stringify(o), {status, headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': status === 200 ? 'public, max-age=600' : 'no-store'}});
+const json = (o, status = 200) => new Response(JSON.stringify(o), {status, headers: {'Content-Type': 'application/json; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': status === 200 ? 'public, max-age=600' : 'no-store'}});
 
 // The places come from the site's own data (index.html › #site-data), read at most every 10 minutes.
 let places = null, placesAt = 0;

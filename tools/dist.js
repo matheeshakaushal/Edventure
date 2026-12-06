@@ -31,13 +31,20 @@ const copy = rel => { const from = path.join(ROOT, rel); if (!fs.existsSync(from
   }
   fs.writeFileSync(path.join(OUT, '404.html'), site.notFound(content));
 }
-// The admin: never indexed, never framed by another site, scripts from this site only. The drafts preview (another
-// *.pages.dev address) may be shown in its preview frame and photos.
-const csp = "default-src 'self'; img-src 'self' data: blob: https://*.pages.dev; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'self' https://*.pages.dev; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";
+// This site's own addresses: its Pages project (the host sets CF_PAGES_URL while it builds, e.g.
+// https://<build>.<project>.pages.dev; the drafts preview is content-drafts.<project>.pages.dev) and the web address
+// in Settings. Without the project (a build on a computer): any *.pages.dev, as before.
+const project = (String(process.env.CF_PAGES_URL || '').match(/([a-z0-9-]+\.pages\.dev)\/?$/) || [])[1];
+const domain = (require('../content/site.json').seo.domain || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+const own = (project ? `https://${project} https://*.${project}` : 'https://*.pages.dev') + (domain ? ` https://${domain}` : '');
+// The admin: never indexed, never framed by another site, scripts from this site only. The drafts preview may be
+// shown in its preview frame and photos.
+const csp = `default-src 'self'; img-src 'self' data: blob: ${own}; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'self' ${own}; frame-ancestors 'self'; base-uri 'self'; form-action 'self'`;
 fs.writeFileSync(path.join(OUT, '_headers'), `/admin/*
   X-Robots-Tag: noindex, nofollow
   Content-Security-Policy: ${csp}
   X-Frame-Options: SAMEORIGIN
+  Cross-Origin-Opener-Policy: same-origin
   Referrer-Policy: same-origin
   X-Content-Type-Options: nosniff
   Cache-Control: no-cache
@@ -48,6 +55,8 @@ fs.writeFileSync(path.join(OUT, '_headers'), `/admin/*
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /*
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'self' ${own}
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

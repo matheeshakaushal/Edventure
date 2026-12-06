@@ -305,6 +305,11 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   assert.equal(await status(req(sealed), 'repos/other/site/git/ref/heads/main'), 403, 'Another repository');
   assert.equal(await status(req(sealed), 'user'), 403, 'Outside the repository');
   assert.equal(await status(req(sealed), 'repos/owner/site/../other/x'), 403, 'Dot segments');
+  // Encoded dot segments: the address GitHub would get must still be inside this repository.
+  for (const p of ['repos/owner/site/%2e%2e/%2e%2e/user', 'repos/owner/site/%2E%2E/other/x', 'repos/owner/site/.%2e/other/x', 'repos/owner/site/x%2f..%2f..%2fother', 'repos/owner/site/%252e%252e/x'])
+    assert.equal(await status(req(sealed), p), 403, 'Encoded escape: ' + p);
+  assert.equal(gh.target('https://api.github.com', 'owner/site', ['repos', 'Owner', 'Site', 'git', 'ref', 'heads', 'main'], '?x=1')?.href, 'https://api.github.com/repos/Owner/Site/git/ref/heads/main?x=1', 'The repository name is not case-sensitive');
+  assert.equal(gh.target('https://api.github.com', 'owner/site', ['repos', 'owner', 'site-other', 'x'], ''), null, 'A repository whose name only starts the same');
   assert.equal(await status(req(sealed, undefined, {method: 'POST', body: '{}'}), 'repos/owner/site/git/refs'), 403, 'A change without the admin header');
   assert.equal(await status(req(sealed, undefined, {method: 'POST', body: '{}', headers: {'X-Edv-Admin': '1', Origin: 'https://evil.test'}}), 'repos/owner/site/git/refs'), 403, 'A change from another site');
   console.log('PASS Repository guard: owner only, this repository only, changes only from the admin');

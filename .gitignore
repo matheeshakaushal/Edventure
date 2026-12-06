@@ -10,3 +10,6 @@ node_modules/
 __pycache__/
 # Inquiries and forwarding settings kept by the admin on a computer (people's details and API keys)
 /data/
+# Secrets for local runs of the host's functions (wrangler) and any .env file: never committed
+.env*
+.dev.vars
