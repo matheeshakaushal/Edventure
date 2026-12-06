@@ -1,3 +1,33 @@
+# edventure v1.23 verification
+
+**The logo** (decision 38). Traced from the owner's PNG with potrace (0.994 overlap with the original at 4× size), installed with `tools/logo.js`.
+- Looked at: the header over the hero (white) and on the page (black in light theme, white in dark), the footer in both themes, the page loader, the privacy notice, a phone's header, the admin in both themes, and all 32 share cards (no overlap with the title).
+- The tab icon is the two marks alone; the search engines' PNG is 1,200 px with a transparent background.
+
+**The destination hero line.**
+- Same layout as v1.22; the line is a plain 1 px white line. The distance and weather fit on one line on laptops and on two rows on phones (390 px: the line had been 470 px wide before the phone layout).
+- A screen reader hears one sentence: "From Sri Lanka to Japan, about 6,850 km from Colombo to Tokyo. In Sri Lanka: … In Japan: …".
+- The weather now, end to end: `tools/dev/hosted-server.js` with a stand-in MET Norway. The Germany page showed the stand-in's temperatures, marked live ("weather now" for screen readers). With the stand-in stopped, the typical weather stayed.
+- Europe (a region) shows no distance or weather.
+
+**Photos in order, at full quality** (same files, same `sizes`). Measured with Chrome at 3G (1.6 Mbit/s, 150 ms, 4× slower CPU) on a 390 × 844 phone and 4G on a 1,440 × 900 laptop, from `dist/`:
+
+| | Before | After |
+|---|---|---|
+| Home, phone 3G, no scrolling: first hero scene arrives | 6.3 s | 3.2 s |
+| Home, phone 3G: section photos requested | 1.3 s (with the hero) | after the first scene, or on the first scroll |
+| Japan page, phone 3G: header photo late | 2.4 s | 1.3 s |
+| Japan page, phone 3G: gallery photos late | 1.1 s | 0 |
+| Japan page, phone 3G: For parents photo late | 0.84 s | 0.08 s |
+| Germany page, laptop 4G: header photo late | 0.20 s | 0.16 s |
+
+- The At a glance photo comes back in both themes (its evening copy in dark theme), on the host's pages and on `#country/<key>` pages; nothing is left held.
+- The section photos are let through by the first scene in every hero mode, including reduced motion (static).
+
+**Footer.** With 31 destinations the list has two columns on laptops and spans the footer on phones.
+
+**Checks.** `node test-logic.js`: 27 tests pass. `node tools/build.js --check`: up to date.
+
 # edventure v1.22 verification
 
 **The audit** (decision 34). The site was served from `dist/` by a host-like server, with compression and caching.

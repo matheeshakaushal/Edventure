@@ -200,6 +200,12 @@
         if (!heroReady(d)) at('error', 'show.hero', 'Home hero needs a landscape and a student cut-out. Add them under Hero scene.');
         if (!s.page) at('error', 'show.hero', 'The hero scene’s “Explore destination” button opens the destination’s page: switch its page on, or Home hero off.');
       }
+      // The hero line's city (v1.23): a real place, and typical weather that belongs to it.
+      if (d.geo) {
+        const g = d.geo;
+        if (!g.city || !(Math.abs(g.lat) <= 90) || !(Math.abs(g.lon) <= 180) || (g.lat === 0 && g.lon === 0)) at('error', 'geo', 'The city for distance and weather needs a name, a latitude (−90 to 90) and a longitude (−180 to 180).');
+        else if (!d.climate || d.climate.city !== g.city || !Array.isArray(d.climate.months) || d.climate.months.length !== 12) at('warning', 'geo', `The typical weather is not yet for ${g.city}: the top of its page shows no weather until it is. Ask Claude Code to fetch it again.`);
+      }
       if (s.tools && !d.currency.code) at('error', 'show.tools', 'Planning tools work in one currency: add a three-letter currency code (for example EUR), or switch Planning tools off.');
       if (s.compare) {
         const f = d.facts;

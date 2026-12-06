@@ -185,6 +185,8 @@ On a phone each destination becomes a card with its switches in a list.
 
 It is created as a **draft** and opens on its checklist. Visitors see nothing until you switch it **Live** and publish.
 
+**Distance and weather.** The top of each destination's page shows the distance from Colombo to one of its cities, and the weather at both ends. Set that city, with its latitude and longitude, on its **Page text** tab (**City for distance and weather**). After changing the city, ask Claude Code to fetch its typical weather again: its checklist reminds you until it is done. Once the site is online, the weather shown is the weather now, checked every 30 minutes.
+
 ## Inquiries: the booking form's requests
 
 ![The Inquiries inbox](admin-guide/inquiries.jpg)

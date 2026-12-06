@@ -13,7 +13,7 @@ const TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
 const routes = [
   ['/api/mode', 'functions/api/mode.js'], ['/api/auth/login', 'functions/api/auth/login.js'],
   ['/api/auth/callback', 'functions/api/auth/callback.js'], ['/api/auth/logout', 'functions/api/auth/logout.js'],
-  ['/api/inquiry', 'functions/api/inquiry.js']
+  ['/api/inquiry', 'functions/api/inquiry.js'], ['/api/weather', 'functions/api/weather.js']
 ];
 const load = rel => import(path.join(ROOT, rel));
 // A stand-in for the host's INQUIRIES storage (Cloudflare KV): values with metadata, expiry, and listing by prefix.

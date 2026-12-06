@@ -111,6 +111,69 @@ function destSwitch(k, label) {
       </div>`;
   return pick;
 }
+/* The destination hero's line (v1.23, the owner's request): Sri Lanka to the destination in one plain colour, the
+   distance from Colombo to its city on the line, and the weather at both ends. The weather is the typical one for this
+   month (NASA POWER climate averages, built into the site data) until the live site's own /api/weather answers with
+   the weather now (MET Norway, refreshed every 30 minutes); a page left open checks again every 30 minutes. */
+const WX_ICON = {
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  moon: '<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5 8 8 0 1 0 19.5 14.6Z"/>',
+  partly: '<path d="M9 3v1.4M3.6 8.4H5M5.2 4.6l1 1M12.8 4.6l-1 1"/><path d="M6.3 11.2a3.4 3.4 0 1 1 6-3.2"/><path d="M8.5 20h8.5a3.6 3.6 0 0 0 .3-7.2 5.2 5.2 0 0 0-10 1.5A2.9 2.9 0 0 0 8.5 20Z"/>',
+  cloud: '<path d="M7 18.5h10a4 4 0 0 0 .4-8A6 6 0 0 0 5.9 12 3.3 3.3 0 0 0 7 18.5Z"/>',
+  rain: '<path d="M7 15.5h10a4 4 0 0 0 .4-8A6 6 0 0 0 5.9 9 3.3 3.3 0 0 0 7 15.5Z"/><path d="M9 18.5 8 21M13 18.5 12 21M17 18.5 16 21"/>',
+  snow: '<path d="M7 15.5h10a4 4 0 0 0 .4-8A6 6 0 0 0 5.9 9 3.3 3.3 0 0 0 7 15.5Z"/><path d="M9 19.5h.01M12.5 21h.01M16 19.5h.01"/>',
+  thunder: '<path d="M7 15.5h10a4 4 0 0 0 .4-8A6 6 0 0 0 5.9 9 3.3 3.3 0 0 0 7 15.5Z"/><path d="m12.5 15.5-2 3.2h3l-2 3.3"/>',
+  fog: '<path d="M4 8.5h16M6 12.5h14M4 16.5h13M8 20.5h9"/>'
+};
+const WX_WORD = {sun: 'clear', moon: 'clear', partly: 'partly cloudy', cloud: 'cloudy', rain: 'rain', snow: 'snow', thunder: 'thunder', fog: 'fog'};
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// Typical weather this month: [average °C, rain mm a day, cloud %].
+function typicalWx(months) {
+  const m = months && months[new Date().getMonth()];
+  if (!m) return null;
+  const [t, mm, cloud] = m;
+  return {t, kind: t <= 0 && mm >= 1 ? 'snow' : mm >= 4 ? 'rain' : cloud >= 75 ? 'cloud' : cloud >= 45 ? 'partly' : 'sun', typical: true};
+}
+function kmBetween(a, b) {
+  const r = x => x * Math.PI / 180, h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lon - a.lon) / 2) ** 2;
+  return Math.round(2 * 6371 * Math.asin(Math.sqrt(h)) / 10) * 10;
+}
+const wxWords = (w, city) => w.typical ? `typical ${MONTHS[new Date().getMonth()]} weather in ${city}, about ${w.t} °C, ${WX_WORD[w.kind]}` : `weather now in ${city}, ${w.t} °C, ${WX_WORD[w.kind]}`;
+function wxMark(w, city, end) {
+  if (!w || !WX_ICON[w.kind]) return '';
+  const title = w.typical ? `Typical ${MONTHS[new Date().getMonth()]} in ${city}: about ${w.t} °C, ${WX_WORD[w.kind]} (NASA POWER climate averages)` : `Now in ${city}: ${w.t} °C, ${WX_WORD[w.kind]} (MET Norway)`;
+  return `<span class="sj-wx sj-wx-${end}${w.typical ? '' : ' is-live'}" aria-hidden="true" title="${esc(title)}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${WX_ICON[w.kind]}</svg>${w.t}°</span>`;
+}
+// The whole line: a sentence for screen readers, and the line itself for the eye.
+// A region (Europe) has no one city, so its line shows neither.
+function destJourney(d, wx) {
+  const home = SITE.home, g = home && d.geo, km = g ? kmBetween(home, g) : 0;
+  let from = g && (wx ? wx.from : typicalWx(home.months)), to = g && (wx ? wx.to : typicalWx(g.months));
+  if (!from || !to) from = to = null; // both ends or neither
+  const said = [`From Sri Lanka to ${d.the}${d.name}`, km ? `, about ${km.toLocaleString('en-GB')} km from ${home.city} to ${g.city}` : '', '.',
+    from ? ` In Sri Lanka: ${wxWords(from, home.city)}.` : '', to ? ` In ${d.the}${d.name}: ${wxWords(to, g.city)}.` : ''].join('');
+  const line = cls => `<span class="sj-line${cls}" aria-hidden="true"><i></i></span>`;
+  return `<span class="sr-only">${esc(said)}</span><span class="sj-end sj-from" aria-hidden="true">Sri Lanka</span>${from ? wxMark(from, home.city, 'from') : ''}${line('')}`
+    + (km ? `<span class="sj-dist" aria-hidden="true" title="Straight-line distance from ${esc(home.city)} to ${esc(g.city)}">${km.toLocaleString('en-GB')} km</span>${line(' sj-line-2')}` : '')
+    + `${to ? wxMark(to, g.city, 'to') : ''}<span class="sj-end sj-to" aria-hidden="true">${esc(d.name)}</span>`;
+}
+// The weather now, on the live site only (its /api/weather runs there); anywhere else the typical weather stays.
+let wxTimer = 0;
+function liveWeather(k) {
+  clearTimeout(wxTimer);
+  if (!window.EDV_PATHS || !D[k] || !D[k].geo) return;
+  const check = () => {
+    if (document.querySelector('#countrycontent')?.dataset.dest !== k) return;
+    if (document.hidden) { wxTimer = setTimeout(check, 60000); return; }
+    fetch(`/api/weather?k=${encodeURIComponent(k)}`).then(r => r.ok ? r.json() : null).then(w => {
+      const line = document.querySelector('.dest-hero .dest-journey');
+      if (!w || !w.from || !w.to || !line || document.querySelector('#countrycontent')?.dataset.dest !== k) return;
+      line.innerHTML = destJourney(D[k], w);
+      line.classList.add('is-live');
+    }).catch(() => {}).finally(() => { wxTimer = setTimeout(check, 30 * 60000); });
+  };
+  check();
+}
 function renderDestination(k) {
   const d = D[k], f = d.facts, pg = d.page || {}, L = d.landscape;
   const the = d.the;
@@ -132,6 +195,10 @@ function renderDestination(k) {
     people = false;
     glancePic = L ? land('(max-width:960px) 180vw, 70vw', 'loading="lazy" decoding="async"') : '';
   }
+  // The At a glance photo waits for the header photo (v1.23): its addresses are kept in data-src and data-srcset, and
+  // imageLoading.inOrder() gives them back once the header photo has arrived (or the visitor scrolls to it), so the
+  // two never share a slow connection. The same files and sizes as before: nothing is smaller or re-compressed.
+  glancePic = glancePic.replace(/ (src|srcset)="/g, ' data-$1="').replace('<img ', '<img data-held ');
   const lower = t => t.charAt(0).toLowerCase() + t.slice(1);
   const cards = [
     ['cities', 'Student cities to explore', d.cities],
@@ -158,7 +225,7 @@ function renderDestination(k) {
   <section class="dest-hero${L ? '' : ' no-photo'}" data-destination="${k}" aria-labelledby="dest-title">
     <div class="dest-hero-media" aria-hidden="true">${heroPicture}</div>
     <div class="wrap dest-hero-copy">
-      <p class="story-journey"><span class="sj-end sj-from">Sri Lanka</span><span class="sj-line" aria-hidden="true"><i></i></span><span class="sr-only"> to </span><span class="sj-end sj-to">${esc(d.name)}</span></p>
+      <p class="story-journey dest-journey">${destJourney(d)}</p>
       <h1 id="dest-title">${esc(pg.heading || `Study in ${the}${d.name}.`)}</h1>
       <p class="dest-lede">${esc(d.intro)}</p>
       <div class="actions"><button class="button button-lime" type="button" data-tool="path">Find my study path</button><button class="button button-glass" type="button" data-tool="budget">Plan my budget</button></div>
@@ -226,6 +293,7 @@ function renderDestination(k) {
     </div></div>
   </section>`;
   fillGuide(k);
+  liveWeather(k);
 }
 /* ---------- Student guide (v1.21) ----------
    Each destination's guide (content/destinations/<key>.json › guide, edited on its Guide tab in the admin) is built
@@ -346,6 +414,7 @@ async function fillGuide(k) {
   if (box) concernToggle(box);
   if (list) faqMotion(list);
   imageLoading.watch(content);
+  imageLoading.inOrder(content);
   markReveals();
 }
 // A destination the owner has paused (or a link to one we no longer cover): say so plainly and offer the others.
@@ -393,6 +462,7 @@ function route() {
     if (content.dataset.dest !== country || !content.firstElementChild) {
       renderDestination(country);
       imageLoading.watch(content);
+      imageLoading.inOrder(content);
     }
     document.title = D[country].seoTitle || `Study in ${D[country].the}${D[country].name} | edventure`;
     if (parts[2] === 'plan') {
@@ -1224,6 +1294,21 @@ document.addEventListener('pointermove', e => {
   card.style.setProperty('--my', `${e.clientY - r.top}px`);
 }, {passive:true});
 
+/* ---------- Section photos wait for the hero's first scene (v1.23) ----------
+   Until the hero's first scene has its photos (parallax.js: hero-first), the home page's section photos are not
+   fetched: .photos-wait (set in index.html) hides them, so the browser's own lazy loading leaves them alone too. On a
+   slow phone connection the first scene then arrives in about half the time. A visitor who scrolls on gets them at
+   once, and they come after 6 s whatever happens. The same files at the same sizes: nothing is smaller or re-compressed. */
+const sectionPhotos = new Promise(done => {
+  const root = document.documentElement;
+  if (!root.classList.contains('photos-wait')) return done();
+  const go = () => { removeEventListener('scroll', onScroll); root.classList.remove('photos-wait'); done(); };
+  const onScroll = () => { if (scrollY > innerHeight * .3) go(); };
+  document.addEventListener('hero-first', go, {once: true});
+  addEventListener('scroll', onScroll, {passive: true});
+  setTimeout(go, 6000);
+});
+
 /* ---------- Background parallax and pointer effects ----------
    Scroll: .bleed-media drifts with a CSS scroll timeline; browsers without one get a light
    script fallback. Pointer (mouse with motion allowed only): [data-depth] layers ease toward
@@ -1248,12 +1333,13 @@ document.addEventListener('pointermove', e => {
       if (!scrollTimeline) queueDrift();
     }, {rootMargin:'10% 0px'});
     sections.forEach(sec => io.observe(sec));
-    // Decode background photos before they scroll into view, so painting them never stalls a frame.
+    // Decode background photos before they scroll into view, so painting them never stalls a frame (once the hero's
+    // first scene has arrived: sectionPhotos).
     const early = new IntersectionObserver(entries => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         early.unobserve(e.target);
-        e.target.querySelectorAll('.bleed img').forEach(img => { img.loading = 'eager'; img.decode?.().catch(() => {}); });
+        sectionPhotos.then(() => e.target.querySelectorAll('.bleed img').forEach(img => { img.loading = 'eager'; img.decode?.().catch(() => {}); }));
       }
     }, {rootMargin:'200% 0px'});
     sections.forEach(sec => early.observe(sec));
@@ -1382,6 +1468,50 @@ const imageLoading = (() => {
     }
   }
   const idle = fn => (window.requestIdleCallback ? requestIdleCallback(fn, {timeout:3000}) : setTimeout(fn, 300));
+
+  /* A destination page (v1.23): its header photo first, then its other photos one at a time in page order (At a
+     glance, the Student guide, the gallery, For parents), so each has usually arrived before it scrolls into view and
+     none slows the header on a slow connection. The guide's photos join when guides.json fills their sections. */
+  const queued = new WeakSet();
+  let running = null;
+  // A held photo (the At a glance photo, see renderDestination) gets its addresses back.
+  function release(img) {
+    if (!img.hasAttribute('data-held')) return;
+    img.removeAttribute('data-held');
+    if (img.parentElement.tagName === 'PICTURE') img.parentElement.querySelectorAll('source[data-srcset]').forEach(s => { s.srcset = s.dataset.srcset; s.removeAttribute('data-srcset'); });
+    if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); }
+    if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+  }
+  // A visitor who scrolls on before the header photo has arrived gets the held photo at once: its section's top has
+  // passed the middle of the screen.
+  const soon = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    soon.unobserve(e.target);
+    e.target.querySelectorAll('img[data-held]').forEach(img => { img.loading = 'eager'; release(img); });
+  }), {rootMargin: '0px 0px -50% 0px'}) : null;
+  function inOrder(root) {
+    const page = root.dataset.dest;
+    if (!page) return;
+    const held = [...root.querySelectorAll('img[data-held]')];
+    if (frugal() || !soon) { held.forEach(release); if (frugal()) return; }
+    held.forEach(img => soon && soon.observe(img.closest('section') || img.parentElement));
+    root.querySelectorAll('img').forEach(img => { if (!queued.has(img) && !img.closest('.dest-hero-media')) img.fetchPriority = 'low'; });
+    if (running && running.page === page) { running.more = true; return; }
+    const job = running = {page, more: false};
+    (async () => {
+      const head = root.querySelector('.dest-hero-media img');
+      if (head) await arrived(head, 6000);
+      for (;;) {
+        if (root.dataset.dest !== page || running !== job) return;
+        const next = [...root.querySelectorAll('img')].find(img => !queued.has(img) && !img.closest('.dest-hero-media'));
+        if (!next) { if (job.more) { job.more = false; continue; } running = null; return; }
+        queued.add(next);
+        if (next.loading === 'lazy') next.loading = 'eager';
+        release(next);
+        await arrived(next, 8000);
+      }
+    })();
+  }
   document.addEventListener('hero-loaded', () => idle(loadRest), {once:true});
   addEventListener('load', () => setTimeout(() => idle(loadRest), 9000), {once:true});
 
@@ -1429,7 +1559,7 @@ const imageLoading = (() => {
   document.addEventListener('pointerover', intent, {passive:true});
   document.addEventListener('focusin', intent);
   document.addEventListener('touchstart', intent, {passive:true});
-  return {themeSettled, watch};
+  return {themeSettled, watch, inOrder};
 })();
 
 /* ---------- Smooth scrolling ----------

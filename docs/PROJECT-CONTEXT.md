@@ -83,6 +83,18 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+38. **v1.23: the logo, the destination hero line, photos in order and two footer columns (6 December 2026).** The owner's request: "Attached are the black version and white versions of the logo. Updated everywhere its need to be updated. Also on each destination page hero, there is line showing sri lanka and destination country. make the line design different (do not use gredient) also on that line show the distance between the location and on that ends show the whether condition in simple. Keep this minimalistic without making too much highlighting. Also fix image load delays. On the footer country list, if we have more countries enabled, make it two coulmns."
+   - **The logo.** Traced to a vector from the owner's PNG (the owner will send the designer's SVG later: "I will upload later. Keep going"). One logo serves as both versions: its lettering takes the colour of the text around it, black on light backgrounds and white on dark ones and over photos. The lime and red marks keep their colours. It is in the header, footer, page loader, privacy notice, "Page not found" page, the admin, all 32 share cards, the browser tab icon (the two marks) and the logo search engines show (a PNG). To install the designer's file: `node tools/logo.js <file.svg>`, then `node tools/build.js` and `node tools/share-cards.js`.
+   - **The hero line.** "Previous design on the destination page hero section was okay. I asked about only the line color." The v1.22 design is kept. Only the line changed: a plain thin white line (no gradient), with the distance from Colombo to the destination's city in the middle and the weather at both ends (a small line icon and the temperature).
+     - Weather: the owner chose "Typical this month": NASA POWER's long-term averages, built into the site.
+     - Then: "This should be also check time to time for real updates. Like using a rss feed." On the host, the page asks the site's own `/api/weather` for the weather now (MET Norway, free, CC BY 4.0). Each place is fetched at most every 30 minutes, and the page checks again every 30 minutes while it is open. Without it (a computer, the previews, an error) the typical weather stays.
+     - Credited in the footer and the privacy notice. MET Norway gets only a city's coordinates, never anything about the visitor.
+     - Each destination's city, latitude and longitude are on its Page text tab (`geo`). Europe, a region, shows no distance or weather.
+   - **Image load delays.** "Also fix image load delays." Then: "Do not lose the image quality." So no photo was made smaller, re-compressed or given different sizes. Only the order changed:
+     - the home page's section photos wait for the hero's first scene. On a slow phone (3G), the first scene now arrives in 3.2 s instead of 6.3 s;
+     - a destination page loads its header photo first, then At a glance, then the rest one at a time. On a slow phone the header photo shows about 1.1 s sooner, and the gallery and For parents photos are ready before they scroll into view.
+     - Open question 8e (smaller hero copies) is answered no.
+   - **The footer** lists the destinations in two columns when there are more than eight.
 37. **Both previews, with both links in every reply (6 December 2026).** The owner wants to see every change: "Always give back end and front end links at each chat end."
    - **Front end** (website preview): https://claude.ai/artifact/91fubvHv9jtaAmLEyqMNjy. **Back end** (admin demo): https://claude.ai/artifact/9eCamjvNiMPB8jMLgybn5P.
    - **The file limit.** A published preview holds at most 511 files; with decision 36's photos each needs about 680 to 690. So those 304 photo files were put in each preview's own photo store (up to 5,000 files), and a small preview-only script looks them up by path (`tools/preview-store/`, steps in CLAUDE.md). The site itself is unchanged; the demo's preview loader passes the lookup on.
@@ -320,7 +332,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 
 1. **Booking destination:** answered in v1.20 (decision 29): requests go to the admin's Inquiries inbox once the owner switches on **Collect inquiries here** (Inquiries › Booking form) and adds the hosting storage step. Which places should they go on to (email, Google Sheet, which CRM)? The owner sets these up under **Inquiries › Where they go**.
 2. **Student stories:** sample stories are showing until real ones arrive; turn them off before launch (`SHOW_SAMPLE_STORIES`). Are there real stories, with consent, to show? For each: first name, home town, study city, destination, course, university, intake, their words, the date they agreed, and optionally their own photo. Photos for the sample stories are waiting for the owner (real stand-ins or students seen from behind).
-3. **Logo:** no official logo master was supplied, so the name is set as text in Sora. Replace it if a logo file arrives.
+3. **Logo:** answered by decision 38. The owner's logo was traced from their PNG and is used everywhere. Waiting for the designer's SVG ("I will upload later"): install it with `node tools/logo.js <file.svg>`.
 4. **Optional:** AVIF copies, and higher-resolution images (the v1.7 set is 1,448 to 1,672 px wide).
 6. **Regenerate?** `lf-uk-2` (corner mark), `lf-nz-1` (red eye) and, optionally, the gallery at the brief's wider framing.
 5. **Hosting and domain:** not decided. The back-end prompt recommends Cloudflare Pages with Cloudflare Access sign-in (`docs/backend-prompt.md` §13).
@@ -339,14 +351,14 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
    - **The hero:** answered by decision 31: every destination outside Europe has its own scene (13).
 8c. **Marketing tags (decision 34).** Which tools does the owner use? Paste their IDs in Marketing and SEO after setting the web address. Keep "Ask before tracking" on unless an adviser says otherwise. The privacy notice (decision 35) lists each tool once its ID is set.
 8d. **Destination section photos (decision 34).** Answered by decision 36: all 152 photos still missing from the destination pages are installed. Optional: upscale them (Upscayl) and replace them in the admin for crisper photos.
-8e. **Smaller hero landscape copies?** Phones would load destination pages faster with an 828 px copy of each landscape. That re-exports hero images, so it needs the owner's yes.
+8e. **Smaller hero landscape copies?** Answered no by decision 38 ("Do not lose the image quality"). Hero landscapes keep their 1,600 and 2,048 px copies; delays are fixed by loading photos in order.
 8b. **The student guides (decision 33).** Before the site goes public, read each destination's guide against the official pages it links to and press "Checked today" (Student guide tab). Work and after-study rules change often; recheck them at least once a year.
 9. **Section photos in the admin?** Replacing the home page's section background photos is not in the admin yet; Claude Code installs them.
 10. **A privacy notice.** Answered by decision 35: the page is built. Still for the owner: add the email people write to about their details (Settings › Privacy notice), and check the months kept and the wording with an adviser (Sri Lanka's Personal Data Protection Act, No. 9 of 2022).
 
 ## How to check work
 
-- `node test-logic.js`: 24 logic and content tests (v1.22 added marketing and SEO, and the privacy notice).
+- `node test-logic.js`: 27 logic and content tests (v1.22 added marketing and SEO, and the privacy notice; v1.23 the logo, footer columns, the hero line's city and weather, the weather now, and photos in order).
 - Serve with `python3 -m http.server 8765` and check in a browser at desktop and phone widths, in light and dark themes, with reduced motion and with touch.
 - After any hero or animation change, test all three `parallax.js` modes. Measure smoothness at 2× pixel density with a 4× CPU slowdown, for example with Playwright and Chrome tracing. Count frames over 33 ms in one pass through all scenes, and compare against the previous version in alternating runs.
 - `TESTS.md` lists what was checked for each version.
@@ -371,6 +383,7 @@ The full pack layout, file names and sizes are in `docs/image-prompts.md` §11 a
 - v1.15: nineteen 2,000 px enhanced photos (section and gallery); longer fades.
 - v1.16: destination pages redesigned in the home page's style; prompt for ten destination photos.
 - v1.17: roomier Compare destinations; back-end prompt (destination switches, Europe and hero rules); image prompt for new destinations.
+- v1.23: the owner's logo everywhere; the destination hero line with distance and weather (typical, and live on the host); photos loaded in order at full quality; two footer columns.
 - v1.22: an audit and its fixes (hero loads just in time, fonts from the site, no layout shift), a page loader, Marketing and SEO in the admin (tags with consent, verification, a page per destination for search engines, 404, sitemap, share cards), photo places for destination pages with their prompts, no destination switcher on destination pages, and a privacy notice built from the site's settings.
 - v1.21: a student guide on every destination page (eight topics, answers for parents, questions), researched from official sources and fetched only when a page opens; a Student guide tab in the admin. Also the self-playing hero (decision 32).
 - v1.20: 26 researched destinations (all live); pages that work before photos arrive; a beginner-friendly, organized admin (help on every screen, a checklist per destination, filters, icons, a find box, a Photos contact sheet); where each photo goes; an Inquiries inbox with email, Google Sheets and CRM connections.

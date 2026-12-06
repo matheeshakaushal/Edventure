@@ -211,6 +211,43 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   const badMail = copy(); badMail.site.privacy.email = 'not-an-email';
   assert.ok(blocking(badMail).some(i => i.field === 'privacy.email'), 'A wrong email is refused');
   console.log('PASS Privacy notice: built from the settings, the tools that are set, linked where details are asked for');
+
+  // v1.23: the owner's logo, a two-column footer, and the destination hero line's city and typical weather.
+  assert.ok(/<symbol id="edv-logo" viewBox="[\d. ]+">/.test(index) && (index.match(/href="#edv-logo"/g) || []).length === 3, 'The logo is defined once and used in the header, footer and page loader');
+  assert.ok(!/class="wordmark"[^>]*>edventure</.test(index) && site.privacyPage(base).includes('<svg class="logo"') && site.notFound(base).includes('<svg class="logo"'), 'No name set as text: the logo everywhere, privacy and 404 pages too');
+  assert.ok(/fill="currentColor"/.test(site.LOGO.body) && /#B8D656/i.test(site.LOGO.body) && /#ED1C24/i.test(site.LOGO.body), 'Lettering in the text colour (black or white), marks in their own colours');
+  assert.ok(['edventure-logo.svg', 'edventure-logo-white.svg', 'edventure-mark.svg', 'edventure-logo.png'].every(f => fs.existsSync(path.join(__dirname, 'assets/logo', f))) && /rel="icon" href="assets\/logo\/edventure-mark\.svg"/.test(index), 'Logo files and the tab icon');
+  const footN = (index.match(/<!-- build:footer-destinations -->([\s\S]*?)<!-- \/build:footer-destinations -->/)[1].match(/<a /g) || []).length;
+  assert.ok(footN > 8 && new RegExp(`<div class="foot-cols" style="--rows:${Math.ceil(footN / 2)}">`).test(index), 'More than eight destinations: two columns in the footer');
+  const rt = runtime(base), rtDe = rt.destinations.find(d => d.key === 'de');
+  assert.ok(rt.home && rt.home.city === 'Colombo' && rt.home.months.length === 12 && rtDe.geo.city === 'Berlin' && rtDe.geo.months.length === 12 && rtDe.geo.months.every(m => m.length === 3), 'Colombo and each city carry their typical weather by month');
+  assert.equal(rt.destinations.find(d => d.key === 'europe').geo, null, 'A region has no city: its line shows no distance or weather');
+  const moved = copy(); dest(moved, 'de').geo.city = 'Munich';
+  assert.ok(rules.validate(moved, {today: '2026-12-01', fileExists: exists}).some(i => i.field === 'geo' && i.level === 'warning') && runtime(moved).destinations.find(d => d.key === 'de').geo.months === null, 'Typical weather must belong to the city it is shown for');
+  const nowhere = copy(); dest(nowhere, 'de').geo.lat = 200;
+  assert.ok(rules.validate(nowhere, {today: '2026-12-01', fileExists: exists}).some(i => /^geo/.test(i.field) && /fatal|error/.test(i.level)), 'A city needs real coordinates');
+  console.log('PASS Logo everywhere, two-column footer, the hero line’s city and typical weather');
+}
+
+/* ---------- Photos in order, at full quality (v1.23) ---------- */
+{
+  const appSrc = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, 'styles.css'), 'utf8');
+  const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  // The home page's section photos wait for the hero's first scene, with a fallback even if no script runs.
+  assert.match(page, /classList\.add\('photos-wait'\)/, 'index.html sets photos-wait before the page is drawn');
+  assert.match(page, /setTimeout\(function\(\)\{document\.documentElement\.classList\.remove\('photos-wait'\);\},6000\)/, 'photos-wait is lifted after 6 s even without app.js');
+  assert.match(css, /\.photos-wait #homepage \.bleed img\{display:none\}/, 'Waiting section photos are hidden, so the browser does not fetch them');
+  assert.match(appSrc, /document\.addEventListener\('hero-first', go/, 'The hero’s first scene lets the section photos through');
+  assert.match(appSrc, /sectionPhotos\.then\(\(\) => e\.target\.querySelectorAll\('\.bleed img'\)/, 'The look-ahead loader waits too');
+  // A destination page's At a glance photo waits for its header photo; the same addresses come back.
+  assert.match(appSrc, /glancePic = glancePic\.replace\(\/ \(src\|srcset\)="\/g, ' data-\$1="'\)\.replace\('<img ', '<img data-held '\)/, 'The At a glance photo is held');
+  assert.match(appSrc, /release\(next\);/, 'inOrder gives a held photo its addresses back in its turn');
+  assert.match(appSrc, /if \(frugal\(\) \|\| !soon\) \{ held\.forEach\(release\)/, 'With Save-Data or 2G, held photos are given back at once');
+  // Quality: no photo is drawn from a smaller copy than before (sizes unchanged), and the hero keeps its 1600 and 2048 px copies.
+  assert.match(appSrc, /sizes="\(max-width:960px\) 180vw, 120vw"/, 'At a glance keeps its sizes');
+  assert.match(appSrc, /-1600w\.webp 1600w, assets\/\$\{L\.file\}-2048w\.webp 2048w/, 'The header landscape keeps both copies');
+  console.log('PASS Photos in order at full quality: section photos wait for the hero, At a glance waits for the header photo');
 }
 
 /* ---------- Online admin: sign-in session and the repository guard (v1.19) ---------- */
@@ -343,4 +380,30 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   } finally { globalThis.fetch = realFetch; }
   assert.deepEqual(await admin({request: new Request(`${site}/api/inquiries`, {headers: {Cookie: `${S.COOKIE}=${cookie}`}}), env: {...env, INQUIRIES: undefined}, params: {}}).then(x => x.json()).then(x => [x.ready, x.items.length]), [false, 0], 'Without storage the admin explains how to add it');
   console.log('PASS Inquiries online: kept, forwarded, owner only, encrypted settings, flood limit');
+})().catch(e => { console.error('FAIL', e.message, e.stack); process.exit(1); });
+
+/* ---------- The weather now on the live site (v1.23): /api/weather ---------- */
+(async () => {
+  const W = await import('./functions/api/weather.js');
+  assert.deepEqual(['clearsky_day', 'fair_night', 'partlycloudy_day', 'cloudy', 'lightrainshowers_day', 'heavysnow', 'rainandthunder', 'fog'].map(W.kindOf), ['sun', 'moon', 'partly', 'cloud', 'rain', 'snow', 'thunder', 'fog']);
+  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const env = {ASSETS: {fetch: async () => new Response(html)}, WEATHER_API: 'https://met.test/compact'};
+  const calls = [], realFetch = globalThis.fetch, store = new Map();
+  globalThis.fetch = async (u, o) => {
+    calls.push([String(u), o.headers['User-Agent']]);
+    const home = Math.abs(+new URL(u).searchParams.get('lat') - 6.9271) < .01;
+    return new Response(JSON.stringify({properties: {timeseries: [{time: '2026-12-06T06:00:00Z', data: {instant: {details: {air_temperature: home ? 29.4 : 2.6}}, next_1_hours: {summary: {symbol_code: home ? 'lightrain' : 'cloudy'}}}}]}}));
+  };
+  globalThis.caches = {default: {match: async k => store.has(k.url) ? store.get(k.url).clone() : undefined, put: async (k, r) => { store.set(k.url, r); }}};
+  try {
+    const waits = [], get = k => W.onRequestGet({request: new Request('https://edventure.test/api/weather?k=' + encodeURIComponent(k)), env, waitUntil: p => waits.push(p)});
+    const j = await (await get('de')).json(); await Promise.all(waits);
+    assert.deepEqual([j.from.t, j.from.kind, j.to.t, j.to.kind], [29, 'rain', 3, 'cloud'], 'Colombo and Berlin now');
+    assert.ok(calls.length === 2 && calls.every(c => c[1] === 'edventure-site/1.0 https://edventure.test') && calls.some(c => /lat=52\.5200&lon=13\.4050/.test(c[0])), 'MET Norway is asked for the two places, with the site named');
+    await get('de'); assert.equal(calls.length, 2, 'Each place is fetched at most every 30 minutes');
+    assert.equal((await get('zz')).status, 404); assert.equal((await get('europe')).status, 404, 'A region has no city'); assert.equal((await get('../x')).status, 400, 'Odd requests are refused');
+    globalThis.fetch = async () => new Response('busy', {status: 503}); store.clear();
+    assert.equal((await get('jp')).status, 503, 'If MET Norway is down, the page keeps the typical weather');
+  } finally { globalThis.fetch = realFetch; delete globalThis.caches; }
+  console.log('PASS The weather now: two places, the site named, cached for 30 minutes, typical weather when it fails');
 })().catch(e => { console.error('FAIL', e.message, e.stack); process.exit(1); });

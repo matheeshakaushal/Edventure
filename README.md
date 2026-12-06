@@ -1,4 +1,4 @@
-# edventure website v1.22
+# edventure website v1.23
 
 Study abroad advice for students and families in Sri Lanka. Built to the edventure Brand Guidelines 2.0: lowercase name, Crimson / Lime / Slate palette, Sora headings and DM Sans body, route-line motifs, WCAG 2.2 AA contrast.
 
@@ -52,6 +52,20 @@ Each destination has its own page (`#country/<key>`; on the host, `/study-in-<na
 - **for parents and guardians**: whether the university is genuine, under-18s, emergencies, when to call, paying fees;
 - **questions**;
 - planning tools and booking.
+
+## v1.23 changes
+
+**The logo, distance and weather on destination pages, and photos in order.**
+
+- **The owner's logo** everywhere the name is shown as a mark: header, footer, page loader, privacy notice, "Page not found", the admin, share cards, the browser tab icon and the logo search engines show. Its lettering is black on light backgrounds and white on dark ones; the lime and red marks keep their colours. `node tools/logo.js <logo.svg>` installs a new file (then `node tools/build.js` and `node tools/share-cards.js`).
+- **The destination hero line**, same design, new line: a plain thin white line with the distance from Colombo in the middle and the weather at both ends.
+  - Typical weather for this month is built in (NASA POWER, `tools/climate.js`).
+  - On the host, the weather now (MET Norway through `/api/weather`, `functions/api/weather.js`), refreshed every 30 minutes.
+  - Each destination's city and its position are on its Page text tab in the admin.
+- **Photos in order, at full quality.** Same files at the same sizes; only the order changed:
+  - the home page's section photos wait for the hero's first scene (a slow phone sees it in 3.2 s instead of 6.3 s);
+  - destination pages load their header photo first, then the rest one at a time in page order.
+- **The footer** lists destinations in two columns when there are more than eight.
 
 ## v1.22 changes
 

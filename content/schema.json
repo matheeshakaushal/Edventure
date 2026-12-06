@@ -49,6 +49,8 @@
         "menuQuestion": {"type": "string", "minLength": 1, "maxLength": 60},
         "intro": {"type": "string", "maxLength": 240},
         "cities": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 40}, "minItems": 1, "maxItems": 6},
+        "geo": {"type": "object", "description": "The city the destination hero measures from Colombo and shows the weather for (v1.23).", "required": ["city", "lat", "lon"], "properties": {"city": {"type": "string", "minLength": 1, "maxLength": 40}, "lat": {"type": "number", "minimum": -90, "maximum": 90}, "lon": {"type": "number", "minimum": -180, "maximum": 180}}},
+        "climate": {"type": "object", "description": "Typical weather by month from NASA POWER (tools/climate.js): [average °C, rain mm a day, cloud %], January first. Written by the tool, not by hand.", "required": ["city", "months"], "properties": {"city": {"type": "string"}, "source": {"type": "string"}, "fetched": {"type": "string"}, "months": {"type": "array", "minItems": 12, "maxItems": 12, "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}}}},
         "currency": {"type": "object", "required": ["label", "code"], "properties": {"label": {"type": "string", "maxLength": 60}, "code": {"type": "string", "pattern": "^([A-Z]{3})?$"}}},
         "askBeforeApply": {"type": "string", "maxLength": 140},
         "visa": {"type": "string", "maxLength": 360},
@@ -132,6 +134,7 @@
     "site": {
       "type": "object", "required": ["contact", "seo", "sections", "paths", "how", "parents", "officialDomains"],
       "properties": {
+        "home": {"type": "object", "description": "Where students start: the start of the destination hero's line, with Colombo's typical weather.", "required": ["name", "city", "lat", "lon"], "properties": {"name": {"type": "string"}, "city": {"type": "string"}, "lat": {"type": "number"}, "lon": {"type": "number"}, "climate": {"type": "object", "description": "Typical weather by month from NASA POWER (tools/climate.js): [average °C, rain mm a day, cloud %], January first. Written by the tool, not by hand.", "required": ["city", "months"], "properties": {"city": {"type": "string"}, "source": {"type": "string"}, "fetched": {"type": "string"}, "months": {"type": "array", "minItems": 12, "maxItems": 12, "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}}}}}},
         "contact": {"type": "object", "required": ["endpoint", "whatsapp", "email"], "properties": {
           "collect": {"type": "boolean", "$comment": "Send each booking request to the admin's Inquiries screen (needs the host's INQUIRIES storage)."},
           "endpoint": {"type": "string", "pattern": "^(https://\\S+)?$"},

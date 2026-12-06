@@ -15,6 +15,7 @@
 
 /* ---------- 1. Tokens ---------- */
 :root{
+  --logo-ar:3.4776; --logo-ink:#000000;
   --crimson:#E7474B; --crimson-bright:#FF5964; --crimson-shade:#A91D3A; --deep-red:#C92F3C;
   --lime:#B8D856; --lime-light:#E4F68A; --lime-mid:#A9D864; --fusion:#39835A;
   --slate:#252B31; --slate-light:#56656B; --slate-mid:#303D45; --midnight:#151D23;
@@ -34,6 +35,7 @@
   color-scheme:light;
 }
 [data-theme=dark]{
+  --logo-ink:#FFFFFF;
   --page:#14181C; --panel:#22272C; --inset:#1B2025; --line:#394147; --line-strong:#82918D;
   --ink:#FAFAF6; --muted:#C0C8C5; --accent-text:#FFB6BF; --focus:#E4F68A;
   --node:#FFB6BF; --chip:#2C3238; --chip-ink:#E4F68A;
@@ -71,7 +73,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .pl-from{fill:#B8D856}
 .pl-to{fill:#E7474B;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pl-pop .5s 1.2s cubic-bezier(.34,1.56,.64,1) forwards}
 .pl-ring{stroke:rgba(231,71,75,.45);stroke-width:1.5;transform-box:fill-box;transform-origin:center;transform:scale(.4);opacity:0;animation:pl-ring 1.4s 1.3s ease-out 2}
-.pl-word{font:700 1.6rem/1 var(--font-head);letter-spacing:-.04em}
+.pl-mark .logo{--logo-h:46px;color:#FFFFFF}
 @keyframes pl-in{to{opacity:1}}
 @keyframes pl-out{from{opacity:1}to{opacity:0;visibility:hidden}}
 @keyframes pl-draw{to{stroke-dashoffset:0}}
@@ -143,9 +145,12 @@ p{margin:0 0 1rem;text-wrap:pretty}
   background:rgba(21,29,35,.78);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:rgba(255,255,255,.16);color:#FAFAF6;
   box-shadow:0 10px 40px -16px rgba(0,0,0,.6);
 }
-.wordmark{font:700 1.5rem/1 var(--font-head);letter-spacing:-.04em;min-width:120px;display:inline-flex;align-items:center;min-height:44px;color:inherit}
-.nav-shell .wordmark{color:var(--ink)}
-.site-header.on-dark .wordmark{color:#FAFAF6}
+/* The owner's logo (v1.23): inline (tools/logo.js), its lettering black on light and white on dark (--logo-ink),
+   the marks in their own colours. Its height sets its size; its width follows (--logo-ar). */
+.logo-defs{position:absolute;width:0;height:0;overflow:hidden}
+.logo{display:block;flex:none;height:var(--logo-h,38px);width:auto;aspect-ratio:var(--logo-ar)}
+.wordmark{display:inline-flex;align-items:center;min-height:44px;color:var(--logo-ink)}
+.site-header.on-dark .wordmark{color:#FFFFFF}
 
 .nav-links{position:relative;display:flex;align-items:center;gap:2px;margin-inline:auto}
 .nav-link{
@@ -293,6 +298,9 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .destination-scene{--scene-ph:var(--ph-day)}
 [data-theme=dark] .destination-scene{--scene-ph:var(--ph-night,var(--ph-day))}
 .hero-js .destination-scene:not([data-load=true]) :is(.scene-landscape,.scene-students) img{display:none}
+/* The home page's section photos wait for the hero's first scene (v1.23, app.js: sectionPhotos). Hidden, they are not
+   fetched, even by the browser's own lazy loading; they are drawn inside the section's photo layer, so nothing moves. */
+.photos-wait #homepage .bleed img{display:none}
 .hero-js :is(.scene-landscape,.scene-students) img{opacity:0;transition:opacity .6s var(--ease-out)}
 .hero-js :is(.scene-landscape,.scene-students) img.is-ready{opacity:1}
 /* The grade is painted inside the landscape layer, so a scene needs no extra full-screen layer for it. */
@@ -1002,12 +1010,15 @@ p{margin:0 0 1rem;text-wrap:pretty}
 /* ---------- 15. Footer ---------- */
 .footer{padding:clamp(48px,6vw,72px) 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 .footgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.6fr));gap:32px}
-.foot-brand .wordmark{font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--ink)}
+.foot-brand .wordmark{--logo-h:clamp(50px,5vw,64px)}
 .foot-brand p{max-width:36ch;margin-top:12px}
 .footer-nav{display:grid;align-content:start;gap:4px}
 .footer-nav h2{margin:0 0 8px;font:600 .95rem/1.3 var(--font-body);letter-spacing:0;color:var(--ink)}
 .footer-nav a{width:fit-content;min-height:32px;display:inline-flex;align-items:center;transition:color .2s}
 .footer-nav a:hover{color:var(--accent-text)}
+/* A long destination list (more than eight) sits in two columns, read down the first, then the second. */
+.foot-cols{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto);grid-template-columns:repeat(2,minmax(0,max-content));gap:4px 32px}
+.footgrid:has(.foot-cols){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.55fr)}
 .footer-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:.85rem}
 .to-top{display:inline-flex;gap:6px;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}
 .to-top span{transition:transform .3s var(--ease-out)}
@@ -1035,8 +1046,26 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .dest-hero h1{margin:0;max-width:16ch;color:#fff;font:600 clamp(2.6rem,6vw,5.4rem)/1.02 var(--font-head);letter-spacing:-.045em;text-shadow:0 2px 26px rgba(21,29,35,.6)}
 .dest-hero h1:focus{outline:none}
 .dest-lede{max-width:54ch;margin:18px 0 26px;color:#E6ECE8;font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.55}
-.dest-hero .story-journey{width:min(460px,100%);margin:0 0 18px;padding:7px 14px;border-radius:var(--r-ctl);background:rgba(21,29,35,.6);color:#fff}
-.dest-hero .sj-line{background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 5px,transparent 5px 11px)}
+.dest-hero .story-journey{width:min(520px,100%);margin:0 0 18px;padding:7px 14px;border-radius:var(--r-ctl);background:rgba(21,29,35,.6);color:#fff}
+/* The destination hero's line (v1.23): one plain colour, no gradient; the distance on the line and the weather at
+   both ends in the pill's own quiet tone. */
+.dest-hero .story-journey{gap:9px}
+.dest-hero .sj-line{height:1px;min-width:14px;background:none}
+.dest-hero .sj-line i{inset:0;border-radius:0;background:rgba(250,250,246,.62)}
+.sj-dist,.sj-wx{font:500 .78rem/1 var(--font-body);color:rgba(250,250,246,.8);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sj-wx{display:inline-flex;align-items:center;gap:3px}
+.sj-wx svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:560px){
+  /* Phones: names and the line on the first row, the weather and the distance under them. */
+  .dest-hero .dest-journey:has(.sj-dist){display:grid;grid-template-columns:auto minmax(14px,1fr) auto;grid-template-areas:"from line to" "fwx dist twx";gap:7px 10px}
+  .dest-journey .sj-from{grid-area:from}
+  .dest-journey .sj-line{grid-area:line}
+  .dest-journey .sj-line-2{display:none}
+  .dest-journey .sj-to{grid-area:to}
+  .dest-journey .sj-wx-from{grid-area:fwx;padding-left:18px}
+  .dest-journey .sj-dist{grid-area:dist;justify-self:center}
+  .dest-journey .sj-wx-to{grid-area:twx;justify-self:end;padding-right:18px}
+}
 .dest-hero .sj-to::after{box-shadow:none}
 .motion-ok .dest-hero .sj-line i{animation:sj-draw 1.4s var(--ease-out) .45s both}
 .dest-hero :focus-visible{outline-color:#E4F68A}
@@ -1233,7 +1262,9 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .how-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footgrid:has(.foot-cols){grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot-brand{grid-column:1/-1}
+  .footer-nav:has(.foot-cols){grid-column:1/-1}
 }
 @media (max-width:760px){
   .story-stage,.story-empty{grid-template-columns:minmax(0,1fr)}
@@ -1419,7 +1450,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- Page not found (v1.22, 404.html on the host) ---------- */
 .not-found{min-height:100svh;display:grid;align-items:center}
-.not-found .wordmark{margin-bottom:clamp(32px,6vh,64px);color:var(--ink)}
+.not-found .wordmark{margin-bottom:clamp(32px,6vh,64px)}
 .not-found h1{max-width:18ch;margin:0 0 14px;font-size:clamp(2rem,4.4vw,3.2rem)}
 .not-found .lede{max-width:56ch;margin:0 0 24px}
 .nf-route{display:block;margin:0 0 20px;overflow:visible;fill:none}
@@ -1431,7 +1462,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
 /* ---------- Privacy notice (v1.22, privacy.html) ---------- */
 .legal-top{padding:20px 0;border-bottom:1px solid var(--line)}
 .legal-top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.legal-top .wordmark{color:var(--ink)}
+.legal-top .wordmark{--logo-h:36px}
 .legal-wrap{max-width:760px}
 .legal h1{margin:0 0 14px;font-size:clamp(2rem,4.4vw,3rem)}
 .legal .lede{margin:0 0 8px}
@@ -1448,4 +1479,5 @@ table a{text-decoration:underline;text-underline-offset:3px}
 .legal ~ .footer{padding-top:0}
 .legal-back{margin-top:40px}
 .footer-link{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:3px}
+.footer-credit a{color:inherit;text-underline-offset:3px}
 .consent p a{color:var(--accent-text)}

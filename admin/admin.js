@@ -845,6 +845,9 @@ const DEST_TAB_VIEWS = {
   page: d => `<section class="adm-card" aria-labelledby="p-t"><h2 id="p-t">Page text</h2><p class="note">Shown on its page, in Compare and in the planning tools.</p><div class="adm-grid">
       ${field('page.heading', 'Page heading', {max: 60, placeholder: `Study in ${theName(d)}.`, hint: 'Leave empty for the usual heading.'})}
       ${field('cities', 'Student cities', {kind: 'csv', hint: 'Two to six, separated by commas.'})}
+      ${d.geo ? field('geo.city', 'City for distance and weather', {max: 40, hint: 'The top of its page shows the distance from Colombo to this city, and its weather. Changing the city? Change its latitude and longitude too, then ask Claude Code to fetch its typical weather again.'})
+        + field('geo.lat', 'Latitude', {kind: 'number', type: 'number', step: 'any', min: -90, maxv: 90})
+        + field('geo.lon', 'Longitude', {kind: 'number', type: 'number', step: 'any', min: -180, maxv: 180}) : ''}
       ${field('currency.label', 'Currency, as shown', {max: 60, hint: 'Usually the code, for example GBP.'})}
       ${field('currency.code', 'Currency code', {max: 3, hint: 'Three capital letters. Needed for the planning tools.'})}
       ${field('askBeforeApply', 'Question to ask before applying', {area: true, rows: 2, max: 140, wide: true})}
@@ -1751,6 +1754,8 @@ async function signOut() {
   signInScreen('You are signed out.');
 }
 async function start() {
+  // The owner's logo (v1.23), from the shared site build, for the header's <use href="#edv-logo">.
+  try { if (window.EdvSiteBuild && !document.getElementById('edv-logo')) document.body.insertAdjacentHTML('afterbegin', EdvSiteBuild.logoSymbol()); } catch {}
   if (window.EdvDemo) {
     MODE = {mode: 'demo'};
     try { await window.EdvDemo.init(); } catch {}

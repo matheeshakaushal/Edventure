@@ -5,6 +5,79 @@
     "whatsapp": "",
     "email": ""
   },
+  "home": {
+    "name": "Sri Lanka",
+    "city": "Colombo",
+    "lat": 6.9271,
+    "lon": 79.8612,
+    "climate": {
+      "city": "Colombo",
+      "source": "NASA POWER climatology (MERRA-2)",
+      "fetched": "2026-12-06",
+      "months": [
+        [
+          25,
+          2.4,
+          55
+        ],
+        [
+          26,
+          2.5,
+          51
+        ],
+        [
+          27,
+          3.7,
+          54
+        ],
+        [
+          28,
+          7.5,
+          64
+        ],
+        [
+          27,
+          7.2,
+          73
+        ],
+        [
+          27,
+          4.8,
+          75
+        ],
+        [
+          26,
+          3.2,
+          75
+        ],
+        [
+          26,
+          3.6,
+          73
+        ],
+        [
+          26,
+          5.4,
+          73
+        ],
+        [
+          26,
+          9.4,
+          74
+        ],
+        [
+          26,
+          10.2,
+          77
+        ],
+        [
+          26,
+          5.7,
+          69
+        ]
+      ]
+    }
+  },
   "seo": {
     "title": "edventure | Plan your study abroad journey from Sri Lanka",
     "description": "Honest study abroad advice from Sri Lanka: compare {destinations}, with first-year costs in rupees.",
