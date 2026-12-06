@@ -158,7 +158,7 @@ Rules:
 
 ## Page loader (v1.22)
 
-The route mark over Midnight on a first visit (`#page-loader`, once per session, never with reduced motion). It fades in only after 0.2 s, `app.js` lifts it when the first hero scene is ready (`hero-first`) or the page has loaded, at most 1.8 s from the start, and its own CSS removes it after 4 s if no script runs. It must never delay the page. The admin shows the same mark while it loads.
+The route mark over Midnight on a first visit (`#page-loader`, once per session, never with reduced motion). Since v1.24 (decision 41) it tells a short journey from Sri Lanka: the lime node ripples, a dashed route draws out while a crimson traveller rides it (transform keyframes `pl-ride`, sampled along the path with the drawing's easing) and lights three waypoints, the red node arrives with a ring and the logo rises in; on lift the mark moves up and away before the Midnight fades (`pl-leave`). The story reads in about 1.1 s; only transform and opacity move, plus the route's short reveal, and nothing loops for ever. It fades in only after 0.2 s, `app.js` lifts it when the first hero scene is ready (`hero-first`) or the page has loaded, at most 1.8 s from the start, and its own CSS removes it after 4 s if no script runs. It must never delay the page. The admin shows the same mark while it loads.
 
 ## Smooth scrolling
 

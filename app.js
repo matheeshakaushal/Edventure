@@ -1848,10 +1848,11 @@ let routed = false;
     if (done) return; done = true;
     try { sessionStorage.setItem('edv-seen', '1'); } catch {}
     // Fade from wherever it is (never seen if the page was quick), then take it away.
+    // The mark lifts away first, then the Midnight fades (v1.24); never an ease-in, which would hold the page back.
     const now = getComputedStyle(el).opacity;
     el.style.animation = 'none'; el.style.opacity = now;
-    requestAnimationFrame(() => { el.style.transition = 'opacity .45s ease-in'; el.style.opacity = '0'; });
-    setTimeout(() => root.classList.remove('is-loading'), now > 0 ? 500 : 0);
+    requestAnimationFrame(() => { el.classList.add('pl-leave'); el.style.transition = 'opacity .45s ease .12s'; el.style.opacity = '0'; });
+    setTimeout(() => root.classList.remove('is-loading'), now > 0 ? 600 : 0);
   };
   document.addEventListener('hero-first', lift, {once: true});
   addEventListener('load', lift, {once: true});

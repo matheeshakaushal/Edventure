@@ -66,19 +66,41 @@ p{margin:0 0 1rem;text-wrap:pretty}
    and nothing repeats for ever. */
 .page-loader{display:none}
 .is-loading .page-loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--midnight);color:#FAFAF6;pointer-events:none;
-  opacity:0;animation:pl-in .3s .2s ease-out forwards,pl-out .4s 4s ease-in forwards}
-.pl-mark{display:grid;justify-items:center;gap:14px}
-.pl-route{overflow:visible;fill:none}
-.pl-line{stroke:rgba(250,250,246,.55);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:110;stroke-dashoffset:110;animation:pl-draw 1.1s .25s cubic-bezier(.65,0,.35,1) forwards}
-.pl-from{fill:#B8D856}
-.pl-to{fill:#E7474B;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pl-pop .5s 1.2s cubic-bezier(.34,1.56,.64,1) forwards}
-.pl-ring{stroke:rgba(231,71,75,.45);stroke-width:1.5;transform-box:fill-box;transform-origin:center;transform:scale(.4);opacity:0;animation:pl-ring 1.4s 1.3s ease-out 2}
-.pl-mark .logo{--logo-h:46px;color:#FFFFFF}
+  opacity:0;animation:pl-in .3s .2s cubic-bezier(.23,1,.32,1) forwards,pl-out .4s 4s ease forwards}
+/* v1.24, "a journey from Sri Lanka" (motion-design: setup, action, resolution; one hero motion with secondary and
+   ambient layers). Setup: the lime Sri Lanka node appears and sends out ripples. Action: a dashed route draws out
+   while a crimson traveller rides it (transform keyframes sampled along the path with the drawing's own easing) and
+   lights three waypoints as it passes. Resolution: the red destination node arrives with a ring, the logo has risen
+   in beneath. Exit: the mark lifts away first, then the Midnight fades. The whole story reads in about 1.1 s. */
+.pl-mark{display:grid;justify-items:center;gap:18px}
+.page-loader.pl-leave .pl-mark{transform:translateY(-14px);opacity:0;transition:transform .4s cubic-bezier(.23,1,.32,1),opacity .28s ease}
+.pl-route{overflow:visible;fill:none;width:min(240px,62vw);height:auto}
+.pl-route *{transform-box:fill-box;transform-origin:center}
+.pl-world path{stroke:rgba(250,250,246,.09);stroke-width:1;stroke-dasharray:1 7;stroke-linecap:round;animation:pl-drift 4s .2s linear both}
+.pl-plan{stroke:rgba(250,250,246,.14);stroke-width:1.6;stroke-dasharray:4 6;stroke-linecap:round}
+.pl-trail{stroke:#FAFAF6;stroke-width:2;stroke-dasharray:4 6;stroke-linecap:round}
+.pl-draw{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:pl-draw .75s .35s cubic-bezier(.65,0,.35,1) forwards}
+.pl-wp{fill:var(--midnight);stroke:rgba(250,250,246,.35);stroke-width:1.2}
+.pl-wp-on{fill:#FAFAF6;opacity:0;transform:scale(.4);animation:pl-light .35s var(--d) cubic-bezier(.34,1.56,.64,1) forwards}
+.pl-from{fill:#B8D856;opacity:0;transform:scale(.6);animation:pl-pop .4s .22s cubic-bezier(.34,1.56,.64,1) forwards}
+.pl-ripple{stroke:rgba(184,216,86,.55);stroke-width:1.2;opacity:0;animation:pl-ripple 1.3s .4s cubic-bezier(.23,1,.32,1) 3}
+.pl-ripple-2{animation-delay:1.05s}
+.pl-to{fill:#E7474B;opacity:0;transform:scale(.6);animation:pl-pop .45s 1.04s cubic-bezier(.34,1.56,.64,1) forwards}
+.pl-ring{stroke:rgba(231,71,75,.6);stroke-width:1.4;opacity:0;transform:scale(.5);animation:pl-ring 1.3s 1.1s cubic-bezier(.23,1,.32,1) 2}
+.pl-rider{fill:#E7474B;transform-box:view-box;transform-origin:0 0;opacity:0;animation:pl-ride .75s .35s linear forwards,pl-rider 1.1s .25s linear forwards}
+.pl-glow{fill:rgba(231,71,75,.28)}
+.pl-mark .logo{--logo-h:46px;color:#FFFFFF;opacity:0;transform:translateY(10px);animation:pl-rise .55s .45s cubic-bezier(.23,1,.32,1) forwards}
 @keyframes pl-in{to{opacity:1}}
 @keyframes pl-out{from{opacity:1}to{opacity:0;visibility:hidden}}
 @keyframes pl-draw{to{stroke-dashoffset:0}}
-@keyframes pl-pop{to{transform:scale(1)}}
-@keyframes pl-ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+@keyframes pl-pop{to{opacity:1;transform:scale(1)}}
+@keyframes pl-light{to{opacity:1;transform:scale(1)}}
+@keyframes pl-ripple{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes pl-ring{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes pl-rise{to{opacity:1;transform:none}}
+@keyframes pl-drift{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+@keyframes pl-rider{0%{opacity:0}9%{opacity:1}84%{opacity:1}100%{opacity:0}}
+@keyframes pl-ride{0%{transform:translate(14.0px,62.0px)}4.2%{transform:translate(14.3px,62.0px)}8.3%{transform:translate(15.3px,62.0px)}12.5%{transform:translate(17.2px,61.9px)}16.7%{transform:translate(20.1px,61.8px)}20.8%{transform:translate(24.1px,61.4px)}25%{transform:translate(29.6px,60.5px)}29.2%{transform:translate(36.8px,58.7px)}33.3%{transform:translate(46.2px,55.4px)}37.5%{transform:translate(58.0px,49.8px)}41.7%{transform:translate(73.0px,41.5px)}45.8%{transform:translate(92.4px,31.3px)}50%{transform:translate(117.0px,24.2px)}54.2%{transform:translate(142.5px,25.0px)}58.3%{transform:translate(164.2px,28.2px)}62.5%{transform:translate(181.2px,30.9px)}66.7%{transform:translate(194.3px,31.8px)}70.8%{transform:translate(204.1px,31.2px)}75%{transform:translate(211.4px,29.8px)}79.2%{transform:translate(216.8px,28.1px)}83.3%{transform:translate(220.5px,26.6px)}87.5%{transform:translate(223.1px,25.5px)}91.7%{transform:translate(224.8px,24.6px)}95.8%{transform:translate(225.7px,24.1px)}100%{transform:translate(226.0px,24.0px)}}
 @media (prefers-reduced-motion:reduce){.is-loading .page-loader{display:none}}
 /* Opened straight on a destination page: the home page stays hidden until the router has drawn it, and the page's
    place is kept (its header's colour, a screen tall), so the footer never shows first and then jumps (v1.22). */
