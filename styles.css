@@ -222,13 +222,17 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .mega-link:hover,.mega-link.is-on{background:var(--inset)}
 .mega-link:hover .mega-node{box-shadow:inset 0 0 0 2px var(--ink)}
 .mega-link.is-on .mega-node{background:var(--node);box-shadow:0 0 0 4px color-mix(in srgb,var(--node) 22%,transparent);transform:scale(1.1)}
-.mega-preview{display:flex;flex-direction:column;gap:12px;margin:0;padding:4px 0 0}
-.mega-pic{display:block;aspect-ratio:4/3;border-radius:var(--r-card);overflow:hidden;background:var(--inset)}
-.mega-pic img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s var(--ease-out)}
+/* The photo fills its column down to the separator; the name and description sit on a soft gradient at its foot,
+   as in the gallery's captions. Portrait photos (menu-<key>, docs/image-prompts-menu.md) frame a student from the
+   thighs up; until they arrive, the lead gallery photo is cropped to fit. */
+.mega-preview{position:relative;align-self:stretch;min-height:320px;margin:0;border-radius:var(--r-card);overflow:hidden;background:var(--inset)}
+.mega-pic,.mega-pic .thumb-route{position:absolute;inset:0;display:block;height:100%}
+.mega-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .35s var(--ease-out)}
 .mega-pic img.is-ready{opacity:1}
-.mega-preview figcaption{display:grid;gap:4px}
+.mega-preview::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(21,29,35,.86),rgba(21,29,35,.4) 28%,rgba(21,29,35,0) 52%);pointer-events:none}
+.mega-preview figcaption{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;display:grid;gap:4px;color:#FAFAF6}
 .mega-preview b{font:600 1.05rem/1.2 var(--font-head)}
-.mega-preview figcaption span{font-size:.85rem;line-height:1.45;color:var(--muted)}
+.mega-preview figcaption span{font-size:.82rem;line-height:1.4;color:#E6ECE8}
 /* Narrower windows: the lists only. */
 @media (max-width:1180px){.mega-grid,.mega-grid.has-eu{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.mega-preview{display:none}.mega-link.is-on:not(:hover){background:none}.mega-link.is-on:not(:hover) .mega-node{background:none;box-shadow:inset 0 0 0 2px var(--line-strong);transform:none}}
 /* A destination switched on before its photos arrive: route lines and nodes instead of a photo. */
