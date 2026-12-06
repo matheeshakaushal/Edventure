@@ -93,6 +93,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
    - **People sizes** were measured with the calibrated face detector (head ≈ 1.33 × the face box). A face counts only when it is found in both the day and the evening photo (the detector mistook lamps and dark shapes for faces in some evening photos), and both photos of a pair get the same value: 0.108 to 0.23 of the photo's height.
    - **A fix on the page:** a destination's For parents photo now keeps the family in view in both themes. The home page's light-theme crop (made for its own differently framed photo) cut the families off.
    - **Page headers** got descriptions of their views (they were "<country> landscape").
+   - **Released.** The owner said "update main": `main` was fast-forwarded to `d2d259b`. The two claude.ai previews (website and demo) were not republished: with these photos each needs about 680 to 690 files, over the 511 a published version can hold. They still show v1.22 without these photos.
 35. **v1.22: a privacy notice.** The owner asked: "Privacy notice - Please create accordingly. I will insert the tracking ID later."
    - **The page** (`privacy.html`, linked from the footer, the booking form and the cookie banner) is built from the site's own settings, so it changes by itself when they do:
      - who we are and how to reach us;
