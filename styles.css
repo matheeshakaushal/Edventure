@@ -348,10 +348,12 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .scene-city::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
 .scene-summary{max-width:540px;margin:0;color:#fff;font-size:clamp(.95rem,1.3vw,1.12rem);line-height:1.45;text-wrap:balance}
 .scene-students{
-  z-index:-3;left:calc(50% - var(--people-w) / 2);right:auto;
+  /* --hero-people-w: the hero's own people width where it differs from the site's people scale (phones, v1.24). */
+  --pw:var(--hero-people-w,var(--people-w));
+  z-index:-3;left:calc(50% - var(--pw) / 2);right:auto;
   /* v1.12: the cut-outs are 12% larger (owner request); they sit a little lower, so heads stay clear of the copy. */
-  bottom:calc(-7% - var(--people-w) * .078);
-  width:var(--people-w);aspect-ratio:3/2;
+  bottom:calc(-7% - var(--pw) * .078);
+  width:var(--pw);aspect-ratio:3/2;
 }
 .scene-students img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;}
 .scene-shade,.stage-shade{inset:0;z-index:-2;background:linear-gradient(0deg,rgba(21,29,35,.97) 0%,rgba(21,29,35,.5) 25%,transparent 59%)}
@@ -409,13 +411,18 @@ p{margin:0 0 1rem;text-wrap:pretty}
    visible over bright skies without a filter or an extra layer. */
 .hero-rail{position:absolute;z-index:7;right:clamp(4px,1.1vw,18px);top:0;bottom:0;height:max-content;margin-block:auto;color:#fff}
 .rail-body{position:relative;display:flex;flex-direction:column;align-items:center}
-.rail-line{position:absolute;top:12px;bottom:12px;left:50%;width:1px;margin-left:-.5px;background:rgba(255,255,255,.28)}
-.rail-line i{position:absolute;inset:0;background:rgba(228,246,138,.9);transform-origin:center top;transform:scaleY(0)}
+/* v1.24 (owner: "too much highlighting... make it simple and less highlighting"; then "I don't like the dot dot
+   indicator. Still too highlighting."): no dots. One faint hairline, and the current scene is a short white line on
+   it, which fades along to the next scene. Each scene keeps its 24 px button (invisible until focused), so it can
+   still be chosen by touch, mouse and keyboard. No lime, no glow. */
+.rail-line{position:absolute;top:12px;bottom:12px;left:50%;width:1px;margin-left:-.5px;background:rgba(255,255,255,.14)}
+.rail-line i{display:none}
 .rail-node{position:relative;display:grid;place-items:center;min-width:24px;min-height:24px;padding:0;color:#fff}
 .rail-node .rail-label{display:none}
-.rail-node .rail-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(21,29,35,.4);transition:transform .35s var(--ease-out),background .25s}
-.rail-node[aria-current=step] .rail-dot{background:#E4F68A;transform:scale(1.5)}
-.rail-node:not([aria-current]):hover .rail-dot{background:#fff;transform:scale(1.3)}
+.rail-node .rail-dot{display:none}
+.rail-node::before{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:2px;margin-left:-1px;border-radius:1px;background:rgba(255,255,255,.78);opacity:0;transform:scaleY(.5);transition:opacity .45s var(--ease-out),transform .45s var(--ease-out)}
+.rail-node[aria-current=step]::before{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){.rail-node:not([aria-current]):hover::before{opacity:.35;transform:none}}
 
 .hero-cue{
   position:absolute;z-index:7;left:0;right:0;margin-inline:auto;width:44px;bottom:clamp(96px,14vh,128px);
@@ -461,6 +468,21 @@ p{margin:0 0 1rem;text-wrap:pretty}
    gives that, allowing for the parallax overscan (.bleed-media 118%, .bleed-layer + 36px). */
 /* v1.12: the hero cut-outs are drawn 12% larger than in v1.11 (owner request), and the standard follows them. */
 :root{--people-w:min(115.92vw,121.07svh,1133px,112vw);--head-k:.167}
+/* The hero's people on every screen as on a normal laptop screen (v1.24, owner: "I want all screen to be shown like
+   in the normal screen"): sized by the screen's height, so their heads sit about a third of the way down and they
+   stand on the bottom edge, up to 1,536 px wide (the cut-outs' largest file, so never enlarged past it). On upright
+   screens (phones, tablets) they are 150% of the width: the largest size that keeps both faces in view (the heads
+   span 19 to 78% of each cut-out), the outer shoulders cropped. Only the hero: section photos keep --people-w, so no
+   photo shows people larger than the hero does. */
+:root{--hero-people-w:min(121.07svh,112vw,1536px)}
+@media (orientation:portrait){:root{--hero-people-w:min(150vw,1536px)}}
+/* Wide screens (v1.24, owner: "on wide screen, please increase the people cut out image size"): 140% of the screen's
+   height instead of 121%, still never past the 1,536 px file. They are framed closer, not raised: their heads stay
+   about 36% of the way down, below the title and words, and they run further past the bottom edge. */
+@media (min-aspect-ratio:17/10) and (min-height:521px){
+  :root{--hero-people-w:min(140svh,112vw,1536px)}
+  .scene-students,.destination-enhanced .destination-scene .scene-students{bottom:calc(64% - var(--pw) / 1.5)}
+}
 #why,#paths,#parents{--ph:calc(var(--head-k) * var(--people-w) / var(--head));--bh:calc((var(--ph) - 36px) / 1.18)}
 #why{--head:.14;--ar:1.5}
 /* Starting point: the three tabs share one frame, so each theme takes its largest head (light: working 16%; dark: working 19%). */
@@ -1365,8 +1387,11 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .scene-title{font-size:clamp(2.2rem,10vw,4rem)}
   .scene-summary{max-width:320px;font-size:.92rem}
   .scene-city{font-size:.82rem}
-  .destination-enhanced .destination-scene .scene-students{bottom:calc(12% - var(--people-w) * .078)}
+  /* Phones held upright (v1.24, owner: "not aligned to bottom... like they are floating"): the people stood 40 to
+     74 px above the bottom of the screen. They now stand on the bottom edge, running past it by a tenth of their
+     height and at least 40 px, more than the 27 px the scroll and pointer motion can lift them (size: --hero-people-w). */
   :root{--people-w:min(799px,112vw)}
+  .scene-students,.destination-enhanced .destination-scene .scene-students{bottom:min(-40px,calc(var(--pw) / -15))}
   :is(.destination-enhanced,.hero-js) .scene-landscape{--land-pad:72px;inset:calc(-1 * var(--land-pad)) -16px}
   .scene-landscape img{object-position:var(--scene-mobile,56%) center}
   .scene-copy{padding-bottom:56px}
@@ -1427,7 +1452,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .scene-summary{font-size:.8rem;line-height:1.25}
   /* Phones held sideways: the stage is exactly one screen tall, so the buttons are never below the fold. */
   .destination-enhanced .destination-stage{min-height:0}
-  .destination-enhanced .destination-scene .scene-students{bottom:calc(-20% - var(--people-w) * .078)}
+  .scene-students,.destination-enhanced .destination-scene .scene-students{bottom:calc(-20% - var(--pw) * .078)}
   .hero-cue{display:none!important}
   .hero-rail{top:0;bottom:0;margin-block:auto}
   .scene-copy,.destination-enhanced .hero-actions{padding-bottom:12px}
@@ -1465,7 +1490,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
 
 /* Self-playing hero (more than five scenes, decision 32): one screen, not pinned. Its pause button sits under the
    rail's dots: a 24 px target with a small line icon, no label on screen and no progress indicator. */
-.rail-play{display:grid;place-items:center;width:24px;height:24px;margin:8px auto 0;padding:0;border-radius:50%;color:#fff;opacity:.75;transition:opacity .25s}
+.rail-play{display:grid;place-items:center;width:24px;height:24px;margin:8px auto 0;padding:0;border-radius:50%;color:#fff;opacity:.45;transition:opacity .25s}
 .rail-play[hidden]{display:none}
 .rail-play:hover{opacity:1}
 .rail-play svg{display:block}

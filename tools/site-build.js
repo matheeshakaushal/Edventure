@@ -46,7 +46,7 @@ function scene(d, first) {
             <p class="scene-city">${esc(h.cityLine)}</p>
             <p class="scene-summary">${esc(h.summary)}</p>
           </div>
-          <div class="scene-students"><img src="assets/${s.file}.webp" srcset="assets/${s.file}.webp ${s.w}w, assets/${s.file}-${s.large || 1536}w.webp ${s.large || 1536}w" sizes="(max-width: 680px) 112vw, min(121.1svh, 1133px, 112vw)" width="${s.w}" height="${s.h}" alt="${esc(s.alt)}" ${first ? 'decoding="async"' : 'loading="lazy" decoding="async"'}></div>
+          <div class="scene-students"><img src="assets/${s.file}.webp" srcset="assets/${s.file}.webp ${s.w}w, assets/${s.file}-${s.large || 1536}w.webp ${s.large || 1536}w" sizes="(orientation: portrait) min(150vw, 1536px), (min-aspect-ratio: 17/10) and (min-height: 521px) min(140svh, 112vw, 1536px), min(121.1svh, 112vw, 1536px)" width="${s.w}" height="${s.h}" alt="${esc(s.alt)}" ${first ? 'decoding="async"' : 'loading="lazy" decoding="async"'}></div>
           <div class="scene-shade" aria-hidden="true"></div>
           <div class="scene-copy">
             <div class="actions"><a class="button scene-primary" href="#country/${k}">Explore destination</a>${second}</div>

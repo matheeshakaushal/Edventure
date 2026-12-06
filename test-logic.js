@@ -269,7 +269,15 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   // Touch screens: hover motion is undone, so a tapped card does not stay lifted.
   const cssSrc = fs.readFileSync(path.join(__dirname, 'styles.css'), 'utf8');
   assert.match(cssSrc, /@media \(hover:none\),\(pointer:coarse\)\{[\s\S]*?\.tool:hover[^{]*\{--lift:0px;transform:none\}/, 'Hover lift is off on touch screens');
-  console.log('PASS Review fixes: Ask before you apply is text, long pickers show their length');
+  // The hero's people (decision 43): their own width, never past the 1,536 px file, standing on the bottom edge.
+  assert.match(cssSrc, /:root\{--hero-people-w:min\(121\.07svh,112vw,1536px\)\}/, 'Hero people sized like a normal screen');
+  assert.match(cssSrc, /@media \(orientation:portrait\)\{:root\{--hero-people-w:min\(150vw,1536px\)\}\}/, 'Upright screens: as wide as keeps both faces in view');
+  assert.match(cssSrc, /\.scene-students,\.destination-enhanced \.destination-scene \.scene-students\{bottom:min\(-40px,calc\(var\(--pw\) \/ -15\)\)\}/, 'Upright phones: people stand past the bottom edge');
+  assert.match(fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), /students-uk-1536w\.webp 1536w" sizes="\(orientation: portrait\) min\(150vw, 1536px\), \(min-aspect-ratio: 17\/10\) and \(min-height: 521px\) min\(140svh, 112vw, 1536px\), min\(121\.1svh, 112vw, 1536px\)"/, 'The cut-outs ask for the size they are drawn at');
+  assert.ok(!/\.rail-node\[aria-current=step\] \.rail-dot\{background:#E4F68A/.test(cssSrc), 'The slide indicator has no lime highlight');
+  assert.match(cssSrc, /\.rail-node \.rail-dot\{display:none\}/, 'The slide indicator has no dots');
+  assert.match(cssSrc, /@media \(min-aspect-ratio:17\/10\) and \(min-height:521px\)\{\n  :root\{--hero-people-w:min\(140svh,112vw,1536px\)\}/, 'Wide screens: larger people, never past the file');
+  console.log('PASS Review fixes: Ask before you apply is text, long pickers show their length, hero people grounded, quiet indicator');
 }
 
 /* ---------- Online admin: sign-in session and the repository guard (v1.19) ---------- */
