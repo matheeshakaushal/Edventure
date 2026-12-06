@@ -4,15 +4,15 @@ The owner asked (6 December 2026): the photo on the right of the Destinations me
 
 - **Where it shows:** the Destinations menu on desktop, on the right, for the destination pointed at or focused. Until a photo arrives, the menu crops the destination's lead gallery photo.
 - **Size:** portrait 2:3, 1024 × 1536 px (or larger at 2:3). The menu shows it about 230 × 350 px, at twice that on sharp screens.
-- **File names:** `menu-<key>.png`, for example `menu-uk.png` (keys in the table below). Send them in one go and they are installed as built-in photos.
-- **Style:** Lime Fusion daylight, like the destination gallery photos (`assets/lf-*`).
+- **Two versions per destination** (the owner: "also need day and night versions"): `menu-<key>.png` in daylight (Lime Fusion, light theme) and `menu-<key>-night.png` at blue hour (Crimson × Midnight, dark theme), the same student, pose, clothes and framing in both, as with the night hero photos (decision 39). Keys in the table below. Send them in one go and they are installed as built-in photos.
 
 ## How to make them
 
 1. In the image tool, attach for the look:
    - `assets/students-uk.webp`, for how crisp the people are and their scale;
-   - `assets/lf-uk-1-2000w.jpg`, for the daylight colours.
-2. Paste the shared prompt, then the destination's line from the table, one destination at a time.
+   - `assets/lf-uk-1-2000w.jpg`, for the daylight colours;
+   - `assets/bg/why-dark-2000w.jpg`, for the evening colours.
+2. Paste the shared prompt, then the destination's line from the table: the day photo first, then its night version from it.
 3. Check each image against the list at the end before keeping it.
 
 ## The shared prompt
@@ -31,6 +31,16 @@ THE PLACE: [LANDMARK, from the destination's line], clearly recognisable in the 
 STYLE: a crisp, sharp photograph with real detail in the face, hair, eyes and fabric; natural daylight colours with a gentle warmth; shot on a full-frame camera with an 85 mm lens at about f/2.8. Ultra sharp on the student's eyes.
 
 RULES: no flags, no readable text, signs, logos, crests, brand names or university names anywhere; no watermark, no frame, no border. One student only, in the foreground.
+```
+
+## The night version (from each day photo)
+
+```text
+Now make the night version of the photo you just made, named <file>-night.png. Keep exactly the same student, face, pose, hands, clothes, framing and landmark position; change only the time of day and the light.
+
+LIGHT AND COLOUR: blue hour, just after sunset. A deep midnight-slate sky (#151D23 to #252B31) that keeps its detail; the landmark lit up as it is at night, with warm lights in its windows and along its edges. One motivated warm key light on the student's face from the side (a street lamp or a lit shop front), with soft fill about one to two stops lower, and a subtle cool edge light. A few soft crimson city lights (#E7474B, #C92F3C) in the blurred background. The clothes keep their own colours, true to life in the evening light; the skin keeps its natural colour with no colour cast.
+
+FINISH: crisp and sharp as the day photo, ultra sharp on the eyes; detail kept in the lit windows and in the dark clothing; fine real low-light grain like ISO 800 to 1600; no clipping.
 ```
 
 ## Each destination
@@ -77,5 +87,5 @@ The clothes use the flag's colours. Where a country has no single national dress
 - [ ] The landmark is recognisable at a glance.
 - [ ] Crisp eyes, hair and fabric, at least as sharp as the hero cut-outs.
 - [ ] The clothes are respectful and in the flag's colours; no flag, text, logo or crest anywhere.
-- [ ] Natural daylight colours, close to the gallery photos.
+- [ ] Day: natural daylight colours, close to the gallery photos. Night: blue hour, the landmark lit, the same framing as its day photo.
 - [ ] Hands and fingers look right; no extra people in front.
