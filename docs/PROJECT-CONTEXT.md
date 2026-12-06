@@ -83,6 +83,10 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
 17. **v1.13.**
    - **Light-mode photos not crisp enough.** Cause found on the site's side: wrong `sizes` made most laptops and phones load the 960 px copies and stretch them. Fixed; every laptop and phone now loads the full-size file. The stories photos are the owner's originals again (they had been re-compressed).
    - The owner will enhance the seven light-mode photos in ChatGPT with the §9b prompt (no changes to content). When they come back: install as supplied, keep framing, re-measure the people scale and text contrast.
+37. **Both previews, with both links in every reply (6 December 2026).** The owner wants to see every change: "Always give back end and front end links at each chat end."
+   - **Front end** (website preview): https://claude.ai/artifact/91fubvHv9jtaAmLEyqMNjy. **Back end** (admin demo): https://claude.ai/artifact/9eCamjvNiMPB8jMLgybn5P.
+   - **The file limit.** A published preview holds at most 511 files; with decision 36's photos each needs about 680 to 690. So those 304 photo files were put in each preview's own photo store (up to 5,000 files), and a small preview-only script looks them up by path (`tools/preview-store/`, steps in CLAUDE.md). The site itself is unchanged; the demo's preview loader passes the lookup on.
+   - Checked through a stand-in that serves those photos only from a store: the website's destination pages in both themes on a laptop and a phone, the admin's Photos tab, the demo's site preview and the preview inside the admin, all with the new photos, no failed requests and no errors.
 36. **v1.22: the destination photos (6 December 2026).** The owner asked for one prompt to make every photo still missing from the destination pages, made the 152 photos with it in ChatGPT, uploaded them to a new upload page (https://claude.ai/artifact/8yHx7a2PaqJtSNrzbLNbcW, each named by its place) and said "commit".
    - **What they are:**
      - a Student guide still life and a For parents family, day and evening, for all 31 destinations (124);
@@ -93,7 +97,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
    - **People sizes** were measured with the calibrated face detector (head ≈ 1.33 × the face box). A face counts only when it is found in both the day and the evening photo (the detector mistook lamps and dark shapes for faces in some evening photos), and both photos of a pair get the same value: 0.108 to 0.23 of the photo's height.
    - **A fix on the page:** a destination's For parents photo now keeps the family in view in both themes. The home page's light-theme crop (made for its own differently framed photo) cut the families off.
    - **Page headers** got descriptions of their views (they were "<country> landscape").
-   - **Released.** The owner said "update main": `main` was fast-forwarded to `d2d259b`. The two claude.ai previews (website and demo) were not republished: with these photos each needs about 680 to 690 files, over the 511 a published version can hold. They still show v1.22 without these photos.
+   - **Released.** The owner said "update main": `main` was fast-forwarded to `d2d259b`. Both claude.ai previews were then republished with the photos (decision 37).
 35. **v1.22: a privacy notice.** The owner asked: "Privacy notice - Please create accordingly. I will insert the tracking ID later."
    - **The page** (`privacy.html`, linked from the footer, the booking form and the cookie banner) is built from the site's own settings, so it changes by itself when they do:
      - who we are and how to reach us;

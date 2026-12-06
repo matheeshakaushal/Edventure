@@ -11,6 +11,9 @@
     content = s ? {schema: EDV_DEMO.content.schema, ...(published ? s.published : s.drafts)} : EDV_DEMO.content;
     try { for (const [p, b] of await EdvDemoStore.allFiles()) urls[p] = URL.createObjectURL(b); } catch {}
   }
+  // A claude.ai preview of the demo keeps its newest built-in photos in its photo store (edv-asset-map.js, written
+  // only for that preview, because a preview holds at most 511 files); they are looked up the same way.
+  if (self.EDV_ASSET_MAP) urls = Object.assign({}, self.EDV_ASSET_MAP, urls);
   // The privacy notice from the drafts (preview.html?privacy), with its links kept inside the preview.
   const back = published ? 'preview.html?published' : 'preview.html';
   if (/[?&]privacy/.test(location.search)) {

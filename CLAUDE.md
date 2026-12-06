@@ -4,6 +4,17 @@ Static site: `index.html`, `styles.css`, `app.js` (sections, tools, routing), `p
 
 Project memory: `docs/PROJECT-CONTEXT.md` holds the owner's decisions, open questions and image notes. Read it at the start of a session and update it when something is decided.
 
+## The two previews on claude.ai (owner's rule, decision 37)
+
+- **End every reply to the owner with both links** (owner: "Always give back end and front end links at each chat end"):
+  - Front end, the website preview: https://claude.ai/artifact/91fubvHv9jtaAmLEyqMNjy
+  - Back end, the admin demo: https://claude.ai/artifact/9eCamjvNiMPB8jMLgybn5P
+- Updating them still needs the owner's yes ("ask before publishing anywhere").
+- A published preview holds at most 511 files, and the site needs about 680. The photos added in decision 36 (304 files) live in each preview's photo store, and `edv-asset-map.js` (preview only, never the site) looks them up by path. `tools/preview-store/` holds the script (`asset-map.py`) and each preview's lookup (`site.json`, `demo.json`); `tools/demo/preview-loader.js` passes the lookup into the demo's site preview (`EDV_ASSET_MAP`).
+  - Website preview: publish a copy of `index.html` with `<script src="edv-asset-map.js"></script>` before `app.js`, to the preview's URL, with `edv-asset-map.js`.
+  - Demo: after `node tools/demo.js`, write `demo/edv-asset-map.js` and add the same script tag before `tools/content-rules.js` in `demo/index.html` and `demo/preview.html`.
+  - A photo added to the site later: upload it to both photo stores and add it to both lookups.
+
 ## Commands
 
 - Serve: `python3 -m http.server 8765`, then open http://localhost:8765
