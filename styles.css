@@ -744,7 +744,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .cmp-board .plan-dot.swap{animation:dot-in .5s var(--ease-out) both}
 .cmp-board .plan-dot.is-next.swap{animation:dot-next .5s var(--ease-out) both}
 @keyframes cmp-in{from{opacity:0;transform:translateX(var(--dx,0))}}
-@keyframes dot-in{from{transform:scale(0)}}
+@keyframes dot-in{from{transform:scale(.5);opacity:0}}
 @keyframes dot-next{from{transform:scale(.4)}to{transform:scale(1.45)}}
 .cmp-note{margin:16px 0 0;max-width:80ch;font-size:.82rem}
 @media (min-width:761px) and (max-width:1100px){.cmp-row{grid-template-columns:136px minmax(0,1fr) minmax(0,1fr)}}
@@ -1350,6 +1350,12 @@ table a{text-decoration:underline;text-underline-offset:3px}
 }
 @media (hover:none),(pointer:coarse){
   .gallery-cap span{max-height:5em;opacity:1;margin-top:4px}
+  /* Touch screens (v1.24, improve-animations: hover motion only for a mouse). A tap fires :hover and it sticks, so a
+     card stayed lifted, a photo zoomed or an icon turned after the finger had gone. Colour and border feedback stay. */
+  .button:hover,.promise:hover,.path-tool:hover,.tool:hover,.source-link:hover,.iconbtn:hover{--lift:0px;transform:none}
+  .text-link:hover span,.sheet-link:hover::after,.to-top:hover span,.route-swap:hover svg,.tool:hover .symbol,.tool:hover .more,.gallery-photo:hover .gallery-zoom,.mega-card:hover img,.gallery-photo:hover img,li:hover .pd-node{transform:none}
+  .button:hover{box-shadow:none}
+  .promise:hover,.tool:hover{box-shadow:var(--shadow-sm)}
 }
 @media (max-width:680px){
   .wrap{width:min(100% - 32px,1240px)}
@@ -1369,7 +1375,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
   /* The rail stays centred, but never higher than just below the scene's title and copy (narrow phones). */
   /* Centred on the screen, below the scene copy and above the buttons; a longer rail (more than five scenes) may
      start a little higher, beside the end of the copy. */
-  .hero-rail{top:min(max(calc(50% - var(--rail-n,5) * 12px),calc(clamp(110px,20svh,180px) + 10vw + 116px - max(0px, (var(--rail-n,5) - 5) * 8px))),calc(100% - 166px - var(--rail-n,5) * 24px));bottom:auto;margin:0}
+  .hero-rail{top:max(96px,min(max(calc(50% - var(--rail-n,5) * 12px),calc(clamp(110px,20svh,180px) + 10vw + 116px - max(0px, (var(--rail-n,5) - 5) * 8px))),calc(100% - 166px - var(--rail-n,5) * 24px)));bottom:auto;margin:0}
   .promises{grid-template-columns:minmax(0,1fr)}
   .promise{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px}
   .promise h3{margin:2px 0 4px}
@@ -1513,3 +1519,9 @@ table a{text-decoration:underline;text-underline-offset:3px}
 .footer-link{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:3px}
 .footer-credit a{color:inherit;text-underline-offset:3px}
 .consent p a{color:var(--accent-text)}
+/* The smallest phones (v1.24, viewports): under 375 px the hero's words kept clear of the slide dots on the right, and
+   on short screens the dots start below the menu bar (above, never under it; see the phone rail rule). */
+@media (max-width:374px){
+  .scene-masthead{inset-inline:10px 36px}
+  .scene-title{font-size:clamp(1.9rem,9.2vw,4rem)}
+}

@@ -199,7 +199,9 @@ function renderDestination(k) {
   // imageLoading.inOrder() gives them back once the header photo has arrived (or the visitor scrolls to it), so the
   // two never share a slow connection. The same files and sizes as before: nothing is smaller or re-compressed.
   glancePic = glancePic.replace(/ (src|srcset)="/g, ' data-$1="').replace('<img ', '<img data-held ');
-  const lower = t => t.charAt(0).toLowerCase() + t.slice(1);
+  // Lower-case a fact's first letter to run it into a sentence, but never a month, a name or an acronym (v1.24:
+  // "usually september").
+  const lower = t => /^(January|February|March|April|May|June|July|August|September|October|November|December|[A-Z]{2}|[A-Z][a-z]*[A-Z])/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
   const cards = [
     ['cities', 'Student cities to explore', d.cities],
     ['length', 'Typical course length', `Bachelor’s: ${lower(f.ug)}. Master’s: ${lower(f.pg)}.`],
@@ -210,7 +212,7 @@ function renderDestination(k) {
   const steps = [
     ['Shortlist two courses', `Compare modules, assessment and campus, not just the course title. Ask each provider: ${d.ask}`, 'Two courses you can compare side by side', ['tool', 'path'], 'Find my study path'],
     ['Count the full cost', `Add tuition, rent, food and travel in ${pg.costCurrency || d.currency}, then convert at the rate your bank gives you.`, 'A first-year budget in rupees', ['tool', 'budget'], 'Plan my budget'],
-    ['Work back from the intake', `Main intakes are usually ${lower(f.intakes)}. Starting nine to twelve months ahead leaves time to apply without rushing.`, 'A timeline with your deadlines', ['tool', 'timeline'], 'Plan your intake'],
+    ['Work back from the intake', `Main intakes: ${lower(f.intakes)}. Starting nine to twelve months ahead leaves time to apply without rushing.`, 'A timeline with your deadlines', ['tool', 'timeline'], 'Plan your intake'],
     ['Check the official steps', pg.officialStepText || `Use the official checklist for ${the}${d.name} to see which documents apply to you.`, 'The official checklist for your visa', ['link', primary.url], pg.officialStepLabel || 'Open the official guidance']
   ];
   const links = d.official.filter(o => OFFICIAL_REQ.includes(o.kind)).map(o => [o.label, o.url]);

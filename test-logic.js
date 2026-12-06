@@ -260,6 +260,15 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   const appSrc = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
   assert.ok(!/\$\{d\.life\}/.test(appSrc), 'app.js never prints the photo pair as text');
   assert.match(appSrc, /function routeCue\(pick, n\)/, 'Long route pickers get arrows and a count');
+  // A month, name or acronym keeps its capital inside a sentence; no "usually mainly".
+  const lowerSrc = appSrc.match(/const lower = t => (.*);\n/)[1];
+  const lowerFn = new Function('t', `return (${lowerSrc.replace(/^t => /, '')})`);
+  assert.equal(lowerFn('September, with some courses in January'), 'September, with some courses in January');
+  assert.equal(lowerFn('Mainly October'), 'mainly October');
+  assert.ok(!/usually \$\{lower\(f\.intakes\)\}/.test(appSrc), 'No "usually mainly" before the intakes');
+  // Touch screens: hover motion is undone, so a tapped card does not stay lifted.
+  const cssSrc = fs.readFileSync(path.join(__dirname, 'styles.css'), 'utf8');
+  assert.match(cssSrc, /@media \(hover:none\),\(pointer:coarse\)\{[\s\S]*?\.tool:hover[^{]*\{--lift:0px;transform:none\}/, 'Hover lift is off on touch screens');
   console.log('PASS Review fixes: Ask before you apply is text, long pickers show their length');
 }
 
