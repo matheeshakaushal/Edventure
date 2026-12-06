@@ -30,6 +30,7 @@ let page = fs.readFileSync(path.join(ROOT, 'admin/index.html'), 'utf8');
 const swaps = [
   ['<title>edventure admin</title>', '<title>edventure admin demo</title>'],
   ['href="../styles.css"', 'href="styles.css"'], ['href="admin.css"', 'href="admin/admin.css"'], ['src="theme.js"', 'src="admin/theme.js"'],
+  ['href="../assets/logo/edventure-mark.svg"', 'href="assets/logo/edventure-mark.svg"'],
   ['<span class="adm-tag">admin</span>', '<span class="adm-tag">admin demo</span>'],
   ['href="../" target="_blank"', 'href="preview.html" target="_blank"'],
   ['src="../tools/content-rules.js"', 'src="tools/content-rules.js"'], ['src="../tools/site-build.js"', 'src="tools/site-build.js"'], ['src="../tools/leads.js"', 'src="tools/leads.js"'],

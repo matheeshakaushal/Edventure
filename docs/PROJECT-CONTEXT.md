@@ -95,6 +95,7 @@ edventure is a study-abroad consultancy for students and families in Sri Lanka. 
      - a destination page loads its header photo first, then At a glance, then the rest one at a time. On a slow phone the header photo shows about 1.1 s sooner, and the gallery and For parents photos are ready before they scroll into view.
      - Open question 8e (smaller hero copies) is answered no.
    - **The footer** lists the destinations in two columns when there are more than eight.
+   - **Released.** The owner said "Yes. Update.": `main` was fast-forwarded to the v1.23 work, and both claude.ai previews were republished (the demo's tab icon path was fixed on the way). The owner also asked to see the page loader: recordings were sent (laptop and phone, held a little longer than usual so the whole animation plays).
 37. **Both previews, with both links in every reply (6 December 2026).** The owner wants to see every change: "Always give back end and front end links at each chat end."
    - **Front end** (website preview): https://claude.ai/artifact/91fubvHv9jtaAmLEyqMNjy. **Back end** (admin demo): https://claude.ai/artifact/9eCamjvNiMPB8jMLgybn5P.
    - **The file limit.** A published preview holds at most 511 files; with decision 36's photos each needs about 680 to 690. So those 304 photo files were put in each preview's own photo store (up to 5,000 files), and a small preview-only script looks them up by path (`tools/preview-store/`, steps in CLAUDE.md). The site itself is unchanged; the demo's preview loader passes the lookup on.
