@@ -1,5 +1,13 @@
 {
   "skills": {
+    "ai-seo": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "bb68811a6f0f5e2f734ae2683132d5932bdf4a1a9e109fd719fe9cf2a727a0ff",
+      "installMode": "copy",
+      "skillPath": "skills/ai-seo/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
     "api-security-review": {
       "commit": "65d4efd2cd0b081d52101e9708792b944e4ddebb",
       "computedHash": "3278d70ea006ffb3c0457114fae4fa45263fefadec48d08487969aba195aa673",
@@ -48,6 +56,30 @@
       "source": "owasp/secure-agent-playbook",
       "sourceType": "github"
     },
+    "conversion-tracking": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "9f52aa3610b02de044fad49b13a453dda57df315f821723c2c38b58a84d6e628",
+      "installMode": "copy",
+      "skillPath": "skills/conversion-tracking/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "copy-editing": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "faf2d2cb156cdebe9b7ad16df2d25e42494e6069b33f237f5cdd24b04853636b",
+      "installMode": "copy",
+      "skillPath": "skills/copy-editing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "cro": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "cc8040529654755144b4dedce5f075ead4667969978257596a05fa4282a5b42f",
+      "installMode": "copy",
+      "skillPath": "skills/cro/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
     "executing-plans": {
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
       "computedHash": "58b364f6e3f64602c7cfd0b34ceaad9de95d41fe7e4b46b274843ba19fc01ccc",
@@ -88,6 +120,14 @@
       "source": "dietrichgebert/ponytail",
       "sourceType": "github"
     },
+    "programmatic-seo": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "f37db3caa28d6e8e7d4bc0b73e65db26cae7dfb15b53d97f58a0f2330bca545b",
+      "installMode": "copy",
+      "skillPath": "skills/programmatic-seo/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
     "receiving-code-review": {
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
       "computedHash": "528d336858d6f7d22cfcb887a249409ce682cb7d37a939cb15a82f2576a35876",
@@ -104,12 +144,36 @@
       "source": "obra/superpowers",
       "sourceType": "github"
     },
+    "schema": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "f8704ea70fc7d7ff985b9d902e52bac2d455baa6678b803b4306c8afb99997b1",
+      "installMode": "copy",
+      "skillPath": "skills/schema/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
     "secrets-scan": {
       "commit": "65d4efd2cd0b081d52101e9708792b944e4ddebb",
       "computedHash": "c85fa870d7e71754d4c7ac4f206b914969282a2a836bda5dfd1a6429340a6cfd",
       "installMode": "copy",
       "skillPath": "plugins/code-security-skills/skills/secrets-scan/SKILL.md",
       "source": "owasp/secure-agent-playbook",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "537ccf84d4a257cb1b6a9a3643fe56738632989768e1823ffe206ad1c64cd68a",
+      "installMode": "copy",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "site-architecture": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "b705d5e242192822cdb1aa2efb48f3efc1fe10cdb97f444066c37a5fd629db88",
+      "installMode": "copy",
+      "skillPath": "skills/site-architecture/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
     "systematic-debugging": {
