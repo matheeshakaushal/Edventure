@@ -276,6 +276,9 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   assert.match(fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), /students-uk-1536w\.webp 1536w" sizes="\(orientation: portrait\) min\(150vw, 1536px\), \(min-aspect-ratio: 17\/10\) and \(min-height: 521px\) min\(140svh, 112vw, 1536px\), min\(121\.1svh, 112vw, 1536px\)"/, 'The cut-outs ask for the size they are drawn at');
   assert.ok(!/\.rail-node\[aria-current=step\] \.rail-dot\{background:#E4F68A/.test(cssSrc), 'The slide indicator has no lime highlight');
   assert.match(cssSrc, /\.rail-node \.rail-dot\{display:none\}/, 'The slide indicator has no dots');
+  // The navigation bar: even spacing, buttons at the right edge when the links are hidden (phones and tablets).
+  assert.match(cssSrc, /\.nav-shell\{justify-content:space-between\}/, 'Bar parts evenly spaced');
+  assert.match(cssSrc, /\.nav-shell\{padding-left:18px\}\n  \.nav-links \+ \.nav-actions\{margin-left:auto\}/, 'Phones: menu and theme buttons at the right edge');
   assert.match(cssSrc, /@media \(min-aspect-ratio:17\/10\) and \(min-height:521px\)\{\n  :root\{--hero-people-w:min\(140svh,112vw,1536px\)\}/, 'Wide screens: larger people, never past the file');
   console.log('PASS Review fixes: Ask before you apply is text, long pickers show their length, hero people grounded, quiet indicator');
 }

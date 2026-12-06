@@ -191,6 +191,14 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .site-header.on-dark .nav-indicator{background:rgba(255,255,255,.14)}
 .nav-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
 .nav-links + .nav-actions{margin-left:0}
+/* The bar's three parts (v1.24, owner: "navigation bar buttons not distributed properly on different screens"): the
+   logo at the left edge, the buttons at the right edge and the links between them with equal space on each side, at
+   every width; "Book a consultation" now stays down to 961 px (it was hidden under 1,081 px, leaving a gap), with the
+   links a little tighter to make room. On phones and tablets the buttons sit at the right edge (they had followed
+   the logo, because the rule above also matched when the links were hidden). */
+.nav-shell{justify-content:space-between}
+.nav-links{margin-inline:0}
+@media (min-width:961px) and (max-width:1180px){.nav-link{padding-inline:10px}}
 /* Mega menu */
 .nav-item{position:relative}
 .mega{
@@ -1268,7 +1276,6 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .nav-link{padding-inline:9px;font-size:.85rem}
 }
 @media (max-width:1080px){
-  .nav-cta{display:none}
   .promises{grid-template-columns:repeat(2,minmax(0,1fr))}
   .path-panel{max-width:min(800px,74%)}
 }
@@ -1277,6 +1284,7 @@ table a{text-decoration:underline;text-underline-offset:3px}
   .nav-links,.nav-cta{display:none}
   .menu-toggle{display:block}
   .nav-shell{padding-left:18px}
+  .nav-links + .nav-actions{margin-left:auto}
   .section-head.split,.bento,.parents,.faq,.book,.dest-official,.dest-parents{grid-template-columns:minmax(0,1fr)}
   /* Backgrounds become full-width bands in the flow, fading top and bottom, with content overlapping them */
   .why-bleed,.paths-bleed,.parents-bleed,.stories-bleed,.dest-bleed{
