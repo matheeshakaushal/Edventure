@@ -364,7 +364,7 @@ ${site.seo.domain ? `<link rel="canonical" href="https://${esc(site.seo.domain)}
     </table></div>
     <p>Each tool sets its own cookies and follows its own privacy policy. We never give them your name, phone number or email. They may store data outside Sri Lanka.</p>` : '<p>We don’t use analytics or advertising cookies at the moment. If we start, this page will list them first, and the site will ask for your agreement.</p>'}
 
-    <p>Destination pages show the weather in Colombo and in the destination’s city. The typical weather for the month comes from NASA’s climate averages and is part of this website. On the live website the weather now comes from MET Norway through our own server: your browser contacts only us, and MET Norway receives only the city’s location, nothing about you.</p>
+    <p>Destination pages show the weather in Colombo and in the destination’s city. The typical weather for the month comes from NASA’s climate averages and is part of this website. On the live website the weather now comes from MET Norway through our own server: your browser contacts only us, and MET Norway receives only the city’s location, nothing about you. Weather data: <a href="https://power.larc.nasa.gov/" rel="noopener">NASA POWER</a> and <a href="https://api.met.no/" rel="noopener">MET Norway</a>, under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>.</p>
 
     <h2>Your choices</h2>
     <p>You can ask us to show you the details we hold about you, to correct them or to delete them, and you can tell us to stop contacting you at any time. ${email ? `Write to <a href="mailto:${esc(email)}">${esc(email)}</a>.` : 'Use the booking form and tell us what you need.'} Sri Lanka’s Personal Data Protection Act, No. 9 of 2022, gives you rights over your personal data.</p>
@@ -380,7 +380,7 @@ ${pv.extra ? `\n    <h2>Also</h2>\n${String(pv.extra).split(/\n\s*\n/).map(t => 
     <p class="legal-back"><a class="button" href="./">Back to the home page</a></p>
   </div>
 </main>
-<footer class="footer"><div class="wrap"><div class="footer-meta"><span>Edventure (PVT) Ltd · Sri Lanka</span><span>Study abroad planning from Sri Lanka.</span><a href="./" class="to-top">Home</a></div></div></footer>
+<footer class="footer"><div class="wrap"><div class="footer-meta"><span>Edventure (PVT) Ltd · Sri Lanka</span><a href="./" class="to-top">Home</a></div></div></footer>
 </body>
 </html>
 `;

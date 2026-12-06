@@ -1554,7 +1554,6 @@ table a{text-decoration:underline;text-underline-offset:3px}
 .legal ~ .footer{padding-top:0}
 .legal-back{margin-top:40px}
 .footer-link{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:3px}
-.footer-credit a{color:inherit;text-underline-offset:3px}
 .consent p a{color:var(--accent-text)}
 /* The smallest phones (v1.24, viewports): under 375 px the hero's words kept clear of the slide dots on the right, and
    on short screens the dots start below the menu bar (above, never under it; see the phone rail rule). */
