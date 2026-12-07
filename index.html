@@ -37,9 +37,9 @@
   if (/^#(country\/|europe)/.test(location.hash) || window.EDV_ROUTE) document.documentElement.classList.add('route-sub');
   // The hero loads its scenes in order (parallax.js). If that script never runs, show every photo after a few seconds.
   document.documentElement.classList.add('hero-js');
-  // Section photos wait for the hero's first scene (app.js: sectionPhotos), and come after 6 s whatever happens (v1.23).
+  // Section photos wait for the hero's first scene (app.js: sectionPhotos), at most 2.5 s (v1.23, shortened in v1.25).
   document.documentElement.classList.add('photos-wait');
-  setTimeout(function(){document.documentElement.classList.remove('photos-wait');},6000);
+  setTimeout(function(){document.documentElement.classList.remove('photos-wait');},2500);
   setTimeout(function(){if(!document.body||!document.body.classList.contains('destination-enhanced'))document.documentElement.classList.remove('hero-js');},4000);
 </script>
 </head>

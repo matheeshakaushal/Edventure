@@ -486,7 +486,7 @@ function route() {
   if (hash === 'home') {
     if (location.hash) focusHeading($('destinations-title'));
     // "Back to top" and the wordmark glide up; arriving from a destination page or a fresh load jumps.
-    window.scrollTo({top:0,behavior: routed && !wasSub && !motionIsReduced() ? 'smooth' : 'instant'});
+    if (routed && !wasSub && window.smoothScroll) smoothScroll.to(0); else window.scrollTo({top:0,behavior:'instant'});
     return;
   }
   requestAnimationFrame(() => {
@@ -497,7 +497,7 @@ function route() {
       return;
     }
     focusHeading(target.querySelector('h1,h2') || target);
-    target.scrollIntoView({behavior: motionIsReduced() ? 'instant' : 'smooth'});
+    if (window.smoothScroll) smoothScroll.to(target); else target.scrollIntoView({behavior: 'instant'});
   });
 }
 
@@ -1404,7 +1404,8 @@ document.addEventListener('pointermove', e => {
    Until the hero's first scene has its photos (parallax.js: hero-first), the home page's section photos are not
    fetched: .photos-wait (set in index.html) hides them, so the browser's own lazy loading leaves them alone too. On a
    slow phone connection the first scene then arrives in about half the time. A visitor who scrolls on gets them at
-   once, and they come after 6 s whatever happens. The same files at the same sizes: nothing is smaller or re-compressed. */
+   once, and they come after 2.5 s whatever happens (v1.25: was 6 s, which on a slower host left them waiting until the
+   visitor scrolled). The same files at the same sizes: nothing is smaller or re-compressed. */
 const sectionPhotos = new Promise(done => {
   const root = document.documentElement;
   if (!root.classList.contains('photos-wait')) return done();
@@ -1412,7 +1413,7 @@ const sectionPhotos = new Promise(done => {
   const onScroll = () => { if (scrollY > innerHeight * .3) go(); };
   document.addEventListener('hero-first', go, {once: true});
   addEventListener('scroll', onScroll, {passive: true});
-  setTimeout(go, 6000);
+  setTimeout(go, 2500);
 });
 
 /* ---------- Background parallax and pointer effects ----------
@@ -1564,22 +1565,21 @@ const imageLoading = (() => {
 
   const conn = navigator.connection;
   const frugal = () => !!conn && (conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || ''));
+  // v1.25: the home page's other photos all start together once the hero's first scene is in (sectionPhotos), not one
+  // at a time after the second scene: on a slower host the queue fell behind the visitor, so photos only came on
+  // scroll. They wait while a destination page is open, so they never compete with its photos.
   let started = false;
-  async function loadRest() {
+  function loadRest() {
     if (started || frugal()) return;
+    if (document.body.classList.contains('on-subpage')) { document.addEventListener('page-change', () => idle(loadRest), {once:true}); return; }
     started = true;
-    for (const img of document.querySelectorAll('#homepage .bleed img')) {
-      if (img.loading === 'lazy') img.loading = 'eager';
-      await arrived(img);
-    }
+    for (const img of document.querySelectorAll('#homepage .bleed img')) if (img.loading === 'lazy') img.loading = 'eager';
   }
   const idle = fn => (window.requestIdleCallback ? requestIdleCallback(fn, {timeout:3000}) : setTimeout(fn, 300));
 
-  /* A destination page (v1.23): its header photo first, then its other photos one at a time in page order (At a
-     glance, the Student guide, the gallery, For parents), so each has usually arrived before it scrolls into view and
-     none slows the header on a slow connection. The guide's photos join when guides.json fills their sections. */
-  const queued = new WeakSet();
-  let running = null;
+  /* A destination page (v1.23): its header photo first, then (v1.25) all its other photos together, in page order,
+     so none waits for the one before it. Before, they came one at a time, and on a slower host the queue fell behind
+     the visitor. The guide's photos join when guides.json fills their sections. */
   // A held photo (the At a glance photo, see renderDestination) gets its addresses back.
   function release(img) {
     if (!img.hasAttribute('data-held')) return;
@@ -1601,24 +1601,17 @@ const imageLoading = (() => {
     const held = [...root.querySelectorAll('img[data-held]')];
     if (frugal() || !soon) { held.forEach(release); if (frugal()) return; }
     held.forEach(img => soon && soon.observe(img.closest('section') || img.parentElement));
-    root.querySelectorAll('img').forEach(img => { if (!queued.has(img) && !img.closest('.dest-hero-media')) img.fetchPriority = 'low'; });
-    if (running && running.page === page) { running.more = true; return; }
-    const job = running = {page, more: false};
-    (async () => {
-      const head = root.querySelector('.dest-hero-media img');
-      if (head) await arrived(head, 6000);
-      for (;;) {
-        if (root.dataset.dest !== page || running !== job) return;
-        const next = [...root.querySelectorAll('img')].find(img => !queued.has(img) && !img.closest('.dest-hero-media'));
-        if (!next) { if (job.more) { job.more = false; continue; } running = null; return; }
-        queued.add(next);
-        if (next.loading === 'lazy') next.loading = 'eager';
-        release(next);
-        await arrived(next, 8000);
-      }
-    })();
+    const head = root.querySelector('.dest-hero-media img');
+    (head ? arrived(head, 3000) : Promise.resolve()).then(() => {
+      if (root.dataset.dest !== page) return;
+      root.querySelectorAll('img').forEach(img => {
+        if (img.closest('.dest-hero-media')) return;
+        if (img.loading === 'lazy') img.loading = 'eager';
+        release(img);
+      });
+    });
   }
-  document.addEventListener('hero-loaded', () => idle(loadRest), {once:true});
+  sectionPhotos.then(() => idle(loadRest));
   addEventListener('load', () => setTimeout(() => idle(loadRest), 9000), {once:true});
 
   /* Fetch a picture ahead of time. The browser picks the same file it would pick for the page. */
@@ -1674,12 +1667,23 @@ const imageLoading = (() => {
    touch, keys, the scrollbar, find-in-page and links: the glide steps aside the moment anything else moves the
    page. It is off with reduced motion, for zoom (Ctrl or ⌘ with the wheel) and sideways scrolling, while a dialog
    is open, and inside anything that scrolls on its own (menus, the stories list, the start-month planner).
-   parallax.js waits for the glide to end (busy, smooth-scroll-end) before it settles the hero on a scene. */
+   v1.25: in-page links (the menu's sections, Back to top) use the same engine: one eased glide, cubic-bezier(.4,0,.2,1),
+   of 380 to 640 ms, the same in every browser. A long way (over a screen and a half) cuts to a screen short of the
+   section first, so the glide never races past every section and wakes their photos. Any wheel, key, touch or
+   scrollbar takes over at once. parallax.js waits for either glide to end (busy, smooth-scroll-end) before it settles
+   the hero on a scene. */
 window.smoothScroll = (() => {
   const doc = document.documentElement;
-  const TAU = 110; // ms; the glide covers 95% of the distance in about a third of a second
-  let target = 0, y = 0, frame = 0, last = 0, written = null, gliding = false, max = 0;
+  const TAU = 130; // ms; the glide covers 95% of the distance in about 0.4 s (v1.25: 110 ms felt a little abrupt)
+  let target = 0, y = 0, frame = 0, last = 0, written = null, gliding = false, max = 0, tween = null;
   const clampY = v => Math.max(0, Math.min(max, v));
+  // cubic-bezier(x1, y1, x2, y2), solved for x with a few Newton steps.
+  const bezier = (x1, y1, x2, y2) => {
+    const B = (t, a, b) => ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t;
+    const dB = (t, a, b) => (3 * (1 - 3 * b + 3 * a) * t + 2 * (3 * b - 6 * a)) * t + 3 * a;
+    return x => { let t = x; for (let i = 0; i < 6; i++) { const d = dB(t, x1, x2); if (Math.abs(d) < 1e-6) break; t -= (B(t, x1, x2) - x) / d; } return B(Math.max(0, Math.min(1, t)), y1, y2); };
+  };
+  const ease = bezier(.4, 0, .2, 1);
   function scrollsItself(el, dy) {
     for (; el && el !== document.body && el !== doc; el = el.parentElement) {
       if (el.scrollHeight <= el.clientHeight + 1) continue;
@@ -1692,7 +1696,7 @@ window.smoothScroll = (() => {
   }
   function stop() {
     if (frame) cancelAnimationFrame(frame);
-    frame = 0; last = 0; written = null;
+    frame = 0; last = 0; written = null; tween = null;
     if (!gliding) return;
     gliding = false;
     document.dispatchEvent(new Event('smooth-scroll-end'));
@@ -1709,6 +1713,34 @@ window.smoothScroll = (() => {
     written = scrollY;
     if (y === target) stop(); else frame = requestAnimationFrame(step);
   }
+  // Where a section starts, under the fixed header (the page's scroll-padding), measured again every frame so photos
+  // arriving above it never make the glide miss.
+  function where(t) {
+    if (typeof t === 'number') return t;
+    return t.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(doc).scrollPaddingTop) || 0) - (parseFloat(getComputedStyle(t).scrollMarginTop) || 0);
+  }
+  function to(t) {
+    stop();
+    max = doc.scrollHeight - innerHeight;
+    const end = clampY(where(t));
+    if (motionIsReduced()) { window.scrollTo({top: end, behavior: 'instant'}); return; }
+    if (Math.abs(end - scrollY) > innerHeight * 1.5) window.scrollTo({top: end - Math.sign(end - scrollY) * innerHeight, behavior: 'instant'});
+    if (Math.abs(end - scrollY) < 1) return;
+    tween = {t, from: scrollY, start: 0, dur: 380 + 260 * Math.min(1, Math.abs(end - scrollY) / innerHeight)};
+    gliding = true;
+    frame = requestAnimationFrame(glideTo);
+  }
+  function glideTo(now) {
+    frame = 0;
+    if (!tween || (written !== null && Math.abs(scrollY - written) > 2)) { stop(); return; }
+    if (!tween.start) tween.start = now;
+    const p = Math.min(1, (now - tween.start) / tween.dur);
+    max = doc.scrollHeight - innerHeight;
+    const end = clampY(where(tween.t));
+    window.scrollTo({top: tween.from + (end - tween.from) * ease(p), behavior: 'instant'});
+    written = scrollY;
+    if (p < 1) frame = requestAnimationFrame(glideTo); else stop();
+  }
   addEventListener('wheel', e => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || motionIsReduced()) return;
     if (!e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -1716,12 +1748,15 @@ window.smoothScroll = (() => {
     const dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight * .9 : 1);
     if (scrollsItself(e.target, dy)) return;
     e.preventDefault();
+    if (tween) { cancelAnimationFrame(frame); frame = 0; tween = null; gliding = false; } // the wheel takes over a link's glide
     if (!gliding) { y = target = scrollY; gliding = true; }
     max = doc.scrollHeight - innerHeight; // measured once per wheel movement, not every frame
     target = clampY(target + dy);
     if (!frame) frame = requestAnimationFrame(step);
   }, {passive:false});
-  return {busy: () => gliding, stop};
+  // Touch and keys take over a link's glide at once (the browser scrolls for them).
+  for (const type of ['touchstart', 'keydown']) addEventListener(type, () => { if (tween) stop(); }, {passive: true});
+  return {busy: () => gliding, stop, to};
 })();
 
 /* ---------- Navigation ---------- */
@@ -1936,7 +1971,9 @@ let routed = false;
   addEventListener('load', lift, {once: true});
   setTimeout(lift, Math.max(0, 1800 - performance.now()));
 })();
+let shownUrl = '';
 function renderLocation() {
+  shownUrl = location.href;
   // On the host, an old #country/<key> link moves to the destination's own address (v1.22).
   const old = PATHS && /^#country\/([a-z]+)$/.exec(location.hash);
   if (old && PATHS[old[1]]) history.replaceState(null, '', `/${PATHS[old[1]]}/`);
@@ -1947,10 +1984,24 @@ function renderLocation() {
   markReveals();
   updateHeader(true);
 }
-addEventListener('hashchange', renderLocation);
+// v1.25: a link to a part of the page it is on (the menu's sections, Back to top, the Destinations menu) is drawn by
+// route() and glides there (smoothScroll.to), instead of the browser's instant jump to the fragment, which ran before
+// route() and left nothing to glide. Back and Forward come back through popstate or hashchange, drawn once.
+document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest?.('a[href*="#"]');
+  if (!a || a.target || a.hasAttribute('download')) return;
+  const u = new URL(a.getAttribute('href'), document.baseURI);
+  if (u.origin !== location.origin || u.pathname !== location.pathname || u.search !== location.search || u.hash.length < 2) return;
+  e.preventDefault();
+  if (u.hash !== location.hash) history.pushState(null, '', u.hash);
+  renderLocation();
+});
+const onHistory = () => { if (location.href !== shownUrl) renderLocation(); };
+addEventListener('hashchange', onHistory);
+addEventListener('popstate', onHistory);
 if (PATHS) {
   // A destination page's address, or a section of the home page, opens in place (no reload); Back and Forward too.
-  addEventListener('popstate', renderLocation);
   document.addEventListener('click', e => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest?.('a[href]');

@@ -242,6 +242,20 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   console.log('PASS Logo everywhere, two-column footer, the hero line’s city and typical weather');
 }
 
+/* ---------- Smooth scrolling (v1.25) ---------- */
+{
+  const appSrc = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+  assert.match(appSrc, /const TAU = 130;/, 'The wheel glide follows with a 130 ms time constant');
+  assert.match(appSrc, /const ease = bezier\(\.4, 0, \.2, 1\);/, 'Links glide on the site\u2019s one easing curve');
+  assert.match(appSrc, /if \(motionIsReduced\(\)\) \{ window\.scrollTo\(\{top: end, behavior: 'instant'\}\); return; \}/, 'With reduced motion a link jumps');
+  assert.match(appSrc, /innerHeight \* 1\.5\) window\.scrollTo/, 'A long way cuts to a screen short first');
+  assert.match(appSrc, /for \(const type of \['touchstart', 'keydown'\]\)/, 'Touch and keys take over a link\u2019s glide');
+  assert.match(appSrc, /u\.pathname !== location\.pathname \|\| u\.search !== location\.search/, 'Only links to the page you are on are glided; others are left to the host\u2019s own handling');
+  assert.match(appSrc, /if \(window\.smoothScroll\) smoothScroll\.to\(target\)/, 'Sections are reached through the glide');
+  assert.match(appSrc, /const onHistory = \(\) => \{ if \(location\.href !== shownUrl\) renderLocation\(\); \};/, 'Back and Forward draw a page once');
+  console.log('PASS Smooth scrolling: one engine for the wheel and links, reduced motion, takeover, history');
+}
+
 /* ---------- Photos in order, at full quality (v1.23) ---------- */
 {
   const appSrc = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
@@ -249,13 +263,20 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   // The home page's section photos wait for the hero's first scene, with a fallback even if no script runs.
   assert.match(page, /classList\.add\('photos-wait'\)/, 'index.html sets photos-wait before the page is drawn');
-  assert.match(page, /setTimeout\(function\(\)\{document\.documentElement\.classList\.remove\('photos-wait'\);\},6000\)/, 'photos-wait is lifted after 6 s even without app.js');
+  assert.match(page, /setTimeout\(function\(\)\{document\.documentElement\.classList\.remove\('photos-wait'\);\},2500\)/, 'photos-wait is lifted after 2.5 s even without app.js');
+  assert.match(appSrc, /setTimeout\(go, 2500\)/, 'Section photos wait at most 2.5 s for the hero (v1.25)');
+  // v1.25: the rest start together right after the first scene, never one at a time behind the visitor, and wait while
+  // a destination page is open.
+  assert.match(appSrc, /sectionPhotos\.then\(\(\) => idle\(loadRest\)\)/, 'The home page\u2019s other photos start after the first scene, not the second');
+  assert.ok(!/await arrived\(img\)/.test(appSrc) && !/fetchPriority = 'low'/.test(appSrc), 'No photo waits for the one before it, and none is forced to low priority');
+  assert.match(appSrc, /classList\.contains\('on-subpage'\)\) \{ document\.addEventListener\('page-change'/, 'Home photos wait while a destination page is open');
   assert.match(css, /\.photos-wait #homepage \.bleed img\{display:none\}/, 'Waiting section photos are hidden, so the browser does not fetch them');
   assert.match(appSrc, /document\.addEventListener\('hero-first', go/, 'The hero’s first scene lets the section photos through');
   assert.match(appSrc, /sectionPhotos\.then\(\(\) => e\.target\.querySelectorAll\('\.bleed img'\)/, 'The look-ahead loader waits too');
   // A destination page's At a glance photo waits for its header photo; the same addresses come back.
   assert.match(appSrc, /glancePic = glancePic\.replace\(\/ \(src\|srcset\)="\/g, ' data-\$1="'\)\.replace\('<img ', '<img data-held '\)/, 'The At a glance photo is held');
-  assert.match(appSrc, /release\(next\);/, 'inOrder gives a held photo its addresses back in its turn');
+  assert.match(appSrc, /arrived\(head, 3000\)/, 'A destination page\u2019s header photo comes first, at most 3 s');
+  assert.match(appSrc, /if \(img\.loading === 'lazy'\) img\.loading = 'eager';\n        release\(img\);/, 'inOrder then gives every photo, held ones included, its addresses at once');
   assert.match(appSrc, /if \(frugal\(\) \|\| !soon\) \{ held\.forEach\(release\)/, 'With Save-Data or 2G, held photos are given back at once');
   // Quality: no photo is drawn from a smaller copy than before (sizes unchanged), and the hero keeps its 1600 and 2048 px copies.
   assert.match(appSrc, /sizes="\(max-width:960px\) 180vw, 120vw"/, 'At a glance keeps its sizes');
