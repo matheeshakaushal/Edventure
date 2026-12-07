@@ -188,6 +188,12 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   assert.ok(blocking(half).some(i => i.field === 'family'), 'A section photo needs its evening twin');
   half.destinations.find(d => d.key === 'jp').family.dark = {src: 'assets/bg/parents-dark.webp', small: 'assets/bg/parents-dark-960w.webp', w: 1448, h: 1086};
   assert.ok(blocking(half).some(i => i.field === 'family.dark.head'), 'Families are measured');
+  // The Destinations menu photo (decision 52): every destination has both, a night photo alone is refused, and the
+  // site data carries the pair only.
+  assert.ok(base.destinations.every(d => d.menu && d.menu.light && d.menu.dark && fs.existsSync(path.join(__dirname, d.menu.dark.small))), 'Every destination has its menu photos, day and night');
+  const lone = copy(); dest(lone, 'jp').menu = {light: null, dark: dest(base, 'jp').menu.dark};
+  assert.ok(blocking(lone).some(i => i.field === 'menu'), 'A menu photo needs its day twin');
+  assert.ok(runtime(base).destinations.every(d => d.menu && d.menu.light.src && d.menu.dark.src), 'The menu photos reach the site data');
   // The tag script: never runs away from the live address, and sends no personal details.
   const trackJs = fs.readFileSync(path.join(__dirname, 'track.js'), 'utf8');
   assert.ok(/host !== String\(C\.domain\)/.test(trackJs) && /consent', 'default'/.test(trackJs) && !/(phone|email|name)\s*:/.test(trackJs.replace(/content_name|destination_name/g, '')), 'Tags run only on the live address, consent first, without personal details');

@@ -99,6 +99,7 @@
         "glance": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["light", "dark"], "properties": {"light": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}, "dark": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}}}]},
         "life": {"$comment": "v1.22: the Student guide's background on its page (no people, top right), day and evening.", "oneOf": [{"type": "null"}, {"type": "object", "required": ["light", "dark"], "properties": {"light": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}, "dark": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}}}]},
         "family": {"$comment": "v1.22: For parents and guardians on its page (a family on the left, measured for the people scale), day and evening.", "oneOf": [{"type": "null"}, {"type": "object", "required": ["light", "dark"], "properties": {"light": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}, "dark": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}}}]},
+        "menu": {"$comment": "Decision 52: the Destinations menu's photo (a student from the destination at its landmark, portrait 2:3), by day (light theme) and at night (dark theme).", "oneOf": [{"type": "null"}, {"type": "object", "required": ["light", "dark"], "properties": {"light": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}, "dark": {"oneOf": [{"type": "null"}, {"$ref": "image"}]}}}]},
         "gallery": {
           "type": "array", "maxItems": 3,
           "items": {"type": "object", "required": ["n", "alt", "head", "large", "w"], "properties": {

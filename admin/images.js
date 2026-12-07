@@ -134,6 +134,15 @@
       const name = await large(`dest/${base}-${key}-${theme}`);
       await put(`assets/dest/${base}-${key}-${theme}-960w.webp`, resized(src, 960), 0.8);
       Object.assign(meta, {src: `assets/${name}`, small: `assets/dest/${base}-${key}-${theme}-960w.webp`, w, h});
+    } else if (kind === 'menu-light' || kind === 'menu-dark') {
+      // The Destinations menu's photo (decision 52): portrait 2:3, by day and at night, drawn about 230 × 350 px.
+      const theme = kind.split('-')[1];
+      if (w < 768) fail(`The photo is ${w} px wide. It needs at least 1,024 px to look sharp in the menu.`);
+      if (w < 1024) warnings.push(`The photo is ${w} px wide; 1,024 px or more looks sharper.`);
+      if (!ratioOk(w, h, 2 / 3, 0.06)) warnings.push(`The photo is ${w} × ${h}; the menu photo is portrait 2:3 (for example 1024 × 1536).`);
+      const name = await large(`dest/menu-${key}-${theme}`);
+      await put(`assets/dest/menu-${key}-${theme}-640w.webp`, resized(src, 640), 0.8);
+      Object.assign(meta, {src: `assets/${name}`, small: `assets/dest/menu-${key}-${theme}-640w.webp`, w, h});
     } else if (kind === 'gallery') {
       if (!['1', '2', '3'].includes(String(n))) fail('Campus photos are numbered 1 to 3.');
       if (w < 1672) fail(`The photo is ${w} px wide. It needs at least 1,672 px (2,000 px looks sharper).`);

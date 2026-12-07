@@ -9,7 +9,7 @@ Checks one uploaded photo and writes the files the site serves, following the ru
 
 Usage: python3 -I tools/images.py <kind> <uploaded file> <key> [number] [--replace]
 Kinds: hero-landscape, hero-night, hero-students, page-header, page-night, glance-light, glance-dark, life-light, life-dark,
-family-light, family-dark, gallery, story-photo
+family-light, family-dark, menu-light, menu-dark, gallery, story-photo
 Prints one line of JSON: {"ok": true, ...details} or {"ok": false, "error": "..."}; exit code 1 on error.
 """
 import json
@@ -144,6 +144,20 @@ def main():
         name, big = keep_or_convert(src, im, f'dest/{base}-{key}-{theme}', fmt)
         save_webp(im.convert('RGB'), os.path.join(ASSETS, f'dest/{base}-{key}-{theme}-960w.webp'), 960, 80)
         out.update(src=f'assets/{name}', small=f'assets/dest/{base}-{key}-{theme}-960w.webp', w=big, h=round(h * big / w))
+    elif kind in ('menu-light', 'menu-dark'):
+        # The Destinations menu's photo (decision 52): a student from the destination at its landmark, portrait 2:3,
+        # by day and at night. Drawn about 230 x 350 px, so a 640 px copy serves most screens.
+        theme = kind.split('-')[1]
+        os.makedirs(os.path.join(ASSETS, 'dest'), exist_ok=True)
+        if w < 768:
+            fail(f'The photo is {w} px wide. It needs at least 1,024 px to look sharp in the menu.')
+        if w < 1024:
+            out['warnings'].append(f'The photo is {w} px wide; 1,024 px or more looks sharper.')
+        if not ratio_ok(w, h, 2 / 3, 0.06):
+            out['warnings'].append(f'The photo is {w} × {h}; the menu photo is portrait 2:3 (for example 1024 × 1536).')
+        name, big = keep_or_convert(src, im, f'dest/menu-{key}-{theme}', fmt)
+        save_webp(im.convert('RGB'), os.path.join(ASSETS, f'dest/menu-{key}-{theme}-640w.webp'), 640, 80)
+        out.update(src=f'assets/{name}', small=f'assets/dest/menu-{key}-{theme}-640w.webp', w=big, h=round(h * big / w))
     elif kind == 'gallery':
         if n not in ('1', '2', '3'):
             fail('Campus photos are numbered 1 to 3.')

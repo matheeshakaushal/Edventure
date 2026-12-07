@@ -310,9 +310,10 @@
         else if (g.head < 0.1 || g.head > 0.22) at('warning', `glance.${t}.head`, `The ${t === 'light' ? 'daytime' : 'evening'} At a glance photo’s heads are ${g.head} of its height; 0.15 to 0.17 fills the section best.`);
         for (const f2 of [g.src, g.small]) if (!exists(f2)) at('error', `glance.${t}`, `Missing photo file ${f2}.`);
       }
-      // v1.22: the Student guide's background (no people) and For parents (people, measured), day and evening.
-      for (const part of ['life', 'family']) {
-        const sp = d[part], word = part === 'life' ? 'Student guide' : 'For parents';
+      // v1.22: the Student guide's background (no people) and For parents (people, measured), day and evening;
+      // decision 52: the Destinations menu's photo, by day and at night (drawn small, so not measured).
+      for (const part of ['life', 'family', 'menu']) {
+        const sp = d[part], word = {life: 'Student guide', family: 'For parents', menu: 'Destinations menu'}[part];
         if (!sp) continue;
         if (!sp.light || !sp.dark) at('error', part, `Add both ${word} photos, the daytime one and its evening twin, or remove both.`);
         for (const t of ['light', 'dark']) {

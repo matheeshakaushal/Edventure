@@ -55,6 +55,8 @@ for (const d of DESTS) for (const g of d.gallery || []) {
   const id = `${d.key}-${g.n}`;
   photoAlt[id] = g.alt; photoHead[id] = g.head; photoLarge[id] = g;
 }
+/* Theme-specific pictures: a <source data-dark> is switched on only in the dark theme. */
+const darkMedia = () => document.documentElement.dataset.theme === 'dark' ? 'all' : 'not all';
 // Each destination leads (page, destinations menu) with its widest-framed photo; 0 when it has none.
 const leadPhoto = k => (D[k]?.gallery || []).reduce((best, g) => !best || g.head < best.head ? g : best, null)?.n || 0;
 function photoSource(country, number, large) {
@@ -739,11 +741,17 @@ function faqMotion(list) { list.addEventListener('click', e => {
 // European countries are listed under Europe as small links; with no Europe card they get cards of their own.
 const menuDests = placed('menu');
 const underEurope = D.europe?.show.menu ? menuDests.filter(d => d.group === 'europe') : [];
-const menuRow = d => ({key: d.key, href: destHref(d.key), name: esc(d.name), q: esc(d.desc),
+const menuRow = d => ({key: d.key, href: destHref(d.key), name: esc(d.name), q: esc(d.desc), menu: d.menu,
   img: leadPhoto(d.key) ? photoSource(d.key, leadPhoto(d.key)) : d.landscape ? `assets/${d.landscape.file}-1600w.webp` : ''});
 const destRows = menuDests.filter(d => !underEurope.includes(d)).map(d => ({...menuRow(d), subs: d.key === 'europe' ? underEurope : []}));
 const subLinks = r => r.subs.map(x => `<a href="${destHref(x.key)}">${esc(x.name)}</a>`).join('');
 const thumb = r => r.img ? `<img src="${r.img}" alt="" loading="lazy" width="828" height="466">` : routeArt('thumb-route', true);
+// Its own menu photo (decision 52): a student from the destination at its landmark, by day and, in the dark theme, at
+// night. The preview is drawn about 230 × 350 px on every screen it shows on (1,181 px and wider).
+const menuPic = p => {
+  const set = x => `${x.small} 640w, ${x.src} ${x.w}w`, sizes = '232px';
+  return `<picture><source data-dark media="${darkMedia()}" srcset="${set(p.dark)}" sizes="${sizes}"><img src="${p.light.small}" srcset="${set(p.light)}" sizes="${sizes}" width="${p.light.w}" height="${p.light.h}" alt="" loading="lazy" decoding="async"></picture>`;
+};
 // The Destinations menu (decision 47): names on route nodes, Europe's countries in their own column, and one photo
 // with the full description of the destination pointed at or focused (the photo repeats the link, so it is hidden
 // from screen readers). Photos load one at a time, as each is shown.
@@ -762,7 +770,7 @@ function megaShow(k, fetchNow = true) {
   megaMeta(k);
   if (fetchNow) megaFetch(k);
   const pic = fig.querySelector('.mega-pic');
-  pic.innerHTML = thumb(r);
+  pic.innerHTML = r.menu ? menuPic(r.menu) : thumb(r);
   const img = pic.querySelector('img');
   if (img) img.complete ? img.classList.add('is-ready') : img.addEventListener('load', () => img.classList.add('is-ready'), {once: true});
   for (const a of $('mega-grid').querySelectorAll('.mega-link')) a.classList.toggle('is-on', a.dataset.mk === k);
@@ -826,8 +834,6 @@ if (underEurope.length) $('sheet-dests').insertAdjacentHTML('afterend', `<p clas
 /* ---------- Starting point (tabs) ---------- */
 const paths = SITE.paths.map(p => ({tab: esc(p.tab), title: esc(p.title), lead: esc(p.lead), decisions: p.decisions.map(x => [esc(x.q), esc(x.a)]), routes: p.routes.map(esc), tools: p.tools, bg: p.bg}));
 const toolName = Object.fromEntries(toolInfo.map(t => [t[0], t[1]]));
-/* Theme-specific pictures: a <source data-dark> is switched on only in the dark theme. */
-const darkMedia = () => document.documentElement.dataset.theme === 'dark' ? 'all' : 'not all';
 (function startingPoint() {
   const tabs = $('path-tabs'), panel = $('path-panel'), ink = tabs.querySelector('.seg-ink');
   const pics = paths.map(p => document.querySelector(`#path-bg [data-path="${p.bg}"]`));

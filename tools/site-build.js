@@ -71,6 +71,7 @@ function runtime(content) {
       page: d.page || {}, landscape: landscape && {file: landscape.file, night: landscape.night || null, w: landscape.w, h: landscape.h},
       glance: d.glance && d.glance.light && d.glance.dark ? d.glance : null,
       life: d.life && d.life.light && d.life.dark ? d.life : null, family: d.family && d.family.light && d.family.dark ? d.family : null,
+      menu: d.menu && d.menu.light && d.menu.dark ? d.menu : null,
       gallery: d.gallery, seoTitle: d.seo.title,
       // The hero line (v1.23): the city it measures to and its typical weather by month ([°C, rain mm a day, cloud %]).
       geo: d.geo ? {city: d.geo.city, lat: d.geo.lat, lon: d.geo.lon, months: d.climate && d.climate.city === d.geo.city ? d.climate.months : null, tz: (d.guide && d.guide.timeZone) || null} : null

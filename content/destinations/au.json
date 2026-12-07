@@ -312,5 +312,19 @@
       "w": 2000,
       "h": 1333
     }
+  },
+  "menu": {
+    "light": {
+      "src": "assets/dest/menu-au-light-1024w.webp",
+      "small": "assets/dest/menu-au-light-640w.webp",
+      "w": 1024,
+      "h": 1536
+    },
+    "dark": {
+      "src": "assets/dest/menu-au-dark-1024w.webp",
+      "small": "assets/dest/menu-au-dark-640w.webp",
+      "w": 1024,
+      "h": 1536
+    }
   }
 }

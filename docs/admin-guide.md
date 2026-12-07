@@ -122,6 +122,10 @@ Each destination page has two optional photo places, in the home page's style. E
 
 Prompts for ChatGPT: `docs/image-prompts-destination-sections.md`. Add them on the destination's Photos tab, or many at once on Photos with files named `life-jp-light.png`, `family-jp-dark.png` and so on.
 
+## The Destinations menu photo
+
+When the Destinations menu points at a destination, it shows that destination's own photo: a student from there at its best-known landmark, by day in light mode and at night in dark mode. Every destination has one. To replace one, use **Destinations menu photo** on its Photos tab, or drop files named `menu-jp.png` (day) and `menu-jp-night.png` (night) on Photos. Portrait 2:3, 1024 × 1536 px; prompts in `docs/image-prompts-menu.md`. Without them the menu shows the lead campus photo.
+
 ## The student guide on each page
 
 Every destination page has a student guide (v1.21), researched for all 31 destinations. Edit it on the destination's **Student guide** tab:

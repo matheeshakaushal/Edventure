@@ -265,5 +265,19 @@
       "w": 2000,
       "h": 1333
     }
+  },
+  "menu": {
+    "light": {
+      "src": "assets/dest/menu-lv-light-1024w.webp",
+      "small": "assets/dest/menu-lv-light-640w.webp",
+      "w": 1024,
+      "h": 1536
+    },
+    "dark": {
+      "src": "assets/dest/menu-lv-dark-1024w.webp",
+      "small": "assets/dest/menu-lv-dark-640w.webp",
+      "w": 1024,
+      "h": 1536
+    }
   }
 }

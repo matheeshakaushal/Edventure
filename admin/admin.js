@@ -297,7 +297,7 @@ function linkFor(i) {
     if (!d) return '#destinations';
     const f = i.field || '';
     const tab = f === 'notes' ? 'checklist' : /^show\./.test(f) ? 'where' : /^hero/.test(f) ? 'hero' : /^facts/.test(f) ? 'facts' : /^official/.test(f) ? 'sources'
-      : /^(gallery|glance|life|family|pageHeader)/.test(f) ? 'photos' : /^seo/.test(f) ? 'search' : /^guide/.test(f) ? 'guide' : /^(page|visa|cities|currency|askBeforeApply)/.test(f) ? 'page' : 'basics';
+      : /^(gallery|glance|life|family|pageHeader|menu(\.|$))/.test(f) ? 'photos' : /^seo/.test(f) ? 'search' : /^guide/.test(f) ? 'guide' : /^(page|visa|cities|currency|askBeforeApply)/.test(f) ? 'page' : 'basics';
     return `#dest/${d.key}/${tab}`;
   }
   return {'Home page': '#home', FAQ: '#faq', 'Planning tools': '#tools', 'Student stories': '#stories', 'Booking and contact': '#contact', 'Site settings': '#site-settings', 'Marketing and SEO': '#marketing', 'Business details': '#business'}[i.area] || '#publish';
@@ -594,8 +594,9 @@ async function placePhoto(d, kind, r, o = {}) {
     d.pageHeader = {file: r.file, w: r.w, h: r.h, alt: d.pageHeader?.alt || `${d.name} landscape`, night: d.pageHeader?.night || null, placeholder: r.placeholder, placeholderNight: d.pageHeader?.placeholderNight || null};
   } else if (kind === 'page-night') {
     d.pageHeader.night = r.file; d.pageHeader.placeholderNight = r.placeholder;
-  } else if (/^(life|family)-(light|dark)$/.test(kind)) {
-    // v1.22: the Student guide's background (no people) and For parents (a family: measured, like At a glance).
+  } else if (/^(life|family|menu)-(light|dark)$/.test(kind)) {
+    // v1.22: the Student guide's background (no people) and For parents (a family: measured, like At a glance);
+    // decision 52: the Destinations menu photo (drawn small, so its people stay well under the hero's scale).
     const [part, t] = kind.split('-');
     d[part] ||= {light: null, dark: null};
     const share = part === 'family' ? await measure({src: fresh(asset(r.src)), w: r.w, h: r.h, basis: 'height', start: [0.3, 0.46], guide: '14 to 18% suits the section.', title}) : null;
@@ -613,9 +614,9 @@ async function placePhoto(d, kind, r, o = {}) {
     setAt(d, o.path, r.photo);
   }
 }
-function slot({title, src, info, filled, cutout, upload: up, measureBtn, removeBtn, note, locked, id, where}) {
+function slot({title, src, info, filled, cutout, portrait, upload: up, measureBtn, removeBtn, note, locked, id, where}) {
   return `<div class="adm-slot${filled ? ' is-filled' : ''}"${id ? ` data-slot-id="${id}"` : ''}><h3>${esc(title)}</h3>${where || ''}
-    <div class="adm-thumb${cutout ? ' is-cutout' : ''}">${filled && src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="adm-empty">${locked ? 'Locked' : 'No photo yet'}</span>`}</div>
+    <div class="adm-thumb${cutout ? ' is-cutout' : ''}${portrait ? ' is-portrait' : ''}">${filled && src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="adm-empty">${locked ? 'Locked' : 'No photo yet'}</span>`}</div>
     ${info ? `<p class="note">${info}</p>` : ''}${note ? `<p class="adm-hint">${note}</p>` : ''}
     <div class="actions">${up && !locked ? `<label class="button button-quiet adm-small adm-file">${filled ? 'Replace' : 'Upload a photo'}<input type="file" accept="image/jpeg,image/png,image/webp" ${up}></label>` : ''}${measureBtn || ''}${removeBtn || ''}</div></div>`;
 }
@@ -670,6 +671,7 @@ function checklist(d, issues) {
     {need: false, ok: !!(d.life?.light && d.life?.dark), title: 'Student guide background, day and evening', why: 'A still life behind the guide’s cards, like the home page’s sections.', tab: 'photos'},
     {need: false, ok: !!(d.family?.light && d.family?.dark), title: 'For parents photo, day and evening', why: 'A family planning together, beside the answers for parents.', tab: 'photos'},
     {need: false, ok: !!(d.glance?.light && d.glance?.dark), title: 'At a glance photos, day and evening', why: 'Otherwise it uses a campus photo or its landscape.', tab: 'photos'},
+    {need: false, ok: menuOwn(d), title: 'Destinations menu photo, day and night', why: 'A student from the destination at its landmark, shown when the menu points at it. Otherwise the menu shows its lead campus photo.', tab: 'photos'},
     ...(d.kind === 'region' ? [] : [{need: false, ok: d.gallery.length >= 3, title: 'Three campus life photos', why: d.gallery.length ? `${d.gallery.length} of 3 added.` : 'Without them, its page has no campus life section.', tab: 'photos'}])
   ];
   const needed = items.filter(x => x.need === true), todo = needed.filter(x => !x.ok), checks = items.filter(x => x.need === 'check' && !x.ok);
@@ -888,6 +890,8 @@ const DEST_TAB_VIEWS = {
       <div class="adm-slots">${['light', 'dark'].map(t => slot({id: `dest-${d.key}-${t}`, where: whereMap(d, `dest-${d.key}-${t}`, shownAt(d, {kind: `glance-${t}`})), title: t === 'light' ? 'Daytime' : 'Evening', filled: !!g[t], src: g[t] && asset(g[t].src), info: g[t] ? `${g[t].w} × ${g[t].h} px · head ${(g[t].head * 100).toFixed(1)}% of the height` : '', upload: `data-kind="glance-${t}"`, measureBtn: g[t] ? `<button type="button" class="button button-quiet adm-small" data-measure="glance-${t}">Measure again</button>` : '', removeBtn: g[t] ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="glance-${t}">Remove</button>` : ''})).join('')}</div></section>
       ${[['life', 'Student guide background', 'A calm still life with no people (Lime Fusion by day, Crimson × Midnight by evening), 3:2: a desk or windowsill with a few things that say the destination. It sits at the top right of the Student guide, behind the cards; the heading stays on the calm left (docs/image-prompts-destination-sections.md).'], ['family', 'For parents background', 'A Sri Lankan family planning together at home, on the left of a 3:2 photo, with the right side calm (it fades under the answers). People are measured so no one looks larger than in the hero.']].map(([part, title, note]) => `<section class="adm-card" aria-labelledby="${part}-t"><h2 id="${part}-t">${title} <span class="adm-opt">optional</span></h2><p class="note">${note}</p>
       <div class="adm-slots">${['light', 'dark'].map(t => { const x = d[part]?.[t]; return slot({id: `${part}-${d.key}-${t}`, where: whereMap(d, `${part}-${d.key}-${t}`, shownAt(d, {kind: `${part}-${t}`})), title: t === 'light' ? 'Daytime' : 'Evening', filled: !!x, src: x && asset(x.small), info: x ? `${x.w} × ${x.h} px${x.head ? ` · head ${(x.head * 100).toFixed(1)}% of the height` : ''}` : '', upload: `data-kind="${part}-${t}"`, measureBtn: x && part === 'family' ? `<button type="button" class="button button-quiet adm-small" data-measure="${part}-${t}">Measure again</button>` : '', removeBtn: x ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="${part}-${t}">Remove</button>` : ''}); }).join('')}</div></section>`).join('')}
+      <section class="adm-card" aria-labelledby="mn-t"><h2 id="mn-t">Destinations menu photo <span class="adm-opt">optional</span></h2><p class="note">A student from ${esc(theName(d))} at its best-known landmark, from the thighs up, portrait 2:3 (1024 × 1536 px): by day for the light theme, and the same photo at night for the dark theme (docs/image-prompts-menu.md). Name the files menu-${d.key} and menu-${d.key}-night to add both at once. Without them the menu shows the lead campus photo.</p>
+      <div class="adm-slots">${['light', 'dark'].map(t => { const x = d.menu?.[t]; return slot({id: menuSlot(d, t), where: whereMap(d, menuSlot(d, t), shownAt(d, {kind: `menu-${t}`})), title: t === 'light' ? 'Daytime' : 'Night', filled: !!x, portrait: true, src: x && asset(x.small), info: x ? `${x.w} × ${x.h} px` : '', upload: `data-kind="menu-${t}"`, removeBtn: x ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="menu-${t}">Remove</button>` : ''}); }).join('')}</div></section>
       <section class="adm-card" aria-labelledby="cl-t"><h2 id="cl-t">Campus life</h2><p class="note">Three daytime photos, 16:9, people seen from the thighs up. The widest-framed one leads the page and the menu.</p>
       <div class="adm-slots">${[1, 2, 3].map(n => { const x = gal(n); return slot({id: `lf-${d.key}-${n}`, where: whereMap(d, `lf-${d.key}-${n}`, shownAt(d, {kind: 'gallery', n})), title: `Campus photo ${n}`, filled: !!x, src: x && asset(`assets/lf-${d.key}-${n}.webp`), info: x ? `${x.w} px wide · head ${(x.head * 100).toFixed(1)}% of the height` : '', upload: `data-kind="gallery" data-n="${n}"`, measureBtn: x ? `<button type="button" class="button button-quiet adm-small" data-measure="gallery-${n}">Measure again</button>` : '', removeBtn: x ? `<button type="button" class="button button-quiet adm-small" data-remove-photo="gallery-${n}">Remove</button>` : ''}); }).join('')}</div>
       <div class="adm-grid" style="margin-top:20px">${d.gallery.map((x, i) => field(`gallery.${i}.alt`, `Campus photo ${x.n} description`, {max: 150, wide: true})).join('')}</div></section>
@@ -1322,6 +1326,8 @@ function photoSlots(d) {
   // v1.22: the Student guide's background and For parents, both optional.
   for (const [part, word] of [['life', 'Student guide'], ['family', 'For parents']]) for (const t of ['light', 'dark'])
     out.push({id: `${part}-${d.key}-${t}`, kind: `${part}-${t}`, title: `${word}, ${t === 'light' ? 'day' : 'evening'}`, tab: 'photos', optional: true, src: d[part]?.[t]?.small, filled: !!d[part]?.[t]});
+  // Decision 52: the Destinations menu photo, by day and at night, named as the owner's files are (menu-jp, menu-jp-night).
+  for (const t of ['light', 'dark']) out.push({id: menuSlot(d, t), kind: `menu-${t}`, title: `Menu photo, ${t === 'light' ? 'day' : 'night'}`, tab: 'photos', optional: true, portrait: true, src: d.menu?.[t]?.small, filled: !!d.menu?.[t]});
   if (d.kind !== 'region') for (const n of [1, 2, 3]) { const has = d.gallery.some(x => x.n === n); out.push({id: `lf-${d.key}-${n}`, kind: 'gallery', n, title: n === 3 ? 'City life' : `Campus life ${n}`, tab: 'photos', src: has ? `assets/lf-${d.key}-${n}.webp` : '', filled: has}); }
   if (!eu) out.push({id: `students-${d.key}`, kind: 'hero-students', title: 'Hero cut-out', optional: true, cut: true, tab: 'hero', hero: true, locked, src: d.hero?.students && `assets/${d.hero.students.file}.webp`, filled: !!d.hero?.students});
   return out;
@@ -1333,15 +1339,18 @@ function shownAt(d, sl) {
   if (sl.kind === 'page-header') return 'Top of its page';
   if (/^life-/.test(sl.kind)) return `Student guide on its page, in ${sl.kind.endsWith('light') ? 'light' : 'dark'} mode`;
   if (/^family-/.test(sl.kind)) return `For parents and guardians on its page, in ${sl.kind.endsWith('light') ? 'light' : 'dark'} mode`;
+  if (/^menu-/.test(sl.kind)) return `The Destinations menu, when it points at ${theName(d)}, in ${sl.kind.endsWith('light') ? 'light' : 'dark'} mode`;
   if (sl.kind === 'glance-light') return 'At a glance, in light mode';
   if (sl.kind === 'glance-dark') return 'At a glance, in dark mode';
   if (sl.kind === 'hero-students') return 'Its home hero scene, in front of the landscape';
   if (sl.kind === 'hero-night') return 'Its home hero scene and the top of its page, in dark mode';
   if (sl.kind === 'page-night') return 'Top of its page, in dark mode';
-  return sl.n === leadOf(d) ? `Campus life (large) and the menu${glanceOwn(d) ? '' : ', and At a glance until its own photos are added'}` : 'Campus life';
+  return sl.n === leadOf(d) ? `Campus life (large) and the phone menu${menuOwn(d) ? '' : ', the Destinations menu until its own photos are added'}${glanceOwn(d) ? '' : ', and At a glance until its own photos are added'}` : 'Campus life';
 }
-// The site uses a destination's own At a glance photos once both are supplied.
+// The site uses a destination's own At a glance photos once both are supplied, and its own menu photos the same way.
 const glanceOwn = d => !!(d.glance?.light && d.glance?.dark);
+const menuOwn = d => !!(d.menu?.light && d.menu?.dark);
+const menuSlot = (d, t) => `menu-${d.key}${t === 'dark' ? '-night' : ''}`;
 // Which slots show in each place on the site (the page preview and the small maps beside each slot use this).
 function zonesOf(d) {
   const k = d.key, eu = d.group === 'europe', lead = leadOf(d), big = lead || 1;
@@ -1350,7 +1359,7 @@ function zonesOf(d) {
   const header = eu ? [`page-${k}`] : [`scene-${k}`];
   return {header, glance: [`dest-${k}-light`, `dest-${k}-dark`, ...(glanceOwn(d) ? [] : lead ? [`lf-${k}-${lead}`] : header)],
     big: [`lf-${k}-${big}`], small1: [`lf-${k}-${small[0]}`], small2: [`lf-${k}-${small[1]}`], gallery: d.kind !== 'region',
-    hero: eu ? null : [`scene-${k}`, `students-${k}`], menu: lead ? [`lf-${k}-${lead}`] : header, lead, small,
+    hero: eu ? null : [`scene-${k}`, `students-${k}`], menu: [menuSlot(d, 'light'), menuSlot(d, 'dark'), ...(menuOwn(d) ? [] : lead ? [`lf-${k}-${lead}`] : header)], lead, small,
     life: [`life-${k}-light`, `life-${k}-dark`], family: [`family-${k}-light`, `family-${k}-dark`]};
 }
 // A small map beside a slot: its page (left), its home hero scene (top right) and its menu card (bottom right), with
@@ -1390,7 +1399,7 @@ function pageMini(d) {
     </div></div>
     <div class="mini-col">
       ${eu ? '' : `<p class="mini-h">Home page hero</p>${zone(z.hero, 'mini-hero', `${img(d.hero?.landscape ? landSrc : '')}${heroCut}<span class="mini-title">${esc(d.hero?.title || d.name)}</span>`, d.show.hero ? 'Hero scene' : 'Hero scene (Home hero is off)')}`}
-      <p class="mini-h">Destinations menu</p><div class="mini-menu">${zone(z.menu, 'mini-thumb', img(campus(lead) || landSrc), 'Menu picture')}<b>${esc(d.name)}</b><small>${esc(d.menuQuestion)}</small></div>
+      <p class="mini-h">Destinations menu</p><div class="mini-menu">${zone(z.menu, 'mini-thumb', img(menuOwn(d) ? d.menu.light.small : campus(lead) || landSrc), menuOwn(d) ? 'Menu photo' : `Menu picture (${lead ? 'lead campus photo' : 'landscape'} until added)`)}<b>${esc(d.name)}</b><small>${esc(d.menuQuestion)}</small></div>
     </div></div>`;
 }
 function photoStats() {
@@ -1405,7 +1414,7 @@ function slotInfo(id) {
 // A slot named anywhere in a file name: "lf-us-1.png", "12-138 · lf-us-1.png" or "dest_de_light.PNG".
 function slotFromName(name) {
   const n = name.toLowerCase().replace(/\.(png|jpe?g|webp)$/, '').replace(/[\s_]+/g, '-');
-  for (const m of n.matchAll(/((?:lf-[a-z]{2,12}-[1-3])|scene-[a-z]{2,12}|(?:dest|life|family)-[a-z]{2,12}-(?:light|dark)|students-[a-z]{2,12}|page-[a-z]{2,12})(?![a-z0-9])/g)) if (slotInfo(m[1])) return m[1];
+  for (const m of n.matchAll(/((?:lf-[a-z]{2,12}-[1-3])|scene-[a-z]{2,12}|(?:dest|life|family)-[a-z]{2,12}-(?:light|dark)|menu-[a-z]{2,12}(?:-night)?|students-[a-z]{2,12}|page-[a-z]{2,12})(?![a-z0-9])/g)) if (slotInfo(m[1])) return m[1];
   return '';
 }
 const bulk = {tray: [], busy: false, status: ''};
@@ -1469,7 +1478,7 @@ VIEWS.photos = () => {
   const done = d => { const c = counted(d); return [c.filter(x => x.filled).length, c.length]; };
   const shown = all.filter(d => { const [a, b] = done(d); return PF.show === 'all' || (PF.show === 'missing' ? a < b : a === b); });
   const tile = (d, sl) => `<li class="adm-tile${sl.filled ? ' is-filled' : ''}${sl.locked ? ' is-locked' : ''}" data-tile="${sl.id}">
-      <div class="adm-thumb${sl.cut ? ' is-cutout' : ''}">${sl.filled && sl.src ? `<img src="${esc(asset(sl.src))}" alt="" loading="lazy">` : `<span class="adm-empty">${sl.locked ? 'Locked' : 'Drop a photo'}</span>`}${sl.filled ? `<span class="adm-tile-dot" aria-hidden="true">${icon('check', 12)}</span>` : ''}</div>
+      <div class="adm-thumb${sl.cut ? ' is-cutout' : ''}${sl.portrait ? ' is-portrait' : ''}">${sl.filled && sl.src ? `<img src="${esc(asset(sl.src))}" alt="" loading="lazy">` : `<span class="adm-empty">${sl.locked ? 'Locked' : 'Drop a photo'}</span>`}${sl.filled ? `<span class="adm-tile-dot" aria-hidden="true">${icon('check', 12)}</span>` : ''}</div>
       <b>${esc(sl.title)}${sl.optional ? ' <span class="adm-opt">optional</span>' : ''}</b><code>${sl.id}</code><span class="adm-tile-where">${esc(shownAt(d, sl))}</span>
       <span class="adm-tile-acts">${sl.locked ? '' : sl.filled ? `<a class="text-link" href="#dest/${d.key}/${sl.tab}">Open<span class="sr-only"> ${esc(d.name)} ${esc(sl.title)}</span></a>` : `<label class="button button-quiet adm-small adm-file">Add<span class="sr-only"> ${esc(d.name)} ${esc(sl.title)}</span><input type="file" accept="image/jpeg,image/png,image/webp" data-bulk-one="${sl.id}"></label>`}</span></li>`;
   const options = all.map(d => `<optgroup label="${esc(d.name)}">${photoSlots(d).filter(x => !x.locked && !(x.hero && x.filled)).map(x => `<option value="${x.id}">${esc(x.title)}${x.filled ? ' (replace)' : ''} · ${x.id}</option>`).join('')}</optgroup>`).join('');
@@ -1650,7 +1659,7 @@ view$.addEventListener('click', async e => {
   if (t.dataset.measure && ed) { remeasure(t.dataset.measure); return; }
   if (t.dataset.removePhoto && ed) {
     const k = t.dataset.removePhoto;
-    for (const part of ['glance', 'life', 'family']) if (k.startsWith(part + '-')) { d[part][k.split('-')[1]] = null; if (!d[part].light && !d[part].dark) d[part] = null; }
+    for (const part of ['glance', 'life', 'family', 'menu']) if (k.startsWith(part + '-')) { d[part][k.split('-')[1]] = null; if (!d[part].light && !d[part].dark) d[part] = null; }
     if (k.startsWith('gallery-')) d.gallery = d.gallery.filter(g => g.n !== +k.split('-')[1]);
     if (k === 'page-header') d.pageHeader = null;
     markDirty(); render(true); toast('Photo removed from this draft. Its file stays in the project.'); return;

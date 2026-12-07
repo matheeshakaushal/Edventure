@@ -6,7 +6,7 @@
    photos, and the owner can replace any of them there later.
 
    A photo's slot comes from its file name, as on the admin's Photos screen: lf-us-1, dest-de-light, scene-jp,
-   students-jp, page-de (anything around the name is ignored: "12 · lf-us-1 (2).png" is lf-us-1).
+   students-jp, page-de, menu-jp, menu-jp-night (anything around the name is ignored: "12 · lf-us-1 (2).png" is lf-us-1).
    - Campus, landscape and page header photos are 16:9. A 3:2 photo (as ChatGPT makes them) is cropped to 16:9 around
      its middle, which the prompts keep clear (docs/image-prompts-chatgpt.md).
    - A photo narrower than its slot needs is refused, unless --enlarge is given: then it is enlarged to the minimum
@@ -45,6 +45,9 @@ function slotOf(file) {
   const n = file.toLowerCase().replace(/\.(png|jpe?g|webp)$/, '').replace(/[\s_]+/g, '-');
   const sec = n.match(/(?<![a-z0-9])((life|family)-([a-z]{2,12})-(light|dark))(?![a-z0-9])/);
   if (sec) return {slot: sec[1], key: sec[3], kind: `${sec[2]}-${sec[4]}`, ratio: 0, min: 2000};
+  // Decision 52: the Destinations menu's photo, by day (menu-jp) and at night (menu-jp-night), portrait 2:3.
+  const menu = n.match(/(?<![a-z0-9])(menu-([a-z]{2,12})(-night)?)(?![a-z0-9])/);
+  if (menu) return {slot: menu[1], key: menu[2], kind: menu[3] ? 'menu-dark' : 'menu-light', ratio: 0, min: 1024};
   // v1.24: night versions of a hero landscape (scene-jp-night) and of a European page header (page-de-night).
   const night = n.match(/(?<![a-z0-9])((scene|page)-([a-z]{2,12})-night)(?![a-z0-9])/);
   if (night) return {slot: night[1], key: night[3], kind: night[2] === 'scene' ? 'hero-night' : 'page-night', ratio: 16 / 9, min: 2048};
@@ -108,7 +111,7 @@ for (const f of files) {
   if (prep.done.length) report.changed.push(`${s.slot}: ${prep.done.join(', ')}`);
   for (const w of r.warnings || []) report.warnings.push(`${s.slot}: ${w}`);
   const head = heads[s.slot];
-  if (!['hero-landscape', 'hero-night', 'page-header', 'page-night'].includes(s.kind) && !s.kind.startsWith('life-') && !(head > 0)) report.measure.push(s.slot);
+  if (!['hero-landscape', 'hero-night', 'page-header', 'page-night'].includes(s.kind) && !/^(life|menu)-/.test(s.kind) && !(head > 0)) report.measure.push(s.slot);
   if (s.kind === 'hero-landscape') {
     d.hero ||= heroBlank(d);
     const old = d.hero.landscape || {};
@@ -123,8 +126,9 @@ for (const f of files) {
     d.hero.landscape.night = r.file; d.hero.landscape.placeholderNight = r.placeholder;
   } else if (s.kind === 'page-night') {
     d.pageHeader.night = r.file; d.pageHeader.placeholderNight = r.placeholder;
-  } else if (/^(life|family)-/.test(s.kind)) {
-    // v1.22: the Student guide's background (no people) and For parents (people: measured head share).
+  } else if (/^(life|family|menu)-/.test(s.kind)) {
+    // v1.22: the Student guide's background (no people) and For parents (people: measured head share); decision 52:
+    // the menu photo (drawn small, so its people stay well under the hero's scale and need no measuring).
     const [part, t] = s.kind.split('-');
     d[part] ||= {light: null, dark: null};
     d[part][t] = {src: r.src, small: r.small, w: r.w, h: r.h, ...(part === 'family' ? {head: head > 0 ? head : d[part][t]?.head ?? 0.16} : {})};

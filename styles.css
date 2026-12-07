@@ -227,6 +227,7 @@ p{margin:0 0 1rem;text-wrap:pretty}
    thighs up; until they arrive, the lead gallery photo is cropped to fit. */
 .mega-preview{position:relative;align-self:stretch;min-height:320px;margin:0;border-radius:var(--r-card);overflow:hidden;background:var(--inset)}
 .mega-pic,.mega-pic .thumb-route{position:absolute;inset:0;display:block;height:100%}
+.mega-pic picture{display:block;height:100%}
 .mega-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .35s var(--ease-out)}
 .mega-pic img.is-ready{opacity:1}
 /* The fade takes the theme's panel colour (light in light mode, dark in dark mode), and the text its ink (decision 49). */
