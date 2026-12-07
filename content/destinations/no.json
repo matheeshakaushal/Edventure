@@ -109,12 +109,6 @@
       "checkedOn": ""
     },
     {
-      "label": "Study in Norway (Directorate for Higher Education and Skills)",
-      "url": "https://studyinnorway.no/",
-      "kind": "guides",
-      "checkedOn": ""
-    },
-    {
       "label": "Can I work while I study in Norway?",
       "url": "https://www.udi.no/en/answer-pages/answers-study-permits/can-i-work-while-i-am-studying-in-norway/",
       "kind": "work",
@@ -210,7 +204,7 @@
     }
   ],
   "guide": {
-    "apply": "Students apply directly to each university through its own application portal. Deadlines for applicants from outside the EU are often between December and March for courses starting in August.",
+    "apply": "Deadlines for applicants from outside the EU are often between December and March for courses starting in August. We plan the route, the deadlines and the documents with you.",
     "english": "Programmes ask for IELTS Academic, TOEFL iBT or another accepted test, with minimum scores listed by each university. Many bachelor’s programmes are taught in Norwegian; English-taught programmes are mostly at master’s level.",
     "costs": "Since autumn 2023, students from outside the EU pay tuition fees at public universities. For the study permit you show funds for living costs for a year; UDI sets the amount and updates it each year.",
     "work": "A study permit usually allows work up to 20 hours a week during studies, and full-time in ordinary holidays. Your work permission can be reduced at renewal if your studies are not progressing well.",

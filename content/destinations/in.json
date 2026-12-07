@@ -220,7 +220,7 @@
     }
   ],
   "guide": {
-    "apply": "Students apply directly to each university, or through the government’s Study in India portal, which lists participating institutions and supports applications. The admission letter is needed for the student visa.",
+    "apply": "The admission letter is needed for the student visa. We plan the route, the deadlines and the documents with you.",
     "english": "Most universities teach in English. Institutions set their own requirements and may accept school results in English instead of a test.",
     "costs": "Plan for tuition, hostel fees, food, insurance and travel. Fees vary widely between public and private institutions, so compare the full cost of each programme.",
     "health": "Ask the university whether health insurance is required and what its campus health service covers. Private hospitals in large cities expect payment or insurance.",
@@ -233,10 +233,6 @@
     "timeZone": "Asia/Kolkata",
     "timeCity": "New Delhi",
     "faq": [
-      {
-        "q": "What is Study in India?",
-        "a": "A Government of India programme that lists institutions open to international students and supports applications through its portal."
-      },
       {
         "q": "Do I need to register after I arrive?",
         "a": "Students on long-term visas usually register online with the Foreigners Regional Registration Office (FRRO) within 14 days of arriving. Check the official pages for the current rule."

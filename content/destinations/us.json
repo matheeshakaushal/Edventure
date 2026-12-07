@@ -110,12 +110,6 @@
       "checkedOn": ""
     },
     {
-      "label": "EducationUSA (US Department of State)",
-      "url": "https://educationusa.state.gov/",
-      "kind": "guides",
-      "checkedOn": ""
-    },
-    {
       "label": "Students and employment (USCIS)",
       "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/students-and-employment",
       "kind": "work",
@@ -240,7 +234,7 @@
     }
   ],
   "guide": {
-    "apply": "Most universities use the Common App or their own online application, with early and regular deadlines often between November and January for entry the following autumn. Once admitted, and able to show funding, you receive a Form I-20 from the school, which the F-1 visa needs.",
+    "apply": "Deadlines are often between November and January for entry the following autumn. Once admitted, and able to show funding, you receive a Form I-20 from the school, which the F-1 visa needs. We plan the route, the deadlines and the documents with you.",
     "english": "Universities set their own requirements, commonly TOEFL iBT, IELTS Academic or the Duolingo English Test. Some undergraduate programmes also consider the SAT or ACT, though many no longer require them, and graduate programmes may ask for the GRE or GMAT.",
     "costs": "Plan for tuition and fees, health insurance, housing, meals, books and travel, plus the SEVIS fee and the visa fee. Your Form I-20 shows the school’s estimate of a year’s costs, and you must show funding for it. Ask each university what financial aid, if any, international students can apply for.",
     "work": "F-1 students can usually work on campus up to 20 hours a week while classes are in session, and full-time during breaks. Off-campus work needs authorisation, such as Curricular Practical Training (CPT) that is part of the course. Your school’s international office advises on each case.",

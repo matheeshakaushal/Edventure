@@ -116,12 +116,6 @@
       "checkedOn": ""
     },
     {
-      "label": "Study in Japan (JASSO)",
-      "url": "https://www.studyinjapan.go.jp/en/",
-      "kind": "guides",
-      "checkedOn": ""
-    },
-    {
       "label": "Part-time work in Japan",
       "url": "https://www.studyinjapan.go.jp/en/job/parttime-works/",
       "kind": "work",
@@ -240,7 +234,7 @@
     }
   ],
   "guide": {
-    "apply": "Students apply directly to each university, often a year ahead, and some ask for the EJU (Examination for Japanese University Admission). Degree programmes taught in English have their own rounds. Once you are accepted, the school applies in Japan for your Certificate of Eligibility.",
+    "apply": "Applications often open a year ahead, and some universities ask for the EJU (Examination for Japanese University Admission). Degree programmes taught in English have their own rounds. Once you are accepted, the school applies in Japan for your Certificate of Eligibility. We plan the route, the deadlines and the documents with you.",
     "english": "English-taught degree programmes ask for TOEFL iBT, IELTS Academic or similar. Programmes taught in Japanese usually ask for the Japanese-Language Proficiency Test (JLPT) or the EJU, and many students start at a Japanese language school.",
     "costs": "Plan for tuition, an admission fee, national health insurance, housing and living costs. The visa asks for proof of funds. Japan’s government (MEXT) scholarship is offered through the Embassy of Japan; ask the embassy whether it is open to you this year.",
     "work": "With permission from the immigration authorities, students can work up to 28 hours a week, and up to 8 hours a day during long school holidays. Work without permission is not allowed.",

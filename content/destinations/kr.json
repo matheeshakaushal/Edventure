@@ -109,12 +109,6 @@
       "checkedOn": ""
     },
     {
-      "label": "Study in Korea (NIIED)",
-      "url": "https://www.studyinkorea.go.kr/",
-      "kind": "guides",
-      "checkedOn": ""
-    },
-    {
       "label": "Living in Korea: stay and work rules",
       "url": "https://studyinkorea.go.kr/en/life/residenceAndStayInfo.do",
       "kind": "rules",
@@ -225,7 +219,7 @@
     }
   ],
   "guide": {
-    "apply": "Students apply directly to each university, usually for March or September entry, with deadlines several months before. The Global Korea Scholarship (GKS) runs a separate government application.",
+    "apply": "Most courses start in March or September, with deadlines several months before. We plan the route, the deadlines and the documents with you.",
     "english": "English-taught programmes ask for TOEFL iBT, IELTS Academic or similar. Programmes taught in Korean ask for the Test of Proficiency in Korean (TOPIK), often level 3 or above, and many students start at a university language institute.",
     "costs": "Plan for tuition, admission fees, national health insurance, housing and living costs. The visa asks for proof of funds, usually a bank balance of a set amount; check the current figure with the embassy.",
     "work": "Degree students on a D-2 visa can work part-time with permission from the immigration office, within weekly limits that depend on their level of study, Korean ability and grades. Manufacturing and construction jobs are not allowed.",

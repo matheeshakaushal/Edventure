@@ -128,12 +128,13 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   console.log('PASS Researched destinations: live, to check before the site goes public, pages without photos');
 
   // Student guides (v1.21, decision 33): researched for every destination page, kept out of index.html, with official
-  // pages beside the work and after-study rules, and left for the owner to check.
+  // pages beside the work and after-study rules, and left for the owner to check. At least two questions each: decision
+  // 53 took out Italy's and India's questions about application portals.
   const site = require('./tools/site-build.js');
   const guidesFile = fs.readFileSync(path.join(__dirname, 'guides.json'), 'utf8'), G = JSON.parse(guidesFile).guides;
   assert.equal(guidesFile, site.guides(base), 'guides.json is up to date with content/');
   const pages = runtime(base).destinations.filter(d => d.show.page);
-  assert.ok(pages.length >= 31 && pages.every(d => G[d.key] && rules.GUIDE_TOPICS.filter(t => G[d.key][t]).length >= 6 && G[d.key].faq.length >= 3 && G[d.key].register && G[d.key].money && G[d.key].emergency), 'Every destination page has a guide');
+  assert.ok(pages.length >= 31 && pages.every(d => G[d.key] && rules.GUIDE_TOPICS.filter(t => G[d.key][t]).length >= 6 && G[d.key].faq.length >= 2 && G[d.key].register && G[d.key].money && G[d.key].emergency), 'Every destination page has a guide');
   assert.ok(!index.includes(G.uk.apply.slice(0, 40)) && !JSON.stringify(runtime(base)).includes('"guide"'), 'The guides stay out of index.html');
   assert.ok(pages.filter(d => d.kind !== 'region').every(d => G[d.key].timeZone && G[d.key].timeCity), 'Parents see the time difference');
   assert.ok(base.destinations.every(d => d.guide && !d.guide.checkedOn), 'Research left every guide unchecked');
@@ -194,6 +195,12 @@ assert.ok(!elements.result.innerHTML.includes('<script>'), 'Consultation result 
   const lone = copy(); dest(lone, 'jp').menu = {light: null, dark: dest(base, 'jp').menu.dark};
   assert.ok(blocking(lone).some(i => i.field === 'menu'), 'A menu photo needs its day twin');
   assert.ok(runtime(base).destinations.every(d => d.menu && d.menu.light.src && d.menu.dark.src), 'The menu photos reach the site data');
+  // Decision 53: the site never says where or through what students apply.
+  assert.ok(rules.textIssues('For most bachelor’s degrees you apply through UCAS.').some(([l]) => l === 'error') && rules.textIssues('Students apply directly to each university.').some(([l]) => l === 'error') && rules.textIssues('Applications go through the national admissions portal.').some(([l]) => l === 'error'), 'Application portals and routes are refused');
+  assert.ok(!rules.textIssues('Check the requirements on the EU Immigration Portal.').length && !rules.textIssues('You apply for a residence permit through Identità.').length, 'Visa portals and visa steps still pass');
+  assert.ok(base.destinations.every(d => !d.official.some(o => o.kind === 'guides')), 'No study guide or application portal is linked');
+  const portal = copy(); dest(portal, 'jp').official.push({label: 'Study in Japan', url: 'https://www.studyinjapan.go.jp/en/', kind: 'guides', checkedOn: ''});
+  assert.ok(blocking(portal).some(i => /official\.\d+\.kind/.test(i.field)), 'A study guide link is refused');
   // The tag script: never runs away from the live address, and sends no personal details.
   const trackJs = fs.readFileSync(path.join(__dirname, 'track.js'), 'utf8');
   assert.ok(/host !== String\(C\.domain\)/.test(trackJs) && /consent', 'default'/.test(trackJs) && !/(phone|email|name)\s*:/.test(trackJs.replace(/content_name|destination_name/g, '')), 'Tags run only on the live address, consent first, without personal details');

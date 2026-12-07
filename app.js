@@ -306,9 +306,10 @@ function renderDestination(k) {
    writes the drafts' guides into the page instead (window.EDV_GUIDES).
    Topic cards sit after the route; the part for parents and guardians and the questions sit after the official
    requirements. Work and after-study cards always carry their official pages (content-rules.js checks this). */
-const OFFICIAL_REQ = ['visa', 'guides', 'checklist', 'other'];
+const OFFICIAL_REQ = ['visa', 'checklist', 'other'];
 const GUIDE_TOPICS = [
-  ['apply', 'How you apply', ['guides']], ['english', 'Entry and English', []], ['costs', 'Costs to plan', ['visa']],
+  // Decision 53: the site never says where or through which portal students apply (it is edventure's work).
+  ['apply', 'Applying on time', []], ['english', 'Entry and English', []], ['costs', 'Costs to plan', ['visa']],
   ['work', 'Work while you study', ['work', 'rules']], ['after', 'After you graduate', ['after', 'rules']],
   ['health', 'Health cover', ['health']], ['housing', 'Where you’ll live', []], ['life', 'Everyday life', []]
 ];
@@ -993,7 +994,7 @@ function routeCue(pick, n) {
   function board() {
     const [a, b] = chosen, A = info(a), B = info(b);
     const pair = fn => cell(0, fn(a, info(a), destFacts[a], b)) + cell(1, fn(b, info(b), destFacts[b], a));
-    const links = (k, d) => `<span class="cmp-links">${d.show.page ? `<a class="text-link" href="${destHref(k)}">Explore<span class="sr-only"> ${esc(d.name)}</span>&nbsp;<span aria-hidden="true">→</span></a>` : ''}<a class="text-link" href="${esc(d.official[0].url)}" target="_blank" rel="noopener noreferrer">${d.official[0].kind === 'guides' ? 'Study guides' : 'Visa guidance'}<span class="sr-only"> for ${d.name} (official site)</span>&nbsp;<span aria-hidden="true">↗</span></a></span>`;
+    const links = (k, d) => `<span class="cmp-links">${d.show.page ? `<a class="text-link" href="${destHref(k)}">Explore<span class="sr-only"> ${esc(d.name)}</span>&nbsp;<span aria-hidden="true">→</span></a>` : ''}<a class="text-link" href="${esc(d.official[0].url)}" target="_blank" rel="noopener noreferrer">Visa guidance<span class="sr-only"> for ${d.name} (official site)</span>&nbsp;<span aria-hidden="true">↗</span></a></span>`;
     const head = (k, d, slot) => `<div class="cmp-side" role="columnheader" data-slot="${slot}"><h3><span class="cmp-dot" aria-hidden="true"></span>${d.name}<span class="sr-only"> (${sideName[slot]} column)</span></h3>${links(k, d)}</div>`;
     const usual = k => destFacts[k][level + 'Y'][0];
     const length = (k, d, f, other) => `<p class="cmp-line"><b class="cmp-big">${f[level + 'Short']}</b>${years(f[level + 'Y'])}${usual(k) < usual(other) ? '<span class="cmp-flag">Usually shorter</span>' : ''}</p>${f[level] === `Usually ${f[level + 'Short']}` ? '' : `<p class="cmp-detail">${f[level]}</p>`}`;

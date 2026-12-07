@@ -28,12 +28,6 @@
   "visa": "Confirm the provider’s deadline, then check the immigration authority of the country you choose for its current requirements. The European Commission’s study guides are a good place to start.",
   "official": [
     {
-      "label": "European Commission study guides",
-      "url": "https://education.ec.europa.eu/study-in-europe",
-      "kind": "guides",
-      "checkedOn": "2026-11-30"
-    },
-    {
       "label": "EU Immigration Portal",
       "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en",
       "kind": "rules",
@@ -124,7 +118,7 @@
   },
   "gallery": [],
   "guide": {
-    "apply": "Each country, and often each university, has its own route. Some use a national portal, such as Uni-Assist in Germany, Studielink in the Netherlands, University Admissions in Sweden or Studyinfo in Finland; others ask you to apply directly. Deadlines for September can fall as early as January, so start with the country’s page.",
+    "apply": "Each country, and often each university, has its own route and deadlines. Deadlines for September can fall as early as January, so start with the country’s page. We plan the route, the deadlines and the documents with you.",
     "english": "Many universities teach whole bachelor’s and master’s programmes in English, especially at master’s level, and ask for IELTS Academic, TOEFL iBT or similar. Programmes taught in the local language ask for a recognised language certificate instead.",
     "costs": "Tuition ranges from free or low fees at public universities in some countries to substantial fees in others, and it often differs for students from outside the EU. Every country asks for proof of funds for living costs with the visa or residence permit, so check the amount on its official pages.",
     "work": "Students from outside the EU can usually work part-time alongside their studies, under EU rules that each country applies in its own way. Limits range from about 15 to 30 hours a week in term, so check the country’s page and its official immigration website.",

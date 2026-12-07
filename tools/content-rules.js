@@ -63,7 +63,10 @@
     [/\b(our|official|exclusive) partner|\bpartnered with\b|\bpartner (universit|institution|college)/i, 'claims a partnership'],
     [/\b(visa|approval|success|acceptance) rate/i, 'quotes a success or approval rate'],
     [/\bscholarships? (guaranteed|for (all|everyone))/i, 'promises scholarships'],
-    [/\bai[- ]generated\b|\bgenerated (by|with) ai\b|\bartificial intelligence\b|\bmidjourney\b|\bdall-?e\b/i, 'describes an image as AI-generated']
+    [/\bai[- ]generated\b|\bgenerated (by|with) ai\b|\bartificial intelligence\b|\bmidjourney\b|\bdall-?e\b/i, 'describes an image as AI-generated'],
+    // Decision 53: where and through what students apply is edventure's work, so the site never says it.
+    [/\b(ucas|common ?app|uni-?assist|studielink|universitaly|campus ?france|[ée]tudes en france|studyinfo|optagelse|unedasiss|dreamapply|hochschulstart|university admissions in sweden|universityadmissions)\b|\bCAO\b/i, 'names an application portal: the site never says where students apply (decision 53)'],
+    [/\bapply (directly|straight)\b|\b(apply|applications?|applying) (through|via|on|using) (a |an |the |its |their )?(own |national |online |central )?(portal|platform|application (system|service|centre|center))|\b(application|admissions?) (portal|platform)s?\b|\bnational (application|admissions?) (portal|system|service)\b/i, 'says how or where students apply: the site never says it (decision 53)']
   ];
   const SOFT = [
     [/\bguarantee/i, 'mentions a guarantee: check it is not a promise'],
@@ -269,6 +272,8 @@
       // Without a landscape the page opens on a plain header with route lines, which works but looks best with a photo.
       if (on && s.page && !isEuropean(d) && !d.hero?.landscape && !d.pageHeader) at('warning', 'show.page', 'Its page opens on a plain header with route lines. Add a landscape (Hero scene tab) or a page header photo (Photos tab) when you have one.');
       if (!d.official.length) at('error', 'official', 'Add at least one official source.');
+      // Decision 53: study guides and application portals tell students where to apply, so they are not linked.
+      d.official.forEach((o, i) => { if (o.kind === 'guides') at('error', `official.${i}.kind`, `“${o.label}” is a study guide or application portal. The site doesn't link these, because they tell students where to apply.`); });
       d.official.forEach((o, i) => {
         if (!domainOk(o.url, domains)) at('error', `official.${i}.url`, `“${o.label}” must link to an official government or EU website (https). Its address is not on the list of official domains.`);
         // toCheck: research found it, the owner hasn't confirmed it yet. Listed before the site goes public, not blocking.

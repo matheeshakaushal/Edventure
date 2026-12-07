@@ -110,12 +110,6 @@
       "checkedOn": ""
     },
     {
-      "label": "Study in Italy (Ministry of Foreign Affairs)",
-      "url": "https://studyinitaly.esteri.it/",
-      "kind": "guides",
-      "checkedOn": ""
-    },
-    {
       "label": "EU Immigration Portal: student in Italy",
       "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-italy_en",
       "kind": "rules",
@@ -208,7 +202,7 @@
     }
   ],
   "guide": {
-    "apply": "You usually apply to the university first, often through its own portal, then complete pre-enrolment on Universitaly, the ministry’s portal, which the embassy uses for the visa. Some programmes, such as medicine, have an entrance test.",
+    "apply": "Some programmes, such as medicine, have an entrance test. Once you are admitted, your place is confirmed in a pre-enrolment step that the embassy uses for the visa. We plan the route, the deadlines and the documents with you.",
     "english": "Programmes taught in English ask for IELTS Academic, TOEFL iBT or similar; programmes taught in Italian ask for an Italian certificate, often at level B2. Many universities also offer Italian courses for international students.",
     "costs": "Public universities set fees that often depend on family income, and some set special rates for students from certain countries. Regional student support bodies run income-based grants; ask whether you can apply. The visa asks for proof of funds for living costs.",
     "work": "A study residence permit allows work of up to 20 hours a week, up to 1,040 hours a year. To work more, you need to convert to a permit for work.",
@@ -223,10 +217,6 @@
     "timeZone": "Europe/Rome",
     "timeCity": "Rome",
     "faq": [
-      {
-        "q": "What is Universitaly?",
-        "a": "The Ministry of University and Research’s portal, where students from outside the EU complete pre-enrolment for their programme. The university validates it, and the embassy uses it when you apply for the study visa."
-      },
       {
         "q": "What is the codice fiscale?",
         "a": "Italy’s tax code, needed for a lease, a phone contract and enrolment. You can get it from the Italian embassy before you travel or from the tax office in Italy."

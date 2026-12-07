@@ -115,12 +115,6 @@
       "checkedOn": "2026-11-30"
     },
     {
-      "label": "Study Australia (Australian Government)",
-      "url": "https://www.studyaustralia.gov.au/",
-      "kind": "guides",
-      "checkedOn": ""
-    },
-    {
       "label": "Student visa: work and study conditions",
       "url": "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500",
       "kind": "work",
@@ -243,7 +237,7 @@
     }
   ],
   "guide": {
-    "apply": "You usually apply directly to each university or college. Once you accept an offer and pay any deposit it asks for, the provider issues a Confirmation of Enrolment (CoE), which your Student visa (subclass 500) application needs. Apply early for courses starting in February or July.",
+    "apply": "Apply early for courses starting in February or July. Once you accept an offer and pay any deposit it asks for, the provider issues a Confirmation of Enrolment (CoE), which your Student visa (subclass 500) application needs. We plan the route, the deadlines and the documents with you.",
     "english": "Universities set their own English requirements, and most accept IELTS Academic, TOEFL iBT, PTE Academic or Cambridge C1 Advanced. The Student visa has English rules of its own, which can differ from the university’s, so check both before you book a test.",
     "costs": "Plan for tuition, Overseas Student Health Cover, rent, food, transport and books, plus the visa fee and flights. The Student visa asks for evidence that you can pay for travel, tuition and living costs for the first year; the Department of Home Affairs sets the current amounts.",
     "work": "Student visa holders can usually work up to 48 hours a fortnight while their course is in session, and unlimited hours in scheduled course breaks. Work that is a required part of the course does not count toward the limit. Your visa conditions set your own limit.",

@@ -109,12 +109,6 @@
       "checkedOn": "2026-11-30"
     },
     {
-      "label": "EduCanada (Government of Canada)",
-      "url": "https://www.educanada.ca/",
-      "kind": "guides",
-      "checkedOn": ""
-    },
-    {
       "label": "Work off campus as an international student",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html",
       "kind": "work",
@@ -239,7 +233,7 @@
     }
   ],
   "guide": {
-    "apply": "You apply directly to each college or university, or through a provincial application centre in some provinces, such as Ontario. Once accepted you receive a letter of acceptance. Many study permit applicants also need a provincial or territorial attestation letter (PAL or TAL); the official checklist explains who does.",
+    "apply": "Once accepted you receive a letter of acceptance. Many study permit applicants also need a provincial or territorial attestation letter (PAL or TAL); the official checklist explains who does. We plan the route, the deadlines and the documents with you.",
     "english": "Colleges and universities set their own requirements, usually IELTS Academic, TOEFL iBT, PTE Academic, the Duolingo English Test or CAEL. In Quebec, many universities teach in French and set French requirements instead.",
     "costs": "Plan for tuition, health insurance, rent, food, transport and books, plus the study permit fee and flights. You must show you can pay your first year of tuition and living costs; the Government of Canada sets the amount and updates it each year.",
     "work": "Study permit holders who qualify can usually work up to 24 hours a week off campus during academic sessions, and without a limit during scheduled breaks. Working over the limit can cost you your student status. Your study permit says whether you may work.",

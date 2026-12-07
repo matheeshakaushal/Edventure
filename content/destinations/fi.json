@@ -110,12 +110,6 @@
       "checkedOn": ""
     },
     {
-      "label": "Study in Finland (Finnish National Agency for Education)",
-      "url": "https://www.studyinfinland.fi/",
-      "kind": "guides",
-      "checkedOn": ""
-    },
-    {
       "label": "Working and internships during studies",
       "url": "https://migri.fi/working-and-internships-during-studies",
       "kind": "work",
@@ -214,7 +208,7 @@
     }
   ],
   "guide": {
-    "apply": "Most programmes take applications through Studyinfo.fi, the national portal, in joint application rounds; the main round for English-taught programmes is usually in January. Some universities run rounds of their own.",
+    "apply": "The main application round for English-taught programmes is usually in January. We plan the route, the deadlines and the documents with you.",
     "english": "English-taught programmes ask for IELTS Academic, TOEFL iBT, PTE Academic or another accepted test, and some accept previous study in English. Each university lists its accepted tests.",
     "costs": "Students from outside the EU pay tuition fees for English-taught bachelor’s and master’s programmes; ask each university whether it offers fee waivers or scholarships. For the residence permit you show funds for living costs; the Finnish Immigration Service gives the amount.",
     "work": "Students with a residence permit for studies can work on average 30 hours a week, counted over the calendar year, in any field. Work placements that are part of the degree don’t count toward the limit.",
@@ -222,7 +216,7 @@
     "health": "For the residence permit you need health insurance that meets the Finnish Immigration Service’s rules, which depend on how long you will study. University students also pay a yearly fee for the student health service (FSHS).",
     "housing": "Student housing foundations offer affordable rooms in most university cities, and many international students start there. Apply as soon as you have your admission letter.",
     "life": "Winters are long, cold and dark, and summers short and light. Public transport and cycling are common, and student discounts are widely available.",
-    "register": "Finland’s higher education institutions are its universities and universities of applied sciences, set out in Finnish law. Studyinfo.fi lists their programmes.",
+    "register": "Finland’s higher education institutions are its universities and universities of applied sciences, set out in Finnish law.",
     "under18": "Most degree courses start at 18. If your child will be under 18 on arrival, ask the provider in writing who is responsible for their welfare and where they will live, and check what the visa asks for students under 18.",
     "money": "Pay tuition only to the university, using the payment details on its official offer or invoice, and keep every receipt. Read its refund policy before you pay a deposit, including what happens if the visa is refused.",
     "emergency": "112",

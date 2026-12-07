@@ -110,12 +110,6 @@
       "checkedOn": ""
     },
     {
-      "label": "Education Malaysia",
-      "url": "https://educationmalaysia.gov.my/",
-      "kind": "guides",
-      "checkedOn": ""
-    },
-    {
       "label": "Questions and answers for international students (EMGS)",
       "url": "https://educationmalaysia.gov.my/get-in-touch/faq",
       "kind": "work",
@@ -226,7 +220,7 @@
     }
   ],
   "guide": {
-    "apply": "Students apply directly to each university or college. Once you are accepted, the institution applies to Education Malaysia Global Services (EMGS) for your student pass approval, and you travel with the visa approval letter.",
+    "apply": "Once you are accepted, the institution applies to Education Malaysia Global Services (EMGS) for your student pass approval, and you travel with the visa approval letter. We plan the route, the deadlines and the documents with you.",
     "english": "Most private universities and international branch campuses teach in English and ask for IELTS Academic, TOEFL iBT, MUET or similar, or offer an English course first.",
     "costs": "Fees vary widely between public universities, private universities and the branch campuses of foreign universities. Plan for tuition, the EMGS processing fee, insurance, housing and living costs, plus flights.",
     "work": "International students can usually work up to 20 hours a week only during semester breaks or holidays of more than seven days, in approved jobs, with an application made through their institution. Work during term is not allowed.",

@@ -110,12 +110,6 @@
       "checkedOn": ""
     },
     {
-      "label": "Study in Poland (NAWA)",
-      "url": "https://study.gov.pl/",
-      "kind": "guides",
-      "checkedOn": ""
-    },
-    {
       "label": "Work for students (Office for Foreigners)",
       "url": "https://www.gov.pl/web/udsc-en/work-student",
       "kind": "work",
@@ -213,7 +207,7 @@
     }
   ],
   "guide": {
-    "apply": "Students apply directly to each university, usually online, with deadlines often in spring or summer for October starts. Your certificates may need legalisation or an apostille, and recognition for a bachelor’s programme; the admissions office explains the steps.",
+    "apply": "Deadlines are often in spring or summer for October starts. Your certificates may need legalisation or an apostille, and recognition for a bachelor’s programme. We plan the route, the deadlines and the documents with you.",
     "english": "English-taught programmes ask for IELTS Academic, TOEFL iBT, Cambridge English or the university’s own test. Polish is not needed for an English-taught degree.",
     "costs": "Universities set the fees for programmes taught in English. For the national visa you show funds for living costs and a return journey, plus health insurance. New requirements for study visas apply from July 2025; check the official pages.",
     "work": "Full-time students with a study visa or a temporary residence permit for study can work in Poland without a separate work permit. The Office for Foreigners explains the conditions.",

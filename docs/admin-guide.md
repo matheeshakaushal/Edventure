@@ -130,7 +130,7 @@ When the Destinations menu points at a destination, it shows that destination's 
 
 Every destination page has a student guide (v1.21), researched for all 31 destinations. Edit it on the destination's **Student guide** tab:
 
-- **Topics for students:** eight short topics after the route, from *How you apply* to *Everyday life*. Leave a box empty to leave that topic out. Under each box it says which official pages show beside it.
+- **Topics for students:** eight short topics after the route, from *Applying on time* to *Everyday life*. *Applying on time* gives deadlines, entrance tests and the letter the visa needs, never where or through which portal students apply (the checks stop names such as UCAS and words such as "apply directly"). Leave a box empty to leave that topic out. Under each box it says which official pages show beside it.
 - **For parents and guardians:** whether the university is genuine, students under 18, the emergency number, the city and time zone for "When can we call?" (the page works out the time difference, summer time included), and paying fees.
 - **Questions:** up to eight. Write a link as `[text](https://address)`.
 

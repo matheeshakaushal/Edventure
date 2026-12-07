@@ -101,18 +101,12 @@
     "code": "EUR"
   },
   "askBeforeApply": "Is the course taught in English or French, and is it a national degree or a school’s own diploma?",
-  "visa": "Students usually apply for a long-stay student visa through the official France-Visas website. Check the steps and the documents, and whether a Campus France procedure applies to you.",
+  "visa": "Students usually apply for a long-stay student visa through the official France-Visas website. Check the steps and the documents that apply to you.",
   "official": [
     {
       "label": "France-Visas: studying in France",
       "url": "https://france-visas.gouv.fr/en/etudiant",
       "kind": "visa",
-      "checkedOn": ""
-    },
-    {
-      "label": "Campus France",
-      "url": "https://www.campusfrance.org/en",
-      "kind": "guides",
       "checkedOn": ""
     },
     {
@@ -219,7 +213,7 @@
     }
   ],
   "guide": {
-    "apply": "Check with Campus France whether its Études en France procedure applies to you: in many countries it handles applications and an interview before the visa. Some schools, including many business and engineering schools, take applications directly. Check which route your programme uses.",
+    "apply": "The steps differ by school and programme, and some include an interview before the visa. We plan the route, the deadlines and the documents with you.",
     "english": "Programmes taught in English, mostly at master’s level, ask for IELTS Academic, TOEFL iBT or similar. Programmes taught in French ask for a French certificate such as the DELF or DALF, often at level B2.",
     "costs": "Public universities charge fees set by the state, and students from outside the EU often pay higher rates, though some universities reduce them. Private schools set their own fees. For the visa you show funds for living costs; the official pages give the current monthly amount.",
     "work": "A student residence permit allows work of up to 964 hours a year without a separate work permit. Internships that are part of the course are counted separately.",

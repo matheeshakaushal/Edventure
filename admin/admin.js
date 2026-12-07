@@ -13,7 +13,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const clone = x => JSON.parse(JSON.stringify(x));
 const MONTHS = R.MONTHS, MON = MONTHS.map(m => m.slice(0, 3));
 // Kinds of official link, and where each shows on the destination's page.
-const OFFICIAL_KINDS = [['visa', 'Visa or study permit'], ['guides', 'Study guide or portal'], ['checklist', 'Document checklist'], ['other', 'Other official page'],
+const OFFICIAL_KINDS = [['visa', 'Visa or study permit'], ['checklist', 'Document checklist'], ['other', 'Other official page'],
   ['work', 'Work rules (student guide)'], ['after', 'After graduation (student guide)'], ['rules', 'Work and after-study rules (student guide)'],
   ['health', 'Health cover (student guide)'], ['register', 'Recognised providers (for parents)']];
 const TOOLS = [['path', 'Find my study path'], ['budget', 'Fund estimator'], ['compare', 'Compare destinations'], ['timeline', 'Intake planner'], ['checklist', 'Document checklist'], ['readiness', 'Readiness check'], ['consult', 'Prepare a consultation']];
@@ -908,7 +908,7 @@ const DEST_TAB_VIEWS = {
     const linkNote = ks => d.official.some(o => ks.includes(o.kind)) ? `Shows: ${esc(d.official.filter(o => ks.includes(o.kind)).map(o => o.label).join(', '))}.` : 'No official page of this kind yet (Official sources tab).';
     const topic = (t, label, hint, ks) => field(`guide.${t}`, label, {area: true, rows: 4, max: 520, wide: true, hint: hint + (ks ? ` ${linkNote(ks)}` : '')});
     return `<section class="adm-card" aria-labelledby="gd-t"><h2 id="gd-t">${icon('guide', 20)}Topics for students</h2><p class="note">Eight cards after the route on its page, in this order. ${filled} of 8 written. Empty ones are left out.</p><div class="adm-grid">
-      ${topic('apply', 'How you apply', 'Application routes, portals and the document the visa needs.', ['guides'])}
+      ${topic('apply', 'Applying on time', 'Deadlines, entrance tests and the letter the visa needs. Never where or through which portal students apply: that is your work.', [])}
       ${topic('english', 'Entry and English', 'Language tests and entry requirements, as typical patterns.')}
       ${topic('costs', 'Costs to plan', 'What to budget for. Never quote fees: point to the official amounts.', ['visa'])}
       ${topic('work', 'Work while you study', 'The usual limits, with the official page beside it.', ['work', 'rules'])}
